@@ -118,7 +118,7 @@ ROUTINES = {"leyte_overlay_main_entry": 0x175A, "leyte_overlay_initialise": 0x1E
             "tick_turret": 0x1D2E2, "spawn_ordnance_scattered": 0x19BCE,
             "tick_aircraft_spawner": 0x1BF64, "spawn_enemy_fighter": 0xF692,
             "shadow_pre_render": 0x1CB66,
-            "tally_destroyed_entity": 0x5E2, "apply_random_aircraft_damage": 0x1A70C,
+            "tally_destroyed_entity": 0x5E2, "leyte_create_route_vehicle": 0x1E7B6, "leyte_destroy_route_vehicle": 0x1E888, "leyte_route_vehicle_next_point": 0x1E8A0, "leyte_route_vehicle_step": 0x1E912, "leyte_route_vehicle_live": 0x1EAAE, "tick_route_vehicle": 0x1EAC4, "leyte_load_player_fuel_and_bombs": 0x52C, "apply_random_aircraft_damage": 0x1A70C,
             "spawn_destruction_effect": 0x13EC0,
             "apply_hit_to_sinkable_object": 0x17A2A,
             "apply_blast_damage": 0x15192, "leyte_destroy_entity": 0x14FE6,
@@ -163,7 +163,7 @@ ROUTINES = {"leyte_overlay_main_entry": 0x175A, "leyte_overlay_initialise": 0x1E
             "create_island_marker_controller": 0x1F5EE, "create_ordnance_controller": 0x148FA,
             "ordnance_tick": 0x14EAA, "ordnance_ballistic_step": 0x14B72, "ordnance_detonation": 0x1544E,
             "attach_burning_trail": 0x1ACBE, "animate_burning_trail": 0x1AF6E, "leyte_hide_object_faces": 0x153F2,
-            "leyte_show_object_faces": 0x15420,
+            "leyte_show_object_faces": 0x15420, "aircraft_destroy": 0xF46C, "leyte_collision_none": 0x16C88, "destroy_aircraft_spawner_controller": 0x1BF48, "parachute_tick": 0x1DA9A, "parachute_descend": 0x1D690, "destroy_island_unit_controller": 0x1EDEE,
             "tick_bullet": 0x19D9E, "bullet_hits_aircraft": 0x1A7C6}
 ## The host world's memory services ensure_handle_allocated calls (world +0x302 create, +0x30a
 ## reallocate, +0x31a make unpurgeable; 1.0.3: +0x2c6 / +0x2ce / +0x2de) as logging stand-ins at
@@ -245,7 +245,7 @@ def session_buffer_cases() -> list:
               0x20F48: 0x3B140, 0x20F4C: 0x3B150, 0x20F50: 0x3B160}),
         case("depth 1: the entry handle only", 1, 1, 0, {}),
         case("no entry flag, one screen", 0, 4, 0, {0x20F38: 0x3B200}),
-    ] + unlock_cases() + span_reset_cases() + clip_cases() + lock_cases() + trig_cases() + rotation_cases() + flight_rank_cases() + bomb_lamp_cases() + radar_button_cases() + state_lamp_cases() + readout_cases() + needle_cases() + more_needle_cases() + sky_cases() + frame_line_cases() + radar_scope_cases() + heading_tape_cases() + hook12_cases() + entity_retire_cases() + entity_tick_cases() + simulation_tick_cases() + object_alloc_cases() + attitude_cases() + translate_cases() + chain_xform_cases() + band_cases() + shade_cases() + poly_buffer_cases() + land_outline_cases() + contact_cases() + terrain_cases() + object_collision_cases() + bullet_cases() + pending_pose_cases() + carrier_cases() + effect_cases() + small_flight_cases() + tracking_camera_cases() + replay_view_cases() + facility_cases() + type80_point_cases() + control_input_cases() + frame_advance_cases() + sound_cases() + runway_cases() + steer_sample_cases() + flight_input_cases() + bailout_view_cases() + small_tick_cases() + turret_cases() + spawner_cases() + shadow_render_cases() + damage_small_cases() + destruction_effect_cases() + sinkable_hit_cases() + blast_cases() + flak_cases() + ship_tick_cases() + sinking_step_cases() + ship_move_cases() + aircraft_cases_leyte() + flight_model_cases_leyte() + sink_cases() + instantiate_cases() + cloud_cases() + scene_part_cases() + template_table_cases() + mission_part_cases() + hook0_cases() + depth8_cases() + erase_dot_cases() + face_colour_cases() + depth4_cases() + template_factory_cases() + aircraft_cases() + anchor_cases() + mission_factory_cases() + ship_factory_cases() + route_ship_cases() + frame_batch1_cases() + cloud_layer_cases() + frame_batch2_cases() + frame_batch3_cases() + polygon_cases() + surface_cases() + submit_cases() + transform_object_cases() + sort_parts_cases() + render_objects_cases() + far_objects_cases() + altitude_cases() + scatter_cases() + dot_cases() + frame_step_cases() + collision_test_cases() + contact_cases()
+    ] + unlock_cases() + span_reset_cases() + clip_cases() + lock_cases() + trig_cases() + rotation_cases() + flight_rank_cases() + bomb_lamp_cases() + radar_button_cases() + state_lamp_cases() + readout_cases() + needle_cases() + more_needle_cases() + sky_cases() + frame_line_cases() + radar_scope_cases() + heading_tape_cases() + hook12_cases() + entity_retire_cases() + entity_tick_cases() + simulation_tick_cases() + object_alloc_cases() + attitude_cases() + translate_cases() + chain_xform_cases() + band_cases() + shade_cases() + poly_buffer_cases() + land_outline_cases() + contact_cases() + terrain_cases() + object_collision_cases() + bullet_cases() + pending_pose_cases() + carrier_cases() + effect_cases() + small_flight_cases() + tracking_camera_cases() + replay_view_cases() + facility_cases() + type80_point_cases() + control_input_cases() + frame_advance_cases() + sound_cases() + runway_cases() + steer_sample_cases() + flight_input_cases() + bailout_view_cases() + small_tick_cases() + turret_cases() + spawner_cases() + shadow_render_cases() + damage_small_cases() + fuel_load_cases() + destruction_effect_cases() + sinkable_hit_cases() + blast_cases() + flak_cases() + ship_tick_cases() + sinking_step_cases() + ship_move_cases() + aircraft_cases_leyte() + flight_model_cases_leyte() + sink_cases() + instantiate_cases() + cloud_cases() + scene_part_cases() + template_table_cases() + mission_part_cases() + hook0_cases() + depth8_cases() + erase_dot_cases() + face_colour_cases() + depth4_cases() + template_factory_cases() + aircraft_cases() + anchor_cases() + mission_factory_cases() + ship_factory_cases() + route_ship_cases() + route_vehicle_cases() + frame_batch1_cases() + cloud_layer_cases() + frame_batch2_cases() + frame_batch3_cases() + polygon_cases() + surface_cases() + submit_cases() + transform_object_cases() + sort_parts_cases() + render_objects_cases() + far_objects_cases() + altitude_cases() + scatter_cases() + dot_cases() + frame_step_cases() + collision_test_cases() + contact_cases()
 
 
 def unlock_cases() -> list:
@@ -1664,6 +1664,82 @@ def ship_factory_cases() -> list:
                         "args": [OBJ, 0x1C, kind], "d0": True, "writes": heap + defs + obj})
     out.append({"name": "ship factory: firing ship", "method": "create_firing_ship_controller", "args": [OBJ, 0x22], "d0": True,
                 "writes": heap + defs + obj})
+    return out
+
+
+def route_vehicle_cases() -> list:
+    """Definition type 0x26 (Mission X's route vehicle): the factory 0x1e7b6 on route_ship_cases' scene (kind 99 with a
+    route, kind 99 without a route shape, kind 5 whose ring angle is the caller's D3); the route cursor 0x1e8a0 near /
+    far / wrapping; the step 0x1e912 fresh, reaching a point with a small and a large turn, counting down, the count
+    running out, and the speed rules (far below and above 0x437, near above and at 0x168); the kind gate 0x1eaae; the
+    destroy hook with and without a route; the tick live (kind 99 and 5) and replaying (before, at and after birth)."""
+    out = []
+    OBJ, DEF, ARENA, GROUP, TABLE, OTHER, SHAPE, FACES, IDX, VERTS = (0x3C000, 0x3C800, 0x32000, 0x3CA00, 0x3CB00,
+                                                                     0x3CC00, 0x3CD00, 0x3CE00, 0x3CF00, 0x3D000)
+    heap = [[0x207FC, 4, HOST], [HOST + 0x384, 4, ARENA], [0x27188, 4, 0], [0x27198, 4, 0]] + [[0x2719C + 4 * k, 4, 0] for k in range(8)]
+    defs = [[0x2074C + 4 * k, 4, DEF] for k in range(0x2C)]
+    verts = [(0x400, 0, 0x400), (0x1000, 0x20, 0x800), (0x4000, 0, 0x4000), (0x800, 0, 0x6000)]
+
+    def scene(with_shape):
+        w = [[OBJ + 4, 4, 0x1000 // 4 + 0x40], [OBJ + 8, 4, 0], [OBJ + 0xC, 4, 0x800 // 4 - 0x30], [OBJ + 0x14, 4, 0x01000000],
+             [OBJ + 0x24, 4, GROUP], [GROUP + 0x24, 4, 0], [GROUP + 0x30, 2, 2], [GROUP + 0x32, 4, TABLE],
+             [TABLE + 0x14, 4, OTHER], [TABLE + 0x18 + 0x14, 4, SHAPE], [OTHER + 0x28, 1, 3], [OTHER, 4, 0]]
+        w += [[SHAPE + 0x28, 1, 2 if with_shape else 4], [SHAPE + 0x3C, 2, 1], [SHAPE, 4, 0], [SHAPE + 0x4A, 4, FACES],
+              [SHAPE + 0x36, 2, 2], [SHAPE + 0x46, 4, VERTS], [FACES + 0x13, 1, 2], [FACES + 0x14, 2, 4], [FACES + 0x18, 4, IDX]]
+        w += [[IDX + 2 * k, 2, 3 - k] for k in range(4)]
+        for k, (x, y, z) in enumerate(verts):
+            w += [[VERTS + 12 * (3 - k) + 4 * m, 4, v] for m, v in enumerate((x, y, z))]
+        return w
+    for name, kind, shape in (("kind 99, a route", 99, True), ("kind 99, no route shape", 99, False)):
+        out.append({"name": "route vehicle: factory, " + name, "method": "leyte_create_route_vehicle", "args": [OBJ, 0x26, kind], "d0": True,
+                    "writes": heap + defs + scene(shape), "stack_guard": [0x3E000, 0x3F040]})
+    # a route block: counter word +0, cursor at +4 (index, count, 12-byte points from +8)
+    CTL, ROUTE, OUT = 0x3D400, 0x3DC00, 0x3D800
+    pts = [(0x1000, 0, 0x2000), (0x5000, 0, 0x2100), (0x5000, 0, 0x9000)]
+
+    def route(counter, index):
+        w = [[ROUTE, 2, counter], [ROUTE + 2, 2, 0x7777], [ROUTE + 4, 2, index], [ROUTE + 6, 2, len(pts)]]
+        for k, p in enumerate(pts):
+            w += [[ROUTE + 8 + 12 * k + 4 * m, 4, v & 0xFFFFFFFF] for m, v in enumerate(p)]
+        return w
+    for name, ox, idx in (("near", 0x1000 + 0x40, 0), ("far", 0x1000 + 0x900, 0), ("near, wrapping", 0x5000 - 0x30, 2)):
+        oz = 0x9000 if idx == 2 else 0x2000
+        out.append({"name": "route vehicle: next point, " + name, "method": "leyte_route_vehicle_next_point",
+                    "args": [OBJ, ROUTE + 4, OUT, OUT + 4], "d0": True,
+                    "writes": route(3, idx) + [[OBJ + 4, 4, ox], [OBJ + 0xC, 4, oz], [OUT, 4, 0], [OUT + 4, 4, 0]]})
+
+    def vehicle(counter, idx, ox, oz, heading, speed, kind=99):
+        return route(counter, idx) + [[CTL, 4, OBJ], [CTL + 0x612, 4, ROUTE], [CTL + 0x610, 2, kind], [CTL + 0x22, 2, heading],
+                                      [CTL + 0x616, 4, speed & 0xFFFFFFFF], [CTL + 8, 4, 0x1111], [CTL + 0x10, 4, 0x2222],
+                                      [OBJ + 4, 4, ox & 0xFFFFFFFF], [OBJ + 0xC, 4, oz & 0xFFFFFFFF]]
+    for name, args in (("fresh", (0, 0, 0x1000, 0x2000, 0x123, 0x300)),
+                       ("point reached, small turn", (5, 0, 0x1000 + 0x40, 0x2000, 0x3F80, 0x300)),
+                       ("point reached, large turn", (5, 0, 0x1000 + 0x40, 0x2000, 0x2000, 0x300)),
+                       ("counting down, far, speeding up", (5, 1, 0x1000, 0x2000, 0x3000, 0x200)),
+                       ("counting down, far, at top speed", (5, 1, 0x1000, 0x2000, 0x3000, 0x438)),
+                       ("count runs out, far", (1, 1, 0x1000, 0x2000, 0x1000, 0x437)),
+                       ("count runs out, near, slowing", (1, 1, 0x5000 - 0x200, 0x2100 - 0x200, 0x3000, 0x300)),
+                       ("near, at the slowest", (4, 1, 0x5000 - 0x200, 0x2100 + 0x100, 0x3000, 0x168))):
+        out.append({"name": "route vehicle: step, " + name, "method": "leyte_route_vehicle_step", "args": [CTL],
+                    "writes": vehicle(*args), "stack_guard": [0x3E000, 0x3F040]})
+    for name, kind in (("kind 99", 99), ("kind 5", 5)):
+        out.append({"name": "route vehicle: live gate, " + name, "method": "leyte_route_vehicle_live", "args": [CTL],
+                    "writes": vehicle(5, 1, 0x1000, 0x2000, 0x3000, 0x200, kind), "stack_guard": [0x3E000, 0x3F040]})
+    for name, held in (("with a route", True), ("without", False)):
+        w = heap + [[CTL + 0x612, 4, (ARENA + 0x100) if held else 0]]
+        if held:
+            w += [[ARENA, 4, 0], [ARENA + 0xFC, 4, 0x20], [ARENA + 0x100, 4, 0x12345678]]
+        out.append({"name": "route vehicle: destroy, " + name, "method": "leyte_destroy_route_vehicle", "args": [CTL], "writes": w})
+    ring = [[CTL + 0x32 + 0x14 * 3 + 4 * m, 4, v] for m, v in enumerate((0x1500, 0x40, 0x2600))] + \
+           [[CTL + 0x32 + 0x14 * 3 + 0xC + 2 * m, 2, v] for m, v in enumerate((0x11, 0x2222, 0x33, 0x44))]
+    for name, replay, frame, born, kind, at in (("live, kind 99", 0, 10, 0, 99, 3), ("live, kind 5", 0, 10, 0, 5, 0x4A),
+                                                 ("replay before birth", 2, 10, 20, 99, 3), ("replay at birth", 2, 20, 20, 99, 3),
+                                                 ("replay state 1", 1, 30, 20, 99, 3), ("replay after birth", 2, 30, 20, 99, 3)):
+        w = vehicle(5, 1, 0x1000, 0x2000, 0x3000, 0x200, kind) + ring + [[0x21058, 2, replay], [0x21020, 4, frame], [OBJ + 0x42, 4, born],
+                                                                         [CTL + 0x60E, 2, at], [CTL + 0x20, 2, 0x55], [CTL + 0x24, 2, 0x66],
+                                                                         [CTL + 0x61A, 2, 0x77], [CTL + 0xC, 4, 0x3333], [OBJ + 8, 4, 0x10]]
+        out.append({"name": "route vehicle: tick, " + name, "method": "tick_route_vehicle", "args": [CTL], "writes": w,
+                    "stack_guard": [0x3E000, 0x3F040]})
     return out
 
 
@@ -3454,6 +3530,21 @@ def shadow_render_cases() -> list:
     return out
 
 
+def fuel_load_cases() -> list:
+    """leyte_load_player_fuel_and_bombs (hook 5, D0): the tanks from the capacity and the host's fuel percent (odd,
+    negative, zero: then the first tank 1), the stores from the host, the stores word +0x642 with negative bombs, and
+    the flag masks over set bits."""
+    C, CDEF = 0x3C600, 0x3C700
+    out = []
+    for name, cap, pct, bombs, rockets, extra in (("full", 0x40, 100, 2, 6, 0xBD), ("odd", 0x33, 77, 1, 3, 0), ("empty", 0x20, 0, 0, 0, 1),
+                                                   ("one percent", 0x10, 1, 0xFF, 0x80, 2), ("negative", 0x40, 0xFFB0, 0x7F, 0xFE, 0)):
+        w = [[0x20B28, 4, C], [0x207FC, 4, HOST], [C + 4, 4, CDEF], [CDEF + 0x1C, 2, cap], [CDEF + 0x1A, 2, 0x1234], [HOST + 0xB6, 2, pct],
+             [HOST + 0xB9, 1, bombs], [HOST + 0xBB, 1, rockets], [HOST + 0xBD, 1, extra], [C + 0x691, 2, 0x5A5A], [C + 0x694, 2, 0x7777],
+             [C + 0x684, 4, 0xFFFFFFFF], [C + 0x682, 2, 0xFFFF], [C + 0x698, 2, 0xFFFF], [C + 0x696, 2, 9], [0x20B2C, 2, 0]]
+        out.append({"name": "fuel load: " + name, "method": "leyte_load_player_fuel_and_bombs", "args": [], "writes": w, "d0": True})
+    return out
+
+
 def damage_small_cases() -> list:
     """tally_destroyed_entity (D0): word +0x52 negative, type 0 and 3 away from bases, near a friendly base (a carrier
     facility) with no controller, with a counted type and with each spared type (0x10 / 0x11 / 0x12 / 0x15), near an
@@ -3603,6 +3694,20 @@ def blast_cases() -> list:
         radius, credit, sure, ships = args
         out.append({"name": "blast: " + name, "method": "apply_blast_damage", "args": [BX, BY, BZ, radius, credit, sure, ships],
                     "writes": common + objs(specs) + extra, "stack_guard": [0x3E000, 0x3F040]})
+    # tick_bullet's latched hit (+0x3c) on this world: the hit destroyed (spawn_destruction_effect with its size / 8 on
+    # the ground, / 4 above it, a negative size rounding toward zero; leyte_destroy_entity with the credit word +0x36)
+    # and the bullet retired, then its own age step; mission 3's target on its point sets the objective
+    BUL, BCT = 0x3D000, 0x3D100
+    for name, spec, credit, extra in (("an aircraft above the ground, credited", {"dx": 0x100, "type": 3, "range": 0x40}, 1, []),
+                                      ("a wreck on the ground", {"dx": 0x100, "type": 0x30, "y": 0, "range": 0x40}, 0, []),
+                                      ("a negative size", {"dx": 0x100, "type": 0x30, "range": -0x45}, 0, []),
+                                      ("mission 3's target on its point, credited", {"dx": 0x5CF903 - BX, "type": 0x30, "tally": 10, "range": 0x80}, 1,
+                                       [[HOST + 0x90, 2, 3], [0x3C00C, 4, (-0x3E0E) & 0xFFFFFFFF]])):
+        w = common + objs([spec]) + extra + [[BCT, 4, BUL], [BCT + 0x3C, 4, 0x3C000], [BCT + 0x36, 2, credit], [BCT + 0x38, 2, 4],
+                                             [BCT + 0x32, 4, 0x400], [BCT + 0x2E, 4, 0x100], [BUL, 4, BCT], [BUL + 8, 4, 0x800],
+                                             [BUL + 0x10, 2, 1], [BUL + 0x12, 2, 1], [BUL + 0x14, 4, 0]]
+        out.append({"name": "bullet tick, latched hit: " + name, "method": "tick_bullet", "args": [BCT], "writes": w,
+                    "stack_guard": [0x3E000, 0x3F040]})
     # leyte_destroy_entity's mission points, reached directly: an entity on each point of mission 2 and on mission 3's
     for name, x, z, mission in (("mission 2, the first point", 0x498EB4, -0x1D34A4, 2), ("mission 2, the third point", 0x4995EE, -0x1D33DC, 2),
                                 ("mission 3, its point", 0x5CF903, -0x3E0E, 3), ("mission 3, away", 0x5CF903, 0, 3)):
@@ -4547,6 +4652,37 @@ def flight_model_cases_leyte() -> list:
                                 ("shown already", "leyte_show_object_faces", [])):
         out.append({"name": "store faces " + name, "method": method, "args": [UO], "writes": ord_w + extra,
                     "stack_guard": [0x3E000, 0x3F040]})
+    for name, extra in (("a buffer and two references", [[UC + 0x616, 4, 0], [UC + 0x6A2, 4, TO], [UC + 0x6BC, 4, WO], [WO + 0x29, 1, 3]]),
+                        ("nothing held", [[UC + 0x616, 4, 0], [UC + 0x6A2, 4, 0], [UC + 0x6BC, 4, 0]])):
+        out.append({"name": "aircraft destroyed: " + name, "method": "aircraft_destroy", "args": [UC], "writes": units + extra,
+                    "stack_guard": [0x3E000, 0x3F040]})
+    for name, extra in (("a target held", held + [[UC + 0x612, 4, 0]]), ("nothing held", [[UC + 0x612, 4, 0]])):
+        out.append({"name": "island unit destroyed: " + name, "method": "destroy_island_unit_controller", "args": [UC], "writes": units + extra,
+                    "stack_guard": [0x3E000, 0x3F040]})
+    for name, extra in (("three held", [[UC + 0x34, 4, TO], [UC + 0x38, 4, WO], [UC + 0x3C, 4, UO], [WO + 0x29, 1, 2], [UO + 0x29, 1, 0]]),
+                        ("one held", [[UC + 0x34, 4, 0], [UC + 0x38, 4, WO], [UC + 0x3C, 4, 0], [WO + 0x29, 1, 2]])):
+        out.append({"name": "aircraft spawner destroyed: " + name, "method": "destroy_aircraft_spawner_controller", "args": [UC],
+                    "writes": units + extra, "stack_guard": [0x3E000, 0x3F040]})
+    # a parachute UO (controller UC): age from the frame's low word less +0x612, 13 canopy vertices at +0x46
+    chute = units + [[UO + 0x46, 4, 0x3DA00], [UO + 0x36, 2, 2], [UO + 8, 4, 0x3000], [UC + 0x614, 2, 0x800], [UC + 0x618, 4, 0x40],
+                     [UC + 0x61C, 2, 0x20], [UC + 0x2E, 4, 0x100], [UC + 0x22, 2, 0x900],
+                     [0x2CD6C + 4 * 3, 4, 0x30600]] + \
+        [[0x3DA00 + 12 * v + m, 4, (0x40 * (v + 1) * (1 if m != 4 else -1)) & 0xFFFFFFFF] for v in range(13) for m in (0, 4, 8)] + \
+        [[UC + base + 4 * v, 4, (0x300 - 0x40 * v) & 0xFFFFFFFF] for base in (0x622, 0x656, 0x68A) for v in range(13)]
+    for name, extra in (("young", [[UC + 0x612, 2, 0x70]]), ("age 16, a shadow", [[UC + 0x612, 2, 0x67]]),
+                        ("drifting", [[UC + 0x612, 2, 0x60]]), ("old, tracked", [[UC + 0x612, 2, 0x20], [UO + 0x15, 1, 1]]),
+                        ("landing", [[UC + 0x612, 2, 0x20], [UO + 8, 4, 0x180]]),
+                        ("landed, collapsing", [[UC + 0x612, 2, 0x20], [UC + 0x61E, 2, 1]]),
+                        ("landed, all collapsed", [[UC + 0x612, 2, 0x20], [UC + 0x61E, 2, 1]] + [[0x3DA00 + 12 * v + 8, 4, 0x2000] for v in range(13)]),
+                        ("replaying", [[UC + 0x612, 2, 0x60], [0x21058, 2, 2]])):
+        out.append({"name": "parachute descends: " + name, "method": "parachute_descend", "args": [UC], "writes": chute + extra,
+                    "stack_guard": [0x3E000, 0x3F040]})
+    for name, extra in (("live", [[UC + 0x612, 2, 0x20]]), ("replay at birth", [[0x21058, 2, 2], [UO + 0x42, 4, 0x77]]),
+                        ("replay moving", [[0x21058, 2, 2]]), ("replay before birth", [[0x21058, 2, 2], [UO + 0x42, 4, 0x90]])):
+        out.append({"name": "parachute tick: " + name, "method": "parachute_tick", "args": [UC], "writes": chute + extra,
+                    "stack_guard": [0x3E000, 0x3F040]})
+    out.append({"name": "empty collision handler", "method": "leyte_collision_none", "args": [UO, TO], "writes": [],
+                "stack_guard": [0x3E000, 0x3F040]})
     out.append({"name": "effect empty routine", "method": "leyte_effect_pre_render_none", "args": [EC], "d0": True, "writes": [],
                 "stack_guard": [0x3E000, 0x3F040]})
     for name, method, extra in ai:

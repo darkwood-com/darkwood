@@ -853,7 +853,7 @@ func leyte_fill_medals_list(port: int, rect: int) -> void:
 		memory.write_u16(a6 - 0x10, C68kScript.u16(memory.read_s16(a6 - 0x10) >> 1))
 	memory.write_u16(a6 - 2, 0x10)
 	_trap(LEYTE_TRAP_CLIP_RECT, [C68kScript.u32(memory.read_u32(C68kScript.u32(a5 - 0x168a)) + 0x10)])
-	if (_trap(LEYTE_TRAP_EQUAL_RECT, [C68kScript.u32(a5 - 0x22c2), C68kScript.u32(a6 - 0x2c)]) & 0xff) == 0:
+	if ((_trap(LEYTE_TRAP_EQUAL_RECT, [C68kScript.u32(a5 - 0x22c2), C68kScript.u32(a6 - 0x2c)]) >> 8) & 0xff) == 0:   # move.b (a7)+: the high byte
 		_copy_rect(C68kScript.u32(a5 - 0x22c6), a6 - 0x30)
 		a7 = a6 - 0x48 - 2 - 4
 		_local(LEYTE_LOCAL_LIST_SCROLL_MAX, [0])
@@ -922,7 +922,7 @@ func leyte_fill_kill_markers_list(port: int, rect: int) -> void:
 	for h in icons:
 		_trap(LEYTE_TRAP_DISPOSE_CICON, [h])
 	_trap(LEYTE_TRAP_CLIP_RECT, [C68kScript.u32(memory.read_u32(C68kScript.u32(a5 - 0x168a)) + 0x10)])
-	if (_trap(LEYTE_TRAP_EQUAL_RECT, [C68kScript.u32(a5 - 0x22a8), C68kScript.u32(a6 - 0x2e)]) & 0xff) == 0:
+	if ((_trap(LEYTE_TRAP_EQUAL_RECT, [C68kScript.u32(a5 - 0x22a8), C68kScript.u32(a6 - 0x2e)]) >> 8) & 0xff) == 0:   # move.b (a7)+: the high byte
 		_copy_rect(C68kScript.u32(a5 - 0x22ac), a6 - 0x32)
 		a7 = a6 - 0x4a - 2 - 4
 		_local(LEYTE_LOCAL_LIST_SCROLL_MAX, [1])

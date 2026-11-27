@@ -54,7 +54,7 @@ STUBS = [["local", 0x39A8, [], False, 0], ["local", 0x39FC, [], False, 0], ["loc
          # the summary's item drawers and lists (Leyte only)
          ["trap", 0xA960, [4], True, 2], ["trap", 0xA962, [4], True, 2], ["trap", 0xA963, [2, 4], True, 0],
          ["trap", 0xA965, [2, 4], True, 0], ["trap", 0xA87B, [4], True, 0], ["trap", 0xAA1E, [2], True, 4],
-         ["trap", 0xAA1F, [4, 4], True, 0], ["trap", 0xAA25, [4], True, 0], ["trap", 0xA8A6, [4, 4], True, 1],
+         ["trap", 0xAA1F, [4, 4], True, 0], ["trap", 0xAA25, [4], True, 0], ["trap", 0xA8A6, [4, 4], True, 2],
          ["trap", 0xA8AA, [4, 4, 4], True, 1], ["trap", 0xA8EC, [4, 2, 4, 4, 4, 4], True, 0],
          ["trap", 0xA887, [2], True, 0], ["trap", 0xA88B, [4], True, 0], ["trap", 0xA893, [2, 2], True, 0],
          ["trap", 0xA884, [4], True, 0], ["trap", 0xA88C, [4], True, 2],
@@ -280,13 +280,13 @@ def drawer_cases() -> list:
     for medals in (0x8F05, 0x0000, 0xFFFF):
         for same in (1, 0):
             case("medals 0x%04x, content %s" % (medals, "kept" if same else "changed"), "leyte_fill_medals_list", [PORT2, RECT],
-                 [(4, PORT2), (4, RECT)], [[ROSTER + 0x40 * 2 + 0x26, 2, medals]], {**icons, ("trap", 0xA8A6): [same]})
+                 [(4, PORT2), (4, RECT)], [[ROSTER + 0x40 * 2 + 0x26, 2, medals]], {**icons, ("trap", 0xA8A6): [same << 8]})
     for tallies in ((6, 7, 8), (0, 0, 0), (2, 0, 3)):
         for same in (1, 0):
             w = [[ROSTER + 0x40 * 2 + 0x28 + 2 * k, 2, tallies[k]] for k in range(3)]
             case("kill markers %s, content %s" % (tallies, "kept" if same else "changed"), "leyte_fill_kill_markers_list",
                  [PORT2, RECT], [(4, PORT2), (4, RECT)], w,
-                 {("trap", 0xAA1E): [ICON_H, ICON_H + 0x100, ICON_H + 0x200], ("trap", 0xA8A6): [same]})
+                 {("trap", 0xAA1E): [ICON_H, ICON_H + 0x100, ICON_H + 0x200], ("trap", 0xA8A6): [same << 8]})
     for kind in (0, 1, 4, 8, 9):
         case("target row %d" % kind, "leyte_draw_target_row", [DIALOG, 5, kind], [(4, DIALOG), (2, 5), (2, kind)], None,
              {("derefs", "trap", 0xA98D): {0: box}, ("derefs", "trap", 0xA88B): {0: font},

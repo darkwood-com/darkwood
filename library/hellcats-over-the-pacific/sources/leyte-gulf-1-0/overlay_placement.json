@@ -8,10 +8,10 @@
   "unplaced": 19,
   "by_evidence": {
    "calls": 21,
-   "cases": 182,
+   "cases": 184,
    "correspondence": 149,
    "map": 54,
-   "similarity": 3
+   "similarity": 1
   },
   "addresses_beyond_the_map": 529
  },
@@ -2285,11 +2285,11 @@
   {
    "name": "aircraft_destroy",
    "hellcats_1_0_3": "0xe084",
-   "leyte": "0x1edee",
-   "evidence": "similarity:0.80",
+   "leyte": "0xf46c",
+   "evidence": "cases",
    "instructions": [
     14,
-    16
+    21
    ],
    "matching": 12
   },
@@ -4365,7 +4365,7 @@
    "name": "parachute_tick",
    "hellcats_1_0_3": "0x19918",
    "leyte": "0x1da9a",
-   "evidence": "similarity:1.00",
+   "evidence": "cases",
    "instructions": [
     57,
     57
@@ -5745,7 +5745,7 @@
   },
   {
    "hellcats_1_0_3": "0xe084",
-   "leyte": "0x1edee",
+   "leyte": "0xf46c",
    "votes": 0
   },
   {
@@ -7458,7 +7458,6 @@
   "0x525c",
   "0x52b6",
   "0xde86",
-  "0xf46c",
   "0xfc5c",
   "0x11c76",
   "0x12dda",
@@ -7525,6 +7524,7 @@
   "0x1ec7e",
   "0x1ed5c",
   "0x1eda0",
+  "0x1edee",
   "0x1ee1e",
   "0x1eeee",
   "0x1efc0",

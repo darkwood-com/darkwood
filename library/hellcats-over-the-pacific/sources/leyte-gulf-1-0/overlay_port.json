@@ -915,7 +915,7 @@
   "ai_script_try_fire_burst": "placed at 0x12cb6 (overlay_placement.json), where +0x10e26: bra.b | bra.w",
   "aircraft_collision": "placed at 0x11bf0 (overlay_placement.json), where +0xfdf2: movea.l $14(a7), a0 | $14(a7), a1",
   "aircraft_create": "placed at 0xf4c8 (overlay_placement.json), where +0xe0ae: movem.l d2/a2-a3, -(a7) | d2-d3/a2-a4, -(a7)",
-  "aircraft_destroy": "placed at 0x1ee0e (overlay_placement.json), where +0xe08a: tst.l $616(a2) | $612(a2)",
+  "aircraft_destroy": "placed at 0xf48c (overlay_placement.json), where +0xe0a2: movea.l | moveq",
   "aircraft_notice_object": "not found in Leyte",
   "aircraft_tick": "placed at 0xfa16 (overlay_placement.json), where +0xe59c: lea.l $36(a2, a0.l), a3 | $36(a2, a0.l), a4 (ambiguous displacement 0x36)",
   "alloc_object_from_desc": "+0x45b2: pea.l $52.w | $54.w",

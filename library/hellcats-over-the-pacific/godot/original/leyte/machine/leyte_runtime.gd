@@ -46,6 +46,8 @@ func _init(owner) -> void:
 	# The same routine through its jump-table slot $9a (quit_application asks it; 1.0.3's $13a).
 	segments.stand_ins[0x9a] = func(_a: Array) -> int: return id04_0566()
 	segments.register_local(4, 0x1b4c, func(_a: Array) -> int: return id04_1b4c())
+	# CODE 4 +0xffc (slot $16a, the Refuel and Reload dialog after a landing; 1.0.3's $9a, CODE 4 +0xe70).
+	segments.stand_ins[0x16a] = func(_a: Array) -> int: return id04_0ffc()
 	# CODE 2 +0x9e8 / +0xa88: the session handles locked / unlocked (1.0.3's 0x95a / 0x9fa).
 	segments.register_local(2, 0x9e8, func(_a: Array) -> int: return id02_09e8())
 	segments.register_local(2, 0xa88, func(_a: Array) -> int: return id02_0a88())
@@ -254,6 +256,55 @@ func id02_0434(a: int, b: int, n: int) -> int:
 static func _s16(v: int) -> int:
 	v &= 0xffff
 	return v - 0x10000 if v >= 0x8000 else v
+
+## CODE 4 0xffc (link a6 -0x1c; slot $16a; Leyte's run_refuel_dialog, 1.0.3's id04_0e70 with two more settings): the
+## words A5 - 0x1376 / - 0x134e kept in the frame (never read back), A5 - 0x134a (-0x1a) and A5 - 0x134c (-0x1c) read
+## into it; the fuel slider (A5 - 0x2310) starts at the load A5 - 0x1350. DLOG 0x84 centred (JT $4aa), the default ring
+## on item 2 (0x208 with 1), item 3 the percent bar (0x13c with slot $142), the bomb radios (A5 - 0x22f0, three) set to
+## item 6, the second group (A5 - 0x22ea, two) to 0xc when -0x1a is clear else 0xd, checkbox 0xb (0x9c) to 1 when -0x1c
+## is set; shown. ModalDialog (filter slot $13a) until OK (1): each hit goes to both radio groups (0x32c); item 0xb
+## toggles -0x1c between 6 and 0 and sets the box from it. Then the bombs A5 - 0x134e = the first group's selection - 4,
+## the fuel A5 - 0x1350 = the slider, A5 - 0x134a = the second group's selection - 0xc (a selection -1 leaves each),
+## A5 - 0x134c = 6 when box 0xb is checked (0xc4) else 0; the dialog disposed.
+func id04_0ffc() -> int:
+	var a6: int = machine.free_stack() - 4
+	memory.write_u16(a6 - 0x16, memory.read_u16(_g(-0x1376)))
+	memory.write_u16(a6 - 0x18, memory.read_u16(_g(-0x134e)))
+	memory.write_u16(a6 - 0x1a, memory.read_u16(_g(-0x134a)))
+	memory.write_u16(a6 - 0x1c, memory.read_u16(_g(-0x134c)))
+	memory.write_u16(_g(-0x2310), memory.read_u16(_g(-0x1350)))
+	var dlg: int = _trap(0xa97c, [0xffffffff, 0, 0x84]) & 0xffffffff
+	memory.write_u32(a6 - 4, dlg)
+	_jt(0x4aa, [dlg])
+	id04_0208(dlg, 2, 1)
+	_run(id04, "set_dialog_user_item_proc", [dlg, 3, _g(0x142)])
+	id04_032c(dlg, _g(-0x22f0), 3, 6)
+	id04_032c(dlg, _g(-0x22ea), 2, 0xc if memory.read_u16(a6 - 0x1a) == 0 else 0xd)
+	id04_009c(dlg, 0xb, 0 if memory.read_u16(a6 - 0x1c) == 0 else 1)
+	_trap(0xa915, [dlg])
+	while true:
+		_trap(0xa991, [a6 - 6, _g(0x13a)])
+		var item: int = memory.read_u16(a6 - 6)
+		if item == 1:
+			break
+		id04_032c(dlg, _g(-0x22f0), 3, item)
+		id04_032c(dlg, _g(-0x22ea), 2, item)
+		if item != 0xb:
+			continue
+		memory.write_u16(a6 - 0x1c, 6 if memory.read_u16(a6 - 0x1c) == 0 else 0)
+		id04_009c(dlg, item, 0 if memory.read_u16(a6 - 0x1c) == 0 else 1)
+	var sel: int = _s16(_run(id04, "get_radio_group_selection", [dlg, _g(-0x22f0), 3]))
+	memory.write_u16(a6 - 6, sel & 0xffff)
+	if sel != -1:
+		memory.write_u16(_g(-0x134e), (sel - 4) & 0xffff)
+	memory.write_u16(_g(-0x1350), memory.read_u16(_g(-0x2310)))
+	sel = _s16(_run(id04, "get_radio_group_selection", [dlg, _g(-0x22ea), 2]))
+	memory.write_u16(a6 - 6, sel & 0xffff)
+	if sel != -1:
+		memory.write_u16(_g(-0x134a), (sel - 0xc) & 0xffff)
+	memory.write_u16(_g(-0x134c), 0 if id04_00c4(dlg, 0xb) & 0xffff == 0 else 6)
+	_trap(0xa983, [dlg])
+	return 0
 
 ## CODE 4 0x32c (1.0.3's id04_02dc, set_radio_group_selection: byte for byte the same; C: dialog,
 ## item numbers, count, selected): when `selected` is within the group (from its first to its last

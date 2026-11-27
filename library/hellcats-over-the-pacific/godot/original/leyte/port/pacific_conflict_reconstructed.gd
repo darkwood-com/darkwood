@@ -93,6 +93,7 @@ func leyte_init_span_table_4094() -> void:
 func _init(param_memory = null) -> void:
 	super(param_memory)
 	code_table[0x150c] = Callable(self, "allocate_session_buffers")
+	code_table[0x52c] = Callable(self, "leyte_load_player_fuel_and_bombs")
 	code_table[0x16dc] = Callable(self, "unlock_session_buffers")
 	code_table[0x149e] = Callable(self, "unlock_handle_purgeable")
 	code_table[0x7eac] = Callable(self, "reset_span_row_lists")
@@ -227,6 +228,12 @@ func _init(param_memory = null) -> void:
 	code_table[0x1af6e] = func(c: int, _d: int = 0) -> int: return animate_burning_trail(c)
 	code_table[0x153f2] = func(o: int, _d: int = 0) -> void: leyte_hide_object_faces(o)
 	code_table[0x15420] = func(o: int, _d: int = 0) -> void: leyte_show_object_faces(o)
+	code_table[0xf46c] = Callable(self, "aircraft_destroy")
+	code_table[0x16c88] = Callable(self, "leyte_collision_none")
+	code_table[0x1bf48] = Callable(self, "destroy_aircraft_spawner_controller")
+	code_table[0x1da9a] = func(c: int, _d: int = 0) -> void: parachute_tick(c)
+	code_table[0x1d690] = func(c: int, _d: int = 0) -> void: parachute_descend(c)
+	code_table[0x1edee] = Callable(self, "destroy_island_unit_controller")
 	code_table[0x1f5ee] = func(o: int, k: int, _w: int = 0) -> int: return create_island_marker_controller(o, k)
 	code_table[0x11bd0] = func(o: int, other: int, _r: int = 0) -> int:
 		aircraft_collision(o, other)
@@ -257,6 +264,10 @@ func _init(param_memory = null) -> void:
 	code_table[0x18088] = func(o: int, k: int, _c: int = 0) -> int: return create_firing_ship_controller(o, k)
 	code_table[0xf4a8] = func(o: int, k: int, c: int = 0) -> int: return aircraft_create(o, k, c)
 	code_table[0x1ec7e] = func(o: int, k: int, c: int = 0) -> int: return leyte_create_route_ship(o, k, c)
+	# Definition type 0x26 (the record at 0x1fcde): tick 0x1eac4, factory 0x1e7b6, destroy 0x1e888, no collision.
+	code_table[0x1e7b6] = func(o: int, k: int, c: int = 0) -> int: return leyte_create_route_vehicle(o, k, c)
+	code_table[0x1e888] = Callable(self, "leyte_destroy_route_vehicle")
+	code_table[0x1eac4] = Callable(self, "tick_route_vehicle")
 	## hook 2 (start_mission_scene, 0x46e2): activating the new scene object instantiates the mission's objects
 	## through the class factories registered below.
 	code_table[0x46e2] = Callable(self, "start_mission_scene")
@@ -3911,6 +3922,187 @@ func leyte_create_route_ship(obj: int, def_key: int, kind: int) -> int:
 	fill_pose_history_angles(C68kScript.u32(ctl + 0x32), 0, memory.read_s16(ctl + 0x22), 0)
 	a7 = entry_a7
 	return ctl
+
+## 0x1e7b6 (Leyte; definition type 0x26's factory; link.w a6,#-0xc, d2-d3 / a2-a3 saved): a cleared 0x61e-byte
+## controller (heap_alloc_cleared 0x2184, 0x24 below), +0 the object, kind word +0x610 = the third argument, the
+## object's flags long +0x14 |= 0x102000, +4 the definition. Kind 99 without a route (+0x612, 0 when new) gets one:
+## leyte_build_route(object, 8, frame word a6 - 2) (0x1a936, 0x2c below) - none clears the kind; otherwise the route's
+## index word +4 = the nearest point, the next point is taken (leyte_route_vehicle_next_point(object, route + 4,
+## a6 - 6, a6 - 0xa), 0x1e8a0, 0x30 below) and D3 = leyte_heading_to_point(object, that point) (0x18712, 0x40 below).
+## The pose ring at +0x32 is filled with the object's position (fill_pose_history 0xf326, 0x30 below) and its angles
+## 0, D3 (ext.w), 0 (fill_pose_history_angles 0xf360, 0x40 below). The heading word +0x22 is not written. Outside the
+## kind-99 branch D3 is the caller's register, which the port does not see: d3_in (default 0) stands for it.
+## Returns the controller.
+func leyte_create_route_vehicle(obj: int, def_key: int, kind: int, d3_in: int = 0) -> int:
+	assert(memory != null, "leyte_create_route_vehicle requires original global memory")
+	var entry_a7: int = a7
+	var a6: int = entry_a7 - 4
+	a7 = entry_a7 - 0x24
+	var ctl: int = C68kScript.u32(heap_alloc_cleared(0x61e))
+	a7 = entry_a7
+	memory.write_u32(ctl, C68kScript.u32(obj))
+	memory.write_u16(ctl + 0x610, C68kScript.u16(kind))
+	memory.write_u32(obj + 0x14, memory.read_u32(obj + 0x14) | 0x102000)
+	memory.write_u32(ctl + 4, _definition(def_key))
+	var d3: int = d3_in
+	if C68kScript.s32(kind) == 99 and memory.read_u32(ctl + 0x612) == 0:
+		a7 = entry_a7 - 0x2c
+		var route: int = C68kScript.u32(leyte_build_route(obj, 8, a6 - 2))
+		a7 = entry_a7
+		memory.write_u32(ctl + 0x612, route)
+		if route == 0:
+			memory.write_u16(ctl + 0x610, 0)
+		else:
+			memory.write_u16(route + 4, memory.read_u16(a6 - 2))
+			a7 = entry_a7 - 0x30
+			leyte_route_vehicle_next_point(obj, C68kScript.u32(route + 4), a6 - 6, a6 - 0xa)
+			var point: int = memory.read_u32(a6 - 6)
+			a7 = entry_a7 - 0x40
+			d3 = leyte_heading_to_point(obj, memory.read_u32(point), memory.read_u32(point + 4), memory.read_u32(point + 8))
+			a7 = entry_a7
+	a7 = entry_a7 - 0x30
+	fill_pose_history(C68kScript.u32(ctl + 0x32), memory.read_u32(obj + 4), memory.read_u32(obj + 8), memory.read_u32(obj + 0xc))
+	a7 = entry_a7 - 0x40
+	fill_pose_history_angles(C68kScript.u32(ctl + 0x32), 0, C68kScript.s16(d3), 0)
+	a7 = entry_a7
+	return ctl
+
+## 0x1e888 (Leyte; type 0x26's destroy hook): the route (+0x612), when held, freed (heap_free_coalesce 0x1fe8).
+func leyte_destroy_route_vehicle(ctl: int) -> void:
+	assert(memory != null, "leyte_destroy_route_vehicle requires original global memory")
+	if memory.read_u32(ctl + 0x612) != 0:
+		var entry_a7: int = a7
+		a7 = entry_a7 - 8
+		heap_free_coalesce(memory.read_u32(ctl + 0x612))
+		a7 = entry_a7
+
+## 0x1e8a0 (Leyte; link 0, a2-a5 saved): the next point of a route cursor (index word +0, count word +2, 12-byte
+## points from +4). The current point is measured from obj in x / z (approx_dist3_xyz(x, 0, z, px, 0, pz), 0x4886) into
+## *dist_out; within 0xa9 the index advances (back to 0 at the count) and the new point goes to *point_out, returning
+## 1; else the current point, 0.
+func leyte_route_vehicle_next_point(obj: int, cursor: int, point_out: int, dist_out: int) -> int:
+	assert(memory != null, "leyte_route_vehicle_next_point requires original global memory")
+	var entry_a7: int = a7
+	var point: int = C68kScript.u32(cursor + 4 + 12 * memory.read_s16(cursor))
+	a7 = entry_a7 - 0x14 - 0x18
+	var d: int = approx_dist3_xyz(memory.read_s32(obj + 4), 0, memory.read_s32(obj + 0xc), memory.read_s32(point), 0, memory.read_s32(point + 8))
+	a7 = entry_a7
+	memory.write_u32(dist_out, C68kScript.u32(d))
+	if d > 0xa9:
+		memory.write_u32(point_out, point)
+		return 0
+	memory.write_u16(cursor, C68kScript.u16(memory.read_u16(cursor) + 1))
+	if not (memory.read_s16(cursor + 2) > memory.read_s16(cursor)):
+		memory.write_u16(cursor, 0)
+	memory.write_u32(point_out, C68kScript.u32(cursor + 4 + 12 * memory.read_s16(cursor)))
+	return 1
+
+## Type 0x26's velocity: +8 = (-speed * sin(heading)) asr 16, +0x10 = (cos(heading) * speed) asr 16 (speed long +0x616,
+## muls.l of the sign-extended table words; sin_fixed14 0x23a4, cos_fixed14 0x2406).
+func _route_vehicle_velocity(ctl: int) -> void:
+	var speed: int = memory.read_s32(ctl + 0x616)
+	var h: int = memory.read_s16(ctl + 0x22)
+	memory.write_u32(ctl + 8, C68kScript.u32(C68kScript.asr32(C68kScript.s32(-speed * C68kScript.s16(sin_fixed14(h))), 16)))
+	memory.write_u32(ctl + 0x10, C68kScript.u32(C68kScript.asr32(C68kScript.s32(C68kScript.s16(cos_fixed14(h)) * speed), 16)))
+
+## 0x1e912 (Leyte; link.w a6,#-8, d2-d3 / a2-a3 saved): a type-0x26 vehicle's step along its route (+0x612, whose first
+## word counts frames to the next turn). A fresh route (word 0): the count 1, speed +0x616 = 0x168, the velocity from
+## the heading, the next point taken (0x1e8a0 with the route + 4), and nothing more. Otherwise, when a new point is
+## reached or the count runs out: the heading turns toward the point (leyte_heading_to_point 0x18712; the difference
+## folded by fold_angle_pm_0x2000 0xf85c), by at most 0x100 a step (labs 0x38e8; then the count 1, else 0xf), and the
+## velocity follows. Then the speed: farther than 0x4b0 from the point it gains 9 up to 0x437 and beyond, nearer it
+## loses 9 down to 0x168 (each change re-deriving the velocity).
+func leyte_route_vehicle_step(ctl: int) -> void:
+	assert(memory != null, "leyte_route_vehicle_step requires original global memory")
+	var entry_a7: int = a7
+	var a6: int = entry_a7 - 4
+	var obj: int = memory.read_u32(ctl)
+	var route: int = memory.read_u32(ctl + 0x612)
+	if memory.read_u16(route) == 0:
+		memory.write_u16(route, 1)
+		memory.write_u32(ctl + 0x616, 0x168)
+		_route_vehicle_velocity(ctl)
+		a7 = entry_a7 - 0x18 - 4 - 0x10
+		leyte_route_vehicle_next_point(obj, C68kScript.u32(route + 4), a6 - 4, a6 - 8)
+		a7 = entry_a7
+		return
+	a7 = entry_a7 - 0x18 - 0x10
+	var reached: int = leyte_route_vehicle_next_point(obj, C68kScript.u32(route + 4), a6 - 4, a6 - 8)
+	a7 = entry_a7
+	var turn: bool = reached != 0
+	if not turn:
+		memory.write_u16(route, C68kScript.u16(memory.read_u16(route) - 1))
+		turn = memory.read_u16(route) == 0
+	if turn:
+		var point: int = memory.read_u32(a6 - 4)
+		a7 = entry_a7 - 0x18 - 0x10 - 0x10
+		var wanted: int = leyte_heading_to_point(obj, memory.read_u32(point), memory.read_u32(point + 4), memory.read_u32(point + 8))
+		a7 = entry_a7
+		var step: int = C68kScript.s16(fold_angle_pm_0x2000(C68kScript.u32(C68kScript.s16(wanted) - memory.read_s16(ctl + 0x22))))
+		if abs_int(step) > 0x100:
+			step = -0x100 if step < 0 else 0x100
+			memory.write_u16(route, 1)
+		else:
+			memory.write_u16(route, 0xf)
+		memory.write_u16(ctl + 0x22, (step + memory.read_u16(ctl + 0x22)) & 0x3fff)
+		_route_vehicle_velocity(ctl)
+	var delta: int
+	if memory.read_s32(a6 - 8) > 0x4b0:
+		if memory.read_s32(ctl + 0x616) > 0x437:
+			return
+		delta = 9
+	else:
+		if memory.read_s32(ctl + 0x616) <= 0x168:
+			return
+		delta = -9
+	memory.write_u32(ctl + 0x616, C68kScript.u32(memory.read_s32(ctl + 0x616) + delta))
+	_route_vehicle_velocity(ctl)
+
+## 0x1eaae (Leyte): kind word +0x610 == 99 -> leyte_route_vehicle_step (0x1e912).
+func leyte_route_vehicle_live(ctl: int) -> void:
+	if memory.read_s16(ctl + 0x610) == 0x63:
+		var entry_a7: int = a7
+		a7 = entry_a7 - 8
+		leyte_route_vehicle_step(ctl)
+		a7 = entry_a7
+
+## 0x1eac4 (Leyte; a2-a4 saved; type 0x26's tick): tick_island_unit's replay ring (+0x60e, 0x4b entries of 0x14 bytes
+## from +0x32) with +0x61a / +0x61c for its +0x630 / +0x632, and leyte_route_vehicle_live (0x1eaae) for the live step.
+func tick_route_vehicle(ctl: int, _d0_in: int = 0) -> void:
+	assert(memory != null, "tick_route_vehicle requires original global memory")
+	var entry_a7: int = a7
+	var obj: int = memory.read_u32(ctl)
+	var entry: int = C68kScript.u32(ctl + 0x32 + memory.read_s16(ctl + 0x60e) * 0x14)
+	memory.write_u16(ctl + 0x60e, C68kScript.u16(memory.read_u16(ctl + 0x60e) + 1))
+	if memory.read_s16(ctl + 0x60e) == 0x4b:
+		memory.write_u16(ctl + 0x60e, 0)
+	if memory.read_u16(0x21058) != 0:
+		var frame: int = memory.read_s32(0x21020)
+		if frame < memory.read_s32(obj + 0x42):
+			return
+		if memory.read_s16(0x21058) == 1 or frame == memory.read_s32(obj + 0x42):
+			for k in range(3):
+				memory.write_u32(ctl + 8 + 4 * k, 0)
+			for k in range(3):
+				memory.write_u32(obj + 4 + 4 * k, memory.read_u32(entry + 4 * k))
+		else:
+			for k in range(3):
+				memory.write_u32(ctl + 8 + 4 * k, C68kScript.u32(memory.read_u32(entry + 4 * k) - memory.read_u32(obj + 4 + 4 * k)))
+		memory.write_u16(ctl + 0x61a, memory.read_u16(entry + 0x12))
+		memory.write_u16(ctl + 0x20, memory.read_u16(entry + 0xc))
+		memory.write_u16(ctl + 0x22, memory.read_u16(entry + 0xe))
+		memory.write_u16(ctl + 0x24, memory.read_u16(entry + 0x10))
+		memory.write_u16(ctl + 0x61c, memory.read_u16(ctl + 0x61a))
+		return
+	a7 = entry_a7 - 0xc - 4 - 4
+	leyte_route_vehicle_live(ctl)
+	a7 = entry_a7
+	for k in range(3):
+		memory.write_u32(entry + 4 * k, C68kScript.u32(memory.read_u32(obj + 4 + 4 * k) + memory.read_u32(ctl + 8 + 4 * k)))
+	memory.write_u16(entry + 0xc, memory.read_u16(ctl + 0x20))
+	memory.write_u16(entry + 0xe, memory.read_u16(ctl + 0x22))
+	memory.write_u16(entry + 0x10, memory.read_u16(ctl + 0x24))
+	memory.write_u16(entry + 0x12, memory.read_u16(ctl + 0x61a))
 
 ## 0x1a936 (Leyte; link.w a6,#-0xc, ten saved registers): a route for obj from the shape it sails along. Up its
 ## owner chain (+0x24, then each group's +0x24) the first group child (+0x32 table, 0x18-byte records, +0x14; sext
@@ -9122,6 +9314,43 @@ func shadow_pre_render(ctl: int) -> int:
 				memory.write_u32(vert, C68kScript.u32(-half if x < 0 else half))
 		idx += 2
 	return 0
+
+## 0x52c (hook 5; d2 / a2 / a3 saved): Leyte's load_player_fuel_and_bombs (1.0.3's 0x3fa, Leyte's layout) for a new
+## flight. Both tanks (+0x691 / +0x692) = ((definition word +0x1c muls.w host fuel percent +0xb6) divs.l 100) / 2
+## toward zero, at least 1 in the first; word +0x694 = 0; bombs +0x68d = host byte +0xb9, +0x690 = host +0xbd, rockets
+## +0x68e = host +0xbb; word +0x642 = (ext bombs << 4) + definition word +0x1a + 5 * ext rockets (add.w); rounds word
+## +0x696 = 0x2a3; bytes +0x684 / +0x687 = 0; +0x682 &= 0xfffc; +0x698 &= 0xfc01; word 0x20b2c = 1. Returns D0.
+func leyte_load_player_fuel_and_bombs() -> int:
+	assert(memory != null, "leyte_load_player_fuel_and_bombs requires original global memory")
+	var ctl: int = memory.read_u32(0x20b28)
+	var def: int = memory.read_u32(ctl + 4)
+	var host: int = memory.read_u32(0x207fc)
+	var fuel: int = C68kScript.divs_trunc(C68kScript.s32(memory.read_s16(def + 0x1c) * memory.read_s16(host + 0xb6)), 100)
+	if fuel < 0:
+		fuel += 1
+	fuel = C68kScript.asr32(fuel, 1)
+	memory.write_u8(ctl + 0x691, fuel & 0xff)
+	ctl = memory.read_u32(0x20b28)
+	memory.write_u8(ctl + 0x692, memory.read_u8(ctl + 0x691))
+	memory.write_u16(ctl + 0x694, 0)
+	if memory.read_u8(ctl + 0x691) == 0 and memory.read_u8(ctl + 0x692) == 0:
+		memory.write_u8(ctl + 0x691, 1)
+	ctl = memory.read_u32(0x20b28)
+	host = memory.read_u32(0x207fc)
+	memory.write_u8(ctl + 0x68d, memory.read_u8(host + 0xb9))
+	memory.write_u8(ctl + 0x690, memory.read_u8(host + 0xbd))
+	memory.write_u8(ctl + 0x68e, memory.read_u8(host + 0xbb))
+	def = memory.read_u32(ctl + 4)
+	var w: int = (memory.read_s8(ctl + 0x68d) << 4) + memory.read_u16(def + 0x1a) + 5 * memory.read_s8(ctl + 0x68e)
+	memory.write_u16(ctl + 0x642, C68kScript.u16(w))
+	memory.write_u16(ctl + 0x696, 0x2a3)
+	memory.write_u8(ctl + 0x684, 0)
+	memory.write_u8(ctl + 0x687, 0)
+	memory.write_u16(ctl + 0x682, memory.read_u16(ctl + 0x682) & 0xfffc)
+	memory.write_u16(ctl + 0x698, memory.read_u16(ctl + 0x698) & 0xfc01)
+	memory.write_u16(0x20b2c, 1)
+	# D0 as left: the high word of ext bombs << 4 (add.w touches only the low word), the low word +0x642's
+	return C68kScript.s32((C68kScript.u32(memory.read_s8(ctl + 0x68d) << 4) & 0xffff0000) | (w & 0xffff))
 
 ## 0x5e2 (a2 saved): the kill tally, Leyte's. Word +0x52 < 0 -> host word +0xd6 + 1. Else
 ## probe_nearest_facility_kind(entity) (0xc below): near a friendly base (0x200) the kill counts at +0xd6
@@ -14638,3 +14867,227 @@ func animate_burning_trail(ctl: int) -> int:
 	if release:
 		memory.write_u16(ctl + 0x5c, 0)
 	return finished
+
+## 0xf46c (a2 saved; 1.0.3's aircraft_destroy 0xe084 on Leyte's layout): an aircraft's destroy hook: its buffer (+0x616)
+## freed (heap_free_coalesce 0x1fe8), and its AI target (+0x6a2) and its second reference (+0x6bc), each when present,
+## lose a reference (byte +0x29).
+func aircraft_destroy(ctl: int) -> void:
+	assert(memory != null, "aircraft_destroy requires original global memory")
+	var entry_a7: int = a7
+	if memory.read_u32(ctl + 0x616) != 0:
+		a7 = entry_a7 - 4 - 4 - 4
+		heap_free_coalesce(memory.read_u32(ctl + 0x616))
+		a7 = entry_a7
+	for off in [0x6a2, 0x6bc]:
+		var held: int = memory.read_u32(ctl + off)
+		if held != 0:
+			memory.write_u8(held + 0x29, C68kScript.u8(memory.read_u8(held + 0x29) - 1))
+
+## 0x1edee (a2 saved; Leyte only): an Island Storm unit's destroy hook: its route record (+0x612) freed
+## (heap_free_coalesce 0x1fe8), and its target (+0x61a), when held, loses a reference (byte +0x29) and is cleared.
+func destroy_island_unit_controller(ctl: int) -> void:
+	assert(memory != null, "destroy_island_unit_controller requires original global memory")
+	var entry_a7: int = a7
+	if memory.read_u32(ctl + 0x612) != 0:
+		a7 = entry_a7 - 4 - 4 - 4
+		heap_free_coalesce(memory.read_u32(ctl + 0x612))
+		a7 = entry_a7
+	var held: int = memory.read_u32(ctl + 0x61a)
+	if held != 0:
+		memory.write_u8(held + 0x29, C68kScript.u8(memory.read_u8(held + 0x29) - 1))
+		memory.write_u32(ctl + 0x61a, 0)
+
+## 0x16c88 (Leyte: a lone rts): an empty collision handler. D0 is left as it came (0 here: dispatch_collision does
+## not read it).
+func leyte_collision_none(_self_obj: int = 0, _other_obj: int = 0, _r: int = 0) -> int:
+	return 0
+
+## 0x1bf48 (1.0.3's destroy_aircraft_spawner_controller 0x17d98 on Leyte's layout): the objects in slots 0..2
+## (+0x34 + 4 i), each when present, lose a reference (byte +0x29).
+func destroy_aircraft_spawner_controller(ctl: int) -> void:
+	assert(memory != null, "destroy_aircraft_spawner_controller requires original global memory")
+	for i in range(3):
+		var ref: int = memory.read_u32(ctl + 0x34 + 4 * i)
+		if ref != 0:
+			memory.write_u8(ref + 0x29, C68kScript.u8(memory.read_u8(ref + 0x29) - 1))
+
+## 0x1d690 (link a6 -0x38, d2-d7 / a2-a5 saved; 1.0.3's parachute_descend 0x1950e on Leyte's layout, every instruction
+## corresponding): one parachute frame. age = the frame counter's low word (0x21022) - word +0x612. From age 16, live
+## up to age 30: at 16 a shadow (spawn_object_shadow(x, 0, z, 3, object)); the 13 canopy vertices drift by their
+## velocities asr 8 (+0x622 / +0x656 / +0x68a), which decay to 3/4 (x, y) and 2/3 (z); drag +0x618 += word +0x61c, which
+## decays to 15/16. Later (or replaying) a contact-tracked object (byte +0x15 bit 0) is untracked
+## (drop_contact_records_for_object). Falling (word +0x61e == 0): _parachute_fall; landed: _parachute_collapse.
+func parachute_descend(ctl: int) -> void:
+	assert(memory != null, "parachute_descend requires original global memory")
+	assert(a7 != 0, "parachute_descend needs a7 (its frame holds the velocity and attitude)")
+	var entry_a7: int = a7
+	var a6: int = entry_a7 - 4
+	var body: int = entry_a7 - 0x64
+	var obj: int = memory.read_u32(ctl)
+	var age: int = C68kScript.s16(memory.read_u16(0x21020 + 2) - memory.read_u16(ctl + 0x612))
+	var drag: int = memory.read_s32(ctl + 0x618)
+	if age > 0xf:
+		if memory.read_u16(0x21058) == 0 and age <= 0x1e:
+			if age == 0x10:
+				a7 = body - 0x18
+				spawn_object_shadow(memory.read_u32(obj + 4), 0, memory.read_u32(obj + 0xc), 3, obj)
+				a7 = entry_a7
+			var verts: int = memory.read_u32(obj + 0x46)
+			for v in 13:
+				var vert: int = verts + v * 12
+				for axis in [[0x622, 0], [0x656, 4], [0x68a, 8]]:
+					memory.write_u32(vert + axis[1], C68kScript.u32(C68kScript.asr32(memory.read_u32(ctl + axis[0] + v * 4), 8) + memory.read_u32(vert + axis[1])))
+				for field in [0x622, 0x656]:
+					var vel: int = C68kScript.s32(C68kScript.lsl32(memory.read_u32(ctl + field + v * 4), 1) + memory.read_u32(ctl + field + v * 4))
+					if vel < 0:
+						vel = C68kScript.s32(vel + 3)
+					memory.write_u32(ctl + field + v * 4, C68kScript.u32(C68kScript.asr32(vel, 2)))
+				memory.write_u32(ctl + 0x68a + v * 4, C68kScript.u32(C68kScript.divs_trunc(C68kScript.s32(C68kScript.lsl32(memory.read_u32(ctl + 0x68a + v * 4), 1)), 3)))
+			memory.write_u32(ctl + 0x618, C68kScript.u32(memory.read_s16(ctl + 0x61c) + memory.read_u32(ctl + 0x618)))
+			var decay: int = memory.read_s16(ctl + 0x61c) * 15
+			if decay < 0:
+				decay += 15
+			memory.write_u16(ctl + 0x61c, C68kScript.u16(decay >> 4))
+			drag = memory.read_s32(ctl + 0x618)
+		elif (memory.read_u8(obj + 0x15) & 1) != 0:
+			memory.write_u32(obj + 0x14, memory.read_u32(obj + 0x14) & 0xfffeffff)
+			a7 = body - 8
+			drop_contact_records_for_object(obj)
+			a7 = entry_a7
+	if memory.read_u16(ctl + 0x61e) == 0:
+		_parachute_fall(ctl, obj, a6, body, age, drag)
+	else:
+		_parachute_collapse(ctl, obj, a6, body)
+	a7 = entry_a7
+
+## parachute_descend's falling frame on Leyte's layout (y at object +8): as 1.0.3's (0x1967e..0x19822).
+func _parachute_fall(ctl: int, obj: int, a6: int, body: int, age: int, drag: int) -> void:
+	var entry_a7: int = a7
+	memory.write_u16(a6 - 0x20, memory.read_u16(ctl + 0x20))
+	memory.write_u16(a6 - 0x22, memory.read_u16(ctl + 0x22))
+	var bank: int = memory.read_s16(ctl + 0x24)
+	var speed: int = memory.read_s16(ctl + 0x614)
+	var quarter: int = speed >> 2
+	a7 = body - 8
+	var density: int = C68kScript.s16(table_lerp_1b2c0(memory.read_u32(obj + 8)))
+	a7 = entry_a7
+	assert(density != 0, "parachute_descend: divs.l by zero traps")
+	var slow: int = C68kScript.divs_trunc(C68kScript.s32(drag * quarter), density)
+	slow = C68kScript.divs_trunc(C68kScript.lsl32(C68kScript.s32(slow * quarter), 1), 0xa0)
+	var total: int = C68kScript.s32(slow + memory.read_s16(ctl + 0x616))
+	slow = C68kScript.divs_trunc(total, 10)
+	## divsl.l d7,d0:d1 (ext 0x1800): the remainder lands in D0, which is what +0x616 keeps.
+	memory.write_u16(ctl + 0x616, C68kScript.u16(C68kScript.rems_trunc(total, 10)))
+	memory.write_u16(a6 - 0x6, 0)
+	memory.write_u16(a6 - 0xa, 0)
+	memory.write_u16(a6 - 0x2, C68kScript.u16(speed - slow))
+	a7 = body - 0x18
+	build_attitude_matrix_3ang(memory.read_s16(a6 - 0x20), memory.read_s16(a6 - 0x22), bank, a6 - 0x1e)
+	a7 = body - 0x28
+	transform_vecs12_by_matrix3(1, a6 - 0xc, a6 - 0xc, a6 - 0x1e)
+	a7 = entry_a7
+	memory.write_u16(a6 - 0x6, C68kScript.u16(memory.read_u16(a6 - 0x6) + 0xffa5))
+	var vx: int = memory.read_s16(a6 - 0xa)
+	var vy: int = memory.read_s16(a6 - 0x6)
+	var vz: int = memory.read_s16(a6 - 0x2)
+	memory.write_u32(ctl + 8, C68kScript.u32(vx >> 6))
+	memory.write_u32(ctl + 0xc, C68kScript.u32(vy >> 6))
+	memory.write_u32(ctl + 0x10, C68kScript.u32(vz >> 6))
+	if age > 0xf:
+		memory.write_u32(ctl + 8, C68kScript.u32(memory.read_u32(ctl + 8) - 13))
+		memory.write_u32(ctl + 0x10, C68kScript.u32(memory.read_u32(ctl + 0x10) - 7))
+	var sq: int = C68kScript.s32(C68kScript.s32(vx * vx + vy * vy) + vz * vz)
+	a7 = body - 8
+	var length: int = C68kScript.s16(isqrt_floor(sq))
+	a7 = body - 0x24
+	attitude_from_velocity(vx, vy, vz, length, sq, a6 - 0x20, a6 - 0x22)
+	a7 = entry_a7
+	var turn: int = C68kScript.s16(memory.read_u16(a6 - 0x22) - memory.read_u16(ctl + 0x22))
+	if turn > 0x2000:
+		turn = C68kScript.s16(turn - 0x4000)
+	elif turn < -0x2000:
+		turn = C68kScript.s16(turn + 0x4000)
+	memory.write_u16(ctl + 0x20, memory.read_u16(a6 - 0x20))
+	memory.write_u16(ctl + 0x22, memory.read_u16(a6 - 0x22) & 0x3fff)
+	a7 = body - 8
+	var sine: int = C68kScript.s16(sin_fixed14(memory.read_s16(a6 - 0x20)))
+	a7 = entry_a7
+	memory.write_u16(ctl + 0x24, (C68kScript.asr32(sine * turn, 12) + bank) & 0x3fff)
+	memory.write_u16(ctl + 0x614, C68kScript.u16(length))
+	if C68kScript.s32(memory.read_u32(ctl + 0x2e) + 0x17f) >= C68kScript.s32(memory.read_u32(obj + 8) + memory.read_u32(ctl + 0xc)):
+		memory.write_u32(ctl + 0x10, 0)
+		memory.write_u32(ctl + 0xc, 0)
+		memory.write_u32(ctl + 8, 0)
+		memory.write_u16(ctl + 0x61e, 1)
+
+## parachute_descend's collapse on the ground (Leyte 0x1d988..0x1da8e): the shift word object +0x36, vertices +0x46.
+func _parachute_collapse(ctl: int, obj: int, _a6: int, body: int) -> void:
+	var entry_a7: int = a7
+	var shift: int = memory.read_s16(obj + 0x36)
+	a7 = body - 8
+	var angle: int = fold_angle_pm_0x2000(C68kScript.s32(0x588 - memory.read_s16(ctl + 0x22))) & 0x3fff
+	a7 = body - 0xc
+	var off_c: int = C68kScript.s16(C68kScript.asr32(C68kScript.lsl32(C68kScript.s16(cos_fixed14(angle)) * 15, shift), 12))
+	a7 = body - 0x10
+	var off_s: int = C68kScript.s16(C68kScript.asr32(C68kScript.lsl32(C68kScript.s16(sin_fixed14(angle)) * 15, shift), 12))
+	a7 = entry_a7
+	var verts: int = memory.read_u32(obj + 0x46)
+	var reach: int = C68kScript.s32(C68kScript.lsl32(0x15e, shift))
+	var any_low: bool = false
+	for v in 13:
+		var vert: int = verts + v * 12
+		if C68kScript.s32(C68kScript.lsl32(0x17f, shift)) <= memory.read_s32(vert + 8):
+			continue
+		any_low = true
+		var nx: int = C68kScript.s16(memory.read_u16(vert + 2) - off_c)
+		var ny: int = C68kScript.s16(memory.read_u16(vert + 6) - off_s)
+		memory.write_u32(vert + 8, C68kScript.u32(C68kScript.lsl32(10, shift) + memory.read_u32(vert + 8)))
+		var dz: int = C68kScript.s16(0x15e - memory.read_u16(vert + 0xa))
+		a7 = body - 8
+		var length: int = C68kScript.s16(isqrt_floor(C68kScript.s32(C68kScript.s32(nx * nx + ny * ny) + dz * dz)))
+		a7 = entry_a7
+		if reach > length:
+			memory.write_u32(vert, C68kScript.u32(nx))
+			memory.write_u32(vert + 4, C68kScript.u32(ny))
+	if not any_low:
+		a7 = body - 8
+		dispatch_entity_cleanup(obj)
+		a7 = entry_a7
+
+## 0x1da9a (a2-a4 saved; 1.0.3's parachute_tick 0x19918 on Leyte's layout): as ordnance_tick without the flags - live it
+## descends (parachute_descend) and records the next position and attitude in the 75-entry pose ring (+0x32, index
+## +0x60e); replaying (from the object's birth frame +0x42) it follows it.
+func parachute_tick(ctl: int) -> void:
+	assert(memory != null, "parachute_tick requires original global memory")
+	var entry_a7: int = a7
+	var obj: int = memory.read_u32(ctl)
+	var pose: int = C68kScript.u32(ctl + 0x32 + memory.read_s16(ctl + 0x60e) * 0x14)
+	memory.write_u16(ctl + 0x60e, C68kScript.u16(memory.read_u16(ctl + 0x60e) + 1))
+	if memory.read_s16(ctl + 0x60e) == 0x4b:
+		memory.write_u16(ctl + 0x60e, 0)
+	var replay: int = memory.read_s16(0x21058)
+	var frame: int = memory.read_s32(0x21020)
+	if replay == 0:
+		a7 = entry_a7 - 0xc - 4 - 4
+		parachute_descend(ctl)
+		a7 = entry_a7
+		for off in [0, 4, 8]:
+			memory.write_u32(pose + off, C68kScript.u32(memory.read_u32(obj + 0x4 + off) + memory.read_u32(ctl + 8 + off)))
+		memory.write_u16(pose + 0xc, memory.read_u16(ctl + 0x20))
+		memory.write_u16(pose + 0xe, memory.read_u16(ctl + 0x22))
+		memory.write_u16(pose + 0x10, memory.read_u16(ctl + 0x24))
+		return
+	if frame < memory.read_s32(obj + 0x42):
+		return
+	if replay == 1 or frame == memory.read_s32(obj + 0x42):
+		memory.write_u32(ctl + 0x10, 0)
+		memory.write_u32(ctl + 0xc, 0)
+		memory.write_u32(ctl + 8, 0)
+		for off in [0, 4, 8]:
+			memory.write_u32(obj + 0x4 + off, memory.read_u32(pose + off))
+	else:
+		for off in [0, 4, 8]:
+			memory.write_u32(ctl + 8 + off, C68kScript.u32(memory.read_u32(pose + off) - memory.read_u32(obj + 0x4 + off)))
+	memory.write_u16(ctl + 0x20, memory.read_u16(pose + 0xc))
+	memory.write_u16(ctl + 0x22, memory.read_u16(pose + 0xe))
+	memory.write_u16(ctl + 0x24, memory.read_u16(pose + 0x10))

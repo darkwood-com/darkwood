@@ -4898,3 +4898,190 @@ Cycle 88 of job f19bd982:
   fuse +0x624, gravity scaled by range) and ordnance_detonation 0x1544e (the bomb-hit counters host +0xcc / +0xce /
   +0xd2).
 - Next: port the ordnance trio from Leyte's bytes. The player's own bombs and rockets need it too.
+
+### Cycle 166 checkpoint — Leyte's stores
+
+- Ported from Leyte's bytes and registered:
+  - ordnance_tick 0x14eaa;
+  - ordnance_ballistic_step 0x14b72 (Leyte's rewrite);
+  - ordnance_detonation 0x1544e (Leyte's rewrite);
+  - attach_burning_trail 0x1acbe and animate_burning_trail 0x1af6e (Leyte's constants made fields +0x50 / +0x52 /
+    +0x54);
+  - the face hide / show routines 0x153f2 / 0x15420.
+- Store fields (Leyte layout): bank rate +0x610, the surface run's velocity +0x612 / +0x616 with fractions +0x61a /
+  +0x61c, speed +0x61e, burn +0x624, credit +0x626, hit +0x628, torpedo +0x62a, armed +0x62b, wake +0x62c, blast frame
+  +0x630, flags +0x638 / +0x63a.
+- Behaviour:
+  - The flight renormalises the speed into 15 bits (gravity 0x5b asr the halvings; none in a burn's first 8 frames).
+  - A slow, shallow torpedo over water becomes a surface run with a wake (leyte_spawn_wake_object class 8).
+  - The blast radius is 0x640 armed / 0x258 for a free torpedo / 0x8d4.
+  - Deep Trouble (scenario 8) counts twelve uncredited live torpedo detonations into 0x27056 for its objective.
+  - A credited hit on a 'p' surface counts host +0xd0 / +0xd6 near enemy / friendly facilities.
+- Cases: 66 more. The Leyte suite passes with 0 script errors. The case world has no object pool or water terrain, so
+  the blast finds nothing and the water-entry run is not reached; both remain to be covered.
+- Also ported in cycle 166, with cases: Leyte's aircraft_destroy 0xf46c (buffer +0x616, references +0x6a2 / +0x6bc)
+  and the Island Storm unit's destroy hook 0x1edee (route +0x612, target +0x61a). The placement had paired the
+  address 0x1edee with aircraft_destroy.
+- The overlay now has 2983 cases. The Leyte suite passes with 0 script errors, QA passes, git diff --check is clean.
+- Island Storm, 4000 frames with the player on deck, two routines missing (both now ported):
+  - the type-0x27 force arrives, the units fire, and one type-0x28 unit falls;
+  - the objective stays 0;
+  - the type-0x27 count falls back from 4 to 1, with no counted loss: the far-object culling releases them.
+- Next (P0): fly the Island Storm attack, rockets ('n') and bombs ('b') on the two type-0x28 groups 430k west,
+  extending LEYTE_PROBE_AUTOPILOT to fixed ground targets. The Scramble Two gunnery stays the alternative.
+
+### Cycle 167 checkpoint — the Island Storm attack, parachutes
+
+- Ported from Leyte's bytes, with cases, and registered:
+  - the empty collision handler 0x16c88 (a lone rts);
+  - destroy_aircraft_spawner_controller 0x1bf48;
+  - parachute_tick 0x1da9a and parachute_descend 0x1d690, 1.0.3's on Leyte's layout with every instruction
+    corresponding: the shadow at x / z +4 / +0xc, the contact flag byte +0x15, y +8, the shift +0x36, vertices +0x46.
+  The Leyte suite passes with 0 script errors; QA passes.
+- Probe (synthetic input only; no game variable written):
+  - LEYTE_PROBE_TARGET=type attacks a ground type with the rockets ('n' tapped through post_key);
+  - LEYTE_PROBE_TAG gives each probe run its own synthetic save root, so parallel runs no longer wipe each other's
+    root at start-up.
+- Island Storm attacks, flown about 430k west from the carrier:
+  - the first rocket salvo launched (rockets 6 → 4) at 8.5k, about 2° wide of the target;
+  - a banked dive turns away from the target (the push), so dives must start wings level;
+  - the island's hills (ground +0x2e) end low run-ins with pull-ups;
+  - enemy flak hits the aircraft (damage 0x40 / 0x80) without bringing it down;
+  - without the player, the ground battle sometimes ends Island Storm in failure (objective -1, four type-0x27 losses)
+    late in the mission.
+- Next: the terrain-aware run-in (500 above the local ground) and repeated passes. Then the bombs, the flight back
+  and the landing.
+
+### Cycle 168 checkpoint — milestone: Island Storm's objective met in play
+
+- The probe now prints the mission counters 0x27056..0x27062 in every survey, so kills are no longer confused with
+  culling.
+- The autopilot's ground attack (LEYTE_PROBE_TARGET=40), synthetic input only:
+  - cruise at 8000, never under 700 above the ground (a hill of 3500+ ended earlier flights);
+  - a low run-in 600 above the ground from 40000, then the nose on the target;
+  - rocket salvos ('n') inside 7000 within 0x200, which the store's blast radius 0x8d4 covers;
+  - a 120-frame climb-away after each release, then bombs ('b') once the rockets are gone;
+  - a turn back capped at 0x300 of bank.
+- Result (probe run storm17e): 0x27058 counted five type-0x28 kills and 0x2705a no friendly loss, so the original
+  rule set host +0xd2 = 1 at frame ~3155. The kills came from the player's rocket salvos (frames 2609 / 2624) and the
+  island battle. The aircraft survived (damage 0x80).
+- Earlier runs, for the record:
+  - the counters, the objective and the losses reset when the player respawns, so the five kills must come in one
+    sortie;
+  - four friendly losses first set the objective to -1.
+- Still needed for an authentic success debrief: land and stop on a friendly deck or runway (surface 0x30 / 0x60 /
+  0x70, nearest facility kind 0x200) with the objective met. Then the conclusion, the debrief "Congratulations...",
+  the medal, the roster and the return to selection.
+
+### Cycles 169-170 checkpoint — the carrier landing (P0's last leg), unsolved
+
+- New probe options (synthetic input only):
+  - LEYTE_PROBE_LAND=frame lands from that frame, or once host +0xd2 > 0, on the nearest friendly carrier (definition
+    type 0x1b); LEYTE_PROBE_LAND_NEAR=x,z picks the carrier nearest that point; LEYTE_PROBE_DECK sets the deck height
+    (default the carrier's height + 692).
+  - The carrier is tracked by position and dead-reckoned while the far-object culling frees its object; it is relocked
+    within 20000 of the prediction.
+  - The approach: join the deck's axis from the nearer end, aiming at 1.2 x the lateral offset + 40000 out
+    (60000-long look-ahead), at throttle 5. Final captures within 50000 out / 10000 lateral / 0x800 of heading.
+    It glides 1 in 30 to the deck's near end with throttle 5 → 3 → 0, the flaps ('f') down and the flare in the last
+    150.
+- Flight model facts (from the runs, all original rules):
+  - turn radius about 50000 at full throttle;
+  - a touchdown crashes above a sink of about 22 per frame; the deck arrests the aircraft below its +0x632 speed;
+  - an aircraft meeting a ship's hull (definition type 0x1b..0x22) is wrecked (aircraft_collision);
+  - in Island Storm the home carrier's height falls during the mission, which suggests it is being sunk.
+- Result: the approach now lines up within about 20 of the second carrier's centreline (5836583, -1515907), but the
+  aircraft is wrecked about 2200 short of its centre at heights from 789 to 1111, with no deck contact. Either that
+  ship's heading word +0x22 is not its deck axis, or it is not a carrier a player can land on.
+- Next: test the landing on the home carrier in a scenario where it is not attacked (Scramble Two), then return to
+  Island Storm.
+
+### Cycles 171-172 checkpoint — milestone: a runway landing concluded by the original rules
+
+- New probe options (synthetic input only):
+  - LEYTE_PROBE_LAND_FIELD=x,z,heading,height lands on a fixed runway instead of a carrier.
+  - Final holds along the runway's length, and for the whole rollout once the wheels touch.
+  - The flare starts 50 above the surface: at 150 the aircraft floated over the runway.
+  - Space (wheel brakes, +0x64f on the ground) is held from touchdown to the stop.
+  - 'm' then shuts the engine off (+0x698 |= 0x4000, throttle 0).
+  - The survey prints each entity's range (+0x18).
+- Original rules found in the code:
+  - The stop is classified only once the RPM word +0x680 has wound down to 0, so a running engine never concludes the
+    flight.
+  - Rolling off the runway wrecks the aircraft (damage 0x400) or leaves it off surface 0x70.
+- Result, Scramble Two (the player's island runway, reference (6348299, -3259899) heading 0):
+  - the aircraft takes off, flies a circuit, captures final within 2 laterally and touches down on surface 0x70 with no
+    damage;
+  - it brakes to a stop on 0x70 (0x21050 = 2), and the engine is shut down;
+  - the original classification gives result 9: the summary reads "Nice landing." and "No new kills to report.";
+  - the summary's Return (item 3) resumes the flight.
+  The friendly airfield (type 0x19 at (6168838, -3237419), range 264000) is in range, so the same stop with the
+  objective met satisfies the success rule (result 1).
+- Runs are not fully deterministic: some take-offs crash and respawn.
+- Ported from Leyte's bytes, on the refuel path that Return reaches:
+  - hook 5, leyte_load_player_fuel_and_bombs 0x52c (the tanks, stores, rounds and flags for a new flight), with 5
+    emulator cases;
+  - the Refuel and Reload dialog, CODE 4 +0xffc (slot $16a), in leyte_runtime.gd: 1.0.3's id04_0e70 plus a second
+    radio group (A5 - 0x22ea → A5 - 0x134a) and checkbox 0xb (A5 - 0x134c).
+- The summary's EqualRect (0xa8a6, missing until now) is in the emulated QuickDraw, returning the Pascal Boolean as
+  0x100 like PtInRect and SectRect. The original reads it with move.b (a7)+ (the high byte), so the two list fills now
+  read `>> 8`. Their emulator stub returns a word (0x100 / 0): the old one-byte stub let `& 0xff` pass.
+- After the refuel (dialog OK), the original reload gives fuel 12/12, 2 bombs, 6 rockets and 675 rounds; the aircraft
+  waits on the runway with its engine off.
+- Validation: Leyte suite (3003 overlay cases) and ID04 (161 cases), all with 0 script errors; QA passes; git diff
+  --check clean.
+- GAME_RUNTIME.md's trap inventory now counts EqualRect: 295 installed, 118 unused by 1.0.3, used by Leyte.
+- Next: Scramble Two with the objective (the second type-5 bomber destroyed) and then this landing, for result 1,
+  "Congratulations...", the medal, the roster and the return to selection.
+
+### Cycle 174 checkpoint — Mission X's route vehicle; the objective paths compared
+
+- Scramble Two, the bomber interception plus the landing over 9000 frames (three runs): no bomber kill. In one run the
+  bombers reached their target (objective -1); in another the aircraft was lost.
+- Surveys of Big Bang (2), Mission X (3) and Lightning Strike (4):
+  - Mission X starts on a runway with a friendly airfield (type 0x19, range 264000) 145k away;
+  - its objective is an entity with word +0x52 = 0xa destroyed within 0x63 of (0x5cf903, -0x3e0e)
+    (leyte_destroy_entity);
+  - the instantiation stopped at an unported factory, 0x1e7b6.
+- Ported from Leyte's bytes and registered: definition type 0x26 (record 0x1fcde), with 23 emulator cases:
+  - leyte_create_route_vehicle 0x1e7b6;
+  - leyte_destroy_route_vehicle 0x1e888;
+  - leyte_route_vehicle_next_point 0x1e8a0;
+  - leyte_route_vehicle_step 0x1e912 (turns of at most 0x100, speed 0x168..0x437 by the distance to the point);
+  - leyte_route_vehicle_live 0x1eaae;
+  - tick_route_vehicle 0x1eac4.
+  Outside kind 99 the factory's ring angle is the caller's D3 (d3_in in the port; no case covers it).
+  Mission X now instantiates with no missing routine.
+- New probe options (synthetic input only):
+  - LEYTE_PROBE_TARGET=-n attacks static objects whose word +0x52 is n;
+  - LEYTE_PROBE_TARGET_AT=x,z keeps only targets within 5000 of that point and flies toward it while none is listed;
+  - the survey lists the word-10 static objects.
+- Mission X has other word-10 objects about 18k from the start. The first runs crashed into the island's hills
+  turning low after take-off; reruns climb straight longer.
+- Validation: Leyte suite (3026 overlay cases) with 0 script errors; QA passes; git diff --check clean.
+- Mission X runs (cruise height LEYTE_PROBE_CRUISE):
+  - at 8000 and 16000 the route's flak (type-20 bursts, radius 2500, at the aircraft's height) and a fighter brought
+    the aircraft down en route;
+  - at 1500 it reaches the target, locks one within 5000 of the objective point and fires two rocket salvos from
+    about 500 up.
+- Milestone, in live play by the original rules: one run destroyed the target building at frame about 3750. Host
+  +0xd2 became 1, and the debrief credited it: "Now adding points to permanent score", "==== Kills ====",
+  "1 Building".
+  - Flak then hit the engine (damage 0x200, power 0) on the climb-out, and the aircraft glided into the ground, so
+    the result was a crash, not a landing.
+  - Still needed: a sortie that survives the target's flak and lands back on the start runway.
+- Mission X tally: 2 target kills in 15 sorties at cruise 1500, and none survived the flak to land. Varying the
+  rocket range / aim (tighter gates fired nothing) and the bank / climb values made no difference.
+- P3 persistence, observed on the synthetic saves of the probe's own roots (user://leyte-start-probe-<tag>; LeyteVolume
+  and the Hellcats roots under it, never a real save):
+  - after a kill run the roster (resource hel1 228, 64-byte records) holds the pilot's building tally (+0x28 index 9)
+    = 1 and status +0x20 = 1 (lost);
+  - a run without a kill keeps the tally 0.
+- The Mission X search (runs in parallel copy one another, so each batch varies the cruise height and climb length):
+  - about 8 target kills in about 36 sorties, every one credited in the debrief;
+  - no sortie yet survived to land. The flak hits the engine (0x200, power 0) or the fuel on every climb-out over the
+    target; the low egress that cleared it ran into a hill on the way home, at (5779605, -167297), topping 1700.
+  - The egress now stays 500 over the ground within 60000 of the target, then flies at least 4000 home at full
+    throttle, straight to the field, joining its axis within 100000.
+  - The search runs batches through $S/hunt.sh in the session scratchpad and stops at the first
+    "acheived your objectives" debrief.

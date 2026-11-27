@@ -181,6 +181,8 @@ func install(toolbox) -> void:
 	t.install(0xa8ad, func(a: Array) -> int:                                                     ## PtInRect(pt, r): Boolean
 		var p := _pt(a[1] >> 16, a[1])
 		return 0x100 if qd.rect_arg(a[0]).has_point(p) else 0)
+	t.install(0xa8a6, func(a: Array) -> int:                                                     ## EqualRect(a, b): Boolean
+		return 0x100 if qd.rect_arg(a[1]) == qd.rect_arg(a[0]) else 0)
 	t.install(0xa8ab, func(a: Array) -> int:                                                     ## UnionRect(a, b, VAR dst)
 		qd.write_rect(a[0], qd.rect_arg(a[2]).merge(qd.rect_arg(a[1])))
 		return 0)
