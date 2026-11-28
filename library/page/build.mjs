@@ -132,7 +132,7 @@ const pageShell = ({ title, description, canonical, body, pageClass = "" }) => `
   <script type="module" src="${siteUrl}assets/catalog.js?v=${assetRevision}"></script>
   <title>${escape(title)}</title>
 </head>
-<body class="${escape(pageClass)}">
+<body class="dw-theme ${escape(pageClass)}">
   ${themeIconTemplates}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header dw-navbar">
