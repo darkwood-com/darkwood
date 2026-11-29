@@ -54,6 +54,45 @@ contient les évolutions PHP 8.6 prévues pour la prochaine majeure et ne satisf
 `^8.1.6` de MediaBundle. Les proxies distribuent les sources sur `main`.
 Flow utilise aussi `gh-pages` pour sa documentation.
 
+### Marquer la provenance dans le monorepo
+
+Une fois le tag simple publié sur le proxy, comparer l’arbre complet du
+commit tagué avec le sous-répertoire source du commit canonique. Utiliser
+le même commit de `origin/main` pour plusieurs packages si tous les arbres
+correspondent. Pour une version de maintenance, retrouver le commit
+historique exact.
+
+| Package | Préfixe du tag dans le monorepo |
+|---|---|
+| DarkwoodBundle | `darkwood-php-bundle-darkwood` |
+| IA Exception Bundle | `darkwood-php-bundle-ia-exception` |
+| MediaBundle | `darkwood-php-bundle-media` |
+| Navi | `darkwood-php-component-navi` |
+| Flow | `darkwood-php-component-flow` |
+
+Vérifier les tags locaux et distants. Conserver tout tag existant et signaler
+les écarts. Créer et pousser explicitement les tags annotés au format
+`<préfixe>/vX.Y.Z`. Pour Navi, depuis la racine du monorepo, avec le SHA
+canonique et un clone du proxy déjà vérifiés :
+
+```bash
+version=v8.2.0
+tag="darkwood-php-component-navi/$version"
+source=library/darkwood-php/src/Darkwood/Component/Navi
+test "$(git rev-parse "$canonical_sha:$source")" = \
+  "$(git -C "$proxy_checkout" rev-parse "refs/tags/$version^{tree}")" &&
+  git tag -a "$tag" "$canonical_sha" -m "🏷️ Map darkwood/navi $version provenance" &&
+  git push origin "refs/tags/$tag"
+```
+
+Confirmer la référence du commit via `git ls-remote --tags origin`. Les
+workflows de distribution se déclenchent sur les changements de `main`
+ou sur demande. Les publications GitHub et la synchronisation Packagist
+partent des proxies. Vérifier que Packagist affiche la dernière stable et
+que les métadonnées Composer pointent sur le SHA et l’archive attendus.
+Vérifier la livraison du webhook proxy avant de demander une mise à jour
+manuelle.
+
 ## Consommer et déployer
 
 Externe : choisir un tag validé, par exemple
@@ -105,3 +144,34 @@ Darkwaar, HeroClip, DJ Matyo, Geo, Job, Uniflow et Navi Core. Ces verrous
 utilisaient déjà Symfony 8.2.0. La publication ne nécessite pas de
 redéploiement applicatif. Flow conserve sa série stable 8.1 et réserve
 les changements PHP 8.6 à sa prochaine version majeure.
+
+### Vérification Packagist et tags de provenance
+
+Les quatre versions `v8.2.0` et Flow `v8.1.12` sont les dernières stables
+affichées sur leurs pages publiques. Les cinq packages figurent sur la
+[page du vendor](https://packagist.org/packages/darkwood/). Les dates du
+29 novembre pour les releases 8.2.0 et du 26 novembre pour Flow concordent
+avec les métadonnées de version. Les contraintes PHP et Symfony, les
+références source et dist concordent entre les pages, l’index Composer v2,
+`composer show --all` et les manifests des proxies. Les cinq archives ZIP
+ont été téléchargées et contrôlées. Les webhooks Packagist sont actifs
+sur `push` et leurs livraisons récentes ont reçu HTTP 202. DarkwoodBundle
+affiche correctement `v8.2.0` en accès direct. Une capture indexée de la
+page affichait encore `v8.1.12`. Aucun rafraîchissement manuel n’a été
+nécessaire. [Documentation de la synchronisation Packagist](https://packagist.org/about#how-to-update-packages)
+
+| Package | Tag annoté du monorepo | Commit canonique |
+|---|---|---|
+| DarkwoodBundle | [darkwood-php-bundle-darkwood/v8.2.0](https://github.com/darkwood-com/darkwood/tree/darkwood-php-bundle-darkwood/v8.2.0) | `6abb41e034814bce987a695587844224fdb88abc` |
+| IA Exception Bundle | [darkwood-php-bundle-ia-exception/v8.2.0](https://github.com/darkwood-com/darkwood/tree/darkwood-php-bundle-ia-exception/v8.2.0) | `6abb41e034814bce987a695587844224fdb88abc` |
+| MediaBundle | [darkwood-php-bundle-media/v8.2.0](https://github.com/darkwood-com/darkwood/tree/darkwood-php-bundle-media/v8.2.0) | `6abb41e034814bce987a695587844224fdb88abc` |
+| Navi | [darkwood-php-component-navi/v8.2.0](https://github.com/darkwood-com/darkwood/tree/darkwood-php-component-navi/v8.2.0) | `6abb41e034814bce987a695587844224fdb88abc` |
+| Flow | [darkwood-php-component-flow/v8.1.12](https://github.com/darkwood-com/darkwood/tree/darkwood-php-component-flow/v8.1.12) | `ee5c052249a51c0b3ff80024d790f8fa92a8c8c1` |
+
+Les quatre arbres de `6abb41e03` sont identiques aux arbres de leurs tags
+proxies. Le commit historique de Flow est cité par le commit proxy publié
+et son arbre est identique. Pour DarkwoodBundle, le préfixe demandé suit
+le modèle des bundles historiques. Les cinq tags sont publics et les
+références préexistantes ont été vérifiées après le push. Le push de tags
+n’a déclenché aucun workflow de distribution. Les releases et tags
+simples des proxies restent les références Packagist.
