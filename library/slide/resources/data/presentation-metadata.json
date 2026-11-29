@@ -265,5 +265,14 @@
     "footer_label": null,
     "date": "19-11-2026",
     "date_note": "Guided experience; recorded execution dates labelled separately; not submitted."
+  },
+  "749e8b53-9a41-43bb-ac3f-af76fb77b6f9": {
+    "cover_title": "Darkwood Weekly — 2026-48",
+    "subtitle": "PHP 8.6 · Symfony 8.2 · Agents IA · Créations",
+    "overline": "Darkwood Weekly",
+    "author": "Darkwood",
+    "footer_label": null,
+    "date": "2026-11-29",
+    "date_note": "Édition du 23 au 29 novembre 2026."
   }
 }

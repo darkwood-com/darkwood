@@ -1,0 +1,797 @@
+[
+  null,
+  {
+    "section": "Introduction",
+    "points": [
+      "Symfony AI, MCP et PHP 8.6",
+      "Moderniser Darkwood avec Symfony 8.2",
+      "Jouer, voir, écouter, exécuter"
+    ],
+    "title": "Une semaine, trois axes"
+  },
+  {
+    "section": "Agents et outils",
+    "points": [
+      "Un brief → une proposition structurée",
+      "PHP vérifie la géométrie",
+      "Une validation humaine ouvre l’export"
+    ],
+    "image": "mcp.png",
+    "alt": "Trace réelle de l’exécution de l’outil MCP",
+    "title": "Du brief à un résultat vérifiable"
+  },
+  {
+    "section": "Agents et outils",
+    "points": [
+      "Symfony AI 1.0.0-BETA1",
+      "SDK PHP MCP 0.10.0",
+      "48 × 15 cases · 4 terrains · 3 objets"
+    ],
+    "title": "Symfony AI dans l’atelier"
+  },
+  {
+    "section": "Agents et outils",
+    "points": [
+      "Agent Symfony AI → client PHP",
+      "Transport stdio → serveur MCP",
+      "Outil typé → contrôle → preuve"
+    ],
+    "links": [
+      [
+        "Atelier MCP",
+        "https://ai-mcp-symfony-hackathon-content.darkwood.com/"
+      ]
+    ],
+    "title": "MCP relie les agents et les outils"
+  },
+  {
+    "section": "Agents et outils",
+    "points": [
+      "Mario Orchestration · exécution vérifiée",
+      "MCP Apps · publication simulée",
+      "Recherche Entreprise · API réelle",
+      "Connect Flow, Composio et Flowvox · expérimentations"
+    ],
+    "title": "Des expériences à différents stades"
+  },
+  {
+    "section": "Langage et pipelines",
+    "points": [
+      "Adoption en développement le 19 novembre",
+      "Nix · PHP, Composer, outils de validation",
+      "Les dépendances des projets restent distinctes"
+    ],
+    "title": "PHP 8.6 en développement"
+  },
+  {
+    "section": "Langage et pipelines",
+    "points": [
+      "Le pipeline reçoit la valeur 3",
+      "Le résultat affiché est 08"
+    ],
+    "code": "yield shiftNumber(?, 1);\nyield scaleNumber(factor: 2, number: ?);\nyield sprintf('Result: %02d', ?);",
+    "title": "Un argument reste à fournir"
+  },
+  {
+    "section": "Langage et pipelines",
+    "points": [
+      "Io\\Poll · lecture et écriture disponibles",
+      "Time\\Duration · délais explicites",
+      "Branche de développement · FiberDriver par défaut"
+    ],
+    "links": [
+      [
+        "Drivers Flow",
+        "https://flow.darkwood.com/docs/getting-started/driver/"
+      ]
+    ],
+    "title": "Flow et l’attente des entrées-sorties"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "Symfony 8.2.0 sur les applications principales",
+      "Composer, cache, routes et assets vérifiés",
+      "Les permissions restent propres aux produits"
+    ],
+    "title": "Symfony 8.2 dans les applications"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "PHP 8.6.0 en production",
+      "FrankenPHP 1.14.0 · Caddy 2.11.9",
+      "Service web et worker Navi vérifiés"
+    ],
+    "links": [
+      [
+        "PHP 8.6",
+        "https://www.php.net/releases/8.6/fr.php"
+      ],
+      [
+        "FrankenPHP 1.14.0",
+        "https://github.com/php/frankenphp/releases/tag/v1.14.0"
+      ]
+    ],
+    "title": "Le runtime en production"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "Sass + Bootstrap → thème compilé",
+      "AssetMapper · Jost · SVG",
+      "Templates Twig et navigation mutualisés"
+    ],
+    "title": "DarkwoodBundle, le design partagé"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "Clair, sombre et sépia",
+      "Original sur le portail",
+      "Des interfaces adaptées à chaque produit"
+    ],
+    "image": "products.jpg",
+    "alt": "Captures des interfaces publiques Darkwood",
+    "title": "Un design visible sur les produits"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "Darkwood Identity · fournisseur commun",
+      "oidc_login · PKCE, nonce, signature",
+      "Navi garde son contrôle d’accès",
+      "Uniflow conserve son intégration précédente"
+    ],
+    "title": "Darkwood Identity et OpenID Connect"
+  },
+  {
+    "section": "Modernisation",
+    "points": [
+      "UriSigner · vérification d’adresse",
+      "Twig logout_button() · POST + CSRF",
+      "Méthode pwd enregistrée dans le portail",
+      "Lien de connexion en validation"
+    ],
+    "title": "Liens signés, déconnexion et preuves"
+  },
+  {
+    "section": "Open source",
+    "packages": [
+      [
+        "DarkwoodBundle",
+        "darkwood-bundle",
+        "Thème et composants"
+      ],
+      [
+        "IA Exception Bundle",
+        "ia-exception-bundle",
+        "Diagnostic"
+      ],
+      [
+        "MediaBundle",
+        "media-bundle",
+        "Scènes et assets"
+      ],
+      [
+        "Navi",
+        "navi",
+        "Workflows et outils"
+      ],
+      [
+        "Flow",
+        "flow",
+        "Pipelines · PHP 8.5 stable"
+      ]
+    ],
+    "title": "Cinq paquets publiés en 8.2.0"
+  },
+  {
+    "section": "Open source",
+    "points": [
+      "Page d’exception Symfony native",
+      "Analyse IA à la demande",
+      "Exemple local vérifié"
+    ],
+    "image": "exception.png",
+    "alt": "Page d’exception locale illustrant l’action Analyze with AI",
+    "title": "IA Exception Bundle"
+  },
+  {
+    "section": "Open source",
+    "points": [
+      "Navi orchestre · MediaBundle prépare · Flow exécute",
+      "Facebook Page, Threads et Instagram",
+      "Bridges officiels Symfony Notifier"
+    ],
+    "links": [
+      [
+        "Contributions Symfony",
+        "https://symfony.com/blog/new-in-symfony-8-2-new-mailer-and-notifier-bridges"
+      ]
+    ],
+    "title": "Du workflow à sa publication"
+  },
+  {
+    "section": "Open source",
+    "points": [
+      "Monorepo → tags préfixés → dépôts de distribution",
+      "Packagist pour les installations Composer",
+      "Geo, Job et Navi · importmaps avec intégrité"
+    ],
+    "links": [
+      [
+        "Monorepo public",
+        "https://github.com/darkwood-com/darkwood"
+      ],
+      [
+        "Packages Darkwood",
+        "https://packagist.org/packages/darkwood/"
+      ]
+    ],
+    "title": "Des releases que l’on peut retrouver"
+  },
+  {
+    "section": "Créations",
+    "stats": [
+      [
+        "43",
+        "créations répertoriées"
+      ],
+      [
+        "41",
+        "premières publications"
+      ],
+      [
+        "23",
+        "diffusions externes publiques"
+      ]
+    ],
+    "points": [
+      "Les offres Job et l’article Hellcats sont suivis séparément."
+    ],
+    "title": "La semaine créative en chiffres"
+  },
+  {
+    "section": "Créations · Darkwaar",
+    "points": [
+      "Inspiré par Braid et RECUR",
+      "Six énigmes au tour par tour",
+      "→ avance · ← remonte · ↑↓ temps inchangé"
+    ],
+    "image": "timebound.jpg",
+    "alt": "Cover officielle du jeu Timebound",
+    "links": [
+      [
+        "Jouer sur Darkwaar",
+        "https://darkwaar.com/games/timebound"
+      ],
+      [
+        "itch.io",
+        "https://darkwoodcom.itch.io/timebound"
+      ]
+    ],
+    "title": "Timebound, le temps sur une grille"
+  },
+  {
+    "section": "Créations · Darkwaar",
+    "points": [
+      "Position ou Actions pour calculer le temps",
+      "Une clé ancrée survit au retour dans le temps",
+      "Undo restaure le tour entier",
+      "Puzzles quotidiens · piste de développement"
+    ],
+    "title": "Timebound, Undo et causalité"
+  },
+  {
+    "section": "Créations · HeroClip",
+    "points": [
+      "Tesseract · 16 sommets et 32 arêtes",
+      "Rotation dans deux plans",
+      "Projection verticale animée"
+    ],
+    "image": "clip.jpg",
+    "alt": "Image extraite de l’animation Au-delà du volume",
+    "links": [
+      [
+        "Voir le clip",
+        "https://heroclip.darkwood.com/clips/01a20c52-286d-73ee-bdb9-c88cc277f26d"
+      ]
+    ],
+    "title": "HeroClip, Au-delà du volume"
+  },
+  {
+    "section": "Créations · DJ Matyo",
+    "points": [
+      "Trois voix puis une à la fois",
+      "Du rythme pour faire entendre le routage",
+      "Composition originale du 29 novembre"
+    ],
+    "image": "quiet.jpg",
+    "alt": "Lecteur public de Quiet Channel",
+    "links": [
+      [
+        "Écouter",
+        "https://djmatyo91.darkwood.com/sets/01a22584-4d00-7873-91e5-14863a697503"
+      ]
+    ],
+    "title": "DJ Matyo, Quiet Channel"
+  },
+  {
+    "section": "Créations · Uniflow",
+    "points": [
+      "8 événements · 3 flux",
+      "24 livraisons en diffusion générale",
+      "8 en routage ciblé · 3 / 2 / 3"
+    ],
+    "image": "workflow.jpg",
+    "alt": "Workflow public Scoped Notifications Lab",
+    "links": [
+      [
+        "Ouvrir le workflow",
+        "https://uniflow.io/feed/public/scoped-notifications-lab-2026-11-29"
+      ]
+    ],
+    "title": "Uniflow, Scoped Notifications Lab"
+  },
+  {
+    "section": "Créations · Geo",
+    "points": [
+      "Accès des ménages à Internet à domicile",
+      "Eurostat · 2025 · isoc_ci_in_h",
+      "Plus de 99 % aux Pays-Bas, au Luxembourg et en Norvège"
+    ],
+    "image": "geo.jpg",
+    "alt": "Carte interactive Geo des résultats Eurostat",
+    "links": [
+      [
+        "Explorer la carte",
+        "https://geo.darkwood.com/maps/acces-internet-menages-europe-2025"
+      ],
+      [
+        "Eurostat",
+        "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_in_h/default/table?lang=fr"
+      ]
+    ],
+    "title": "Geo, l’accès à Internet à domicile"
+  },
+  {
+    "section": "Créations · Job",
+    "points": [
+      "Coder · Senior Forward Deployed Engineer",
+      "Temps plein · États-Unis · à distance",
+      "160 000 à 246 000 USD de base selon la zone"
+    ],
+    "image": "job.jpg",
+    "alt": "Fiche Darkwood Job de l’offre de Coder",
+    "links": [
+      [
+        "Fiche Job",
+        "https://job.darkwood.com/offers/31/senior-forward-deployed-engineer-united-states"
+      ],
+      [
+        "Source employeur",
+        "https://jobs.ashbyhq.com/coder/a13b2dc3-7b80-44ea-9c9f-20892c5dd0ef"
+      ]
+    ],
+    "title": "Job, une opportunité vérifiable"
+  },
+  {
+    "section": "Créations · Slide",
+    "points": [
+      "18 diapositives sur la concurrence",
+      "Que se passe-t-il quand une tâche bloque ?",
+      "Diffusion externe d’une présentation existante"
+    ],
+    "image": "fiber.jpg",
+    "alt": "Première slide de The Fiber Illusion",
+    "links": [
+      [
+        "Lire sur Slide",
+        "https://slide.darkwood.com/?presentation=the-fiber-illusion"
+      ],
+      [
+        "Speaker Deck",
+        "https://speakerdeck.com/matyo91/presentation-d5b26410-a85d-4efa-9148-2b5aee8c1115"
+      ]
+    ],
+    "title": "Slide, The Fiber Illusion"
+  },
+  {
+    "section": "Publications · 23–29 novembre",
+    "products": [
+      "Darkwaar",
+      "HeroClip"
+    ],
+    "title": "Publications par jour, jeux et clips",
+    "daily": [
+      [
+        "23",
+        [
+          [
+            "Canopy Relay",
+            "https://darkwaar.com/games/canopy-relay"
+          ]
+        ],
+        [
+          [
+            "L’étoffe du silence",
+            "https://heroclip.darkwood.com/clips/01a20206-c1fa-7176-8638-237ea0bca708"
+          ],
+          [
+            "Forest of Signals",
+            "https://heroclip.darkwood.com/clips/01a207ec-6139-7ac4-b579-bb22f922bad7"
+          ]
+        ]
+      ],
+      [
+        "24",
+        [
+          [
+            "Recovery Step",
+            "https://darkwaar.com/games/recovery-step"
+          ]
+        ],
+        [
+          [
+            "Au-delà du volume",
+            "https://heroclip.darkwood.com/clips/01a20c52-286d-73ee-bdb9-c88cc277f26d"
+          ],
+          [
+            "The Recovering Step",
+            "https://heroclip.darkwood.com/clips/01a20cc3-5cc7-75b4-9740-3e6773b9e9ab"
+          ]
+        ]
+      ],
+      [
+        "25",
+        [
+          [
+            "Signal Sort",
+            "https://darkwaar.com/games/signal-sort"
+          ],
+          [
+            "Parallax Shift",
+            "https://darkwaar.com/games/parallax-shift"
+          ]
+        ],
+        [
+          [
+            "Same Note, Three Colours",
+            "https://heroclip.darkwood.com/clips/01a21220-a496-7eed-b0a2-3101594a22e9"
+          ]
+        ]
+      ],
+      [
+        "26",
+        [
+          [
+            "Checkpoint Relay",
+            "https://darkwaar.com/games/checkpoint-relay"
+          ]
+        ],
+        [
+          [
+            "Fork at Dawn",
+            "https://heroclip.darkwood.com/clips/01a21702-b900-7342-a4de-680102dead26"
+          ]
+        ]
+      ],
+      [
+        "27",
+        [
+          [
+            "Packet Weave",
+            "https://darkwaar.com/games/packet-weave"
+          ]
+        ],
+        [
+          [
+            "Signal Exchange",
+            "https://heroclip.darkwood.com/clips/01a2182f-c200-7442-a6de-680102ead027"
+          ]
+        ]
+      ],
+      [
+        "28",
+        [
+          [
+            "Loop Courier",
+            "https://darkwaar.com/games/loop-courier"
+          ]
+        ],
+        [
+          [
+            "The Closing Loop",
+            "https://heroclip.darkwood.com/clips/01a22057-49da-7442-8302-f1be1cf0c858"
+          ]
+        ]
+      ],
+      [
+        "29",
+        [
+          [
+            "Queue Beacon",
+            "https://darkwaar.com/games/queue-beacon"
+          ],
+          [
+            "Timebound",
+            "https://darkwaar.com/games/timebound"
+          ]
+        ],
+        [
+          [
+            "Only the Right Light",
+            "https://heroclip.darkwood.com/clips/01a22584-4d00-7872-91e5-14863a697502"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "section": "Publications · 23–29 novembre",
+    "products": [
+      "DJ Matyo",
+      "Uniflow"
+    ],
+    "title": "Publications par jour, musique et workflows",
+    "daily": [
+      [
+        "23",
+        [
+          [
+            "Signal Canopy",
+            "https://djmatyo91.darkwood.com/sets/01a207c3-70b8-7522-ba35-4585ebde6ed4"
+          ],
+          [
+            "Forest Echoes",
+            "https://djmatyo91.darkwood.com/sets/01a207ef-c335-7545-8d0b-b26e140d54a1"
+          ]
+        ],
+        [
+          [
+            "LiDAR Canopy Classifier",
+            "https://uniflow.io/feed/public/lidar-canopy-classifier-2026-11-23"
+          ]
+        ]
+      ],
+      [
+        "24",
+        [
+          [
+            "Counterstep",
+            "https://djmatyo91.darkwood.com/sets/01a20cc5-7c42-79a6-81eb-39ab5cf63e0a"
+          ]
+        ],
+        [
+          [
+            "Balance Recovery Classifier",
+            "https://uniflow.io/feed/public/balance-recovery-classifier-2026-11-24"
+          ]
+        ]
+      ],
+      [
+        "25",
+        [
+          [
+            "Two Measures",
+            "https://djmatyo91.darkwood.com/sets/01a21220-a496-7f6e-9cba-958520694e56"
+          ]
+        ],
+        [
+          [
+            "Audio Profiles — Artist Split",
+            "https://uniflow.io/feed/public/audio-profile-artist-split-2026-11-25"
+          ]
+        ]
+      ],
+      [
+        "26",
+        [
+          [
+            "After the Fork",
+            "https://djmatyo91.darkwood.com/sets/01a21702-b900-7341-a4de-680102dead26"
+          ]
+        ],
+        [
+          [
+            "Checkpoint — Compare Branches",
+            "https://uniflow.io/feed/public/compare-branches-2026-11-26"
+          ]
+        ]
+      ],
+      [
+        "27",
+        [
+          [
+            "Crossbar Sessions",
+            "https://djmatyo91.darkwood.com/sets/01a2182f-c200-7441-a6de-680102ead027"
+          ]
+        ],
+        [
+          [
+            "Sequence Exchange",
+            "https://uniflow.io/feed/public/sequence-exchange-2026-11-27"
+          ]
+        ]
+      ],
+      [
+        "28",
+        [
+          [
+            "Return to Depot",
+            "https://djmatyo91.darkwood.com/sets/01a22057-49da-7441-8302-f1be1cf0c858"
+          ]
+        ],
+        [
+          [
+            "Route Order Lab",
+            "https://uniflow.io/feed/public/route-order-lab-2026-11-28"
+          ]
+        ]
+      ],
+      [
+        "29",
+        [
+          [
+            "Quiet Channel",
+            "https://djmatyo91.darkwood.com/sets/01a22584-4d00-7873-91e5-14863a697503"
+          ]
+        ],
+        [
+          [
+            "Scoped Notifications Lab",
+            "https://uniflow.io/feed/public/scoped-notifications-lab-2026-11-29"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "section": "Publications · 23–29 novembre",
+    "products": [
+      "Geo",
+      "Job",
+      "Slide",
+      "Autres"
+    ],
+    "title": "Publications par jour, Geo, Job et Slide",
+    "daily": [
+      [
+        "23",
+        [
+          [
+            "Couverture forestière",
+            "https://geo.darkwood.com/maps/foret-europe-2023"
+          ],
+          [
+            "Dépenses de R&D",
+            "https://geo.darkwood.com/maps/recherche-europe-2024"
+          ]
+        ],
+        [],
+        [],
+        []
+      ],
+      [
+        "24",
+        [
+          [
+            "Chutes au travail",
+            "https://geo.darkwood.com/maps/chutes-travail-europe-2023"
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            "Hellcats",
+            "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-reconstruire-un-jeu-de-1991-avec-l-ia-sans-ecrire-une-ligne-de-code"
+          ]
+        ]
+      ],
+      [
+        "25",
+        [
+          [
+            "Spectacles vivants",
+            "https://geo.darkwood.com/maps/spectacles-vivants-europe-2022"
+          ]
+        ],
+        [],
+        [],
+        []
+      ],
+      [
+        "26",
+        [
+          [
+            "Cloud payant",
+            "https://geo.darkwood.com/maps/services-cloud-payants-europe-2025"
+          ]
+        ],
+        [],
+        [],
+        []
+      ],
+      [
+        "27",
+        [
+          [
+            "Supercalculateurs EuroHPC",
+            "https://geo.darkwood.com/maps/pre-exascale-eurohpc-performances"
+          ]
+        ],
+        [],
+        [],
+        []
+      ],
+      [
+        "28",
+        [
+          [
+            "Part du rail",
+            "https://geo.darkwood.com/maps/part-du-rail-voyageurs-europe-2024"
+          ]
+        ],
+        [
+          [
+            "Edflex · Symfony",
+            "https://symfony.com/jobs/5fc8056"
+          ]
+        ],
+        [],
+        []
+      ],
+      [
+        "29",
+        [
+          [
+            "Internet à domicile",
+            "https://geo.darkwood.com/maps/acces-internet-menages-europe-2025"
+          ]
+        ],
+        [
+          [
+            "Coder · Ingénierie",
+            "https://job.darkwood.com/offers/31/senior-forward-deployed-engineer-united-states"
+          ]
+        ],
+        [],
+        []
+      ]
+    ],
+    "note": "Slide · 13 présentations existantes diffusées sur Speaker Deck."
+  },
+  {
+    "section": "Conclusion · Darkwood",
+    "points": [
+      "Un runtime, une identité et des outils partagés",
+      "Symfony Messenger et Flow · étude en cours",
+      "Découvrez les créations et proposez vos idées"
+    ],
+    "links": [
+      [
+        "Darkwood.com",
+        "https://darkwood.com/"
+      ],
+      [
+        "Darkwood Update",
+        "https://blog.darkwood.com/fr/article/darkwood-update-symfony-ai-mcp-et-php-8-6"
+      ],
+      [
+        "Modernisation",
+        "https://blog.darkwood.com/fr/article/darkwood-une-nouvelle-etape-avec-php-8-6-et-symfony-8-2"
+      ],
+      [
+        "Weekly Creations",
+        "https://blog.darkwood.com/fr/article/darkwood-weekly-creations-2026-48-explorer-le-temps-la-creativite-et-l-automatisation"
+      ],
+      [
+        "Issues GitHub",
+        "https://github.com/darkwood-com/darkwood/issues"
+      ]
+    ],
+    "title": "Explorez Darkwood"
+  }
+]
