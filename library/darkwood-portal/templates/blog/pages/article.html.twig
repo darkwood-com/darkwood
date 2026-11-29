@@ -59,24 +59,26 @@
 {% set articleBody = articleTranslation.content|default('') %}
 {% set premiumBody = articleTranslation.premiumContent|default('') %}
 {% set bodyTooLarge = articleBody|length > 100000 or premiumBody|length > 100000 %}
-{% if is_granted('ROLE_SUPER_ADMIN') and isPremiumArticle %}
-    {{ safeMarkdown|default(false) ? articleBody|limit_markdown_source|article_markdown : articleBody|limit_markdown_source|markdown_to_html }}
-    {% if premiumBody %}
-        <hr>
+<div class="show_links">
+    {% if is_granted('ROLE_SUPER_ADMIN') and isPremiumArticle %}
+        {{ safeMarkdown|default(false) ? articleBody|limit_markdown_source|article_markdown : articleBody|limit_markdown_source|markdown_to_html }}
+        {% if premiumBody %}
+            <hr>
+            {{ safeMarkdown|default(false) ? premiumBody|limit_markdown_source|article_markdown : premiumBody|limit_markdown_source|markdown_to_html }}
+        {% endif %}
+    {% elseif isPremiumArticle and article.isPremium and not isPremiumUser %}
+        {{ safeMarkdown|default(false) ? articleBody|limit_markdown_source|article_markdown : articleBody|limit_markdown_source|markdown_to_html }}
+    {% elseif isPremiumArticle and premiumBody %}
         {{ safeMarkdown|default(false) ? premiumBody|limit_markdown_source|article_markdown : premiumBody|limit_markdown_source|markdown_to_html }}
+    {% elseif safeMarkdown|default(false) %}
+        {{ articleBody|limit_markdown_source|article_markdown }}
+    {% elseif bodyTooLarge %}
+        {# Skip Twig template_from_string for pathological bodies (compile + markdown cost). #}
+        {{ articleBody|limit_markdown_source|markdown_to_html }}
+    {% else %}
+        {{ include(template_from_string(articleBody))|markdown_to_html }}
     {% endif %}
-{% elseif isPremiumArticle and article.isPremium and not isPremiumUser %}
-    {{ safeMarkdown|default(false) ? articleBody|limit_markdown_source|article_markdown : articleBody|limit_markdown_source|markdown_to_html }}
-{% elseif isPremiumArticle and premiumBody %}
-    {{ safeMarkdown|default(false) ? premiumBody|limit_markdown_source|article_markdown : premiumBody|limit_markdown_source|markdown_to_html }}
-{% elseif safeMarkdown|default(false) %}
-    {{ articleBody|limit_markdown_source|article_markdown }}
-{% elseif bodyTooLarge %}
-    {# Skip Twig template_from_string for pathological bodies (compile + markdown cost). #}
-    {{ articleBody|limit_markdown_source|markdown_to_html }}
-{% else %}
-    {{ include(template_from_string(articleBody))|markdown_to_html }}
-{% endif %}
+</div>
 
 {% if relatedArticles is defined and relatedArticles|length > 0 %}
 <section class="related-articles mt-4">

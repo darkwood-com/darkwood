@@ -138,6 +138,11 @@
     hyphens: auto;
 }
 
+.theme-paper .theme-content .show_links a[href]:not(:where(.btn, [data-darkwood-embed] a))
+{
+    text-decoration: underline;
+}
+
 .theme-paper a:hover
 {
     color: #a95e00;
