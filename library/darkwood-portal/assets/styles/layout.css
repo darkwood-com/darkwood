@@ -124,6 +124,7 @@
 
 .layout-hello
 {
+	--theme-nav-background: rgb(255 255 255 / 85%);
 	--theme-layout-background-color: #000000;
 	--theme-layout-footer-background-color: #000000;
 	--theme-layout-footer-color: #808080;

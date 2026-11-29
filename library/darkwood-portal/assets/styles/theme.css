@@ -34,6 +34,11 @@
 	}
 	*/
 
+.show_links a[href]:not(:where(.btn, .no_link, .no_link a, .article-preview a, [data-darkwood-embed] a))
+{
+	text-decoration: underline;
+}
+
 .layout .theme-footer ul
 {
 	list-style-type: none;

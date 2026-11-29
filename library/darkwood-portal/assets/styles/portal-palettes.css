@@ -20,6 +20,11 @@
   cursor: pointer;
 }
 
+/* Original uses the navigation color provided by each portal skin. */
+html:not([data-theme]) .layout :is(.theme-nav.dw-navbar, .main-nav.dw-navbar, .portal-theme-toolbar) {
+  background-color: var(--theme-nav-background, var(--bs-body-bg));
+}
+
 /* Original has no data-theme attribute. Keep its control on the site header. */
 html:not([data-theme]) .portal-theme-picker__toggle {
   color: var(--theme-nav-brand-color, var(--dw-text));
