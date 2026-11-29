@@ -3,8 +3,10 @@
 Versions from **1.3.0** onward follow the unified Darkwood release line
 (see [CHANGELOG-8.1.md](../../../../CHANGELOG-8.1.md) at the monorepo root).
 
-## Unreleased
+## Unreleased (next major)
 
+- Require PHP 8.6 and add `PollDriver` for cooperative stream waits using native `Io\Poll`.
+- Document partial function application for pipeline stages and add an executable example.
 - Add `StreamSelectDriver`: Generator jobs + native `stream_select()` via yieldable `waitReadable()` / `waitWritable()` / `waitDelay()` (generic stream readiness — not an HTTP client; no Fibers)
 - Fix `MaxIpStrategy`: do not pull/re-queue IPs while at capacity (preserves FIFO order)
 - Fix `FiberDriver` sub-second timers, monotonic deadlines, timer cancellation and immediate `defer()` results

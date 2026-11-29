@@ -3,6 +3,13 @@
 Versions from **1.3.0** onward follow the unified Darkwood release line
 (see [CHANGELOG-8.1.md](../../../../CHANGELOG-8.1.md) at the monorepo root).
 
+## 8.2.0
+
+- Integrate the AI analysis action into Symfony’s native debug exception page. Analysis starts when requested and is restricted to the main HTML debug response.
+- Reduce the exception context exposed to the analysis service and prevent caching of the analysis endpoint responses.
+- Remove the custom exception page and trace formatter. Applications that overrode those templates should migrate their overrides to the Symfony debug page or the new analysis-action partial.
+- Support Symfony 8.2 with PHP 8.5 or later and retain the existing Symfony AI 0.12 constraints.
+
 ## 8.1.6
 
 - Update to Symfony 8.1.6

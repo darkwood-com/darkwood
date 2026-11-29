@@ -3,6 +3,12 @@
 Versions from **1.3.0** onward follow the unified Darkwood release line
 (see [CHANGELOG-8.1.md](../../../../CHANGELOG-8.1.md) at the monorepo root).
 
+## 8.2.0
+
+- Keep generated Symfony configuration references and schemas out of version control. Symfony can regenerate them during local development.
+- Add Composer package metadata for the YAML-driven video generator.
+- Support Symfony 8.2 with PHP 8.5 or later. The Flow dependency remains on the stable 8.1 line (`^8.1.6`).
+
 ## 8.1.6
 
 - Update to Symfony 8.1.6

@@ -5,7 +5,7 @@ development source is in the [Darkwood monorepo](https://github.com/darkwood-com
 The distribution repository contains the released package at its root.
 
 ```sh
-composer require darkwood/darkwood-bundle:^0.1
+composer require darkwood/darkwood-bundle:^8.2
 APP_ENV=prod php bin/console asset-map:compile
 ```
 

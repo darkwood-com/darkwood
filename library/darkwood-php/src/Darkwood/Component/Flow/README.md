@@ -20,7 +20,7 @@ composer require darkwood/flow
 
 ## Upgrade from Flow 8.1
 
-Flow `v8.1.6` is the latest published release whose manifest allows PHP 8.5. Keep `darkwood/flow: ^8.1.6` and the existing lockfile in PHP 8.5
+Flow `v8.1.12` is the latest published release in the PHP 8.5-compatible line. Keep `darkwood/flow: ^8.1.6` and the existing lockfile in PHP 8.5
 applications. The PHP 8.6 line requires a new major release.
 
 When upgrading an application to PHP 8.6, update its Composer PHP platform,

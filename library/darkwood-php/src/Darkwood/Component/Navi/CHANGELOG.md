@@ -3,6 +3,13 @@
 Versions from **1.3.0** onward follow the unified Darkwood release line
 (see [CHANGELOG-8.1.md](../../../../CHANGELOG-8.1.md) at the monorepo root).
 
+## 8.2.0
+
+- Distribute a reusable GitHub Actions workflow for PHP quality checks. Calling repositories can configure PHP, extensions, MySQL, Symfony LSP diagnostics and the checks to run.
+- Document the Castor tooling and load the PHPUnit autoloader during PHPStan analysis of tests.
+- Keep generated Symfony configuration references and schemas out of version control.
+- Support Symfony 8.2 with PHP 8.5 or later. Existing workflow definitions can be used without migration.
+
 ## 8.1.6
 
 - Update to Symfony 8.1.6

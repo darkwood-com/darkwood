@@ -1,6 +1,7 @@
 {
     "name": "darkwood/media-bundle",
     "type": "symfony-bundle",
+    "description": "Symfony video generator that builds per-scene assets and render manifests from YAML.",
     "license": "MIT",
     "minimum-stability": "stable",
     "prefer-stable": true,
