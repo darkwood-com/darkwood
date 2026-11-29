@@ -9,7 +9,7 @@ définit la source, le dépôt de distribution et les contrôles de chaque packa
 | [darkwood/darkwood-bundle](https://packagist.org/packages/darkwood/darkwood-bundle) | `Bundle/DarkwoodBundle` | [darkwood-php-bundle-darkwood-bundle](https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle) | PHP ≥ 8.4, Symfony ^7.4 ou ^8.1 |
 | [darkwood/ia-exception-bundle](https://packagist.org/packages/darkwood/ia-exception-bundle) | `Bundle/IaExceptionBundle` | [darkwood-php-bundle-darkwood-ia-exception-bundle](https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle) | PHP ≥ 8.5, Symfony ^8.1 et Symfony AI ^0.12.0 |
 | [darkwood/media-bundle](https://packagist.org/packages/darkwood/media-bundle) | `Bundle/MediaBundle` | [darkwood-php-bundle-darkwood-media-bundle](https://github.com/darkwood-com/darkwood-php-bundle-darkwood-media-bundle) | PHP ≥ 8.5, Symfony ^8.1, Flow ^8.1.6 |
-| [darkwood/flow](https://packagist.org/packages/darkwood/flow) | `Component/Flow` | [darkwood-php-component-flow](https://github.com/darkwood-com/darkwood-php-component-flow) | PHP ≥ 8.5 sur `8.1`, PHP ^8.6 sur `dev-main`, Symfony ^8.1 |
+| [darkwood/flow](https://packagist.org/packages/darkwood/flow) | `Component/Flow` | [darkwood-php-component-flow](https://github.com/darkwood-com/darkwood-php-component-flow) | PHP ≥ 8.5 en stable, PHP ^8.6 sur `dev-main`, Symfony ^8.1 |
 | [darkwood/navi](https://packagist.org/packages/darkwood/navi) | `Component/Navi` | [darkwood-php-component-navi](https://github.com/darkwood-com/darkwood-php-component-navi) | PHP ≥ 8.5, Symfony ^8.1 |
 
 ## Synchroniser `main`
@@ -49,7 +49,8 @@ versions Symfony, utiliser un quatrième segment numérique, par exemple
 `main` restent consommables sans tag.
 
 Flow `v8.1.12` a été publié depuis l’ancienne branche `8.1` et le commit
-source `ee5c052249a51c0b3ff80024d790f8fa92a8c8c1`. Flow `dev-main`
+source `ee5c052249a51c0b3ff80024d790f8fa92a8c8c1`. Flow `v8.2.0`
+reprend exactement ce commit de maintenance. Flow `dev-main`
 contient les évolutions PHP 8.6 prévues pour la prochaine majeure et ne satisfait pas la contrainte
 `^8.1.6` de MediaBundle. Les proxies distribuent les sources sur `main`.
 Flow utilise aussi `gh-pages` pour sa documentation.
@@ -142,13 +143,13 @@ supprimé `identity-navigation.html.twig`.
 Les simulations Composer ont réussi sur les verrous de Darkwood Portal,
 Darkwaar, HeroClip, DJ Matyo, Geo, Job, Uniflow et Navi Core. Ces verrous
 utilisaient déjà Symfony 8.2.0. La publication ne nécessite pas de
-redéploiement applicatif. Flow conserve sa série stable 8.1 et réserve
-les changements PHP 8.6 à sa prochaine version majeure.
+redéploiement applicatif. Lors de cette publication initiale, Flow est resté
+en `v8.1.12`. Les changements PHP 8.6 restent réservés à sa prochaine version majeure.
 
 ### Vérification Packagist et tags de provenance
 
-Les quatre versions `v8.2.0` et Flow `v8.1.12` sont les dernières stables
-affichées sur leurs pages publiques. Les cinq packages figurent sur la
+Lors du premier contrôle, les quatre versions `v8.2.0` et Flow `v8.1.12` étaient
+les dernières stables affichées sur leurs pages publiques. Les cinq packages figurent sur la
 [page du vendor](https://packagist.org/packages/darkwood/). Les dates du
 29 novembre pour les releases 8.2.0 et du 26 novembre pour Flow concordent
 avec les métadonnées de version. Les contraintes PHP et Symfony, les
@@ -175,3 +176,19 @@ le modèle des bundles historiques. Les cinq tags sont publics et les
 références préexistantes ont été vérifiées après le push. Le push de tags
 n’a déclenché aucun workflow de distribution. Les releases et tags
 simples des proxies restent les références Packagist.
+
+### Alignement de Flow sur la série v8.2.0
+
+Flow [v8.2.0](https://github.com/darkwood-com/darkwood-php-component-flow/releases/tag/v8.2.0)
+pointe sur le même commit proxy que `v8.1.12`, soit
+`6ac47fa34c5e1d4428fb5b66d581758ddeecb555`. Le tag de provenance
+[darkwood-php-component-flow/v8.2.0](https://github.com/darkwood-com/darkwood/tree/darkwood-php-component-flow/v8.2.0)
+pointe sur `ee5c052249a51c0b3ff80024d790f8fa92a8c8c1`.
+Les contraintes du manifeste et les fichiers distribués sont identiques
+à ceux de `v8.1.12`. Les évolutions PHP 8.6 de `main` restent destinées à
+la prochaine version majeure.
+
+[Packagist](https://packagist.org/packages/darkwood/flow#v8.2.0) affiche
+`v8.2.0` comme dernière version stable. Une installation neuve de
+MediaBundle `v8.2.0` sous PHP 8.5.12 avec Symfony 8.2.0 sélectionne
+Flow `v8.2.0` via la contrainte existante `^8.1.6`.

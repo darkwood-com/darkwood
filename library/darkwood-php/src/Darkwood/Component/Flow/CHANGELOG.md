@@ -14,6 +14,11 @@ Versions from **1.3.0** onward follow the unified Darkwood release line
 - Release active IPs and emit one completion POP when callbacks, error jobs or downstream listeners fail
 - Document the historical contract that job failures continue as `Flow\Exception\RuntimeException` values when no `errorJob` handles them
 
+## 8.2.0
+
+- Align the PHP 8.5 maintenance line with the Darkwood PHP 8.2 release series.
+- Publish the exact source commit from v8.1.12, with the same code and Composer constraints. Validated with Symfony 8.2. [GitHub release](https://github.com/darkwood-com/darkwood-php-component-flow/releases/tag/v8.2.0)
+
 ## 8.1.6
 
 - Update to Symfony 8.1.6

@@ -12,16 +12,17 @@ Darkwood Flow is a PHP library for composing and running asynchronous pipelines.
 
 ## Installation
 
-Flow requires PHP 8.6 or later in the PHP 8 series. Install the library with [Composer](https://getcomposer.org/).
+Flow `v8.2.0` is the current stable release for PHP 8.5 and later. Install it with [Composer](https://getcomposer.org/).
 
 ```bash
-composer require darkwood/flow
+composer require darkwood/flow:^8.2
 ```
 
 ## Upgrade from Flow 8.1
 
-Flow `v8.1.12` is the latest published release in the PHP 8.5-compatible line. Keep `darkwood/flow: ^8.1.6` and the existing lockfile in PHP 8.5
-applications. The PHP 8.6 line requires a new major release.
+Flow `v8.2.0` has the same source code and dependency constraints as `v8.1.12`.
+Existing PHP 8.5 applications using `darkwood/flow: ^8.1.6` can install either release.
+The development branch requires PHP 8.6 and is reserved for the next major release. The PHP 8.6 examples below refer to that branch.
 
 When upgrading an application to PHP 8.6, update its Composer PHP platform,
 resolve dependencies with the target binary, and run
