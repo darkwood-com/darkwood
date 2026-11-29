@@ -63,6 +63,18 @@ La propagation peut être préparée par Navi en lançant une mise à jour Compo
 ciblée et les contrôles par produit. Une publication du bundle ne déclenche
 aucun déploiement consommateur.
 
+## Arrière-plan de la navigation
+
+La navbar principale `.dw-navbar` utilise `--dw-navbar` à 85 %, une couleur
+définie pour chaque thème clair, sombre et sépia. La transparence ne concerne
+que le fond. Modifier la règle dans `assets/sass/_navbar.scss`, puis exécuter
+`npm run build:css` et `npm run check:css` dans DarkwoodBundle.
+
+Vérifier le fond, les liens et les contrôles de la navbar sur desktop et mobile,
+en haut de page et après défilement. Portal sert aussi Blog, Hello, Apps et
+Photos. Slide compile le CSS partagé avec Vite, tandis que Flow et Page
+reprennent les assets du bundle dans leurs builds GitHub Pages.
+
 ## Anciennes sources
 
 `library/darkwood-php/composer.json` déclarait l’agrégat historique
