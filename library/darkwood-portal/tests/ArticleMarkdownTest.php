@@ -53,6 +53,20 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('src="https://example.org"', $html);
     }
 
+    public function testYouTubeEmbedsUseOnlyValidatedVideoIds(): void
+    {
+        $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension(new Translator('fr')));
+        $html = $renderer->render(
+            self::block('youtube', 'https://www.youtube.com/watch?v=x-LXimv_jJA')
+            . self::block('youtube', 'https://www.youtube.com.example/watch?v=x-LXimv_jJA')
+            . self::block('youtube', 'https://www.youtube.com/watch?v=x-LXimv_jJA&autoplay=1')
+        );
+
+        self::assertSame(1, substr_count($html, '<iframe'));
+        self::assertStringContainsString('<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/x-LXimv_jJA" title="&lt;em&gt;Titre&lt;/em&gt;"', $html);
+        self::assertStringContainsString('https://www.youtube.com/embed/', DarkwoodEmbedExtension::FRAME_POLICY);
+    }
+
     private static function block(string $type, string $url): string
     {
         return "\n\x60\x60\x60darkwood-embed\n" . json_encode([

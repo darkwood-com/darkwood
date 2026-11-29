@@ -20,7 +20,9 @@ use function is_string;
 
 final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeRendererInterface
 {
-    public const string FRAME_POLICY = "frame-src https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com; object-src 'none'";
+    private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
+
+    public const string FRAME_POLICY = 'frame-src https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
 
     private const array PRODUCTS = [
         'game' => ['Darkwaar', 'darkwaar.com', 'games', '[a-z0-9]+(?:-[a-z0-9]+)*', 'assets/docs/(?:blog|games)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)'],
@@ -50,11 +52,18 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         }
 
         $data = json_decode($node->getLiteral(), true, 4);
-        if (!is_array($data) || !is_string($data['type'] ?? null) || !isset(self::PRODUCTS[$data['type']])) {
+        if (!is_array($data) || !is_string($data['type'] ?? null)) {
             return null;
         }
 
         $type = $data['type'];
+        if ($type === 'youtube') {
+            return $this->renderYouTube($data);
+        }
+        if (!isset(self::PRODUCTS[$type])) {
+            return null;
+        }
+
         [$product, $host, $path, $id, $coverPath] = self::PRODUCTS[$type];
         $embedPath = self::PRODUCTS[$type][5] ?? 'embed/' . $path;
         $origin = 'https://' . $host;
@@ -115,5 +124,23 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
             new HtmlElement('template', [], $iframe),
         ]);
+    }
+
+    private function renderYouTube(array $data): ?HtmlElement
+    {
+        $url = $data['url'] ?? null;
+        $title = $data['title'] ?? null;
+        if (!is_string($url) || preg_match('~\Ahttps://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})\z~', $url, $matches) !== 1
+            || !is_string($title) || trim($title) === '' || mb_strlen($title) > 160) {
+            return null;
+        }
+
+        return new HtmlElement('div', ['class' => 'ratio ratio-16x9'], new HtmlElement('iframe', [
+            'src' => self::YOUTUBE_EMBED_URL . $matches[1],
+            'title' => $title,
+            'loading' => 'lazy',
+            'referrerpolicy' => 'strict-origin-when-cross-origin',
+            'allow' => 'encrypted-media; picture-in-picture; fullscreen',
+        ]));
     }
 }
