@@ -1,0 +1,526 @@
+{
+ "edition": "mac-1.1",
+ "note": "Semantic names given to original functions and A5 globals, with their evidence. Addresses only: no code. Reconstructions live in sources/CODE/mac-1.1/*.decomp.c (local).",
+ "functions": {
+  "9:0x47a": {
+   "name": "load_data_resource",
+   "jump_table_index": 457,
+   "signature": "void *(OSType type, short id)",
+   "status": "CONFIRMED",
+   "evidence": "walks a classic resource map (type list at map+0x18, 8-byte type entries, 12-byte references, 24-bit data offset via BFEXTU), SetFPos + FSRead of a 4-byte length then the data; called with move.l #'QMAP' / #'QFLM' at CODE 10:0x15a / 10:0x1d82"
+  },
+  "9:0x5e": {
+   "name": "set_data_resource_buffer",
+   "jump_table_index": 468,
+   "signature": "void (Ptr buffer)",
+   "status": "CONFIRMED",
+   "evidence": "stores its argument in A5-0x6c7c, the reader's second destination"
+  },
+  "2:0xe82": {
+   "name": "SetFPos",
+   "jump_table_index": 282,
+   "signature": "pascal OSErr (short refNum, short posMode, long posOff)",
+   "status": "CONFIRMED",
+   "evidence": "MPW glue: ioRefNum +0x18, ioPosMode +0x2c, ioPosOffset +0x2e, trap $A044"
+  },
+  "2:0xad4": {
+   "name": "FSRead",
+   "jump_table_index": 259,
+   "signature": "pascal OSErr (short refNum, long *count, void *buffer)",
+   "status": "CONFIRMED",
+   "evidence": "sf d1 then shared body at 2:0xada choosing trap $A002 _Read (d1 false) or $A003 _Write; Ghidra splits it into a 4-byte function and its body"
+  },
+  "2:0xad8": {
+   "name": "FSWrite",
+   "signature": "pascal OSErr (short refNum, long *count, const void *buffer)",
+   "status": "CONFIRMED",
+   "evidence": "st d1 into the same body: trap $A003 _Write"
+  },
+  "10:0x142": {
+   "name": "load_level_map",
+   "jump_table_index": 520,
+   "signature": "(short id) via 8(a6)",
+   "status": "CONFIRMED",
+   "evidence": "loads 'QMAP' id into the buffer A5-0x549c, unpacks it with q_unpack into A5-0x5456, sets trailer bytes +0x6354/+0x6355/+0x638a from per-level tables (docs/formats/QMAP.md)"
+  },
+  "2:0x3ec4": {
+   "name": "q_unpack",
+   "jump_table_index": 101,
+   "signature": "Handle (Handle packed) with A5-0x6ed2/-0x6ed6/-0x6eda as source/destination overrides",
+   "status": "CONFIRMED",
+   "evidence": "bit-stream decompressor generating 68k code into A5-0x6ece; 682/682 resources of 1.1 unpacked by running it (tools/emu/q_unpack.py)",
+   "ported": "godot/original/port/q_unpack.gd"
+  },
+  "2:0x3eb6": {
+   "name": "q_set_source",
+   "jump_table_index": 100,
+   "signature": "void (Ptr)",
+   "status": "CONFIRMED",
+   "evidence": "stores its argument in A5-0x6ed2"
+  },
+  "2:0x3ea8": {
+   "name": "q_set_destination",
+   "jump_table_index": 99,
+   "signature": "void (Ptr)",
+   "status": "CONFIRMED",
+   "evidence": "stores its argument in A5-0x6ed6"
+  },
+  "2:0x3e9a": {
+   "name": "q_set_destination_handle",
+   "signature": "void (Handle)",
+   "status": "CONFIRMED",
+   "evidence": "stores its argument in A5-0x6eda"
+  },
+  "2:0x3e8c": {
+   "name": "q_reset",
+   "jump_table_index": 97,
+   "signature": "void (void)",
+   "status": "CONFIRMED",
+   "evidence": "clears A5-0x6eda, -0x6ed6, -0x6ed2"
+  },
+  "3:0x4": {
+   "name": "allocate_buffers",
+   "status": "CONFIRMED (first allocations only)",
+   "evidence": "NewPtr(30000) -> A5-0x6ece, NewPtr(30000) -> A5-0x3b1e, NewPtrClear of 0x2000, 0x8d40, 0x36b00, 0x118, 0x800 ..."
+  },
+  "3:0x10f8": {
+   "name": "build_row_tables",
+   "status": "CONFIRMED",
+   "evidence": "A5-0x53a4[y] = y * 78 for y < 51; A5-0x53cc[i] = i * 158 for i < 10; ..."
+  },
+  "2:0x5726": {
+   "name": "count_corner_cells_0x100",
+   "status": "INFERRED name",
+   "evidence": "tests the four cells under the box at (A5-0x51bc, A5-0x51ba) against 0x100, records matches at A5-0x1eee"
+  },
+  "1:0x48": {
+   "name": "init_a5_world",
+   "status": "CONFIRMED",
+   "evidence": "MPW runtime: DATA 0 copied from CurStackBase with ZERO 0 zero runs up to A5, then DREL relocations"
+  },
+  "3:0x141a": {
+   "name": "setup_level",
+   "jump_table_index": 531,
+   "status": "CONFIRMED (call order)",
+   "evidence": "calls load_level_map, load_level_background, load_level_palette, load_tile_sheet among others; callers 3:0x2cd2, 3:0x2e46, 10:0x100c"
+  },
+  "10:0x502": {
+   "name": "load_tile_sheet",
+   "jump_table_index": 516,
+   "status": "CONFIRMED",
+   "evidence": "8-bit: QBRT (map[0x1F18] + 20), else QBRX map[0x1F18]; q_unpack into the buffer of A5-0x60d8; 4-bit: packs two pixels per byte"
+  },
+  "5:0x4": {
+   "name": "load_level_palette",
+   "status": "CONFIRMED",
+   "evidence": "pltt 1000 + map[0x1F18] (+1000 when A5-0x51aa == 4) into the handle A5-0x463a; _SetPalette / _ActivatePalette; 16 or 256 entries copied to colour tables"
+  },
+  "10:0x8d2": {
+   "name": "load_tiny_sheet",
+   "jump_table_index": 512,
+   "status": "CONFIRMED",
+   "evidence": "8-bit: QBRT 100, else QBRX 101 or 102 (map byte +0x638b == 1); q_unpack into A5-0x5486; QBRT 100 is the Tiny sheet (draw_tiny 7:0xe4 reads it)"
+  },
+  "10:0x66c": {
+   "name": "prepare_tiny_sheet",
+   "status": "CONFIRMED",
+   "evidence": "8-bit: masked pixels (mask 0x1400 bytes below) -> 0, others +0x80; 0x7F -> 0xFF pass",
+   "ported": "godot/original/port/tiny.gd"
+  },
+  "10:0x394": {
+   "name": "render_level_bitmap",
+   "jump_table_index": 521,
+   "status": "CONFIRMED",
+   "evidence": "sets level size W*16 / H*16 (A5-0x5452 / -0x5450) and the visible size clamped to 320x200 (A5-0x544e / -0x544c); copies the 16x16 sheet tile of every cell, empty ones too, column by column (row loop runs H+1 times) with 10:0x75a from the sheet port A5-0x5472 to the level port A5-0x549c; 8-bit: every pixel 0x3E replaced by A5-0x4628[y]",
+   "ported": "godot/original/port/render_level_bitmap.gd"
+  },
+  "5:0x69c": {
+   "name": "build_level_sky",
+   "status": "CONFIRMED (run on all 184 levels in tools/emu/level_sky.py)",
+   "evidence": "8-bit only: from static per-level tables (index level*12) writes a gradient into palette entries 0xC0..0xFE and the per-row table A5-0x4628 (832 rows) by bands; levels 30..39, 50..59, 81..98 and others: all rows 0xFF; installs with _SetEntries / _ActivatePalette (5:0x56e)",
+   "ported": "godot/original/port/build_level_sky.gd"
+  },
+  "5:0x2c70": {
+   "name": "animate_tiles",
+   "jump_table_index": 551,
+   "status": "CONFIRMED",
+   "evidence": "for up to 5 entries of 8 bytes at map +0x1F66 (pixel x, y): cycles the cell through 0x301..0x304 every fourth call and redraws it with copy_tile_to_level"
+  },
+  "5:0x34c8": {
+   "name": "copy_tile_to_level",
+   "jump_table_index": 562,
+   "status": "CONFIRMED",
+   "evidence": "opaque 16x16 copy from the 320-byte-stride tile buffer A5-0x5494 to the level bitmap row A5-0xdd6[y] + x (stride A5-0x5452); 4-bit variant at half widths"
+  },
+  "5:0x56e": {
+   "name": "install_colour_tables",
+   "status": "CONFIRMED (traps)",
+   "evidence": "_SetEntries on the table A5-0x464e then _ActivatePalette on A5-0x5db8"
+  },
+  "8:0x20ce": {
+   "name": "init_level_objects",
+   "jump_table_index": 721,
+   "status": "CONFIRMED",
+   "evidence": "converts the little-endian object zone (map +0x207e..+0x626e) in place; reads +0x8's byte twice",
+   "ported": "godot/original/port/level_objects.gd"
+  },
+  "10:0x4": {
+   "name": "load_sprite_sheet",
+   "jump_table_index": 522,
+   "status": "CONFIRMED",
+   "evidence": "QBRT / QB16 2*s + (map word +0x638c)/256 (level 70: 16) into A5-0x51d6"
+  },
+  "8:0x4984": {
+   "name": "draw_objects_kind2",
+   "jump_table_index": 718,
+   "status": "CONFIRMED",
+   "evidence": "objects with byte +0 == 2 and type 1/10: draw_object_sprite"
+  },
+  "8:0x479e": {
+   "name": "draw_objects_kind0",
+   "jump_table_index": 716,
+   "status": "CONFIRMED",
+   "evidence": "byte +0 == 0: 8:0x19a4 (variant 0) or 8:0x1b34"
+  },
+  "8:0x4840": {
+   "name": "draw_objects_kind1",
+   "jump_table_index": 717,
+   "status": "CONFIRMED",
+   "evidence": "byte +0 == 1, two passes on byte +1: 8:0x19a4 or 8:0x1b34"
+  },
+  "8:0x182e": {
+   "name": "draw_object_sprite",
+   "status": "CONFIRMED",
+   "evidence": "8-bit: right-left-7 columns, bottom-top+1 rows from the sprite sheet onto the level bitmap, 0xFF skipped, background saved",
+   "ported": "godot/original/port/level_objects.gd"
+  },
+  "8:0x1b34": {
+   "name": "draw_object_keyed",
+   "status": "CONFIRMED",
+   "evidence": "as 8:0x19a4 but 0xFF skipped",
+   "ported": "godot/original/port/level_objects.gd"
+  },
+  "8:0x19a4": {
+   "name": "draw_object_block",
+   "status": "CONFIRMED",
+   "evidence": "every pixel written, 0x3E drawn as A5-0x4628[y]",
+   "ported": "godot/original/port/level_objects.gd"
+  },
+  "10:0x1f22": {
+   "name": "play_cutscenes",
+   "jump_table_index": 479,
+   "status": "CONFIRMED",
+   "evidence": "chapters 1..7: QBRT 200+c, then FILM/QFLM c*1000+f delta frames"
+  },
+  "10:0x1d4a": {
+   "name": "apply_cutscene_frame",
+   "status": "CONFIRMED",
+   "evidence": "FILM id, else QFLM unpacked; {u8 colour, u16 offset} records until 'AEnd'"
+  },
+  "7:0xe4": {
+   "name": "draw_tiny",
+   "jump_table_index": 713,
+   "status": "CONFIRMED (copy)",
+   "evidence": "16x16 from A5-0x3980 into the level bitmap, 0 skipped",
+   "ported": "godot/original/port/tiny.gd"
+  },
+  "10:0x956": {
+   "name": "prepare_hud_sheet",
+   "jump_table_index": 513,
+   "status": "CONFIRMED",
+   "evidence": "A5-0x6730: QBRT 30099 packed to 4 bits, or the 8-bit copy at +0xa000"
+  },
+  "10:0x5b9a": {
+   "name": "title_screen",
+   "jump_table_index": 499,
+   "status": "INFERRED name",
+   "evidence": "pltt 30002 TINIES.rsrc, QBRT 30002 640x480"
+  },
+  "10:0x4eca": {
+   "name": "planet_map_screen",
+   "jump_table_index": 498,
+   "status": "INFERRED name",
+   "evidence": "pltt 10 planet 256, QBRT 129..131"
+  },
+  "3:0xf30": {
+   "name": "start_level_state",
+   "status": "CONFIRMED (parts)",
+   "evidence": "Tiny position from map +0x1F1A/+0x1F1C, start form from flags +0x6274..+0x626E, A5-0x541c = map +0x6356 / 30"
+  },
+  "7:0x430": {
+   "name": "tiny_idle_animation",
+   "status": "CONFIRMED (first branch)",
+   "evidence": "velocities 0: 60 ticks of strip 0xC890 frame 0, then random idle strips per form"
+  },
+  "5:0x21e": {
+   "name": "install_form_colours",
+   "status": "CONFIRMED",
+   "evidence": "8-bit: clut (form - 1) entries 0..15 -> colour entries 0x80..0x8F, 5:0x56e",
+   "ported": "godot/original/port/tiny.gd"
+  },
+  "8:0x165c": {
+   "name": "update_tiny",
+   "status": "CONFIRMED",
+   "evidence": "called by play_level's frame loop at 3:0xcee / 3:0xcb4 only when A5-0x53f0 != 0 and A5-0x53f6 == 0; its callees 7:0x580a (writes the speed A5-0x542a / -0x5428) and 8:0x14b6 (writes the position A5-0x51bc / -0x51ba) are the only writers of those in play (Unicorn write hooks, tools/emu/game.py runs)"
+  },
+  "2:0x71ea": {
+   "name": "wait_vertical_blank",
+   "status": "CONFIRMED",
+   "evidence": "if A5-18 is set: clears A5-17 and loops on tst.b A5-17 until the VBL task sets it; else _Delay(1)"
+  },
+  "2:0x6d04": {
+   "name": "calibrate_frame_timer",
+   "status": "INFERRED",
+   "evidence": "InsTime / PrimeTime(-60000000) / RmvTime around two calls of 2:0x71ea; stores the measured microseconds in A5-0xbe (purpose inferred from the arithmetic)"
+  },
+  "2:0x6d9c": {
+   "name": "pace_frame",
+   "status": "INFERRED",
+   "evidence": "RmvTime on the task started by 2:0x6d58, compares the elapsed microseconds with A5-0xbe (x2, x1) and calls 2:0x71ea once or twice when the frame was short"
+  },
+  "6:0x1150": {
+   "name": "play_back_recorded_input",
+   "status": "INFERRED",
+   "evidence": "while the count A5-0x3b08 lasts, reads a word per frame from A5-0x3b14 and sets the key flags A5-0x53d6.. from its bits"
+  },
+  "6:0x128c": {
+   "name": "record_input",
+   "status": "INFERRED",
+   "evidence": "packs the key flags A5-0x53db.. into a word appended at A5-0x3b18, counting in A5-0x3b08; with A5-0x3b23 set calls 6:0x11e6 instead"
+  },
+  "3:0x1f8a": {
+   "name": "handle_event",
+   "status": "CONFIRMED",
+   "evidence": "_GetNextEvent / _WaitNextEvent, then a jump table on the event's what (0..15): _FindWindow, _MenuSelect, _SystemClick"
+  },
+  "2:0x761e": {
+   "name": "present_view",
+   "status": "CONFIRMED",
+   "evidence": "from A5-0x546e + d0 + d1.w * A5-0x5452: 200 rows of 160 words, each looked up in the long table at handle A5-6 and written to the screen A5-0x5d94; screen row step row bytes (A5-0x112) * 2"
+  }
+ },
+ "globals": {
+  "A5-0x6c78": {
+   "name": "g_data_resource_map",
+   "type": "Ptr",
+   "status": "CONFIRMED",
+   "evidence": "dereferenced as a resource map by load_data_resource"
+  },
+  "A5-0x6d6e": {
+   "name": "g_data_resource_error",
+   "type": "short",
+   "status": "CONFIRMED",
+   "evidence": "0 on entry; 3 SetFPos failed, 4 NewHandle failed, 5 type or id absent"
+  },
+  "A5-0x6c8e": {
+   "name": "g_data_file_index",
+   "type": "short",
+   "status": "CONFIRMED",
+   "evidence": "index * 16 into A5-0x6d1a"
+  },
+  "A5-0x6d1a": {
+   "name": "g_data_files",
+   "type": "16-byte records",
+   "status": "INFERRED",
+   "evidence": "+0 long added to each data offset before SetFPos: the data section's offset in the file (INFERRED); other fields UNKNOWN"
+  },
+  "A5-0x6ca2": {
+   "name": "g_data_file_refnum",
+   "type": "short",
+   "status": "CONFIRMED",
+   "evidence": "refNum of the SetFPos and FSRead calls"
+  },
+  "A5-0x6c80": {
+   "name": "g_data_dest_handle",
+   "type": "Handle",
+   "status": "CONFIRMED",
+   "evidence": "first destination of load_data_resource"
+  },
+  "A5-0x6c7c": {
+   "name": "g_data_dest_buffer",
+   "type": "Ptr",
+   "status": "CONFIRMED",
+   "evidence": "second destination; set by set_data_resource_buffer"
+  },
+  "A5-0x6d6c": {
+   "name": "g_data_resource_size",
+   "type": "long",
+   "status": "CONFIRMED",
+   "evidence": "length read before each resource"
+  },
+  "A5-0x6c86": {
+   "name": "g_data_resource_last",
+   "type": "void *",
+   "status": "CONFIRMED",
+   "evidence": "the handle or buffer returned"
+  },
+  "A5-0x5456": {
+   "name": "g_level_map",
+   "type": "Ptr (25,518-byte unpacked QMAP)",
+   "status": "CONFIRMED",
+   "evidence": "q_unpack destination in load_level_map; read as map + 4 + (x + 78 y) * 2"
+  },
+  "A5-0x544a": {
+   "name": "g_level_number",
+   "type": "short",
+   "status": "INFERRED",
+   "evidence": "divided by 10 (world) and modulo 10 to pick per-level tables in load_level_map"
+  },
+  "A5-0x51aa": {
+   "name": "g_screen_depth",
+   "type": "short",
+   "status": "INFERRED",
+   "evidence": "compared with 8 to choose 8-bit colour indices (2:0x6548, 10:0x142)"
+  },
+  "A5-0x6ece": {
+   "name": "g_q_code_buffer",
+   "type": "Ptr (30,000 bytes)",
+   "status": "CONFIRMED",
+   "evidence": "allocated by 3:0x4; q_unpack writes its decoder there"
+  },
+  "A5-0x6ed2": {
+   "name": "g_q_source",
+   "type": "Ptr",
+   "status": "CONFIRMED",
+   "evidence": "q_unpack reads from it when set"
+  },
+  "A5-0x6ed6": {
+   "name": "g_q_destination",
+   "type": "Ptr",
+   "status": "CONFIRMED",
+   "evidence": "q_unpack writes to it when set"
+  },
+  "A5-0x6eda": {
+   "name": "g_q_destination_handle",
+   "type": "Handle",
+   "status": "CONFIRMED",
+   "evidence": "q_unpack locks and writes to it when set and no destination pointer"
+  },
+  "A5-0x53a4": {
+   "name": "g_map_row_offsets",
+   "type": "short[51]",
+   "status": "CONFIRMED",
+   "evidence": "y * 78, built by 3:0x10f8"
+  },
+  "A5-0x463a": {
+   "name": "g_level_palette",
+   "type": "Handle (pltt)",
+   "status": "CONFIRMED",
+   "evidence": "load_level_palette loads the level pltt into it"
+  },
+  "A5-0x5486": {
+   "name": "g_tiny_sheet",
+   "type": "Ptr (0x36b00 bytes)",
+   "status": "CONFIRMED",
+   "evidence": "allocated by 3:0x4; load_level_background unpacks into it; read by draw_tiny (7:0xe4): the Tiny sheet"
+  },
+  "A5-0x549c": {
+   "name": "g_level_port",
+   "type": "GrafPtr (offscreen)",
+   "status": "CONFIRMED",
+   "evidence": "render_level_bitmap SetPorts to it and copies tiles into it; load_level_map also passes it to set_data_resource_buffer as the scratch buffer the compressed QMAP is read into"
+  },
+  "A5-0x5472": {
+   "name": "g_tile_sheet_port",
+   "type": "GrafPtr",
+   "status": "CONFIRMED",
+   "evidence": "source of render_level_bitmap's tile copies"
+  },
+  "A5-0x5452": {
+   "name": "g_level_width_px",
+   "type": "u16",
+   "status": "CONFIRMED",
+   "evidence": "map width * 16 (render_level_bitmap)"
+  },
+  "A5-0x5450": {
+   "name": "g_level_height_px",
+   "type": "u16",
+   "status": "CONFIRMED",
+   "evidence": "map height * 16"
+  },
+  "A5-0x544e": {
+   "name": "g_view_width",
+   "type": "u16",
+   "status": "CONFIRMED",
+   "evidence": "min(level width, 320)"
+  },
+  "A5-0x544c": {
+   "name": "g_view_height",
+   "type": "u16",
+   "status": "CONFIRMED",
+   "evidence": "min(level height, 200) (as written by render_level_bitmap)"
+  },
+  "A5-0x4628": {
+   "name": "g_sky_rows",
+   "type": "u8[832]",
+   "status": "CONFIRMED",
+   "evidence": "filled by build_level_sky; read per row by render_level_bitmap for pixels 0x3E"
+  },
+  "A5-0xdd6": {
+   "name": "g_level_rows",
+   "type": "Ptr[]",
+   "status": "CONFIRMED",
+   "evidence": "row pointers of the level bitmap used by copy_tile_to_level"
+  },
+  "A5-0x5494": {
+   "name": "g_tile_buffer",
+   "type": "Ptr (0x8d40 bytes = 320 x 113)",
+   "status": "CONFIRMED (allocation, use)",
+   "evidence": "allocated by 3:0x4; source of copy_tile_to_level; 10:0x620 copies 112 rows from A5-0x5472's pixels into it"
+  },
+  "A5-0x51d6": {
+   "name": "g_sprite_sheet",
+   "type": "Ptr (320 x 400)",
+   "status": "CONFIRMED",
+   "evidence": "load_sprite_sheet's destination; base of every object copy"
+  },
+  "A5-0x1a96": {
+   "name": "g_level_rows_draw",
+   "type": "Ptr[]",
+   "status": "CONFIRMED",
+   "evidence": "row pointers of the level bitmap used by the object copies"
+  },
+  "A5-0x585a": {
+   "name": "g_tiny_form",
+   "type": "short",
+   "status": "CONFIRMED",
+   "evidence": "1 yellow .. 4 blue, 5 no power; clut form-1, clut 100+form"
+  },
+  "A5-0x51bc": {
+   "name": "g_tiny_x",
+   "type": "u16, 1/32 px",
+   "status": "CONFIRMED",
+   "evidence": "set at level start from map +0x1F1A; >> 5 passed to draw_tiny"
+  },
+  "A5-0x51ba": {
+   "name": "g_tiny_y",
+   "type": "u16, 1/32 px",
+   "status": "CONFIRMED",
+   "evidence": "set from map +0x1F1C"
+  },
+  "A5-0x399a": {
+   "name": "g_tiny_strip",
+   "type": "long",
+   "status": "CONFIRMED",
+   "evidence": "sheet offset of the current animation strip"
+  },
+  "A5-0x3990": {
+   "name": "g_tiny_frame",
+   "type": "short",
+   "status": "CONFIRMED",
+   "evidence": "frame index (16-pixel steps) within the strip"
+  },
+  "A5-0x51b8": {
+   "name": "g_view_x",
+   "type": "s16, px",
+   "status": "OBSERVED",
+   "evidence": "the level bitmap column at the view's left edge; a frame's screen shows the value as it stood before the frame ran (OBSERVED: 8 / 8 frames on level 0, Python port), the frame then sets the next one; found by matching the screen against the level bitmap (levels 0, 20, 40)"
+  },
+  "A5-0x51b6": {
+   "name": "g_view_y",
+   "type": "s16, px",
+   "status": "OBSERVED",
+   "evidence": "the level bitmap row at the view's top, which is game row 20 of the 640 x 480 screen (row 40); before the frame, as g_view_x"
+  }
+ }
+}

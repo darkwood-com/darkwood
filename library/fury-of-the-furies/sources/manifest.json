@@ -1,0 +1,42 @@
+[
+  {
+    "file": "FuryoftheFurries_demo.sit",
+    "size": 1187017,
+    "sha1": "3b163f6878b3c8e3efeb69219d00ef56b2305962",
+    "sha256": "8cad6e1c4b3d28ced5694c99310c13a701681b116cea23744c3f81aca8581de9",
+    "published_sha1_check": "match",
+    "provenance": "macintoshrepository.org/4057 (download id 48571): demo"
+  },
+  {
+    "file": "furyofthefurries.zip",
+    "size": 17033917,
+    "sha1": "d9ae29327832e133a499719ced9cbae24895e937",
+    "sha256": "d3138073c601f239a92786c6a685467aa97280be1fd65c06b20bfad55640abda",
+    "published_sha1_check": "match",
+    "provenance": "macintoshrepository.org/4057 (download id 6323): Version 1.0, Version 1.1 + Manual + Package scans"
+  },
+  {
+    "file": "mac-fury1.img",
+    "size": 1474560,
+    "sha1": "e6981908c581469c3f4b43788c92e6a91633c1cf",
+    "sha256": "802969d92d14a3a39e1120d4935c12fe20e6e8efa46afbc186f377a4c440706c",
+    "published_sha1_check": "match",
+    "provenance": "archive.org/details/mac-fury: retail floppy 1 of 3, flux dump (FluxEngine, Greaseweazle), dated 1994-08-18"
+  },
+  {
+    "file": "mac-fury2.img",
+    "size": 1474560,
+    "sha1": "f4dccf57872698c1eb8f027d2e755eede154c232",
+    "sha256": "197b30ebd1bc1f85bb631fa834c3b105baa1baa6c6b09e4984d0ef793d709d75",
+    "published_sha1_check": "match",
+    "provenance": "archive.org/details/mac-fury: retail floppy 2 of 3, flux dump (FluxEngine, Greaseweazle), dated 1994-08-18"
+  },
+  {
+    "file": "mac-fury3.img",
+    "size": 1474560,
+    "sha1": "880b105c8105c1ba9985509aa8f1fe70ee070f93",
+    "sha256": "7883ea898ec4ccd81010243c1e7ef17ce523131bc081f30410c0c9bba82b187d",
+    "published_sha1_check": "match",
+    "provenance": "archive.org/details/mac-fury: retail floppy 3 of 3, flux dump (FluxEngine, Greaseweazle), dated 1994-08-18"
+  }
+]

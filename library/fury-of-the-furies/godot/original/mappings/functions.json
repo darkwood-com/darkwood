@@ -1,0 +1,126 @@
+{
+ "edition": "mac-1.1",
+ "note": "Chain from the original code to the Original edition's GDScript, as Hellcats' functions.json. These were translated from the disassembly (the Ghidra C is cited, not reconstructed into a .decomp.c first). original_bytes_sha256 hashes the function's bytes in its CODE resource (Ghidra's body size).",
+ "functions": [
+  {
+   "segment": 2,
+   "entry": "0x3ec4",
+   "ghidra_name": "FUN_00003ec4",
+   "name": "q_unpack",
+   "size": 890,
+   "original_bytes_sha256": "9c536a9fcc51091495779b80c3d9cb73dc6409de7e56fd31c2a38b1afbb07c4b",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_2.c",
+   "python_port": "tools/formats/q_unpack.py",
+   "godot_port": "res://original/port/q_unpack.gd",
+   "verification": "682/682 Q resources byte-identical to the original routine run in a 68040 emulator (tools/emu/q_unpack.py); Godot: tests/test_q_unpack.gd",
+   "note": "walks the code tree instead of generating 68k code; filter kind 1 (reads the source with (a2)+) is reproduced but never used by the data"
+  },
+  {
+   "segment": 5,
+   "entry": "0x69c",
+   "ghidra_name": "FUN_0000069c",
+   "name": "build_level_sky",
+   "size": 1292,
+   "original_bytes_sha256": "61bf9a6bcae002fb1ed2aaf9717a3d2e2e60567857412c6c9a6ae2162042176d",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_5.c",
+   "python_port": "tools/formats/level_sky.py",
+   "godot_port": "res://original/port/build_level_sky.gd",
+   "verification": "184/184 levels: sky rows and palette identical to the original routine run in the emulator (tools/emu/level_sky.py); Godot: tests/test_levels.gd",
+   "note": "8-bit mode; the colour table for _SetEntries is returned, the screen's Palette Manager is not emulated"
+  },
+  {
+   "segment": 10,
+   "entry": "0x394",
+   "ghidra_name": "FUN_00000394",
+   "name": "render_level_bitmap",
+   "size": 366,
+   "original_bytes_sha256": "832d84df8060fd2d4ca99e9ca2083837611ee45559099f1e9c2e89eb7d6e2cb7",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_10.c",
+   "python_port": "tools/formats/qmap.py (level_bitmap)",
+   "godot_port": "res://original/port/render_level_bitmap.gd",
+   "verification": "GDScript identical to the Python port on 184 levels (tests/test_levels.gd); not run on the original (it draws through QuickDraw)",
+   "note": "the original's extra row (H + 1) is not drawn: INFERRED clipped"
+  },
+  {
+   "segment": 8,
+   "entry": "0x20ce",
+   "ghidra_name": "FUN_000020ce",
+   "name": "init_level_objects",
+   "size": 412,
+   "original_bytes_sha256": "fd44ddbec2530750e3ad4121d62d42d16389b72bdd60d3c47faa272f266ec3d7",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_8.c",
+   "python_port": "tools/formats/objects.py",
+   "godot_port": "res://original/port/level_objects.gd",
+   "verification": "GDScript identical to tools/formats/objects.py on 184 levels (tests/test_levels.gd); the conversion is not run on the original",
+   "note": ""
+  },
+  {
+   "segment": 8,
+   "entry": "0x182e",
+   "ghidra_name": "FUN_0000182e",
+   "name": "draw_object_sprite",
+   "size": 374,
+   "original_bytes_sha256": "c0a2cb154c61d9163a16184decbb6cfb7eb48baebb55d507e9334cf64d164092",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_8.c",
+   "python_port": "tools/formats/objects.py",
+   "godot_port": "res://original/port/level_objects.gd",
+   "verification": "8-bit copy only; background save not ported",
+   "note": ""
+  },
+  {
+   "segment": 8,
+   "entry": "0x19a4",
+   "ghidra_name": "FUN_000019a4",
+   "name": "draw_object_block",
+   "size": 400,
+   "original_bytes_sha256": "958e17e89d1f70a3b5dd7394d62176ca8854ddd282ddc94e9692a6878fe7dfe8",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_8.c",
+   "python_port": "tools/formats/objects.py",
+   "godot_port": "res://original/port/level_objects.gd",
+   "verification": "8-bit copy only",
+   "note": ""
+  },
+  {
+   "segment": 8,
+   "entry": "0x1b34",
+   "ghidra_name": "FUN_00001b34",
+   "name": "draw_object_keyed",
+   "size": 384,
+   "original_bytes_sha256": "9e6a92d32a3866784e268749bc7b34913d7c9c0f003ed4488382bb02cb7ee1f0",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_8.c",
+   "python_port": "tools/formats/objects.py",
+   "godot_port": "res://original/port/level_objects.gd",
+   "verification": "8-bit copy only",
+   "note": ""
+  },
+  {
+   "segment": 10,
+   "entry": "0x66c",
+   "ghidra_name": "FUN_0000066c",
+   "name": "prepare_tiny_sheet",
+   "size": 612,
+   "original_bytes_sha256": "2a4a54fe14ab2774bf077477516d0a47a310418c1e5488815d6a7b85f2a211c2",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_10.c",
+   "python_port": "tools/formats/tiny.py",
+   "godot_port": "res://original/port/tiny.gd",
+   "verification": "GDScript identical to the Python port on 184 levels (tests/test_levels.gd); not run on the original",
+   "note": "8-bit only"
+  },
+  {
+   "segment": 7,
+   "entry": "0xe4",
+   "ghidra_name": "FUN_000000e4",
+   "name": "draw_tiny",
+   "size": 426,
+   "original_bytes_sha256": "a4e8b2f1da9aa71841943f3f258b59906c08c08180ede8e4a95b8b83ce9fc8d0",
+   "ghidra_c": "sources/CODE/mac-1.1/CODE_7.c",
+   "python_port": "tools/formats/tiny.py",
+   "godot_port": "res://original/port/tiny.gd",
+   "verification": "GDScript identical to the Python port on 184 levels (tests/test_levels.gd); not run on the original",
+   "note": "8-bit only"
+  }
+ ],
+ "orchestration": {
+  "res://original/level_loader.gd": "the 8-bit part of setup_level (CODE 3:0x141a): load_level_map, load_level_palette, build_level_sky, load_tile_sheet, render_level_bitmap; not a one-to-one port"
+ }
+}

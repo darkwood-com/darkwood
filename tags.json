@@ -212,6 +212,20 @@
       ]
     },
     {
+      "id": "fury-of-the-furies",
+      "path": "library/fury-of-the-furies",
+      "domain": "matyo91",
+      "description": "Evidence-backed Godot reconstruction of Fury of the Furries, with original game data kept local.",
+      "kind": "product",
+      "status": "working",
+      "dependencies": [],
+      "topics": [
+        "game",
+        "godot",
+        "reverse-engineering"
+      ]
+    },
+    {
       "id": "kibono-flow",
       "path": "library/content-kibono-flow",
       "domain": "matyo91",

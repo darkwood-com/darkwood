@@ -1,0 +1,107 @@
+# Fury of the Furries: evidence-backed Godot reconstruction
+
+Reverse engineering, decompilation and reconstruction in Godot 4.7 of *Fury of the Furries*
+(Atreid Concept / Kalisto, Mindscape, 1993–94), from the original program itself, following the
+process established by [Hellcats Over the Pacific](../hellcats-over-the-pacific/README.md):
+
+```text
+archive → resources + CODE (ResEdit-style extraction) → Ghidra C (immutable)
+        → semantic .decomp.c (Claude Code) → Original port .gd (one to one) → runtime + scenes
+```
+
+The reference edition is the **Macintosh 1.1** release (68k, ten near-model code segments; 1.0
+and the demo as comparisons): its code goes through the same chain as Hellcats' ([EDITIONS.md](docs/research/EDITIONS.md#reference-edition-macintosh-11-68k-code)).
+
+Three editions of one Godot project, chosen with `--edition`:
+
+- **Original**: the faithful reconstruction on an emulated Macintosh; the behavioural reference.
+- **Native**: the same game on Godot facilities (scenes, nodes, textures, InputMap).
+- **Enhanced**: the Original edition with optional modern improvements: the picture smoothed on
+  the GPU now, graphics upscaled by a local model next (docs/roadmap.md).
+
+## State (2026-11-27)
+
+M1 done: the original Mac media (1.0, 1.1, demo; checksums verified) ingested and extracted,
+the application's pictures shown by the three editions, every custom resource type inventoried
+([RESOURCE_TYPES.md](docs/formats/RESOURCE_TYPES.md)). The pipeline is also proven on Hellcats'
+own media (`tools/qa/selftest.py`: PASS). Details:
+[PROJECT_STATUS.md](docs/architecture/PROJECT_STATUS.md), plan: [roadmap.md](docs/roadmap.md).
+
+## Start here
+
+| Need | Entry point |
+|---|---|
+| State and next step | [docs/architecture/PROJECT_STATUS.md](docs/architecture/PROJECT_STATUS.md) |
+| Plan | [docs/roadmap.md](docs/roadmap.md) |
+| Editions and the reference choice | [docs/research/EDITIONS.md](docs/research/EDITIONS.md) |
+| Pipeline, Ghidra settings, self-test | [docs/reverse-engineering/PIPELINE.md](docs/reverse-engineering/PIPELINE.md) |
+| Subsystems and evidence status | [docs/architecture/SUBSYSTEM_MAP.md](docs/architecture/SUBSYSTEM_MAP.md) |
+| What may be committed or published | [docs/research/RIGHTS.md](docs/research/RIGHTS.md) |
+| All documentation | [docs/README.md](docs/README.md) |
+
+## Public checkout
+
+This card publishes documentation, provenance, tools and runtime scaffolding. Original game
+data and generated translations stay local. Hand-written Original and Native ports also stay
+local pending the owner's publication decision; a public checkout is not a complete playable
+port. The commands below describe the full local workspace. See [RIGHTS.md](docs/research/RIGHTS.md).
+
+## Commands
+
+From this directory:
+
+```sh
+nix-shell --run 'python3 tools/ingest.py'                        # originals → unpacked + manifest
+python3 tools/extract.py "sources/unpacked/furyofthefurries.zip/version_1_1/FuryOfTheFurries_1_1.dsk.unpacked/Furries 1.1/Fury of the furries" --edition mac-1.1
+python3 tools/ghidra/install_language.py                          # once: Ghidra language with Mac A-line traps
+python3 tools/ghidra/export_code.py --edition mac-1.1           # CODE → sources/CODE/mac-1.1/*.c
+python3 tools/decomp/inventory.py mac-1.1                       # registry, call graph, trap census
+python3 tools/decomp/type_loads.py mac-1.1                      # who loads which resource type
+nix-shell --run 'python3 tools/emu/q_unpack.py mac-1.1 --all'   # original decompressor, emulated
+nix-shell --run 'python3 tools/emu/level_sky.py mac-1.1'       # original sky builder, emulated
+nix-shell --run 'python3 tools/formats/qmap.py mac-1.1 0 --faithful'  # level 0 as its level bitmap
+python3 tools/build_assets.py mac-1.1                            # → godot/assets/mac-1.1/
+python3 tools/inventory_types.py                                 # → docs/formats/RESOURCE_TYPES.md
+nix-shell --run 'python3 -I tools/emu/export_traps.py'          # game.py's simple traps → godot/original/compat/mac_traps.gd
+nix-shell --run 'python3 -I tools/port68k/gen.py mac-1.1 --recipe tools/port68k/frame.json --write -'
+nix-shell --run 'python3 -I tools/port68k/gen.py mac-1.1 --recipe tools/port68k/startup.json --write -'
+nix-shell --run 'python3 -I tools/port68k/replay.py mac-1.1 0 --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/level0'
+nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --free --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/boot0'
+/Applications/Godot.app/Contents/MacOS/Godot --path godot -- --edition=original   # opens on Play (--play-level=N; Page Up / Down)
+```
+
+Validation:
+
+```sh
+nix-shell --run 'python3 tools/qa/selftest.py --ghidra'          # whole chain on Hellcats media
+python3 tools/formats/q_unpack.py mac-1.1                       # port vs original, 682 resources
+python3 tools/formats/level_sky.py mac-1.1                      # port vs original, 184 levels
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path godot \
+  --script res://tests/test_levels.gd -- --corpus=mac-1.1         # also test_corpus, test_q_unpack, test_play, test_boot
+nix-shell --run 'python3 -I tools/port68k/verify.py mac-1.1 0 frame 3:0x812 --until 3:0xdf6,3:0xdfe --frames 300 --keys=-*20,R*60,U*15'
+nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --lockstep'   # start-up vs original, to the frame loop
+nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 105 --free --frames 600 --keys=-*20,R*60,U*15'   # any level, then play
+nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --new-game TINY --free --frames 600'   # Game > New game, the name dialog
+nix-shell --run 'python3 -I tools/port68k/discover.py tools/port68k/frame.json mac-1.1 10,20,30 --frames 600'   # routines several levels reach
+```
+
+## Layout
+
+```text
+sources/originals/      original archives, untouched (local only)
+sources/manifest.json   their hashes and provenance
+sources/unpacked/       unpacked files with both forks (local only)
+sources/extracted/      resources per edition (local only)
+sources/CODE/           Ghidra exports per edition (local only)
+tools/                  ingest, extract, Ghidra, assets, QA (tools/VENDORED.md: copies from Hellcats)
+godot/launcher/         the main scene: --edition=original|native|enhanced, --corpus=<name>
+godot/original/         Original: mac/ (Resource Manager, QuickDraw), compat/ (68k widths, memory)
+godot/native/, godot/enhanced/
+godot/assets/<corpus>/  mirrored original data (local only)
+docs/                   research, reverse engineering, formats, architecture, Darkwood article notes
+builds/                 exports (local only)
+```
+
+The original game, everything extracted from it and the code derived from it are never
+committed ([RIGHTS.md](docs/research/RIGHTS.md)). Hellcats Over the Pacific is never modified by
+this project; what Fury reuses is copied and listed in [tools/VENDORED.md](tools/VENDORED.md).

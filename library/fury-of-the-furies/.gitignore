@@ -1,0 +1,36 @@
+# The original game, everything unpacked or extracted from it, and the code Ghidra derives from it
+# are Kalisto's / Mindscape's: they stay on this machine and are never committed
+# (docs/research/RIGHTS.md). Hashes and provenance (sources/manifest.json, docs/) are committed.
+/sources/originals/*
+!/sources/originals/README.md
+/sources/unpacked/
+/sources/extracted/
+/sources/CODE/
+/sources/references/
+/builds/
+
+# python
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Code generated from the original's instructions by tools/port68k/gen.py: a mechanical
+# translation, regenerated from the player's own copy (docs/research/RIGHTS.md), never committed.
+/tools/port68k/out/
+/godot/original/port/gen/
+
+# Hand-written translations of the original game: local only while the owner's
+# publication decision is pending (docs/research/RIGHTS.md).
+/godot/original/port/
+/godot/original/level_loader.gd
+/godot/native/port/
+/tools/formats/level_sky.py
+/tools/formats/objects.py
+/tools/formats/q_unpack.py
+/tools/formats/qmap.py
+/tools/formats/tiny.py
+/tools/native/behaviour.py
+/tools/native/objects.py
+/tools/native/sound.py
+/tools/native/tiny.py

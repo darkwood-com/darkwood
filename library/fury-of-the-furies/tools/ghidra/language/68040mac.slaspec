@@ -1,0 +1,23 @@
+# Motorola 68040 (Ghidra's 68000:BE:32:default) plus classic Macintosh A-line traps.
+#
+# Ghidra's 68000 family has no meaning for words 0xAxxx: analysis stops there as at bad data,
+# and every function that calls the Toolbox is cut short at its first trap. On a Macintosh the
+# word is a call through the Trap Dispatcher. Here it is a CALL to 0xF00000 + (word & 0xFFF) * 2,
+# one address per trap word in an otherwise empty region, where the export scripts create a
+# function named after the trap (tools/ghidra/mac_traps.json), so the decompiler shows
+# `_GetResource(...)` and flow continues after the trap.
+#
+# Not modelled (UNKNOWN per trap until a signature is given): the Pascal convention of Toolbox
+# traps, whose callee pops its arguments (stack depth after the call may be misjudged), and the
+# auto-pop bit (bit 10 of a Toolbox trap), which returns to the caller's caller.
+@define MC68040 ""
+@include "68000.sinc"
+
+define token alineword (16)
+  alop = (12,15)
+  aw = (0,11)
+;
+
+trapdest: reloc is aw [ reloc = 0xF00000 + aw * 2; ] { export *[ram]:4 reloc; }
+
+:aline trapdest is alop=0xa & trapdest { call trapdest; }

@@ -27,6 +27,7 @@ The [Symfony AI MCP workshop](library/content-darkwood-ai-mcp-symfony-hackathon/
 - [Flowvox](library/flowvox) — voice workflow and its integrated Hotwire Native iOS client.
 - [Hearthbreaker](library/content-hearthbreaker) — archived Hearthstone helper preserved as a sanitized source snapshot.
 - [Hellcats Over the Pacific](library/hellcats-over-the-pacific) — evidence-backed Godot port of the classic Macintosh flight simulator.
+- [Fury of the Furries](library/fury-of-the-furies) — evidence-backed Godot reconstruction, with original game data kept local.
 - [Kibono Flow](library/content-kibono-flow) — observable product-sync and ETL demonstration.
 - [LGS](library/lgs) — the LGS game and its Godot implementation.
 - [LLM Game of Life](library/content-llm-game-of-life) — pedagogical exploration of LLM concepts in PHP.
