@@ -14,7 +14,9 @@ and the emulated Macintosh mapped around them), **Native** and **Enhanced** (nev
 Original). Pac-In-Time is a separate game: none of its files or code enter this project
 (`docs/research/PAC_IN_TIME.md`).
 
-Never commit or publish the game's data or code derived from it (`docs/research/RIGHTS.md`);
+Never commit the game's data or code derived from it to this public repository
+or publish it (`docs/research/RIGHTS.md`). The owner authorized private archiving in
+`darkwood-core/library/fury-of-the-furies-core` on 2026-11-30;
 `.gitignore` covers `sources/originals|unpacked|extracted|CODE`, `godot/assets/*`, `builds/`.
 Never modify `library/hellcats-over-the-pacific`: copy what is reused and record it in
 `tools/VENDORED.md`.

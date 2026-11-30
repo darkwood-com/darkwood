@@ -1,5 +1,5 @@
 # The original game, everything unpacked or extracted from it, and the code Ghidra derives from it
-# are Kalisto's / Mindscape's: they stay on this machine and are never committed
+# are Kalisto's / Mindscape's: never commit them to this public repository
 # (docs/research/RIGHTS.md). Hashes and provenance (sources/manifest.json, docs/) are committed.
 /sources/originals/*
 !/sources/originals/README.md
@@ -20,8 +20,8 @@ __pycache__/
 /tools/port68k/out/
 /godot/original/port/gen/
 
-# Hand-written translations of the original game: local only while the owner's
-# publication decision is pending (docs/research/RIGHTS.md).
+# Hand-written translations of the original game: restored locally from the authorized
+# private fury-of-the-furies-core card, never committed here (docs/research/RIGHTS.md).
 /godot/original/port/
 /godot/original/level_loader.gd
 /godot/native/port/

@@ -42,9 +42,17 @@ own media (`tools/qa/selftest.py`: PASS). Details:
 ## Public checkout
 
 This card publishes documentation, provenance, tools and runtime scaffolding. Original game
-data and generated translations stay local. Hand-written Original and Native ports also stay
-local pending the owner's publication decision; a public checkout is not a complete playable
-port. The commands below describe the full local workspace. See [RIGHTS.md](docs/research/RIGHTS.md).
+data and all derived ports are excluded from this public repository. The authorized private
+companion `darkwood-core/library/fury-of-the-furies-core` preserves the missing resources and
+ports with an integrity manifest. From an authorized sibling `darkwood-core` checkout, run:
+
+```sh
+python3 library/fury-of-the-furies-core/tools/restore.py --public-root ../darkwood --check
+python3 library/fury-of-the-furies-core/tools/restore.py --public-root ../darkwood --apply
+```
+
+A public checkout alone is not a complete playable port. The commands below describe the full
+local workspace after restoration. See [RIGHTS.md](docs/research/RIGHTS.md).
 
 ## Commands
 
