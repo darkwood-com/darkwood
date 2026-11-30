@@ -110,6 +110,48 @@ their length. Channel 0 (the engine) alone is resampled at the playback rate.
 The `CHK~` table (121 records of 12 bytes) and the date are not decoded; they decide whether the
 updater accepts a file, not what it writes.
 
+## Hellcats 1.0.4, 1999 redistribution (SIT)
+
+`sources/mac-os-9/Hellcats_Over_the_Pacific.SIT` (StuffIt 5, Arsenic) unpacks with
+`unar -forks fork` (Nix) to `Hellcats/Hellcats`, `Hellcats/Pacific Conflict` and
+`Hellcats/Commands and Help`. Nothing from it is mirrored into `sources/` or `godot/assets/`; the
+comparison below was run on a scratch copy against `update_1_0_4.rebuild()` (1.0.3 disk + updater),
+the 1.0.3 fork and the AppleDouble fork. CONFIRMED (bytes):
+
+- Archive metadata (lsar): folder `Hellcats` created 1999-03-11 14:21:58; the application created
+  1992-03-02 12:51:22, modified 2002-08-24 18:52:11, APPL/HELL, Finder flags 0x2100. Its creation
+  date equals the updater's data-fork date at 0x74 (`0xa5d7d54a` = 1992-03-02 12:51:22).
+- `Pacific Conflict` equals `sources/mac-os-9/Pacific Conflict` (`ee6040c7…5030`); the data fork of
+  `Commands and Help` equals `sources/mac-os-9/Commands and Help` (`fc75ab13…2c2a`; the SIT member
+  also has a 332-byte resource fork, not examined).
+- The application's resource fork (1,183,400 bytes, `9681103c826b0f2b…5c8ff0`) holds 138 resources
+  in 31 types: the 30 of 1.0.3 plus `HEL2`. Every resource of the 1.0.4 rebuild is present, with the
+  same names and attributes. 121 payloads equal the rebuild (99 of them also equal 1.0.3), among
+  them CODE 0..7 and 9 (CODE 2 is the 1.0.4 one), the eight 1.0.4 sounds, `SIZE` 0/1 and `HEL1` 127
+  (the updater's fresh settings). So the base is **1.0.4 as the updater produces it**.
+- Nine resources are edited relative to 1.0.4 (and so to 1.0.3):
+
+| Resource | 1.0.4 → SIT | Change |
+|---|---|---|
+| `CODE` 8 | 1,096 → 1,096, 1 byte | ID08 0x23a `BEQ.W $2ca` (`67 00`) → `BRA.W $2ca` (`60 00`): after the overlay load (`load_overlay_from_resource`), the branch taken only when the overlay base `A5-0x1006` is 0 becomes unconditional, so the whole protection block 0x23e..0x2c8 (`poison_overlay_bytes`, `read_DATA128_pair`, `run_protection_dialog`, `restore_poisoned_overlay_bytes`, `write_DATA128_pair`; [COPY_PROTECTION_FLOW.md](../topics/COPY_PROTECTION_FLOW.md)) is skipped and the overlay is never poisoned. The volume-name check from 0x2ca still runs. |
+| `DATA` 128 | 112, bytes 0..7 | longs 0/1 `0000069b 0e7233a6` → `aad305fc e4216ecb`; bytes 8..111 unchanged |
+| `TEXT` 128 | 16, bytes 0..7 | `0000069b 0e7233a6` (the same two longs as 1.0.4's DATA 128) → ASCII `00000000`; now 16 × `0` |
+| `HELL` 0 | 46, 13 bytes | "Copyright (C) 1990 by Parsoft, Inc." → "Copyright (C) 1999 by Henrik Sætra." |
+| `vers` 1 | 69 → 68 | "© Copyright 1992 Parsoft, Inc." → "© Copyright 1999 Henrik Sætra"; version 1.0.4 (`01 04 80 00`) unchanged |
+| `DITL` 127, 138 | 46 → 158 | two static-text items appended: "Provided by Henrik Sætra" and "Go to: http://home.sol.no/~vassago/hellcats for High Scores" |
+| `DITL` 134 | 192 → 240 | item 8 "High Scores" → "Register High Scores at http://home.sol.no/~vassago/hellcats" (rect widened) |
+| `DITL` 136 | 80 → 86 | wrong-word message → "Good for you Henrik removed the copy-protection, huh?" |
+
+- Play data: `HEL1` 128 (pilots and scores; holds names such as "Henrik") differs from every other
+  copy; 17 `HEL2` caches (127, 200..203, 300..303, 400..403, 500..503) are present, against 5 in
+  the AppleDouble copy, whose shared ids differ in content.
+
+INFERRED (from the strings and the CODE 8 patch): a cracked 1.0.4 that Henrik Sætra repackaged with
+a high-score web page. The new DATA 128 / TEXT 128 values are not decoded; their readers listed in
+COPY_PROTECTION_FLOW.md are all inside the skipped block. UNKNOWN: who played this copy, and its
+history before 1999. The original 1.0.3 and 1.0.4 remain the references; this build is not an
+edition of the project.
+
 ## Metadata model
 
 Each JSON record separates:
