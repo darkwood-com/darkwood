@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Private-first preparation dashboard for Physical AI Builders Day Paris 2026.">
+    <title>{% block title %}Physical AI Builders Day · Darkwood{% endblock %}</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ path('preparation_home') }}">Darkwood <span>× Physical AI</span></a>
+    <p>Paris · 1 December 2026</p>
+</header>
+<div class="layout">
+    <nav aria-label="Preparation documents">
+        <a href="{{ path('preparation_home') }}">Dashboard</a>
+        {% for group, entries in documents %}
+            <h2>{{ group }}</h2>
+            {% for slug, label in entries %}
+                <a href="{{ path('preparation_document', {group: group, slug: slug}) }}">{{ label }}</a>
+            {% endfor %}
+        {% endfor %}
+    </nav>
+    <main>{% block body %}{% endblock %}</main>
+</div>
+<footer>Local preparation workspace · no account, analytics, or external API</footer>
+</body>
+</html>

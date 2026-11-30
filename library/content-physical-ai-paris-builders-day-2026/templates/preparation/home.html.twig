@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section class="hero">
+    <p class="eyebrow">CONFIRMED · CNIT LA DÉFENSE</p>
+    <h1>Build something<br><em>that acts.</em></h1>
+    <p>A compact control room for the schedule, tracks, evidence, and submission plan.</p>
+    <div class="recommendation"><strong>Recommended:</strong> DuckFight Robust Commander — CPU optimization, held-out evaluation, frozen ONNX, replay, and reproducible report.</div>
+</section>
+
+<div class="grid">
+    <section class="panel">
+        <h2>Before tomorrow</h2>
+        <ol>{% for action in actions %}<li>{{ action }}</li>{% endfor %}</ol>
+        <a class="button" href="{{ path('preparation_document', {group: 'preparation', slug: 'checklist'}) }}">Open checklist →</a>
+    </section>
+    <section class="panel deadlines">
+        <h2>Hard stops</h2>
+        <dl>{% for time, label in deadlines %}<div><dt>{{ time }}</dt><dd>{{ label }}</dd></div>{% endfor %}</dl>
+    </section>
+</div>
+
+<section class="panel">
+    <h2>Event-day build plan</h2>
+    <div class="timeline">
+        <span>09:00 Baseline</span><span>10:30 Experiment</span><span>13:30 Evaluate</span><span>14:45 Freeze</span><span>15:15 Submit</span>
+    </div>
+    <p>Protect the working demo. Improve one measurable behavior at a time, keep train/test seeds separate, and record the exact submitted hash.</p>
+</section>
+{% endblock %}

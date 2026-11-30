@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ document.title }} · Physical AI{% endblock %}
+
+{% block body %}
+<article class="document">
+    <p class="eyebrow">{{ document.path }}</p>
+    <h1>{{ document.title }}</h1>
+    <pre>{{ document.content }}</pre>
+</article>
+{% endblock %}
