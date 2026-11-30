@@ -114,3 +114,22 @@ area kept vertically (tests/enhanced/test_enhanced_touch.gd has this phone's mea
 mission dialog's doubled radio labels (Android and iOS) were the Native overlay's transparent
 check boxes over the Mac's drawing: fixed (PROJECT_STATUS, job d44decba). Not yet
 tried: audio, a whole mission. Not a device result.
+
+## GamePix distribution
+
+Checked on 2026-11-30. The authenticated GamePix catalogue had no Hellcats entry.
+The public [itch.io listing](https://darkwoodcom.itch.io/hellcats-over-the-pacific)
+had no playable upload. The private Godot 4.7.2 Web QA archive (13,880,891 bytes)
+passes the ZIP integrity check. Its root `index.html` starts Enhanced with
+`--edition=enhanced --touch`. The export uses threads and has no GamePix SDK.
+GamePix Preview and its cross-origin isolation remain unverified.
+
+The archive includes [original Macintosh resources](../assets/README.md).
+Commercial redistribution and promotional rights for the original and derived
+material have not been established. Release status: blocked before upload. Once
+rights are documented, follow the Darkwaar Core `gamepix-publishing` skill and the
+[GamePix Godot guide](https://partners.gamepix.com/sdk/doc/godot-plugin). Validate
+a dedicated export in GamePix Preview, including startup, touch flight controls,
+HUD readability in both orientations, audio, and pause and resume. Record the
+GamePix ID and review status after submission and add a link to Darkwood Apps
+after public release.
