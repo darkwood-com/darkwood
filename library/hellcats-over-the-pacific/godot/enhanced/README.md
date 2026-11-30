@@ -133,3 +133,21 @@ a dedicated export in GamePix Preview, including startup, touch flight controls,
 HUD readability in both orientations, audio, and pause and resume. Record the
 GamePix ID and review status after submission and add a link to Darkwood Apps
 after public release.
+
+## itch.io publication status
+
+On 2026-11-30, the public listing (project 5484940) displayed `No file provided
+to embed`. Its HTML project settings exposed an empty Uploads list, so no Godot
+runtime or game assets reached the public browser. The listing was switched to
+itch.io's Downloadable project type to remove the broken embed while keeping the
+project URL public. There is no download available.
+
+The private QA archive described above passed ZIP integrity checks and includes
+`index.html`, `index.js`, `index.wasm` and `index.pck` at its root. The original
+Macintosh resources still require redistribution clearance. To resume release,
+export with the existing Godot Web preset and verify that Enhanced Mobile starts.
+Test a flight locally, including audio, keyboard and touch. Use the verified
+Butler channel and mark the uploaded build browser playable after restoring HTML
+project type. With the current threaded preset, enable SharedArrayBuffer support
+and verify it in the actual public embed. Add cleared promotional images, then
+confirm the public page and any Darkwood Apps Play action launch that build.
