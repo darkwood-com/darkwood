@@ -94,6 +94,26 @@ que les métadonnées Composer pointent sur le SHA et l’archive attendus.
 Vérifier la livraison du webhook proxy avant de demander une mise à jour
 manuelle.
 
+### Publier les annonces sur le blog Darkwood
+
+Pour chaque nouvelle stable distribuée, publier un article technique dans
+le carnet Joplin Blog. Comparer les tags du proxy afin de documenter les
+changements livrés. Vérifier l’absence de doublon par couple package/version.
+Utiliser les blocs `release-key` et `article-type` avec la valeur `release`.
+Conserver le bloc `article-id` pour les mises à jour.
+
+Préparer les titres et contenus FR, EN et DE avec
+`navi:joplin:translate`, vérifier que le code et les liens ont été conservés
+et attacher une cover carrée via `cover-path`. Publier avec
+`navi:joplin:darkwood-publish <noteId>`, puis contrôler chaque URL, sa cover,
+les métadonnées et la liste Release.
+
+Publier les annonces depuis la note liée à l’article avec
+`navi:joplin:social-publish`. Vérifier les comptes et la destination
+Darkwood, puis relever les confirmations et les liens publics disponibles.
+Consigner les versions, les URLs Joplin et publiques, les covers, les
+confirmations sociales et les blocages dans le rapport de release.
+
 ## Consommer et déployer
 
 Externe : choisir un tag validé, par exemple
