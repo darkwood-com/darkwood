@@ -54,6 +54,47 @@ python3 library/fury-of-the-furies-core/tools/restore.py --public-root ../darkwo
 A public checkout alone is not a complete playable port. The commands below describe the full
 local workspace after restoration. See [RIGHTS.md](docs/research/RIGHTS.md).
 
+## Run Original, Native or Enhanced
+
+From this public card directory, with the private companion loaded in the sibling
+`darkwood-core` checkout:
+
+```sh
+python3 tools/run.py --edition original
+python3 tools/run.py --edition native
+python3 tools/run.py --edition enhanced
+```
+
+Each command verifies and restores only the selected corpus's private Godot assets and
+ports, imports the project and launches its real main scene. The canonical resources remain
+versioned in `fury-of-the-furies-core`; local runtime copies and Godot caches remain ignored
+here. Original media, research extractions and builds are not needed to launch the game.
+
+Use `--core-root /path/to/darkwood-core` for another private checkout, `--godot /path/to/Godot`
+(or `GODOT`) for another engine binary. `--prepare-only` prepares the project for opening in
+the Godot editor and pressing F6/F5. Game options follow `--`, for example:
+
+```sh
+python3 tools/run.py --edition enhanced -- --play-level=0
+python3 tools/run.py --prepare-only
+```
+
+Without `--play-level`, the game opens its title and menu; choose Game > New game. The launcher
+requires the private card and refuses missing or different private files before starting Godot.
+It does not clone repositories, stage files or change either repository's visibility.
+
+To test the actual main scene, selected CPU and 90 frames of play in each edition:
+
+```sh
+python3 tools/run.py --edition original --smoke-test
+python3 tools/run.py --edition native --smoke-test
+python3 tools/run.py --edition enhanced --smoke-test
+```
+
+These tests start from the game's own boot code. `--smoke-test --screenshot=/absolute/file.png`
+also runs the real window renderer and saves its displayed image. The reference corpus is
+`mac-1.1`; pass `--corpus` to select another archived corpus.
+
 ## Commands
 
 From this directory:
@@ -111,5 +152,5 @@ builds/                 exports (local only)
 ```
 
 The original game, everything extracted from it and the code derived from it are never
-committed ([RIGHTS.md](docs/research/RIGHTS.md)). Hellcats Over the Pacific is never modified by
+committed to this public repository ([RIGHTS.md](docs/research/RIGHTS.md)). Hellcats Over the Pacific is never modified by
 this project; what Fury reuses is copied and listed in [tools/VENDORED.md](tools/VENDORED.md).

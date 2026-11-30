@@ -1,5 +1,18 @@
 # Godot project (4.7)
 
+First prepare the ignored runtime from the authorized private companion. From the public card:
+
+```sh
+python3 tools/run.py --edition original
+python3 tools/run.py --edition native
+python3 tools/run.py --edition enhanced
+```
+
+These commands restore the selected corpus and all required private ports, perform the Godot
+import and launch the main scene. Use `--prepare-only` to prepare before opening the editor.
+The `--core-root` and `--godot` options select nonstandard checkouts or engine installations.
+Archives and builds stay in the private card; only ignored runtime copies are created here.
+
 `launcher/Main.tscn` is the main scene. Choose after `--`:
 
 ```sh

@@ -1,4 +1,8 @@
-# Original media (local only, ignored by Git)
+# Original media (ignored by the public repository)
+
+The authorized archives are versioned in the private `fury-of-the-furies-core` card.
+They are no longer duplicated here by default. Restore the complete private workspace
+before running ingestion; launching Godot only needs `python3 tools/run.py`.
 
 Put the original archives here exactly as downloaded, without renaming or unpacking them:
 
@@ -14,4 +18,4 @@ Both come from <https://www.macintoshrepository.org/4057-fury-of-the-furies>
 nix-shell --run 'python3 tools/ingest.py'
 ```
 
-These files are never modified, and never committed (docs/research/RIGHTS.md).
+These files are never modified, and never committed to the public repository (docs/research/RIGHTS.md).

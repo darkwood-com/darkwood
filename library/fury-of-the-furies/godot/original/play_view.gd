@@ -305,6 +305,10 @@ func _next_pass() -> void:
 	_boot_error = e
 
 func _exit_tree() -> void:
+	running = false
+	if _frame_thread != null and _frame_thread.is_started():
+		_frame_thread.wait_to_finish()         # finish the current Enhanced frame before freeing its CPU
+		_frame_thread = null
 	if _thread != null and _thread.is_started():
 		_thread.wait_to_finish()               # generated code cannot be interrupted
 

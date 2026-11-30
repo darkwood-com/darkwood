@@ -2,6 +2,21 @@
 
 **2026-11-27, M0 and M1 done, M2 well advanced, M3 started: the Original edition shows the game's levels.**
 
+## Public/private launch integration (2026-11-30)
+
+The initial 8,679 useful untracked local files are versioned with identical hashes in the
+private `fury-of-the-furies-core` companion. The 6,928 non-runtime copies were relocated out of
+the maintained public checkout after verification against that committed archive. Caches and
+agent state are not source material.
+`tools/run.py` restores only the Godot runtime from that card, imports it and launches the real
+main scene for Original, Native or Enhanced. The default `mac-1.1` runtime is 1,751 files;
+original archives, research extractions and exported builds stay private. Local runtime
+copies remain ignored by the public repository.
+
+`godot/tests/test_launcher.gd` exercises the real main scene, selected CPU and threading mode,
+then requires 90 frames of live play and a game screen. It supports screenshots through the
+actual window renderer. See the root README for launch, preparation and smoke-test commands.
+
 ## Done
 
 - Hellcats audited; its conventions kept (one Godot 4.7 project, `launcher/` + `original/` +
