@@ -22,6 +22,10 @@ Candidates for later copies, when Fury's code needs them: Hellcats' `m68k_emu.py
 `godot/original/mac/toolbox/` (QuickDraw, Sound Manager, events), `re_query.py`,
 `decomp/inventory_functions.py`.
 
+Enhanced Mobile uses the touch-index, release-on-drag and focus-loss approach from
+Hellcats' `godot/enhanced/touch_controller.gd`. Fury implements a separate directional pad and
+combines inputs at the existing key map so a touch release does not release a keyboard key.
+
 ## Reference data (not from Hellcats)
 
 | Fury file | Source | What is kept |

@@ -9,6 +9,9 @@ var edition := ""
 var started := 0
 var done := false
 var screenshot := ""
+var _pause_started := 0
+var _pause_frame := 0
+var _pause_checked := false
 
 func _init() -> void:
 	call_deferred("_start")
@@ -32,7 +35,7 @@ func _start() -> void:
 	if (game.play.cpu is FuryNativeCpu) != (edition == "native"):
 		_finish(false, "wrong CPU for edition")
 		return
-	if game.play.threaded != (edition == "enhanced"):
+	if game.play.threaded != (edition in ["enhanced", "enhanced_mobile"]):
 		_finish(false, "wrong threading mode for edition")
 		return
 	started = Time.get_ticks_msec()
@@ -48,9 +51,26 @@ func _process(_delta: float) -> bool:
 	elif play.running and play.frames >= 90:
 		if play.texture == null or play.texture.get_image().is_empty():
 			_finish(false, "no game screen")
+		elif edition == "enhanced_mobile" and not _pause_checked:
+			_check_mobile_pause()
+		elif play.frames < _pause_frame + 10:
+			return false
 		else:
 			_capture_and_finish()
 	return false
+
+func _check_mobile_pause() -> void:
+	if _pause_started == 0:
+		_pause_started = Time.get_ticks_msec()
+		game._set_paused(true)
+	elif _pause_frame == 0 and Time.get_ticks_msec() - _pause_started >= 150:
+		_pause_frame = game.play.frames
+	elif _pause_frame != 0 and Time.get_ticks_msec() - _pause_started >= 350:
+		if game.play.frames != _pause_frame:
+			_finish(false, "game frames advanced while paused")
+			return
+		_pause_checked = true
+		game._set_paused(false)
 
 func _capture_and_finish() -> void:
 	done = true

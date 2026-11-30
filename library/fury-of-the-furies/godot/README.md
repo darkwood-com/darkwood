@@ -6,6 +6,7 @@ First prepare the ignored runtime from the authorized private companion. From th
 python3 tools/run.py --edition original
 python3 tools/run.py --edition native
 python3 tools/run.py --edition enhanced
+python3 tools/run.py --edition enhanced-mobile
 ```
 
 These commands restore the selected corpus and all required private ports, perform the Godot
@@ -19,7 +20,7 @@ Archives and builds stay in the private card; only ignored runtime copies are cr
 /Applications/Godot.app/Contents/MacOS/Godot --path godot -- --edition=original --corpus=mac-1.1
 ```
 
-`--edition=original|native|enhanced` (Original by default, Enhanced on mobile);
+`--edition=original|native|enhanced|enhanced-mobile` (Original by default, Enhanced Mobile on mobile);
 `--corpus=<name>` picks `assets/<name>/` (tools/build_assets.py), else the first one present.
 
 | Edition | Now | Reads |
@@ -27,6 +28,7 @@ Archives and builds stay in the private card; only ignored runtime copies are cr
 | `original/` | a level set up from the original data by the ports in `original/port/` (`level_loader.gd`), through the game's 320×200 window; Page Up/Down level, arrows scroll; Tab: the application's PICTs (`mac/quickdraw_pict.gd`) | `assets/<corpus>/resource_fork.bin`, `data_fork.bin` |
 | `native/` | the game on the Native CPU (`native_cpu.gd`): the routines rewritten so far (`port/objects.gd`) stand for their generated code (docs/architecture/NATIVE_PLAN.md); `Pictures.tscn`: the first Native layer, the pictures as textures | the generated code (shared) |
 | `enhanced/` | Original + its picture smoothed on the GPU (`smooth.gdshader`, xBR-style) and the levels' bitmaps upscaled by Real-ESRGAN (`tools/enhanced/upscale_levels.py` into `assets/<corpus>/enhanced/levels/`, used when present); pixel-perfect (whole-number scale, centred); F5 enhanced / original pixels (`--pixels`), F11 full screen, `--play-log`, `--shot=FILE` (the picture two seconds into play); 120 images a second (`--fps=N`): the game's frames on their own thread, the scroll and the Tiny interpolated between them | same |
+| `enhanced_mobile/` | Enhanced with a digital touch pad, holdable Jump and Power, the original form selector, and touch access to pause, restart, levels and fullscreen. See [Enhanced Mobile](enhanced_mobile/README.md). | same, without optional HD bitmaps in the mobile Web export |
 
 `original/port/`: translations of original routines (`q_unpack`, `build_level_sky`,
 `render_level_bitmap`), chain in `original/mappings/functions.json`; `original/mac/`: the

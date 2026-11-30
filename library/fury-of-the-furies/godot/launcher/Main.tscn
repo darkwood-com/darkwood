@@ -1,12 +1,14 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://launcher/launcher.gd" id="1"]
 [ext_resource type="PackedScene" path="res://original/Game.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://native/Game.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://enhanced/Game.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://enhanced_mobile/Game.tscn" id="5"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
 original = ExtResource("2")
 native = ExtResource("3")
 enhanced = ExtResource("4")
+enhanced_mobile = ExtResource("5")
