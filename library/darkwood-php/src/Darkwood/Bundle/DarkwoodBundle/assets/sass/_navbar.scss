@@ -35,8 +35,8 @@
     color: var(--dw-navbar-link-hover-color);
 }
 
-.dw-navbar :is(.nav-link, .dw-nav-link):is(.active, [aria-current]:not([aria-current="false"])) {
-    color: var(--dw-navbar-link-active-color);
+:is(.dw-navbar, .nav-bar-bottom, .dw-navigation, .dw-identity) :is(a, button):is(.active, .is-active, .current, [aria-current]:not([aria-current="false"]), [aria-selected="true"]):not(:hover, :focus-visible) {
+    color: var(--dw-primary);
 }
 
 .dw-navbar :is(.nav-link, .dw-nav-link):is(.active, [aria-current]:not([aria-current="false"])):is(:hover, :focus-visible) {
@@ -68,14 +68,6 @@
 .dw-navbar--tabs .navbar-nav .nav-link {
     margin: 0;
     padding-block: var(--dw-space-3);
-}
-
-.dw-navbar--tabs .navbar-nav .nav-link.active {
-    border-bottom: 1px solid var(--dw-navbar-link-active-color);
-}
-
-.dw-navbar--tabs .navbar-nav .nav-link.active:is(:hover, :focus-visible) {
-    border-bottom-color: var(--dw-navbar-link-active-hover-color);
 }
 
 .dw-navbar :is(a, button, summary):focus-visible {

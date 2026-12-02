@@ -24,14 +24,8 @@
       color: var(--secondary-hover-color);
     }
 
-    &.active {
-      color: var(--primary-color);
-      border-top: $border-width solid var(--primary-color) !important;
-
-      &:hover,
-      &:focus {
-        color: var(--primary-hover-color) !important;
-      }
+    &.active:is(:hover, :focus) {
+      color: var(--primary-hover-color);
     }
   }
 }
@@ -55,7 +49,6 @@
       text-align: center;
 
       &:focus-visible { outline-offset: -4px; }
-      &[aria-current] { font-weight: 700; }
     }
 
     body:has(input:focus, select:focus, textarea:focus) & { display: none !important; }
