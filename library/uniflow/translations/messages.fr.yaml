@@ -18,3 +18,7 @@ ui.run_your_flows_on_dedicated_clients: "Exécutez vos Flows sur des clients dé
 ui.settings: "Paramètres"
 ui.unified_workflow_automation_tool: "Outil d’automatisation des workflows"
 ui.uniflow_is_fair_code_licensed: "Uniflow est distribué sous licence fair-code."
+ui.docs: "Documentation"
+ui.dashboard: "Tableau de bord"
+ui.more: "Plus"
+ui.admin: "Administration"

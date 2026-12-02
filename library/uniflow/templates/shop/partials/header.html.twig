@@ -12,43 +12,43 @@
         <ul class="navbar-nav bd-navbar-nav flex-row">
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_flows' ? ' active' : '' }}" href="{{ path('app_shop_flows') }}">
-                    Flows
+                    {{ 'ui.flows'|trans }}
                 </a>
             </li>
             {% if app.user and is_granted('ROLE_USER') %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_feed' ? ' active' : '' }}" href="{{ path('app_shop_feed') }}">
-                    Dashboard
+                    {{ 'ui.dashboard'|trans }}
                 </a>
             </li>
             {% endif %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_library' ? ' active' : '' }}" href="{{ path('app_shop_library') }}">
-                    Library
+                    {{ 'ui.library'|trans }}
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link{{ docsActive ? ' active' : '' }}" href="{{ path('app_shop_doc') }}">
-                    Docs
+                    {{ 'ui.docs'|trans }}
                 </a>
             </li>
             {% if app.user and is_granted('ROLE_USER') %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_settings' ? ' active' : '' }}" href="{{ path('app_shop_settings') }}">
-                    Settings
+                    {{ 'ui.settings'|trans }}
                 </a>
             </li>
             {% endif %}
             {% if app.user and is_granted('ROLE_SUPER_ADMIN') %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_admin' ? ' active' : '' }}" href="{{ path('app_shop_admin') }}">
-                    Admin
+                    {{ 'ui.admin'|trans }}
                 </a>
             </li>
             {% endif %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route starts with 'app_shop_blog' ? ' active' : '' }}" href="{{ path('app_shop_blog') }}">
-                    Blog
+                    {{ 'ui.blog'|trans }}
                 </a>
             </li>
         </ul>
@@ -100,47 +100,47 @@
 <ul class="nav nav-bar-bottom fixed-bottom d-flex">
     <li class="nav-item">
         <a class="nav-link{{ app.current_route == 'app_shop_flows' ? ' active' : '' }}" href="{{ path('app_shop_flows') }}"{% if app.current_route == 'app_shop_flows' %} aria-current="page"{% endif %}>
-            <span aria-hidden="true">↝</span>Flows
+            <span aria-hidden="true">↝</span>{{ 'ui.flows'|trans }}
         </a>
     </li>
     {% if app.user and is_granted('ROLE_USER') %}
     <li class="nav-item">
         <a class="nav-link{{ app.current_route == 'app_shop_feed' ? ' active' : '' }}" href="{{ path('app_shop_feed') }}"{% if app.current_route == 'app_shop_feed' %} aria-current="page"{% endif %}>
-            <span aria-hidden="true">▥</span>Dashboard
+            <span aria-hidden="true">▥</span>{{ 'ui.dashboard'|trans }}
         </a>
     </li>
     {% endif %}
     <li class="nav-item">
         <a class="nav-link{{ app.current_route == 'app_shop_library' ? ' active' : '' }}" href="{{ path('app_shop_library') }}"{% if app.current_route == 'app_shop_library' %} aria-current="page"{% endif %}>
-            <span aria-hidden="true">▦</span>Library
+            <span aria-hidden="true">▦</span>{{ 'ui.library'|trans }}
         </a>
     </li>
     <li class="nav-item">
         <details class="mobile-more">
-            <summary class="nav-link{{ moreActive ? ' active' : '' }}"><span aria-hidden="true">…</span>More</summary>
+            <summary class="nav-link{{ moreActive ? ' active' : '' }}"><span aria-hidden="true">…</span>{{ 'ui.more'|trans }}</summary>
             <ul class="mobile-more__links">
             <li class="nav-item">
                 <a class="nav-link{{ docsActive ? ' active' : '' }}" href="{{ path('app_shop_doc') }}"{% if docsActive %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">≡</span>Docs
+                    <span aria-hidden="true">≡</span>{{ 'ui.docs'|trans }}
                 </a>
             </li>
             {% if app.user and is_granted('ROLE_USER') %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_settings' ? ' active' : '' }}" href="{{ path('app_shop_settings') }}"{% if app.current_route == 'app_shop_settings' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">⚙</span>Settings
+                    <span aria-hidden="true">⚙</span>{{ 'ui.settings'|trans }}
                 </a>
             </li>
             {% endif %}
             {% if app.user and is_granted('ROLE_SUPER_ADMIN') %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route == 'app_shop_admin' ? ' active' : '' }}" href="{{ path('app_shop_admin') }}"{% if app.current_route == 'app_shop_admin' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">⚙</span>Admin
+                    <span aria-hidden="true">⚙</span>{{ 'ui.admin'|trans }}
                 </a>
             </li>
             {% endif %}
             <li class="nav-item">
                 <a class="nav-link{{ app.current_route starts with 'app_shop_blog' ? ' active' : '' }}" href="{{ path('app_shop_blog') }}"{% if app.current_route starts with 'app_shop_blog' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">≡</span>Blog
+                    <span aria-hidden="true">≡</span>{{ 'ui.blog'|trans }}
                 </a>
             </li>
             </ul>
