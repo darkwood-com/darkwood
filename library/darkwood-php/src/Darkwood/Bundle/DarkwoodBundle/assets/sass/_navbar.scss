@@ -105,15 +105,19 @@
     align-items: center;
     padding: .5rem 1rem;
     border-radius: .375rem;
-    background: var(--dw-primary-hover);
+    border: 1px solid var(--dw-primary);
+    background: color-mix(in srgb, var(--dw-primary) 85%, black);
     color: var(--dw-on-primary);
-    font-weight: 600;
     text-decoration: none;
 }
 
 .dw-sign-in-action:hover {
-    background: color-mix(in srgb, var(--dw-primary-hover) 84%, black);
     color: var(--dw-on-primary);
+}
+
+.dw-sign-in-action:focus-visible {
+    outline: 2px solid var(--dw-primary-hover);
+    outline-offset: 2px;
 }
 
 .dw-account-menu {
