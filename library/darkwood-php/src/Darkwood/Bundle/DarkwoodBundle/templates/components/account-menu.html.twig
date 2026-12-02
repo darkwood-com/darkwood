@@ -1,12 +1,12 @@
 {% set account_label = 'account'|trans({}, 'darkwood_identity') %}
 <details class="dw-account-menu{% if class|default('') %} {{ class }}{% endif %}">
-    <summary class="dw-sign-in-link dw-nav-link">
+    <summary class="dw-sign-in-link dw-nav-link dw-account-menu__trigger">
         {% if avatar_url|default('') %}
             <img class="dw-account-avatar" src="{{ avatar_url }}" alt="" width="24" height="24">
         {% else %}
             <span class="dw-account-avatar" aria-hidden="true">{{ display_name|default(account_label)|slice(0, 1)|upper }}</span>
         {% endif %}
-        <span>{{ display_name|default(account_label) }}</span>
+        <span class="dw-account-menu__name">{{ display_name|default(account_label) }}</span>
     </summary>
     <div class="dw-account-menu__actions">
         {% if account_url|default('') %}

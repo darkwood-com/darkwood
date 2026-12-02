@@ -1,4 +1,10 @@
 .dw-navbar {
+    --dw-header-height: 60px;
+    --dw-header-action-size: 44px;
+    --dw-header-icon-size: 20px;
+    --dw-header-avatar-size: 24px;
+    --dw-header-gap: var(--dw-space-1);
+    --dw-header-padding: var(--dw-space-3);
     --dw-navbar-link-color: var(--dw-muted);
     --dw-navbar-link-hover-color: color-mix(in srgb, var(--dw-muted) 68%, var(--dw-text));
     --dw-navbar-link-active-color: var(--dw-primary);
@@ -41,6 +47,91 @@
 
 .dw-navbar :is(.nav-link, .dw-nav-link):is(.active, [aria-current]:not([aria-current="false"])):is(:hover, :focus-visible) {
     color: var(--dw-navbar-link-active-hover-color);
+}
+
+/* Opt in on the element that owns the header's gutters. */
+.dw-navbar.dw-header-row,
+.dw-navbar .dw-header-row {
+    box-sizing: border-box;
+    min-block-size: calc(var(--dw-header-height) - 1px);
+    padding-block: 0;
+    padding-inline: var(--dw-header-padding);
+}
+
+.dw-navbar .dw-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    column-gap: var(--dw-header-gap);
+    min-inline-size: 0;
+}
+
+.dw-navbar .dw-header-actions :is(.dw-header-action, .dw-sign-in-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-block-size: var(--dw-header-action-size);
+    padding: 0 var(--dw-space-2);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.dw-navbar .dw-header-actions :is(.dw-header-icon-button, .dw-theme-toggle) {
+    inline-size: var(--dw-header-action-size);
+    block-size: var(--dw-header-action-size);
+    min-inline-size: var(--dw-header-action-size);
+    padding: 0;
+    flex: none;
+    border: 0;
+    border-radius: var(--dw-radius);
+    background-color: transparent;
+}
+
+.dw-navbar .dw-header-actions :is(.dw-header-icon-button, .dw-theme-toggle):hover {
+    color: var(--dw-navbar-link-hover-color);
+    background-color: var(--dw-subtle);
+}
+
+.dw-navbar .dw-header-actions :is(.dw-header-icon-button, .dw-theme-toggle) :is(svg, .dw-header-icon, .dw-theme-toggle__icon) {
+    display: block;
+    inline-size: var(--dw-header-icon-size);
+    block-size: var(--dw-header-icon-size);
+    flex: none;
+    font-size: var(--dw-header-icon-size);
+    line-height: 1;
+    object-fit: contain;
+}
+
+.dw-navbar .dw-header-actions :is(.dw-account-menu__trigger, .dw-header-chevron) {
+    gap: var(--dw-header-gap);
+}
+
+.dw-navbar .dw-header-actions .dw-account-menu__name {
+    max-inline-size: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dw-navbar .dw-header-actions :is(.dw-account-menu__trigger, .dw-header-chevron)::after {
+    content: "";
+    inline-size: .45rem;
+    block-size: .45rem;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    margin: -2px 0 0;
+    transform: rotate(45deg);
+}
+
+@media (max-width: 767.98px) {
+    .dw-navbar .dw-header-actions .dw-account-menu__name {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }
 
 .dw-navbar .dw-theme-toggle,
@@ -129,8 +220,8 @@
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 24px;
-    height: 24px;
+    width: var(--dw-header-avatar-size, 24px);
+    height: var(--dw-header-avatar-size, 24px);
     border-radius: 50%;
     background: var(--dw-subtle);
     object-fit: cover;
