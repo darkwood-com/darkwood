@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "event": 2026,
+  "campaignId": "darkwood-code-calendar-2026",
+  "officialDays": 12,
+  "accountProgress": {
+    "source": "official-authenticated-browser",
+    "verifiedAt": "2026-12-02",
+    "displayName": "matyo91",
+    "authenticationProvider": "GitHub",
+    "confirmedStars": 0,
+    "privateLeaderboards": 0
+  },
+  "historicalProgress": {
+    "2020": {
+      "source": "official-authenticated-browser",
+      "verifiedAt": "2026-12-02",
+      "confirmedStars": 6,
+      "completedDays": [1, 2, 3]
+    }
+  },
+  "days": [
+    {"day": 1, "releaseDate": "2026-12-01", "title": "Dusty Shed", "officialUrl": "https://adventofcode.com/2026/day/1", "part1": "not-started", "part2": "not-started", "confirmedStars": 0, "language": "PHP", "implementation": "2026/day01/solve.php", "learningNote": "2026/day01/learning.md", "dailyId": "darkwood-code-calendar-2026:01", "articleUrl": null, "productContributions": ["Darkwood Blog", "Flow", "Uniflow", "Darkwaar", "HeroClip"], "contributionUrls": {}},
+    {"day": 2, "releaseDate": "2026-12-02", "title": "Fulminating Farmland", "officialUrl": "https://adventofcode.com/2026/day/2", "part1": "not-started", "part2": "not-started", "confirmedStars": 0, "language": "PHP", "implementation": "2026/day02/solve.php", "learningNote": "2026/day02/learning.md", "dailyId": "darkwood-code-calendar-2026:02", "articleUrl": null, "productContributions": ["Darkwood Blog", "Flow", "Uniflow", "HeroClip"]},
+    {"day": 3, "releaseDate": "2026-12-03", "title": null, "officialUrl": "https://adventofcode.com/2026/day/3", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:03", "articleUrl": null, "productContributions": []},
+    {"day": 4, "releaseDate": "2026-12-04", "title": null, "officialUrl": "https://adventofcode.com/2026/day/4", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:04", "articleUrl": null, "productContributions": []},
+    {"day": 5, "releaseDate": "2026-12-05", "title": null, "officialUrl": "https://adventofcode.com/2026/day/5", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:05", "articleUrl": null, "productContributions": []},
+    {"day": 6, "releaseDate": "2026-12-06", "title": null, "officialUrl": "https://adventofcode.com/2026/day/6", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:06", "articleUrl": null, "productContributions": []},
+    {"day": 7, "releaseDate": "2026-12-07", "title": null, "officialUrl": "https://adventofcode.com/2026/day/7", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:07", "articleUrl": null, "productContributions": []},
+    {"day": 8, "releaseDate": "2026-12-08", "title": null, "officialUrl": "https://adventofcode.com/2026/day/8", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:08", "articleUrl": null, "productContributions": []},
+    {"day": 9, "releaseDate": "2026-12-09", "title": null, "officialUrl": "https://adventofcode.com/2026/day/9", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:09", "articleUrl": null, "productContributions": []},
+    {"day": 10, "releaseDate": "2026-12-10", "title": null, "officialUrl": "https://adventofcode.com/2026/day/10", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:10", "articleUrl": null, "productContributions": []},
+    {"day": 11, "releaseDate": "2026-12-11", "title": null, "officialUrl": "https://adventofcode.com/2026/day/11", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:11", "articleUrl": null, "productContributions": []},
+    {"day": 12, "releaseDate": "2026-12-12", "title": null, "officialUrl": "https://adventofcode.com/2026/day/12", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:12", "articleUrl": null, "productContributions": []}
+  ]
+}

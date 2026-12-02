@@ -12,7 +12,7 @@ The [Symfony AI MCP workshop](library/content-darkwood-ai-mcp-symfony-hackathon/
 - [Composio MCP](library/content-composio-mcp) — Symfony MCP server integrating Composio actions and workflows.
 - [Connect Flow](library/content-connect-flow) — Symfony prototype connecting natural-language capabilities to the Flow runtime.
 - [Crypto Trade](library/content-crypto-trade) — experimental cryptocurrency market-analysis application.
-- [Advent of Code](library/content-adventofcode) — archived Rust solutions for Advent of Code 2020.
+- [Advent of Code](library/content-adventofcode) — 2020 Rust history and active 2026 Darkwood Code Calendar participation.
 - [Darkwood PHP](library/darkwood-php) — PHP libraries and Symfony bundles, including [DarkwoodBundle](library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle) for shared design.
 - [Publish Article MCP App](library/content-publish-article-mcp-app) — MCP application for article generation and publication workflows.
 - [Darkwood Showreel](library/content-darkwood-showreel) — web and terminal showreel content built with Symfony TUI.

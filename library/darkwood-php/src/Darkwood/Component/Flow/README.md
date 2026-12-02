@@ -123,6 +123,7 @@ previous exception in Flow's job error value.
 A working script is available in the bundled `examples` directory
 
 - Native closures with placeholders · `php examples/flow-partial-application.php`
+- Inventory aggregation and ranking · `php examples/inventory-intelligence.php`
 - Local polling, timeout and structured errors · `php examples/flow-poll.php`
 - Run Flow : `php examples/flow.php`
 - Run Y-Combinator Flow : `php examples/yflow.php`

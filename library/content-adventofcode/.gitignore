@@ -1,1 +1,6 @@
 /target
+
+# Personal Advent of Code inputs are licensed to the participant and stay local.
+/2026/day*/input.txt
+/2026/day*/input/
+/input/2026/

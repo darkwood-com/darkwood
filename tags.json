@@ -876,12 +876,13 @@
       "id": "content-adventofcode",
       "path": "library/content-adventofcode",
       "domain": "matyo91",
-      "description": "Archived Rust solutions and inputs for Advent of Code 2020.",
+      "description": "Darkwood's independent Advent of Code participation: preserved 2020 Rust history and the active 2026 Code Calendar.",
       "kind": "content",
-      "status": "done",
+      "status": "working",
       "dependencies": [],
       "topics": [
-        "archive",
+        "algorithms",
+        "php",
         "rust"
       ]
     },

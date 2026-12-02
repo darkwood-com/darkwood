@@ -1,0 +1,53 @@
+# Advent of Code 2026
+
+This edition covers the 12 official Advent of Code 2026 days. The separate
+Darkwood Daily Code Calendar continues with original Darkwood editorial topics
+from 13–24 December; those are not official Advent of Code puzzles.
+
+## Daily workflow
+
+1. Open the official puzzle with `php 2026/aoc.php open DAY`.
+2. Read and solve the puzzle personally on the official website.
+3. Save the personal input as `2026/dayNN/input.txt`. This path is ignored by
+   Git; verify it with `git check-ignore -v 2026/dayNN/input.txt`.
+4. Implement `part1` and `part2` in `2026/dayNN/solve.php`.
+5. Run `php 2026/aoc.php run DAY`.
+6. Submit the answer manually on Advent of Code. The helper never submits or
+   downloads anything.
+7. Record verified progress in `2026/progress.json` only after checking the
+   authenticated official account.
+8. Complete `2026/dayNN/learning.md`, then prepare the matching Darkwood Daily
+   edition `darkwood-code-calendar-2026:NN` through the existing editorial and
+   Navi publication workflow.
+
+## Commands
+
+Run commands from the card root:
+
+```sh
+php 2026/aoc.php progress
+php 2026/aoc.php init 3
+php 2026/aoc.php open 1
+php 2026/aoc.php run 1
+php 2026/aoc.php run 1 /absolute/path/to/private-input.txt
+```
+
+`init` creates only original empty templates and never overwrites a day. `open`
+uses the local platform browser command when available and otherwise prints the
+official URL. The default private input path is `2026/dayNN/input.txt`.
+
+## Language choice
+
+PHP is the primary language for 2026: PHP 8.5 is already installed locally,
+the daily runner needs no dependency, and examples can later connect naturally
+to Darkwood Flow. TypeScript (Node 25) and Go 1.26 are available for occasional
+independent educational demonstrations. Rust preserves continuity with 2020,
+but its toolchain is not currently installed; it remains optional rather than
+creating a multi-language runner.
+
+## Content boundary
+
+Keep puzzle statements and personal inputs on adventofcode.com or in ignored
+local files. Public notes should contain the participant's own explanation,
+learning and code. Do not use this project to scrape puzzles, automate answer
+submission or generate official solutions with AI.
