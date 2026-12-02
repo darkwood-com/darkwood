@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'language.selector' => 'Langue : %language%',
+    'home' => 'Accueil',
+    'profile' => 'Profil',
+    'settings' => 'Paramètres',
+    'search' => 'Rechercher',
+    'privacy' => 'Politique de confidentialité',
+    'terms' => 'Conditions d’utilisation',
+    'view_all' => 'Tout voir',
+    'back' => 'Retour',
+    'next' => 'Suivant',
+    'previous' => 'Précédent',
+    'save' => 'Enregistrer',
+    'cancel' => 'Annuler',
+    'delete' => 'Supprimer',
+    'edit' => 'Modifier',
+    'create' => 'Créer',
+    'loading' => 'Chargement…',
+    'error' => 'Erreur',
+    'empty' => 'Rien à afficher pour le moment.',
+    'theme.change' => 'Changer de thème',
+    'navigation.main' => 'Navigation principale',
+    'navigation.mobile' => 'Navigation mobile',
+    'navigation.account' => 'Compte et thème',
+    'skip' => 'Aller au contenu',
+];

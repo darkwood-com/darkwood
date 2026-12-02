@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'language.selector' => 'Language: %language%',
+    'home' => 'Home',
+    'profile' => 'Profile',
+    'settings' => 'Settings',
+    'search' => 'Search',
+    'privacy' => 'Privacy policy',
+    'terms' => 'Terms of service',
+    'view_all' => 'View all',
+    'back' => 'Back',
+    'next' => 'Next',
+    'previous' => 'Previous',
+    'save' => 'Save',
+    'cancel' => 'Cancel',
+    'delete' => 'Delete',
+    'edit' => 'Edit',
+    'create' => 'Create',
+    'loading' => 'Loading…',
+    'error' => 'Error',
+    'empty' => 'Nothing to display yet.',
+    'theme.change' => 'Change theme',
+    'navigation.main' => 'Main navigation',
+    'navigation.mobile' => 'Mobile navigation',
+    'navigation.account' => 'Account and theme',
+    'skip' => 'Skip to content',
+];

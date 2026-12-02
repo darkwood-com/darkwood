@@ -254,3 +254,63 @@
 .dw-account-menu__action:hover {
     background: var(--dw-subtle);
 }
+
+.dw-language-selector {
+    position: relative;
+    flex: none;
+    color: var(--dw-muted);
+    font-size: .875rem;
+}
+
+.dw-language-selector summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.dw-language-selector summary::-webkit-details-marker {
+    display: none;
+}
+
+.dw-language-selector img {
+    display: block;
+    width: 24px;
+    height: 16px;
+    flex: none;
+    object-fit: cover;
+}
+
+.dw-language-selector__options {
+    position: absolute;
+    z-index: 45;
+    inset: 100% 0 auto auto;
+    min-inline-size: 9rem;
+    margin: 0;
+    padding: var(--dw-space-1);
+    list-style: none;
+    border: 1px solid var(--dw-border);
+    border-radius: var(--dw-radius);
+    background: var(--dw-surface);
+    box-shadow: 0 .25rem 1rem var(--dw-shadow);
+}
+
+.dw-language-selector__options :is(a, span) {
+    display: flex;
+    align-items: center;
+    gap: var(--dw-space-2);
+    min-block-size: 44px;
+    padding-inline: var(--dw-space-2);
+    color: var(--dw-text);
+    text-decoration: none;
+}
+
+.dw-language-selector__options [aria-current] {
+    color: var(--dw-primary);
+}
+
+.dw-language-selector__options a:hover {
+    background: var(--dw-subtle);
+}
+
+.dw-language-selector__options [aria-disabled] {
+    color: var(--dw-muted);
+}

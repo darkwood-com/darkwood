@@ -1,0 +1,21 @@
+{% set languages = {en: 'English', fr: 'Français', de: 'Deutsch'} %}
+{% set active = app.request.locale in languages|keys ? app.request.locale : 'en' %}
+{% set query = app.request.query.all %}
+<details class="dw-language-selector{{ class|default('') ? ' ' ~ class }}">
+    <summary class="dw-header-action dw-header-chevron dw-nav-link"
+             aria-label="{{ 'language.selector'|trans({'%language%': languages[active]}, 'darkwood_ui') }}">
+        <img src="{{ asset('darkwood/images/flags/' ~ active ~ '.png') }}" alt="" width="24" height="16">
+    </summary>
+    <ul class="dw-language-selector__options">
+        {% for locale, name in languages %}
+            <li>
+                {% set href = urls is defined ? urls[locale]|default(null) : '?' ~ query|merge({lang: locale})|url_encode %}
+                {% if locale == active or not href %}
+                    <span lang="{{ locale }}"{% if locale == active %} aria-current="true"{% else %} aria-disabled="true"{% endif %}><img src="{{ asset('darkwood/images/flags/' ~ locale ~ '.png') }}" alt="" width="24" height="16">{{ name }}</span>
+                {% else %}
+                    <a href="{{ href }}" lang="{{ locale }}" hreflang="{{ locale }}"><img src="{{ asset('darkwood/images/flags/' ~ locale ~ '.png') }}" alt="" width="24" height="16">{{ name }}</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</details>
