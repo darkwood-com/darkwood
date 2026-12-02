@@ -390,12 +390,6 @@ a:focus {
     background: #232a2f;
     color: #a8acb1;
 }
-.sidebar .nav > li.active > a, 
-.sidebar .nav > li.active > a:hover, 
-.sidebar .nav > li.active > a:focus {
-    color: #fff;
-    background: #00acac;
-}
 .sidebar .nav > li.active > a .label.label-success,
 .sidebar .nav > li.active > a .badge.badge-success {
     background: #008a8a;

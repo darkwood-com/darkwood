@@ -96,9 +96,6 @@
     padding: 1.5rem 1.5rem 1.25rem;
     border-bottom: 0.25rem solid transparent;
   }
-  .theme-hello .main-nav.navbar-shrink .nav-link.active {
-    border-bottom-color: var(--dw-primary-hover);
-  }
 }
 
 .theme-hello .input-group-lg>.form-control {

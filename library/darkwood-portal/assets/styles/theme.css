@@ -193,18 +193,10 @@
 
 .layout .theme-nav__links a:hover,
 .layout .theme-nav__links a:focus-visible,
-.layout .theme-nav__locales a:hover,
-.layout .theme-nav__locales a.active,
-.layout .theme-nav__locales a.is-active
+.layout .theme-nav__locales a:hover
 {
 	border-color: var(--theme-nav-link-hover-color, currentColor);
 	color: var(--theme-nav-link-hover-color, currentColor);
-}
-
-.layout .theme-nav__links a:is(.active, .is-active, [aria-current="page"])
-{
-	color: var(--theme-nav-link-active-color, var(--theme-nav-link-hover-color));
-	border-color: currentColor;
 }
 
 .layout .theme-nav__links a:is(.active, .is-active, [aria-current="page"]):is(:hover, :focus-visible)
@@ -226,6 +218,7 @@
 .layout .theme-nav .dropdown-item,
 .layout .theme-nav .dropdown-item:visited
 {
+	background-color: transparent;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -235,7 +228,6 @@
 
 .layout .theme-nav .dropdown-item:hover,
 .layout .theme-nav .dropdown-item:focus,
-.layout .theme-nav .dropdown-item.active,
 .layout .theme-nav .dropdown-item:active
 {
 	background: var(--theme-nav-dropdown-item-hover-background, transparent);
@@ -528,9 +520,7 @@
 	}
 
 	.layout .theme-mobile-nav a:hover,
-	.layout .theme-mobile-nav a:focus,
-	.layout .theme-mobile-nav a.active,
-	.layout .theme-mobile-nav a.is-active
+	.layout .theme-mobile-nav a:focus
 	{
 		color: var(--theme-mobile-nav-link-hover-color, var(--theme-nav-link-hover-color, currentColor));
 		border-top: var(--theme-mobile-nav-active-border-top, 1px solid currentColor);
@@ -551,6 +541,7 @@
 	.layout .theme-mobile-nav .dropdown-item,
 	.layout .theme-mobile-nav .dropdown-item:visited
 	{
+		background-color: transparent;
 		display: block;
 		min-height: auto;
 		padding: 0.45rem 0.85rem;
@@ -561,7 +552,6 @@
 
 	.layout .theme-mobile-nav .dropdown-item:hover,
 	.layout .theme-mobile-nav .dropdown-item:focus,
-	.layout .theme-mobile-nav .dropdown-item.active,
 	.layout .theme-mobile-nav .dropdown-item:active
 	{
 		background: var(--theme-mobile-nav-dropdown-item-hover-background, transparent);

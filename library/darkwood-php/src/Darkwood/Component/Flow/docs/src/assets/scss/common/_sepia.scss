@@ -104,10 +104,6 @@ body.data-sepia-mode .offcanvas .nav-link:focus {
   color: $link-color-sepia;
 }
 
-body.data-sepia-mode .offcanvas .nav-link.active {
-  color: $link-color-sepia;
-}
-
 body.data-sepia-mode .navbar-light .navbar-brand {
   color: $navbar-sepia-color !important;
 }
@@ -163,7 +159,6 @@ body.data-sepia-mode .showcase-meta a:focus {
 }
 
 body.data-sepia-mode .docs-link:hover,
-body.data-sepia-mode .docs-link.active,
 body.data-sepia-mode .page-links a:hover {
   text-decoration: none;
   color: $link-color-sepia;
@@ -199,10 +194,6 @@ body.data-sepia-mode .btn-toggle[aria-expanded="true"]::before {
 
 body.data-sepia-mode .btn-toggle-nav a:hover,
 body.data-sepia-mode .btn-toggle-nav a:focus {
-  color: $link-color-sepia;
-}
-
-body.data-sepia-mode .btn-toggle-nav a.active {
   color: $link-color-sepia;
 }
 

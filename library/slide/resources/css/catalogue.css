@@ -26,8 +26,6 @@
 .library-sidebar a span, .library-sidebar a small { display:block; }
 .library-sidebar small { font-size:12px; margin-top:3px; opacity:.8; }
 .sw-library .library-sidebar a:hover { color:var(--text-color); background:var(--border-color); }
-.sw-library .library-sidebar a[aria-current] { color:var(--primary-color); }
-.library-sidebar a[aria-current]::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--primary-color); position:absolute; left:0; top:15px; }
 .library-main { min-width:0; padding:36px clamp(20px,3vw,56px); }
 .library-heading { display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; margin-bottom:28px; }
 .library-heading p { color:var(--secondary-color); margin:0 0 6px; }
@@ -50,8 +48,8 @@
  .library-main { padding:28px 16px; } .library-heading { margin-bottom:20px; }
 }
 
-/* Keep small linked text readable against the dark Uniflow surface. */
-.sw-library.theme-dark :is(.library-sidebar a[aria-current],.library-heading a) { color:var(--text-color); }
+/* Keep the presentation link readable against the dark surface. */
+.sw-library.theme-dark .library-heading a { color:var(--text-color); }
 
 .sw-library code,.sw-library pre{font-family:var(--dw-font-mono)}
 @media(prefers-reduced-motion:reduce){.sw-library,.sw-library *{transition-duration:.01ms!important;scroll-behavior:auto!important}}

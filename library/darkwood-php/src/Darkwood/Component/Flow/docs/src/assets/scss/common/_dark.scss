@@ -103,10 +103,6 @@ body.data-dark-mode .offcanvas .nav-link:focus {
   color: $link-color-dark;
 }
 
-body.data-dark-mode .offcanvas .nav-link.active {
-  color: $link-color-dark;
-}
-
 body.data-dark-mode .navbar-light .navbar-brand {
   color: $navbar-dark-color !important;
 }
@@ -162,7 +158,6 @@ body.data-dark-mode .showcase-meta a:focus {
 }
 
 body.data-dark-mode .docs-link:hover,
-body.data-dark-mode .docs-link.active,
 body.data-dark-mode .page-links a:hover {
   text-decoration: none;
   color: $link-color-dark;
@@ -198,10 +193,6 @@ body.data-dark-mode .btn-toggle[aria-expanded="true"]::before {
 
 body.data-dark-mode .btn-toggle-nav a:hover,
 body.data-dark-mode .btn-toggle-nav a:focus {
-  color: $link-color-dark;
-}
-
-body.data-dark-mode .btn-toggle-nav a.active {
   color: $link-color-dark;
 }
 

@@ -17,7 +17,7 @@
     </div>
 </header>
 <div class="library-layout">
-    <aside id="library-sidebar" class="library-sidebar" aria-label="Bibliothèque de présentations">
+    <aside id="library-sidebar" class="library-sidebar dw-navigation" aria-label="Bibliothèque de présentations">
         <h2>Présentations <span>{{ count($presentations) }}</span></h2>
         <nav aria-label="Choisir une présentation"><ul>
         @foreach ($presentations as $presentation)

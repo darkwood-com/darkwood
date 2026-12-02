@@ -3,6 +3,7 @@ twig:
     paths:
         '%kernel.project_dir%/../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/templates/components': darkwood_design
         '%kernel.project_dir%/../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/js': darkwood_design_assets
+        '%kernel.project_dir%/../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles': darkwood_design_styles
 
 when@test:
     twig:

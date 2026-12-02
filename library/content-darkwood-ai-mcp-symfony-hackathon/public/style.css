@@ -269,11 +269,6 @@ footer {
 .demo-nav a {
   text-decoration:none;
 }
-.demo-nav a[aria-current] {
-  color:var(--accent-text,var(--accent));
-  text-decoration:underline;
-  text-underline-offset:6px;
-}
 .demo-heading {
   padding:45px 0 32px;
 }
@@ -703,10 +698,9 @@ body { font-family:var(--display); font-size:1.125rem; line-height:1.5; -webkit-
 .sidebar-nav a { position:relative; display:flex; flex-direction:column; justify-content:center; min-height:48px; padding:8px 8px 8px calc(var(--indicator-size) + var(--indicator-gap)); margin:4px 0; text-decoration:none; font-size:18px; border-radius:6px; }
 .sidebar-nav a small { font-size:14px; color:var(--muted); }
 .sidebar-nav a:hover { background:var(--soft); color:var(--accent-text,var(--accent)); }
-.sidebar-nav a[aria-current] { color:var(--accent-text,var(--accent)); font-weight:400; }
 .sidebar-nav a::before,.mode-note::before,.scope::before,.knowledge::before { content:''; position:absolute; width:var(--indicator-size); height:var(--indicator-size); border-radius:50%; background:var(--accent); }
 .sidebar-nav a::before { left:0; top:calc(8px + .75em - var(--indicator-size)/2); opacity:0; }
-.sidebar-nav a[aria-current]::before,.sidebar-nav a:hover::before { opacity:1; }
+.sidebar-nav a:hover::before { opacity:1; }
 .nav-caption { font-size:16px; font-weight:400; color:var(--ink); margin:24px 0 12px; }
 .mode-note,.scope,.knowledge { position:relative; border-left:0; padding-left:calc(var(--indicator-size) + var(--indicator-gap)); }
 .mode-note::before,.scope::before,.knowledge::before { left:0; top:calc(.75em - var(--indicator-size)/2); }
@@ -801,7 +795,7 @@ summary { cursor:pointer; padding:12px 0; }
    Text accents use a lighter derivative to retain normal-text contrast on dark surfaces. */
 .theme-dark { --accent-text:color-mix(in srgb,var(--primary-color) 55%,var(--text-color)); }
 .theme-dark .navbar-top { background:color-mix(in srgb,var(--bg-color) 65%,#576068); }
-.theme-dark .eyebrow,.theme-dark .brand-dot,.theme-dark .big-six,.theme-dark .sidebar-nav a[aria-current],.theme-dark .sidebar-nav a:hover,.theme-dark .icon-control:hover,.theme-dark .header-brand:hover,.theme-dark .source-link,.theme-dark .library-example a { color:var(--accent-text); }
+.theme-dark .eyebrow,.theme-dark .brand-dot,.theme-dark .big-six,.theme-dark .sidebar-nav a:hover,.theme-dark .icon-control:hover,.theme-dark .header-brand:hover,.theme-dark .source-link,.theme-dark .library-example a { color:var(--accent-text); }
 
 .game-presentation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; max-width:680px; margin:24px auto; }
 .game-presentation figure { margin:0; min-width:0; }

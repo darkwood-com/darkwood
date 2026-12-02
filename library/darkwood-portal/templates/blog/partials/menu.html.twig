@@ -65,7 +65,7 @@
 </nav>
 
 <nav aria-label="{{ app.request.locale == 'fr' ? 'Navigation mobile' : 'Mobile navigation' }}">
-<ul class="theme-mobile-nav">
+<ul class="theme-mobile-nav dw-navigation">
     <li class="theme-mobile-nav__home">
         <a href="{{ path('blog_home') }}" class="{% if currentRoute == 'blog_home' %}active{% endif %}"{% if currentRoute == 'blog_home' %} aria-current="page"{% endif %}>
             <span class="dw-mobile-icon" aria-hidden="true">⌂</span>

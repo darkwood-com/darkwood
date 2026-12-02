@@ -17,6 +17,7 @@
   <script src="{{ prefix }}/themes.js" defer></script>
   <script src="{{ prefix }}/app.js" defer></script>
   {% if is_static %}<script src="{{ prefix }}/static.js" type="module"></script>{% endif %}
+  <style>{{ source('@darkwood_design_styles/navbar.css') }}</style>
 </head>
 <body class="theme-light" data-mode="{{ is_static ? 'static' : 'php' }}">
 <script>try{var t=localStorage.getItem('theme');if(['light','dark','sepia'].includes(t))document.body.className='theme-'+t;}catch(e){}</script>
@@ -34,7 +35,7 @@
 <div class="app-layout">
   <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
     <div class="mobile-menu-heading mobile-only"><span>Explorer la mémoire</span><button id="menu-close" class="icon-control" aria-label="Fermer le menu" title="Fermer le menu">{{ icons.icon('close') }}</button></div>
-    <nav class="sidebar-nav" aria-label="Les six démonstrations">
+    <nav class="sidebar-nav dw-navigation" aria-label="Les six démonstrations">
       <a href="{{ home_href }}" {% if current == '' %}aria-current="page"{% endif %}>Vue d’ensemble</a>
       <p class="nav-caption">Démonstrations</p>
       {% for key, item in demos %}<a href="{{ is_static ? prefix ~ '/demo/' ~ key ~ '/' : path('demo', {slug: key}) }}" {% if key == current %}aria-current="page"{% endif %}><span>{{ item[0] }}</span><small>{{ item[3] }}</small></a>{% endfor %}

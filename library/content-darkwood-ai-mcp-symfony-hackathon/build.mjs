@@ -34,7 +34,11 @@ for (const [source, target] of [['src/index.html', 'index.html'], ['src/404.html
     const helper = await readFile(resolve(card, '../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/js/youtube.js'), 'utf8');
     const html = await readFile(resolve(card, source), 'utf8');
     if (!html.includes('<!-- darkwood-youtube-helper -->')) throw new Error('Missing shared player marker');
-    await writeFile(destination, html.replace('<!-- darkwood-youtube-helper -->', `<script>${helper}</script>`));
+    const navigationStyles = await readFile(resolve(card, '../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles/navbar.css'), 'utf8');
+    if (!html.includes('<!-- darkwood-navigation-styles -->')) throw new Error('Missing shared navigation styles marker');
+    await writeFile(destination, html
+      .replace('<!-- darkwood-youtube-helper -->', `<script>${helper}</script>`)
+      .replace('<!-- darkwood-navigation-styles -->', `<style>${navigationStyles}</style>`));
   } else await copyFile(resolve(card, source), destination);
 }
 await writeFile(resolve(output, '.nojekyll'), '');
