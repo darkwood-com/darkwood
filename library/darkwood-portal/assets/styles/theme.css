@@ -117,8 +117,7 @@
 }
 
 .layout .theme-nav__links,
-.layout .theme-nav__actions,
-.layout .theme-nav__locales
+.layout .theme-nav__actions
 {
 	display: flex;
 	flex-wrap: wrap;
@@ -152,9 +151,7 @@
 }
 
 .layout .theme-nav__links a,
-.layout .theme-nav__links a:visited,
-.layout .theme-nav__locales a,
-.layout .theme-nav__locales a:visited
+.layout .theme-nav__links a:visited
 {
 	display: inline-flex;
 	align-items: center;
@@ -165,36 +162,13 @@
 	text-decoration: none;
 }
 
-.layout .theme-nav__locale-toggle,
-.layout .theme-nav__locale-toggle:visited
-{
-	padding: 0;
-	border-bottom: 0;
-}
-
-.layout .theme-nav__flag
-{
-	display: block;
-	height: 16px;
-	width: auto;
-	margin: 4px 0px;
-	border: var(--theme-nav-flag-border, 0 none transparent);
-	object-fit: cover;
-}
-
 .layout .theme-nav__links .dropdown-toggle::after
 {
 	margin-left: 0.5rem;
 }
 
-.layout .theme-nav__locales .dropdown-toggle::after
-{
-	margin-left: 0.35rem;
-}
-
 .layout .theme-nav__links a:hover,
-.layout .theme-nav__links a:focus-visible,
-.layout .theme-nav__locales a:hover
+.layout .theme-nav__links a:focus-visible
 {
 	border-color: var(--theme-nav-link-hover-color, currentColor);
 	color: var(--theme-nav-link-hover-color, currentColor);

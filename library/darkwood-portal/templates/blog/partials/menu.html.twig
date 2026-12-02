@@ -34,20 +34,7 @@
     </div>
 
     <div class="theme-nav__actions dw-header-actions col-md-auto">
-        <div class="theme-nav__locales dropdown" aria-label="Locales">
-            <a href="{{ path('blog_home') }}" class="dropdown-toggle theme-nav__locale-toggle dw-header-action dw-header-chevron" data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="{{ asset('/common/images/site/flags/' ~ app.request.locale ~ '.png') }}" alt="{{ app.request.locale }}" class="theme-nav__flag">
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end">
-                {% for locale, pageLink in pageLinks %}
-                    <li>
-                        <a href="{{ pageLink }}" class="dropdown-item{% if app.request.locale == locale %} active{% endif %}">
-                            <img src="{{ asset('/common/images/site/flags/' ~ locale ~ '.png') }}" alt="{{ locale }}" class="theme-nav__flag">
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-        </div>
+        {{ include('@Darkwood/components/language-selector.html.twig', {urls: pageLinks}) }}
 
         {% if app.user %}
             {{ include('@Darkwood/components/account-menu.html.twig', {

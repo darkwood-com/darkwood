@@ -128,3 +128,8 @@ services:
             # - [ setAnnotationReader, [ '@gedmo.mapping.driver.attribute' ] ]
             # The `annotation_reader` service was deprecated in Symfony 6.4 and removed in Symfony 7.0
             # - [ setAnnotationReader, [ '@annotation_reader' ] ]
+
+services:
+
+    Darkwood\Bundle\DarkwoodBundle\LanguagePreference:
+        autoconfigure: true

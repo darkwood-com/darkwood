@@ -2,7 +2,7 @@
 
 {% block body %}
 <section id="settings" class="section container-fluid">
-    <h3 class="box-title">Settings</h3>
+    <h3 class="box-title">{{ 'ui.settings'|trans }}</h3>
 
     {% for message in app.flashes('success') %}
         <div class="alert alert-success" role="alert">

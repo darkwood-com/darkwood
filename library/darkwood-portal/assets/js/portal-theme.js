@@ -52,7 +52,7 @@ if (portal) {
 
     const actions = document.querySelector('.theme-nav__actions, .main-nav > .container');
     if (actions) {
-        const locales = actions.querySelector('.theme-nav__locales');
+        const locales = actions.querySelector('.dw-language-selector');
         if (locales) {
             locales.after(picker);
         } else {

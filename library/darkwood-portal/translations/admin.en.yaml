@@ -1,0 +1,4 @@
+
+auth.password: "Password"
+auth.remember: "Remember me"
+auth.forgot: "Forgot your password?"

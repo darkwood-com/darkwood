@@ -56,7 +56,7 @@
 
     <!-- Right Side Navigation -->
     <ul class="navbar-nav flex-row ms-auto dw-header-actions">
-        <li class="nav-item">
+        <li class="nav-item d-none d-md-block">
             <a class="dw-nav-link dw-header-action{{ app.current_route == 'app_shop_changelog' ? ' active' : '' }}" href="{{ path('app_shop_changelog') }}">
                 {{ display_version() }}
             </a>
@@ -71,8 +71,9 @@
                 {{ include('@Darkwood/components/x-icon.html.twig') }}
             </a>
         </li>
+        <li class="nav-item">{{ include('@Darkwood/components/language-selector.html.twig') }}</li>
         <li class="nav-item">
-            <button type="button" class="nav-link dw-header-action dw-theme-toggle" aria-label="Theme" id="theme-switcher">
+            <button type="button" class="nav-link dw-header-action dw-theme-toggle" aria-label="{{ 'theme.change'|trans({}, 'darkwood_ui') }}" id="theme-switcher">
                 <span class="dw-theme-toggle__icon" aria-hidden="true"></span>
             </button>
         </li>
@@ -95,7 +96,7 @@
 </header>
 
 <!-- Mobile Bottom Navigation -->
-<nav class="d-md-none" aria-label="Mobile navigation">
+<nav class="d-md-none" aria-label="{{ 'navigation.mobile'|trans({}, 'darkwood_ui') }}">
 <ul class="nav nav-bar-bottom fixed-bottom d-flex">
     <li class="nav-item">
         <a class="nav-link{{ app.current_route == 'app_shop_flows' ? ' active' : '' }}" href="{{ path('app_shop_flows') }}"{% if app.current_route == 'app_shop_flows' %} aria-current="page"{% endif %}>

@@ -66,3 +66,6 @@ news:
     list:           Liste des news
     create:         Creation d'une news
     edit:           Modification d'une news
+auth.password: "Mot de passe"
+auth.remember: "Se souvenir de moi"
+auth.forgot: "Mot de passe oublié ?"

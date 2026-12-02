@@ -59,6 +59,6 @@ final class HostRedirectController extends AbstractController
     {
         $route = null === $this->getUser() ? 'security_login' : 'admin_home';
 
-        return $this->redirectToRoute($route, ['_locale' => 'fr'], Response::HTTP_FOUND);
+        return $this->redirectToRoute($route, ['_locale' => 'en'], Response::HTTP_FOUND);
     }
 }
