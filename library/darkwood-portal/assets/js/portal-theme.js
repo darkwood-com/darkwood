@@ -50,7 +50,7 @@ if (portal) {
     });
     picker.append(toggle, menu);
 
-    const actions = document.querySelector('.theme-nav__actions, .main-nav > .container');
+    const actions = document.querySelector('.theme-nav__actions, .main-nav .dw-header-actions') ?? document.querySelector('.main-nav > .container');
     if (actions) {
         const locales = actions.querySelector('.dw-language-selector');
         if (locales) {

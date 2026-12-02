@@ -32,6 +32,13 @@
                     {% endfor %}
                 </ul>
             </div>
+            <div class="dw-header-actions ms-auto">
+                {% set localeUrls = {} %}
+                {% for locale in ['en', 'fr', 'de'] %}
+                    {% set localeUrls = localeUrls|merge({(locale): path('hello_home', app.request.query.all|merge({_locale: locale}))}) %}
+                {% endfor %}
+                {{ include('@Darkwood/components/language-selector.html.twig', {urls: localeUrls}) }}
+            </div>
         </div>
     </nav>
     <ul class="theme-mobile-nav hello-mobile-nav hello-mobile-nav--many dw-navigation">
