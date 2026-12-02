@@ -3,6 +3,7 @@ import sun from '../../vendor/darkwood/darkwood-bundle/assets/images/themes/ligh
 import moon from '../../vendor/darkwood/darkwood-bundle/assets/images/themes/dark.svg';
 import cup from '../../vendor/darkwood/darkwood-bundle/assets/images/themes/sepia.svg';
 
+const root = document.documentElement;
 const body = document.body;
 const portal = body.matches('.layout-darkwood, .layout-paper, .layout-sky, .layout-photos, .layout-hello, .layout-api, .layout-podcasts');
 const icons = { original: palette, light: sun, dark: moon, sepia: cup };
@@ -75,7 +76,7 @@ if (portal) {
             choice.classList.toggle('active', active);
             choice.setAttribute('aria-pressed', String(active));
         }
-        const root = document.documentElement;
+        root.dataset.portalPalette = theme;
         if (theme === 'original') {
             delete root.dataset.theme;
             delete root.dataset.bsTheme;

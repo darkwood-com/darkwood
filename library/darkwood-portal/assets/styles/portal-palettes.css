@@ -2,7 +2,12 @@
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  color: var(--dw-text);
+  --portal-picker-text: var(--dw-text);
+  --portal-picker-surface: var(--dw-surface);
+  --portal-picker-border: 1px solid var(--dw-border);
+  --portal-picker-highlight: var(--dw-subtle);
+  --portal-picker-highlight-text: var(--portal-picker-text);
+  color: var(--portal-picker-text);
   font: 400 .875rem/1.2 var(--dw-font-sans);
 }
 
@@ -13,36 +18,43 @@
   height: 44px;
   padding: 0;
   border-radius: var(--dw-radius);
-  color: var(--dw-text);
+  color: var(--portal-picker-text);
   cursor: pointer;
 }
 
-/* Original uses the navigation color provided by each portal skin. */
-html:not([data-theme]) .layout :is(.theme-nav.dw-navbar, .main-nav.dw-navbar, .portal-theme-toolbar) {
-  background-color: var(--theme-nav-background, var(--bs-body-bg));
+/* Original navigation and menu colors come from the site's skin. */
+html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-theme-toolbar) {
+  --dw-navbar-background: var(--theme-nav-background, var(--bs-body-bg));
 }
 
-/* Original has no data-theme attribute. Keep its control on the site header. */
-html:not([data-theme]) .portal-theme-picker__toggle {
-  color: var(--theme-nav-brand-color, var(--dw-text));
+html[data-portal-palette="original"] .portal-theme-picker {
+  --portal-picker-text: var(--theme-nav-link-color, var(--bs-body-color));
+  --portal-picker-surface: var(--theme-nav-dropdown-background, var(--theme-nav-background, var(--bs-body-bg)));
+  --portal-picker-border: var(--theme-nav-dropdown-border, 1px solid var(--bs-border-color));
+  --portal-picker-highlight: var(--theme-nav-dropdown-item-hover-background, transparent);
+  --portal-picker-highlight-text: var(--theme-nav-dropdown-item-hover-color, var(--portal-picker-text));
+}
+
+html[data-portal-palette="original"] .portal-theme-picker__toggle {
+  color: var(--theme-nav-brand-color, var(--portal-picker-text));
   background: transparent;
 }
 
-html:not([data-theme]) .layout-sky .portal-theme-picker__toggle {
-  color: color-mix(in srgb, var(--theme-nav-brand-color) 70%, var(--dw-text));
+html[data-portal-palette="original"] .layout-sky .portal-theme-picker__toggle {
+  color: color-mix(in srgb, var(--theme-nav-brand-color) 70%, var(--theme-nav-button-color));
 }
 
-html:not([data-theme]) .portal-theme-picker__toggle:hover {
+html[data-portal-palette="original"] .portal-theme-picker__toggle:hover {
   background-color: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-html:not([data-theme]) .portal-theme-picker__toggle:focus-visible {
+html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 @media (min-width: 992px) {
-  html:not([data-theme]) .theme-hello .main-nav:not(.navbar-shrink) .portal-theme-picker__toggle {
+  html[data-portal-palette="original"] .theme-hello .main-nav:not(.navbar-shrink) .portal-theme-picker__toggle {
     color: var(--dw-on-primary);
   }
 }
@@ -61,9 +73,9 @@ html:not([data-theme]) .portal-theme-picker__toggle:focus-visible {
   min-width: 9rem;
   max-width: calc(100vw - 1rem);
   padding: .25rem;
-  border: 1px solid var(--dw-border);
+  border: var(--portal-picker-border);
   border-radius: var(--dw-radius);
-  background: var(--dw-surface);
+  background: var(--portal-picker-surface);
 }
 
 .layout .portal-theme-picker .dropdown-item {
@@ -74,12 +86,12 @@ html:not([data-theme]) .portal-theme-picker__toggle:focus-visible {
   min-height: 44px;
   padding: .4rem .65rem;
   border-radius: var(--dw-radius);
-  color: var(--dw-text);
+  color: var(--portal-picker-text);
 }
 
 .layout .portal-theme-picker .dropdown-item:is(:hover, :focus, .active) {
-  color: var(--dw-text);
-  background: var(--dw-subtle);
+  color: var(--portal-picker-highlight-text);
+  background: var(--portal-picker-highlight);
 }
 
 .portal-theme-picker .dropdown-item.active { font-weight: 700; }
@@ -89,14 +101,11 @@ html:not([data-theme]) .portal-theme-picker__toggle:focus-visible {
   display: flex;
   justify-content: flex-end;
   padding: .25rem 1rem;
-}
-
-html[data-theme="light"] .layout .portal-theme-toolbar {
   background-color: var(--dw-navbar-background);
 }
 
 /* Shared navigation colors for the opt-in palettes. */
-html[data-theme] .theme-nav.dw-navbar {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-nav.dw-navbar {
   --theme-nav-link-color: var(--dw-navbar-link-color);
   --theme-nav-link-hover-color: var(--dw-navbar-link-hover-color);
   --theme-nav-link-active-color: var(--dw-navbar-link-active-color);
@@ -104,7 +113,7 @@ html[data-theme] .theme-nav.dw-navbar {
 }
 
 /* Opt-in palettes preserve the original skin when no theme is selected. */
-html[data-theme] .layout {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout {
   --theme-layout-background-color: var(--dw-background);
   --theme-layout-footer-background-color: var(--dw-surface);
   --theme-layout-footer-color: var(--dw-muted);
@@ -142,50 +151,50 @@ html[data-theme] .layout {
   background: var(--dw-background);
 }
 
-html[data-theme] .layout .theme {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout .theme {
   --darkwood-accent: var(--dw-primary-hover);
   color: var(--dw-text);
   background: var(--dw-background);
 }
 
-html[data-theme] .theme :is(.theme-body, .theme-body-top, .theme-content-top) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme :is(.theme-body, .theme-body-top, .theme-content-top) {
   background: transparent;
 }
 
-html[data-theme] .theme .theme-content,
-html[data-theme] .theme :is(ul.itemlist > li, .article-highlights__card, ul.comments .content, .article-reactions),
-html[data-theme] .layout-podcasts .card {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme .theme-content,
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme :is(ul.itemlist > li, .article-highlights__card, ul.comments .content, .article-reactions),
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout-podcasts .card {
   color: var(--dw-text);
   background: var(--dw-surface);
   border-color: var(--dw-border);
 }
 
-html[data-theme] .theme ul.itemlist:not(.article-preview-list) :is(h2, h3),
-html[data-theme] .theme .theme-content table :is(thead, th, td) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme ul.itemlist:not(.article-preview-list) :is(h2, h3),
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme .theme-content table :is(thead, th, td) {
   color: var(--dw-text);
   background: var(--dw-subtle);
   border-color: var(--dw-border);
 }
 
-html[data-theme] .theme:not(.theme-hello) :is(h1, h2, h3, h4, h5, h6, p, label, legend) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme:not(.theme-hello) :is(h1, h2, h3, h4, h5, h6, p, label, legend) {
   color: var(--dw-text);
 }
 
-html[data-theme] .theme:not(.theme-hello) .theme-content a:not(.btn, :where(.dw-navigation [aria-current="page"]:not(:hover, :focus-visible))) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme:not(.theme-hello) .theme-content a:not(.btn, :where(.dw-navigation [aria-current="page"]:not(:hover, :focus-visible))) {
   color: var(--dw-primary-hover);
 }
 
-html[data-theme] .theme form :is(input:not([type=checkbox], [type=radio], [type=submit]), textarea, select) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme form :is(input:not([type=checkbox], [type=radio], [type=submit]), textarea, select) {
   color: var(--dw-text);
   background: var(--dw-input);
   border-color: var(--dw-border);
 }
 
-html[data-theme] .theme-hello .hello-mobile-nav {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-hello .hello-mobile-nav {
   background: var(--dw-navbar);
 }
 
-html[data-theme] .theme-hello :is(.hello-mobile-nav a, .main-nav .navbar-toggler) {
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-hello :is(.hello-mobile-nav a, .main-nav .navbar-toggler) {
   color: var(--dw-text);
 }
 
