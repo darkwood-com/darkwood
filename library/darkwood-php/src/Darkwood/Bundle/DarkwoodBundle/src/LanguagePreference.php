@@ -44,7 +44,7 @@ final class LanguagePreference
         }
     }
 
-    #[AsEventListener]
+    #[AsEventListener(priority: -16)]
     public function respond(ResponseEvent $event): void
     {
         if (!$event->isMainRequest()) {
