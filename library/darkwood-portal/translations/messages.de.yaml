@@ -385,3 +385,9 @@ email_login:
     mail_subject: Ihr Darkwood-Anmeldelink
     mail_intro: Verwenden Sie diesen Link, um sich bei Darkwood anzumelden.
     mail_help: Der Link ist 10 Minuten gültig und kann einmal verwendet werden. Ignorieren Sie diese Nachricht, wenn Sie den Link nicht angefordert haben.
+
+darkwood.home.heading: "Willkommen bei Darkwood"
+
+apps.home.heading: "Willkommen bei Darkwood Apps"
+
+photos.home.heading: "Willkommen in der Fotogalerie"

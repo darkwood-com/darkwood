@@ -539,3 +539,9 @@ email_login:
     mail_subject: Sign in to Darkwood
     mail_intro: Use this link to sign in to Darkwood.
     mail_help: The link is valid for 10 minutes and can be used once. If you did not ask for it, ignore this email.
+
+darkwood.home.heading: "Welcome to Darkwood"
+
+apps.home.heading: "Welcome to Darkwood Apps"
+
+photos.home.heading: "Welcome to the photo gallery"
