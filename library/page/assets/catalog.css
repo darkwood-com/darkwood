@@ -76,11 +76,11 @@ svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-li
   padding: 0 .85rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid transparent;
   font-size: .96rem;
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
+.site-header nav > a { border-bottom: 1px solid transparent; }
 .site-header nav > a:hover { border-bottom-color: var(--primary-color); }
 .theme-switcher { font-size: 1.25rem; }
 .theme-switcher svg { display: block; width: 1em; height: 1em; }

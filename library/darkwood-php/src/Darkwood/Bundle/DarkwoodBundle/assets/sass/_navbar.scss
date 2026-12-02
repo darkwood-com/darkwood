@@ -134,9 +134,15 @@
     }
 }
 
+.dw-navbar .dw-theme-toggle {
+    color: var(--dw-navbar-link-color);
+    border: 0;
+    background-color: transparent;
+}
+
 .dw-navbar .dw-theme-toggle,
 .dw-navbar .dw-theme-toggle:is(:hover, :focus, :active) {
-    color: var(--dw-navbar-link-color);
+    box-shadow: none;
 }
 
 .dw-theme-toggle__icon {

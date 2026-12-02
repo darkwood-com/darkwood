@@ -12,10 +12,8 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--dw-border);
   border-radius: var(--dw-radius);
   color: var(--dw-text);
-  background: var(--dw-input);
   cursor: pointer;
 }
 
@@ -28,8 +26,6 @@ html:not([data-theme]) .layout :is(.theme-nav.dw-navbar, .main-nav.dw-navbar, .p
 html:not([data-theme]) .portal-theme-picker__toggle {
   color: var(--theme-nav-brand-color, var(--dw-text));
   background: transparent;
-  border-color: transparent;
-  box-shadow: none;
 }
 
 html:not([data-theme]) .layout-sky .portal-theme-picker__toggle {
