@@ -29,7 +29,7 @@
         </ul></nav>
     </aside>
     <main id="presentation" class="library-main" tabindex="-1">
-        <div class="library-heading"><div><p><span data-dw-text="darkwood_library">Darkwood library</span></p><h1 id="deck-title">{{ $selected['title'] }}</h1></div><a id="deck-direct" href="{{ route('slidewire.'.$selected['source_slug']) }}" target="_blank" rel="noopener">Ouvrir la présentation <span aria-hidden="true">↗</span></a></div>
+        <div class="library-heading"><div><p><span data-dw-text="darkwood_library">Darkwood library</span></p><h1 id="deck-title">{{ $selected['title'] }}</h1></div><a id="deck-direct" href="{{ route('slidewire.'.$selected['source_slug']) }}" target="_blank" rel="noopener"><span data-dw-text="open_separately">Open presentation in a new tab</span> <span aria-hidden="true">↗</span></a></div>
         <div class="library-player"><iframe id="deck-player" src="{{ route('slidewire.'.$selected['source_slug']) }}" title="{{ $selected['title'] }} — Slide presentation" allow="fullscreen" allowfullscreen></iframe></div>
         <p class="library-hint"><span data-dw-text="hint">Use the slide controls or click in the player to navigate with the keyboard.</span></p>
         <p id="library-announcement" class="library-sr" aria-live="polite"></p>

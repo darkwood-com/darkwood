@@ -56,7 +56,9 @@
     "public_catalogue": "Public catalogue",
     "catalogue_help": "Search descriptions, filter the collection and open any card for its canonical details.",
     "hero_lead": "Darkwood is a living collection of open-source components, products, experiments and creative work — developed together in one public monorepo.",
-    "catalogue_intro": "Every public card has a stable identity, a clear purpose and a place in the ecosystem. Products stay active, components remain reusable, and completed work keeps its provenance."
+    "catalogue_intro": "Every public card has a stable identity, a clear purpose and a place in the ecosystem. Products stay active, components remain reusable, and completed work keeps its provenance.",
+    "explore_catalogue": "Explore the catalogue",
+    "view_source": "View source"
   },
   "fr": {
     "projects": "Projets",
@@ -115,7 +117,9 @@
     "public_catalogue": "Catalogue public",
     "catalogue_help": "Recherchez dans les descriptions, filtrez la collection et ouvrez une fiche pour consulter ses informations.",
     "hero_lead": "Darkwood réunit des composants open source, des produits, des expériences et des créations développés dans un même dépôt.",
-    "catalogue_intro": "Chaque fiche publique a un identifiant stable, un objectif et une place dans l’écosystème. Les composants restent réutilisables et les travaux terminés conservent leur provenance."
+    "catalogue_intro": "Chaque fiche publique a un identifiant stable, un objectif et une place dans l’écosystème. Les composants restent réutilisables et les travaux terminés conservent leur provenance.",
+    "explore_catalogue": "Explorer le catalogue",
+    "view_source": "Voir le code source"
   },
   "de": {
     "projects": "Projekte",
@@ -174,6 +178,8 @@
     "public_catalogue": "Öffentlicher Katalog",
     "catalogue_help": "Durchsuche Beschreibungen, filtere die Sammlung und öffne einen Eintrag für weitere Details.",
     "hero_lead": "Darkwood vereint Open-Source-Komponenten, Produkte, Experimente und kreative Arbeiten in einem gemeinsamen Repository.",
-    "catalogue_intro": "Jeder öffentliche Eintrag hat eine stabile Kennung, einen Zweck und einen Platz im Ökosystem. Komponenten bleiben wiederverwendbar, abgeschlossene Arbeiten behalten ihre Herkunft."
+    "catalogue_intro": "Jeder öffentliche Eintrag hat eine stabile Kennung, einen Zweck und einen Platz im Ökosystem. Komponenten bleiben wiederverwendbar, abgeschlossene Arbeiten behalten ihre Herkunft.",
+    "explore_catalogue": "Katalog entdecken",
+    "view_source": "Quellcode ansehen"
   }
 }
