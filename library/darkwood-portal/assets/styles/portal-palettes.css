@@ -176,7 +176,7 @@ html[data-theme] .theme:not(.theme-hello) :is(h1, h2, h3, h4, h5, h6, p, label, 
   color: var(--dw-text);
 }
 
-html[data-theme] .theme:not(.theme-hello) .theme-content a:not(.btn) {
+html[data-theme] .theme:not(.theme-hello) .theme-content a:not(.btn, :where(.dw-navigation [aria-current="page"]:not(:hover, :focus-visible))) {
   color: var(--dw-primary-hover);
 }
 
