@@ -33,7 +33,8 @@ class SeoService
         $cacheId = 'seo-' . $pageTranslation->getId();
         if (isset($context['article']) && $context['article'] instanceof Article) {
             $articleTranslation = $context['article']->getOneTranslation($pageTranslation->getLocale());
-            $cacheId .= '-article_' . $articleTranslation->getId();
+            $cacheId .= '-article_' . $articleTranslation->getId()
+                . '-' . md5($articleTranslation->getSlug() . '|' . $articleTranslation->getUpdated()?->format('U.u'));
         }
 
         return $this->appCache->get($cacheId, function (ItemInterface $item) use ($context) {

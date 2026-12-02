@@ -258,6 +258,10 @@ class PageService
 
     public function getUrl($entity, $referenceType = UrlGeneratorInterface::NETWORK_PATH, $force = false)
     {
+        if ($entity instanceof ArticleTranslation) {
+            return $this->router->generate('blog_article', ['_locale' => $entity->getLocale(), 'slug' => $entity->getSlug()], $referenceType);
+        }
+
         $cacheId = 'page_url-' . md5($entity->getId() . '-' . $entity::class . '-' . $referenceType);
 
         return $this->appCache->get($cacheId, function (ItemInterface $item) use ($entity, $referenceType) {
@@ -304,8 +308,6 @@ class PageService
                 if ($routeData) {
                     return $this->router->generate($routeData['name'], $routeData['params'], $referenceType);
                 }
-            } elseif ($entity instanceof ArticleTranslation) {
-                return $this->router->generate('blog_article', ['_locale' => $entity->getLocale(), 'slug' => $entity->getSlug()], $referenceType);
             }
 
             return null;
