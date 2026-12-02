@@ -11,7 +11,8 @@ parallel scheduler or publication ledger.
 2. Human-authored participation status and learning notes, kept separate from
    automated editorial production.
 3. An original Darkwood topic, dataset and visual direction.
-4. Only product contributions that can become functional deliverables.
+4. A product entry for Flow, Uniflow, Darkwaar, HeroClip, DJ Matyo, Geo,
+   Darkwood Job, Navi, Slide and the Darkwood catalog.
 
 ## Article convention
 
@@ -23,11 +24,17 @@ parallel scheduler or publication ledger.
   intended calendar date.
 - Official statements, examples, personal inputs, answers and unverified stars
   are excluded.
+- Use the Darkwood Daily embeds for Darkwaar, HeroClip, DJ Matyo, Uniflow, Geo
+  and Darkwood Job. Give the other products their own labeled entries with a
+  concrete resource or contribution. Check each link. If a day-specific build
+  is pending, identify it as such and label any linked catalog resource as
+  an existing example.
 
 ## Production order
 
 1. Reconcile participation status from the authenticated official site.
-2. Select relevant products and prepare original assets.
+2. Plan each product entry and prepare the original assets for the day's
+   creations.
 3. Build and validate each contribution locally.
 4. Publish products through their established mechanisms and verify canonical
    URLs.

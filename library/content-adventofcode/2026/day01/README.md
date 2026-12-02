@@ -20,7 +20,7 @@ directory contains no puzzle statement, input, generated solution or answer.
 
 - Flow: [Inventory Intelligence](https://flow.darkwood.com/docs/getting-started/inventory-intelligence/)
 - Uniflow: `Inventory Signal` (local executable program prepared; public import requires owner action)
-- Darkwaar: [Cargo Keepers](https://darkwaar.com/games/cargo-keepers)
+- Darkwaar: [Cargo Keepers](https://darkwaar.com/games/cargo-keepers) · [itch.io](https://darkwoodcom.itch.io/cargo-keepers)
 - HeroClip: [From Chaos to Clarity](https://heroclip.darkwood.com/clips/01a23765-3393-7871-af24-d4adea7280f6)
 - Blog: [English](https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos), [French](https://blog.darkwood.com/fr/article/darkwood-daily-01-mettre-de-l-ordre-dans-le-chaos), [German](https://blog.darkwood.com/de/article/darkwood-daily-01-ordnung-im-chaos-finden)
 
