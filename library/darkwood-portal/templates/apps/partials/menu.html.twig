@@ -1,11 +1,4 @@
-{% set origin = '//' ~ app.request.httpHost %}
-{% set currentPaths = [origin ~ app.request.pathInfo, origin ~ '/' ~ app.request.locale ~ app.request.pathInfo] %}
-{% set currentProject = null %}
-{% for appLink in appLinks %}
-    {% if appLink.link|replace({'https://': '//', 'http://': '//'}) in currentPaths %}
-        {% set currentProject = appLink.link %}
-    {% endif %}
-{% endfor %}
+{% set projectActive = appLinks|filter(appLink => appLink.pageId == currentPageId)|length > 0 %}
 
 <nav class="theme-nav dw-navbar row g-0 align-items-center" aria-label="Apps navigation">
     <div class="theme-nav__primary col-md">
@@ -15,13 +8,13 @@
 
         <ul class="theme-nav__links">
             <li class="dropdown">
-                <a href="#" class="dropdown-toggle{% if currentProject is not null %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">
+                <a href="#" class="dropdown-toggle{% if projectActive %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">
                     {{ 'apps.menu.apps'|trans }}
                 </a>
                 <ul class="dropdown-menu">
                     {% for appLink in appLinks %}
                         <li>
-                            <a href="{{ appLink.link }}" class="dropdown-item{% if currentProject == appLink.link %} active{% endif %}"{% if currentProject == appLink.link %} aria-current="page"{% endif %}>
+                            <a href="{{ appLink.link }}" class="dropdown-item{% if appLink.pageId == currentPageId %} active{% endif %}"{% if appLink.pageId == currentPageId %} aria-current="page"{% endif %}>
                                 {{ appLink.label }}
                             </a>
                         </li>
@@ -69,13 +62,13 @@
         </a>
     </li>
     <li class="dropup">
-        <a href="#" class="dropdown-toggle{% if currentProject is not null %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">
+        <a href="#" class="dropdown-toggle{% if projectActive %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">
             {{ 'apps.menu.apps'|trans }}
         </a>
         <ul class="dropdown-menu">
             {% for appLink in appLinks %}
                 <li>
-                    <a href="{{ appLink.link }}" class="dropdown-item{% if currentProject == appLink.link %} active{% endif %}"{% if currentProject == appLink.link %} aria-current="page"{% endif %}>
+                    <a href="{{ appLink.link }}" class="dropdown-item{% if appLink.pageId == currentPageId %} active{% endif %}"{% if appLink.pageId == currentPageId %} aria-current="page"{% endif %}>
                         {{ appLink.label }}
                     </a>
                 </li>

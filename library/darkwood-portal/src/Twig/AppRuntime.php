@@ -138,7 +138,7 @@ final class AppRuntime implements RuntimeExtensionInterface
     }
 
     /**
-     * @return list<array{label: string, link: string}>
+     * @return list<array{pageId: int|null, label: string, link: string}>
      */
     public function appMenuLinks(): array
     {
@@ -152,6 +152,7 @@ final class AppRuntime implements RuntimeExtensionInterface
         foreach ($apps as $app) {
             $translation = $app->getOneTranslation();
             $appLinks[] = [
+                'pageId' => $app->getId(),
                 'label' => (string) $translation->getTitle(),
                 'link' => (string) $this->pageService->getUrl($translation),
             ];

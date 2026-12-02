@@ -15,6 +15,7 @@
                         {{ include('apps/partials/menu.html.twig', {
                             pageLinks: page_links(page.page.ref, entity|default(null)),
                             appLinks: app_menu_links(),
+                            currentPageId: page.page.id,
                             currentRoute: app.request.attributes.get('_route'),
                         }) }}
                     </div>
