@@ -7,7 +7,7 @@
     --bs-navbar-hover-color: var(--dw-navbar-link-hover-color);
     --bs-navbar-active-color: var(--dw-navbar-link-active-color);
 
-    background-color: color-mix(in srgb, var(--dw-navbar) 85%, transparent);
+    background-color: var(--dw-navbar-background, color-mix(in srgb, var(--dw-navbar) 85%, transparent));
     -webkit-font-smoothing: antialiased;
 }
 
