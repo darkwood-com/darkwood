@@ -287,6 +287,7 @@ apps:
 blog:
   embed:
     slide: 'Präsentation öffnen'
+    flow: 'Flow-Beispiel ansehen'
     page: 'Katalogkarte öffnen'
     slide_count: '%count% Folie|%count% Folien'
     page_kind: 'Typ: %value%'

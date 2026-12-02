@@ -41,6 +41,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         'workflow' => 'uniflow.svg',
         'map' => 'geo.svg',
         'job' => 'job.svg',
+        'flow' => 'flow.svg',
         'slide' => 'slide.svg',
     ];
 
@@ -71,7 +72,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         if ($type === 'youtube') {
             return $this->renderYouTube($data);
         }
-        if (in_array($type, ['slide', 'page'], true)) {
+        if (in_array($type, ['slide', 'page', 'flow'], true)) {
             return $this->renderLinkCard($type, $data);
         }
         if (!isset(self::PRODUCTS[$type])) {
@@ -136,11 +137,19 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
 
     private function renderLinkCard(string $type, array $data): ?HtmlElement
     {
-        $slide = $type === 'slide';
-        $product = $slide ? 'Darkwood Slide' : 'Darkwood Page';
-        $urlPattern = $slide
-            ? '~\Ahttps://slide\.darkwood\.com/\?presentation=[a-z0-9]+(?:-[a-z0-9]+)*\z~'
-            : '~\Ahttps://page\.darkwood\.com/cards/[a-z0-9]+(?:-[a-z0-9]+)*/\z~';
+        [$product, $urlPattern, $coverPattern] = match ($type) {
+            'slide' => [
+                'Darkwood Slide',
+                '~\Ahttps://slide\.darkwood\.com/\?presentation=[a-z0-9]+(?:-[a-z0-9]+)*\z~',
+                '~\Ahttps://slide\.darkwood\.com/images/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~',
+            ],
+            'page' => [
+                'Darkwood Page',
+                '~\Ahttps://page\.darkwood\.com/cards/[a-z0-9]+(?:-[a-z0-9]+)*/\z~',
+                '~\Ahttps://page\.darkwood\.com/assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~',
+            ],
+            'flow' => ['Flow', '~\Ahttps://flow\.darkwood\.com/docs/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+\z~', null],
+        };
         $url = $data['url'] ?? null;
         $title = $data['title'] ?? null;
         if (!is_string($url) || preg_match($urlPattern, $url) !== 1
@@ -148,21 +157,18 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             return null;
         }
 
-        $coverPattern = $slide
-            ? '~\Ahttps://slide\.darkwood\.com/images/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~'
-            : '~\Ahttps://page\.darkwood\.com/assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~';
         $coverUrl = $data['cover'] ?? null;
-        $cover = is_string($coverUrl) && preg_match($coverPattern, $coverUrl) === 1
+        $cover = $coverPattern !== null && is_string($coverUrl) && preg_match($coverPattern, $coverUrl) === 1
             ? self::cover($coverUrl)
             : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
         $details = [];
-        if ($slide) {
+        if ($type === 'slide') {
             $count = $data['slide_count'] ?? null;
             if (is_int($count) && $count > 0) {
                 $details[] = $this->translator->trans('blog.embed.slide_count', ['%count%' => $count]);
             }
-        } else {
+        } elseif ($type === 'page') {
             foreach ([
                 'kind' => ['product', 'component', 'content', 'tool', 'infrastructure', 'operations', 'experiment', 'other'],
                 'status' => ['backlog', 'working', 'done'],

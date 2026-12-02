@@ -126,6 +126,23 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('dw-embed-logo', $html);
     }
 
+    public function testFlowUsesTheSharedProductHeaderAndLinksToCanonicalDocumentation(): void
+    {
+        $url = 'https://flow.darkwood.com/docs/getting-started/inventory-intelligence/';
+        $html = $this->renderer(new Translator('en'))->render(
+            self::block('flow', $url, ['title' => 'Inventory Intelligence', 'description' => 'Aggregate stock by item.'])
+            . self::block('flow', $url . '?next=/')
+            . self::block('flow', str_replace('flow.darkwood.com', 'flow.darkwood.com.example', $url))
+        );
+
+        self::assertSame(1, substr_count($html, 'dw-embed--flow'));
+        self::assertSame(2, substr_count($html, '<code class="language-darkwood-embed">'));
+        self::assertStringContainsString('/assets/darkwood/images/products/flow.svg', $html);
+        self::assertStringContainsString('href="' . $url . '"', $html);
+        self::assertStringContainsString('Aggregate stock by item.', $html);
+        self::assertStringNotContainsString('<iframe', $html);
+    }
+
     private function renderer(Translator $translator, bool $assetsAvailable = true): ArticleMarkdown
     {
         $mapper = $this->createStub(AssetMapperInterface::class);

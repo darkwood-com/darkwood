@@ -47,6 +47,9 @@ Le titre, le type et l’URL sont requis. Le titre est limité à 160 caractère
 | `youtube` | YouTube | `https://www.youtube.com/watch?v=<video-id>` |
 | `slide` | Darkwood Slide | `https://slide.darkwood.com/?presentation=<slug>` |
 | `page` | Darkwood Page | `https://page.darkwood.com/cards/<slug>/` |
+| `flow` | Flow | `https://flow.darkwood.com/docs/<section>/<slug>/` |
+
+Une carte `flow` ouvre la documentation publique de l’exemple. Elle utilise le logo Flow et accepte une description facultative. L’URL se termine par un slash et exclut les paramètres et fragments.
 
 ### Slide et Page
 
@@ -79,6 +82,7 @@ Portal résout automatiquement le logo de l’en-tête à partir du type de bloc
 | `map` | `geo.svg` |
 | `job` | `job.svg` |
 | `slide` | `slide.svg` |
+| `flow` | `flow.svg` |
 | `page` | [Marque publique du catalogue Page](https://page.darkwood.com/assets/mark.svg) |
 | `youtube` | Lecteur YouTube externe, avec son interface intégrée |
 
