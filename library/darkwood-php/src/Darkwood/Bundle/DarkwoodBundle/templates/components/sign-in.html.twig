@@ -1,0 +1,4 @@
+{% set primary = primary|default(false) %}
+<a class="{{ primary ? 'dw-sign-in-action dw-product-action' : 'dw-sign-in-link dw-nav-link' }}{% if active|default(false) %} active{% endif %}{% if class|default('') %} {{ class }}{% endif %}" href="{{ href }}"{% if active|default(false) %} aria-current="page"{% endif %}>
+    {{ (primary ? 'sign_in_darkwood' : 'sign_in')|trans({}, 'darkwood_identity') }}
+</a>
