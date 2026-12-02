@@ -34,10 +34,42 @@ Insérez un bloc de code nommé `darkwood-embed` dans le Markdown de la note Jop
 [Consulter la carte et le tableau sur Geo](https://geo.darkwood.com/maps/population-europe-2025)
 ````
 
-Le titre, le type et l’URL sont requis. Les jeux et cartes utilisent un slug canonique. Les clips et sets utilisent leur identifiant UUID. Les URL doivent être exactement celles d’une fiche publique HTTPS, sans paramètres ni fragment. La description et la couverture sont facultatives. La couverture doit appartenir au répertoire d’images publiques du produit. Le Markdown est rendu avec CommonMark, via le même type de rendu des blocs clôturés que Mermaid.
+Le titre, le type et l’URL sont requis. Le titre est limité à 160 caractères et la description facultative à 320 caractères. Les jeux, cartes et workflows utilisent un identifiant canonique. Les clips et sets utilisent leur UUID. Le Markdown est rendu avec CommonMark.
+
+| Type | Produit | URL publique |
+|---|---|---|
+| `game` | Darkwaar | `https://darkwaar.com/games/<slug>` |
+| `clip` | HeroClip | `https://heroclip.darkwood.com/clips/<uuid>` |
+| `set` | DJ Matyo | `https://djmatyo91.darkwood.com/sets/<uuid>` |
+| `workflow` | Uniflow | `https://uniflow.io/feed/public/<slug>` |
+| `map` | Geo | `https://geo.darkwood.com/maps/<slug>` (ou `/cards/<slug>`) |
+| `job` | Darkwood Job | `https://job.darkwood.com/offers/<id>/<slug>` |
+| `youtube` | YouTube | `https://www.youtube.com/watch?v=<video-id>` |
+| `slide` | Darkwood Slide | `https://slide.darkwood.com/?presentation=<slug>` |
+| `page` | Darkwood Page | `https://page.darkwood.com/cards/<slug>/` |
+
+### Slide et Page
+
+````markdown
+```darkwood-embed
+{"type":"slide","title":"Laravel Pipeline & Darkwood Flow","url":"https://slide.darkwood.com/?presentation=laravel-pipeline-flow","description":"Une comparaison des pipelines Laravel et Darkwood Flow.","slide_count":19}
+```
+````
+
+````markdown
+```darkwood-embed
+{"type":"page","title":"Advent of Code","url":"https://page.darkwood.com/cards/content-adventofcode/","description":"Consulter les implémentations, la progression et les publications de Darkwood.","cover":"https://page.darkwood.com/assets/mark.svg","kind":"content","status":"working","topics":["algorithms","php","rust"]}
+```
+````
+
+Le registre Slide (`library/slide/resources/presentations.json`) fournit le slug et le compilateur de ce catalogue calcule `slide_count` (entier positif facultatif). Pour Page, recopier `kind`, `status` et les sujets depuis [le catalogue public](https://page.darkwood.com/data/cards.json), généré à partir de `tags.json`. Les valeurs autorisées de type et de statut suivent `tags.schema.json`. Jusqu’à huit sujets canoniques sont affichés. Les métadonnées sont renseignées à la rédaction et restent dans la note, sans requête de catalogue au rendu.
+
+La couverture facultative doit être un fichier PNG, JPEG, WebP ou SVG publié sur le même produit, sous `/images/` pour Slide ou `/assets/` pour Page. Sans couverture valide, la carte affiche la marque existante du produit. Les autres champs facultatifs absents ou invalides sont masqués. Chaque carte conserve son titre et un lien direct utilisable au clavier et sans JavaScript. Le texte et les métadonnées s’adaptent à la largeur disponible sur ordinateur, tablette et mobile. Le diaporama complet s’ouvre sur Slide.
+
+Les URL Slide n’acceptent que le paramètre `presentation`. Page exige le slash final. Les deux refusent les fragments, ports et identifiants de connexion. Aucune iframe n’est créée pour ces deux types. Un bloc avec un titre ou une URL invalide reste un bloc de code.
 
 Portal ouvre le lecteur à la demande, en 9:16 pour les jeux et 16:9 pour les clips par défaut. Le champ `orientation` accepte `portrait` ou `landscape`. Le lecteur audio utilise une zone compacte. Fermer un lecteur arrête la lecture en retirant l’iframe. Le lien original reste disponible si JavaScript est désactivé, et si le lecteur ou le média est indisponible.
 
-Les articles utilisant ces blocs sont rendus comme du Markdown de données, avec HTML brut retiré, liens à schéma risqué désactivés et sans interpolation Twig. Les publications historiques sans bloc utilisent leur chemin de rendu existant. Les URL de lecteur sont construites par Portal. Aucun attribut HTML de la note n’est transmis à l’iframe. La CSP des articles intégrant un bloc autorise les quatre hôtes ci-dessus. Les lecteurs et la carte Geo acceptent uniquement l’origine `https://blog.darkwood.com`. Le lecteur vidéo est sandboxé sans scripts. Godot et le rejeu audio utilisent leurs scripts de produit. Le jeu autorise seulement les connexions vers son export, ce qui bloque l’accès aux API de session depuis le lecteur.
+Les articles utilisant ces blocs sont rendus comme du Markdown de données, avec HTML brut retiré, liens à schéma risqué désactivés et sans interpolation Twig. Les publications historiques sans bloc utilisent leur chemin de rendu existant. Les URL de lecteur sont construites par Portal. Aucun attribut HTML de la note n’est transmis à l’iframe. La CSP autorise uniquement les lecteurs déjà pris en charge. Slide et Page ne nécessitent aucune extension de la CSP des iframes. Le lecteur vidéo est sandboxé sans scripts. Godot et le rejeu audio utilisent leurs scripts de produit. Le jeu autorise seulement les connexions vers son export, ce qui bloque l’accès aux API de session depuis le lecteur.
 
 Les vidéos pédagogiques YouTube, articles scientifiques, PDF et posts X peuvent rester des liens Markdown. Les plans de mixage et fichiers audio du DJ restent ceux de la publication. Le lecteur intégré évite les commandes du studio et le téléchargement initial des fichiers pour dessiner des waveforms.

@@ -286,6 +286,12 @@ apps:
 
 blog:
   embed:
+    slide: 'Open the presentation'
+    page: 'Open the catalog card'
+    slide_count: '%count% slide|%count% slides'
+    page_kind: 'Kind: %value%'
+    page_status: 'Status: %value%'
+    page_topics: 'Topics: %value%'
     map: 'Show the map'
     job: 'Show the job offer'
     game: 'Play'

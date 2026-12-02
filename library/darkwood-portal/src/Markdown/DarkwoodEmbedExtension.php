@@ -60,6 +60,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         if ($type === 'youtube') {
             return $this->renderYouTube($data);
         }
+        if (in_array($type, ['slide', 'page'], true)) {
+            return $this->renderLinkCard($type, $data);
+        }
         if (!isset(self::PRODUCTS[$type])) {
             return null;
         }
@@ -77,7 +80,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
 
         $coverUrl = $data['cover'] ?? null;
         $cover = $coverPath !== null && is_string($coverUrl) && preg_match('~\A' . preg_quote($origin, '~') . '/' . $coverPath . '\z~', $coverUrl) === 1
-            ? new HtmlElement('img', ['src' => $coverUrl, 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'referrerpolicy' => 'no-referrer'], '', true)
+            ? self::cover($coverUrl)
             : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
         $label = $this->translator->trans('blog.embed.' . $type);
@@ -105,14 +108,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
 
         return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $ratio, 'data-darkwood-embed' => '', 'aria-label' => $title], [
-            new HtmlElement('div', ['class' => 'dw-embed-intro'], [
-                $cover,
-                new HtmlElement('div', [], [
-                    new HtmlElement('div', ['class' => 'dw-embed-product'], $product),
-                    new HtmlElement('div', ['class' => 'dw-embed-title'], Xml::escape($title)),
-                    $description === '' ? '' : new HtmlElement('p', [], Xml::escape($description)),
-                ]),
-            ]),
+            self::intro($cover, $product, $title, $description),
             new HtmlElement('div', ['class' => 'dw-embed-actions'], [
                 new HtmlElement('button', [
                     'type' => 'button', 'hidden' => '', 'data-open-player' => '',
@@ -123,6 +119,85 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             ]),
             new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
             new HtmlElement('template', [], $iframe),
+        ]);
+    }
+
+    private function renderLinkCard(string $type, array $data): ?HtmlElement
+    {
+        $slide = $type === 'slide';
+        $product = $slide ? 'Darkwood Slide' : 'Darkwood Page';
+        $urlPattern = $slide
+            ? '~\Ahttps://slide\.darkwood\.com/\?presentation=[a-z0-9]+(?:-[a-z0-9]+)*\z~'
+            : '~\Ahttps://page\.darkwood\.com/cards/[a-z0-9]+(?:-[a-z0-9]+)*/\z~';
+        $url = $data['url'] ?? null;
+        $title = $data['title'] ?? null;
+        if (!is_string($url) || preg_match($urlPattern, $url) !== 1
+            || !is_string($title) || trim($title) === '' || mb_strlen($title) > 160) {
+            return null;
+        }
+
+        $coverPattern = $slide
+            ? '~\Ahttps://slide\.darkwood\.com/images/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~'
+            : '~\Ahttps://page\.darkwood\.com/assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp|svg)\z~';
+        $coverUrl = $data['cover'] ?? null;
+        $cover = is_string($coverUrl) && preg_match($coverPattern, $coverUrl) === 1
+            ? self::cover($coverUrl)
+            : self::cover($slide ? 'https://slide.darkwood.com/darkwood/logos/dw512x512-uni-dark.png' : 'https://page.darkwood.com/assets/mark.svg', true);
+        $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
+        $details = [];
+        if ($slide) {
+            $count = $data['slide_count'] ?? null;
+            if (is_int($count) && $count > 0) {
+                $details[] = $this->translator->trans('blog.embed.slide_count', ['%count%' => $count]);
+            }
+        } else {
+            foreach ([
+                'kind' => ['product', 'component', 'content', 'tool', 'infrastructure', 'operations', 'experiment', 'other'],
+                'status' => ['backlog', 'working', 'done'],
+            ] as $field => $allowed) {
+                if (in_array($data[$field] ?? null, $allowed, true)) {
+                    $details[] = $this->translator->trans('blog.embed.page_' . $field, ['%value%' => $data[$field]]);
+                }
+            }
+            if (is_array($data['topics'] ?? null)) {
+                $topics = array_filter(array_slice($data['topics'], 0, 8), static fn ($topic): bool => is_string($topic) && preg_match('~\A[a-z0-9][a-z0-9-]{0,47}\z~', $topic) === 1);
+                if ($topics !== []) {
+                    $details[] = $this->translator->trans('blog.embed.page_topics', ['%value%' => implode(', ', $topics)]);
+                }
+            }
+        }
+
+        return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $type, 'aria-label' => $title], [
+            self::intro($cover, $product, $title, $description),
+            $details === [] ? '' : new HtmlElement('ul', ['class' => 'dw-embed-meta'], array_map(
+                static fn (string $detail): HtmlElement => new HtmlElement('li', [], Xml::escape($detail)),
+                $details,
+            )),
+            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
+                new HtmlElement('a', ['href' => $url], Xml::escape($this->translator->trans('blog.embed.' . $type))),
+            ]),
+        ]);
+    }
+
+    private static function cover(string $url, bool $isMark = false): HtmlElement
+    {
+        $attributes = ['src' => $url, 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'referrerpolicy' => 'no-referrer'];
+        if ($isMark) {
+            $attributes['class'] = 'dw-embed-mark';
+        }
+
+        return new HtmlElement('img', $attributes, '', true);
+    }
+
+    private static function intro(HtmlElement|string $cover, string $product, string $title, string $description): HtmlElement
+    {
+        return new HtmlElement('div', ['class' => 'dw-embed-intro'], [
+            $cover,
+            new HtmlElement('div', [], [
+                new HtmlElement('div', ['class' => 'dw-embed-product'], $product),
+                new HtmlElement('div', ['class' => 'dw-embed-title'], Xml::escape($title)),
+                $description === '' ? '' : new HtmlElement('p', [], Xml::escape($description)),
+            ]),
         ]);
     }
 

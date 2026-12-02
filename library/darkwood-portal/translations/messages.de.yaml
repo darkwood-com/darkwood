@@ -286,6 +286,12 @@ apps:
 
 blog:
   embed:
+    slide: 'Präsentation öffnen'
+    page: 'Katalogkarte öffnen'
+    slide_count: '%count% Folie|%count% Folien'
+    page_kind: 'Typ: %value%'
+    page_status: 'Status: %value%'
+    page_topics: 'Themen: %value%'
     map: 'Karte anzeigen'
     job: 'Stellenangebot anzeigen'
     game: 'Spielen'

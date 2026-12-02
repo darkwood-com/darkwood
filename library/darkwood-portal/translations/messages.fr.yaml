@@ -285,6 +285,12 @@ apps:
 
 blog:
   embed:
+    slide: 'Ouvrir la présentation'
+    page: 'Ouvrir la fiche du catalogue'
+    slide_count: '%count% diapositive|%count% diapositives'
+    page_kind: 'Type: %value%'
+    page_status: 'Statut: %value%'
+    page_topics: 'Thèmes: %value%'
     map: 'Afficher la carte'
     job: 'Afficher l’offre'
     game: 'Jouer'

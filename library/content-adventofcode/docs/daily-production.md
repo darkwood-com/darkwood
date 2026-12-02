@@ -24,8 +24,8 @@ parallel scheduler or publication ledger.
   intended calendar date.
 - Official statements, examples, personal inputs, answers and unverified stars
   are excluded.
-- Use the Darkwood Daily embeds for Darkwaar, HeroClip, DJ Matyo, Uniflow, Geo
-  and Darkwood Job. Give the other products their own labeled entries with a
+- Use the Darkwood Daily embeds for Darkwaar, HeroClip, DJ Matyo, Uniflow, Geo,
+  Darkwood Job, Slide and Page. Give the other products their own labeled entries with a
   concrete resource or contribution. Check each link. If a day-specific build
   is pending, identify it as such and label any linked catalog resource as
   an existing example.

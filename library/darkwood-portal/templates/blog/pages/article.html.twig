@@ -2,7 +2,7 @@
 
 {% block head_extra %}
 {% if safeMarkdown|default(false) %}
-<link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=4">
 <script src="{{ asset('blog/darkwood-embed.js') }}?v=1" defer></script>
 {% endif %}
 {% set articleTranslation = article.getOneTranslation(app.request.locale) %}

@@ -19,8 +19,20 @@
 .dw-embed-intro > div { flex: 1 1 13rem; min-width: 0; }
 .dw-embed-intro p { margin: .25rem 0 0; }
 .dw-embed-intro img { width: min(100%, 8rem); height: auto; border-radius: .4rem; }
+.dw-embed-intro img.dw-embed-mark { width: 3rem; }
 .dw-embed-product { color: var(--dw-muted, inherit); font-size: .875rem; }
 .dw-embed-title { font-weight: 700; }
+
+.dw-embed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--dw-muted, inherit);
+  font-size: .875rem;
+}
 
 .dw-embed-actions {
   display: flex;

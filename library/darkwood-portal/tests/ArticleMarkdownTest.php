@@ -67,9 +67,50 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringContainsString('https://www.youtube.com/embed/', DarkwoodEmbedExtension::FRAME_POLICY);
     }
 
-    private static function block(string $type, string $url): string
+    public function testSlideAndPageAreClickableCardsWithOptionalCatalogMetadata(): void
     {
-        return "\n\x60\x60\x60darkwood-embed\n" . json_encode([
+        $translator = new Translator('en');
+        $translator->addLoader('array', new \Symfony\Component\Translation\Loader\ArrayLoader());
+        $translator->addResource('array', [
+            'blog.embed.slide_count' => '%count% slide|%count% slides',
+            'blog.embed.page_kind' => 'Kind: %value%',
+            'blog.embed.page_status' => 'Status: %value%',
+            'blog.embed.page_topics' => 'Topics: %value%',
+        ], 'en');
+        $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension($translator));
+        $slide = 'https://slide.darkwood.com/?presentation=laravel-pipeline-flow';
+        $page = 'https://page.darkwood.com/cards/content-adventofcode/';
+        $html = $renderer->render(
+            self::block('slide', $slide, ['slide_count' => 19, 'cover' => 'https://slide.darkwood.com/images/flow/cover.webp'])
+            . self::block('page', $page, ['kind' => 'content', 'status' => 'working', 'topics' => ['algorithms', 'php', '<script>']])
+            . self::block('slide', $slide . '&other=1')
+            . self::block('slide', str_replace('slide.darkwood.com', 'slide.darkwood.com.evil.example', $slide))
+            . self::block('page', $page . '?next=/')
+            . self::block('page', $page . '#fragment')
+        );
+
+        self::assertSame(2, substr_count($html, '<section class="dw-embed '));
+        self::assertSame(4, substr_count($html, '<code class="language-darkwood-embed">'));
+        self::assertStringNotContainsString('<iframe', $html);
+        self::assertStringNotContainsString('src="https://example.org', $html);
+        self::assertStringContainsString('src="https://page.darkwood.com/assets/mark.svg"', $html);
+        self::assertStringContainsString('src="https://slide.darkwood.com/images/flow/cover.webp"', $html);
+        self::assertStringContainsString('href="' . $slide . '"', $html);
+        self::assertStringContainsString('href="' . $page . '"', $html);
+        self::assertStringContainsString('19 slides', $html);
+        self::assertStringContainsString('Kind: content', $html);
+        self::assertStringContainsString('Status: working', $html);
+        self::assertStringContainsString('Topics: algorithms, php', $html);
+        self::assertStringNotContainsString('<script>', $html);
+
+        $fallback = $renderer->render(self::block('slide', $slide));
+        self::assertStringContainsString('dw512x512-uni-dark.png', $fallback);
+        self::assertStringNotContainsString('dw-embed-meta', $fallback);
+    }
+
+    private static function block(string $type, string $url, array $metadata = []): string
+    {
+        return "\n\x60\x60\x60darkwood-embed\n" . json_encode($metadata + [
             'type' => $type,
             'url' => $url,
             'title' => '<em>Titre</em>',
