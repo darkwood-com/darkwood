@@ -1,0 +1,47 @@
+{
+  "en": {
+    "skip": "Skip to the presentation",
+    "home": "Slide — home",
+    "presentations": "Presentations",
+    "theme": "Change theme",
+    "open_menu": "Open presentations",
+    "close_menu": "Close presentations",
+    "library": "Presentation library",
+    "choose": "Choose a presentation",
+    "darkwood_library": "Darkwood library",
+    "open_separately": "Open presentation in a new tab",
+    "hint": "Use the slide controls or click in the player to navigate with the keyboard.",
+    "selection": "Selected presentation",
+    "presentation": "Slide presentation"
+  },
+  "fr": {
+    "skip": "Aller à la présentation",
+    "home": "Slide — accueil",
+    "presentations": "Présentations",
+    "theme": "Changer de thème",
+    "open_menu": "Ouvrir les présentations",
+    "close_menu": "Fermer les présentations",
+    "library": "Bibliothèque de présentations",
+    "choose": "Choisir une présentation",
+    "darkwood_library": "Bibliothèque Darkwood",
+    "open_separately": "Ouvrir la présentation dans un nouvel onglet",
+    "hint": "Utilisez les commandes de la présentation ou cliquez dans le lecteur pour naviguer au clavier.",
+    "selection": "Présentation sélectionnée",
+    "presentation": "présentation Slide"
+  },
+  "de": {
+    "skip": "Zur Präsentation springen",
+    "home": "Slide — Startseite",
+    "presentations": "Präsentationen",
+    "theme": "Farbschema wechseln",
+    "open_menu": "Präsentationen öffnen",
+    "close_menu": "Präsentationen schließen",
+    "library": "Präsentationsbibliothek",
+    "choose": "Eine Präsentation auswählen",
+    "darkwood_library": "Darkwood-Bibliothek",
+    "open_separately": "Präsentation in einem neuen Tab öffnen",
+    "hint": "Nutze die Foliensteuerung oder klicke in den Player, um mit der Tastatur zu navigieren.",
+    "selection": "Ausgewählte Präsentation",
+    "presentation": "Slide-Präsentation"
+  }
+}

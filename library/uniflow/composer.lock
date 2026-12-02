@@ -1683,12 +1683,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "f795a1a0e120b9803e86aa63937794f79420868f"
+                "reference": "c0a477ea400ed0afb2e62b06fef785766df9af46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/f795a1a0e120b9803e86aa63937794f79420868f",
-                "reference": "f795a1a0e120b9803e86aa63937794f79420868f",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/c0a477ea400ed0afb2e62b06fef785766df9af46",
+                "reference": "c0a477ea400ed0afb2e62b06fef785766df9af46",
                 "shasum": ""
             },
             "require": {
@@ -1722,7 +1722,7 @@
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
                 "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-02T17:41:53+00:00",
+            "time": "2026-12-02T17:51:54+00:00",
             "published-time": "2026-12-02T16:17:17+00:00"
         },
         {

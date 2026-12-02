@@ -12,8 +12,8 @@
       </ul>
     </div>
     <div class="dw-identity">
-      <a class="dw-identity__link" href="{{ index $identity.contact $locale | default $identity.contact.en }}">Contact</a>
-      <a class="dw-identity__link" href="{{ index $identity.legal_mentions $locale | default $identity.legal_mentions.en }}">Legal mentions</a>
+      <a class="dw-identity__link" href="{{ index $identity.contact $locale | default $identity.contact.en }}" data-dw-text="contact">Contact</a>
+      <a class="dw-identity__link" href="{{ index $identity.legal_mentions $locale | default $identity.legal_mentions.en }}" data-dw-text="legal">Legal mentions</a>
       <nav aria-label="Darkwood Identity" class="dw-identity__navigation">
         <ul class="dw-identity__products">
           <li><a class="dw-identity__link" href="{{ $product.url }}">

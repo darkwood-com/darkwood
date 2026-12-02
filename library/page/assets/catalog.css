@@ -66,8 +66,8 @@ svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-li
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text-color); font-weight: 600; }
 .brand:hover { color: var(--primary-color); }
 .brand__mark { display: grid; place-items: center; width: 36px; height: 36px; color: var(--primary-input-color); background: var(--primary-color); border-radius: var(--radius); font-size: .9rem; font-weight: 600; }
-.site-header nav { display: flex; align-items: stretch; height: 100%; gap: .15rem; }
-.site-header nav a, .theme-switcher {
+.site-header nav { height: 100%; }
+.site-header nav > a, .theme-switcher {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -81,7 +81,7 @@ svg { width: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-li
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
-.site-header nav a:hover { border-bottom-color: var(--primary-color); }
+.site-header nav > a:hover { border-bottom-color: var(--primary-color); }
 .theme-switcher { font-size: 1.25rem; }
 .theme-switcher svg { display: block; width: 1em; height: 1em; }
 .mobile-nav { display: none; }
@@ -210,7 +210,7 @@ main > section, .site-footer { width: min(var(--container), calc(100% - 2rem)); 
 @media (max-width: 620px) {
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); font-size: 1rem; }
   .site-header { padding-inline: 1rem; }
-  .site-header nav a { display: none; }
+  .site-header nav > a { display: none; }
   .site-header .theme-switcher { display: inline-flex; }
   .mobile-nav { position: fixed; z-index: 30; inset: auto 0 0; min-height: 58px; padding-bottom: env(safe-area-inset-bottom); display: flex; align-items: stretch; justify-content: center; background: var(--navbar-color); border-top: 1px solid var(--border-color); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .mobile-nav a { display: inline-flex; flex-direction: column; gap: .2rem; min-width: 44px; min-height: 56px; align-items: center; justify-content: center; flex: 1; padding: 0 .65rem; color: var(--secondary-color); background: transparent; border: 0; border-top: 1px solid transparent; font-size: .9rem; }

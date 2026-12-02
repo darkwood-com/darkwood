@@ -1,3 +1,9 @@
+import { setupLanguageSelector } from '../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/js/language.js';
+import catalog from './catalogue-languages.json';
+const flagAssets = import.meta.glob('../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/images/flags/*.png', { eager: true, query: '?url', import: 'default' });
+const flags = Object.fromEntries(Object.entries(flagAssets).map(([path, url]) => [path.split('/').at(-1).slice(0, -4), url]));
+const t = setupLanguageSelector(document.getElementById('library-language'), (language) => flags[language], catalog);
+
 // Home-page shell only. Deck scripts execute inside their own iframe.
 const body = document.body;
 const menu = document.getElementById('library-menu');
@@ -9,7 +15,7 @@ const mobile = matchMedia('(max-width:575px)');
 function setMenu(open) {
     body.classList.toggle('menu-is-open', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Fermer les présentations' : 'Ouvrir les présentations');
+    menu.setAttribute('aria-label', t(open ? 'close_menu' : 'open_menu'));
     main.inert = open;
     if (open) sidebar.querySelector('[aria-current="page"]')?.scrollIntoView({block:"nearest"});
 }
@@ -26,11 +32,11 @@ document.addEventListener('keydown', e => {
 function select(link, push = false) {
     for (const a of links) { a.toggleAttribute('aria-current', a === link); if (a === link) a.setAttribute('aria-current','page'); }
     frame.src = link.dataset.deckUrl;
-    frame.title = link.dataset.title + ' — présentation Slides';
+    frame.title = link.dataset.title + ' — ' + t('presentation');
     document.getElementById('deck-title').textContent = link.dataset.title;
     document.getElementById('deck-direct').href = link.dataset.deckUrl;
     document.title = link.dataset.title + ' — Slides';
-    document.getElementById('library-announcement').textContent = 'Présentation sélectionnée : ' + link.dataset.title;
+    document.getElementById('library-announcement').textContent = t('selection') + ': ' + link.dataset.title;
     if (push) history.pushState(null, '', link.href);
     setMenu(false);
 }
@@ -50,7 +56,7 @@ try { const saved = localStorage.getItem('theme'); if (Object.hasOwn(icons, save
 function applyTheme() {
     body.classList.remove('theme-light','theme-dark','theme-sepia'); body.classList.add('theme-'+theme);
     document.getElementById('theme-icon').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[theme]}</svg>`;
-    const label = 'Thème ' + ({light:'clair',dark:'sombre',sepia:'sépia'})[theme] + ' — changer de thème';
+    const label = t('theme');
     document.getElementById('theme-switcher').setAttribute('aria-label',label);
     document.getElementById('theme-switcher').title = label;
 }
