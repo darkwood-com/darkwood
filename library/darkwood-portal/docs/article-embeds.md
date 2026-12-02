@@ -64,7 +64,25 @@ Le titre, le type et l’URL sont requis. Le titre est limité à 160 caractère
 
 Le registre Slide (`library/slide/resources/presentations.json`) fournit le slug et le compilateur de ce catalogue calcule `slide_count` (entier positif facultatif). Pour Page, recopier `kind`, `status` et les sujets depuis [le catalogue public](https://page.darkwood.com/data/cards.json), généré à partir de `tags.json`. Les valeurs autorisées de type et de statut suivent `tags.schema.json`. Jusqu’à huit sujets canoniques sont affichés. Les métadonnées sont renseignées à la rédaction et restent dans la note, sans requête de catalogue au rendu.
 
-La couverture facultative doit être un fichier PNG, JPEG, WebP ou SVG publié sur le même produit, sous `/images/` pour Slide ou `/assets/` pour Page. Sans couverture valide, la carte affiche la marque existante du produit. Les autres champs facultatifs absents ou invalides sont masqués. Chaque carte conserve son titre et un lien direct utilisable au clavier et sans JavaScript. Le texte et les métadonnées s’adaptent à la largeur disponible sur ordinateur, tablette et mobile. Le diaporama complet s’ouvre sur Slide.
+La couverture facultative doit être un fichier PNG, JPEG, WebP ou SVG publié sur le même produit, sous `/images/` pour Slide ou `/assets/` pour Page. Le logo du produit reste visible dans l’en-tête avec ou sans couverture. Les champs facultatifs absents ou invalides sont masqués. Chaque carte conserve son titre et un lien direct utilisable au clavier et sans JavaScript. Le texte et les métadonnées s’adaptent à la largeur disponible sur ordinateur, tablette et mobile. Le diaporama complet s’ouvre sur Slide.
+
+### Identité visuelle des produits
+
+Portal résout automatiquement le logo de l’en-tête à partir du type de bloc. Le nom reste un texte accessible et le logo est décoratif. Le logo et la couverture de la contribution occupent des zones distinctes. Les blocs existants et la génération Navi gardent la même syntaxe. Le champ `cover` désigne uniquement le visuel de la contribution. Si le logo est absent ou indisponible, le nom reste visible et aucun pictogramme d’image cassée ne s’affiche.
+
+| Type | Logo canonique |
+|---|---|
+| `game` | `darkwaar.svg` |
+| `clip` | `heroclip.svg` |
+| `set` | `djmatyo.svg` |
+| `workflow` | `uniflow.svg` |
+| `map` | `geo.svg` |
+| `job` | `job.svg` |
+| `slide` | `slide.svg` |
+| `page` | [Marque publique du catalogue Page](https://page.darkwood.com/assets/mark.svg) |
+| `youtube` | Lecteur YouTube externe, avec son interface intégrée |
+
+Les SVG Darkwood sont dans `DarkwoodBundle/assets/images/products/` et sont servis avec leur version par l’Asset Mapper de Portal, comme les logos du pied de page. Pour enregistrer un nouveau produit, ajouter son type et ses règles d’URL dans `DarkwoodEmbedExtension`, l’associer à son SVG existant dans `PRODUCT_ICONS`, puis appeler `productHeader()` dans son chemin de rendu. Vérifier la résolution de l’asset et le rendu avec et sans couverture.
 
 Les URL Slide n’acceptent que le paramètre `presentation`. Page exige le slash final. Les deux refusent les fragments, ports et identifiants de connexion. Aucune iframe n’est créée pour ces deux types. Un bloc avec un titre ou une URL invalide reste un bloc de code.
 

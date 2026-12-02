@@ -12,6 +12,7 @@ use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
 use League\CommonMark\Util\HtmlElement;
 use League\CommonMark\Util\Xml;
+use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function in_array;
@@ -33,7 +34,17 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         'job' => ['Darkwood Job', 'job.darkwood.com', 'offers', '[1-9][0-9]{0,9}/[a-z0-9]+(?:-[a-z0-9]+)*', null],
     ];
 
-    public function __construct(private TranslatorInterface $translator) {}
+    private const array PRODUCT_ICONS = [
+        'game' => 'darkwaar.svg',
+        'clip' => 'heroclip.svg',
+        'set' => 'djmatyo.svg',
+        'workflow' => 'uniflow.svg',
+        'map' => 'geo.svg',
+        'job' => 'job.svg',
+        'slide' => 'slide.svg',
+    ];
+
+    public function __construct(private TranslatorInterface $translator, private AssetMapperInterface $assetMapper) {}
 
     public static function usedIn(string $markdown): bool
     {
@@ -108,7 +119,8 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
 
         return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $ratio, 'data-darkwood-embed' => '', 'aria-label' => $title], [
-            self::intro($cover, $product, $title, $description),
+            $this->productHeader($type, $product),
+            self::intro($cover, $title, $description),
             new HtmlElement('div', ['class' => 'dw-embed-actions'], [
                 new HtmlElement('button', [
                     'type' => 'button', 'hidden' => '', 'data-open-player' => '',
@@ -142,7 +154,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         $coverUrl = $data['cover'] ?? null;
         $cover = is_string($coverUrl) && preg_match($coverPattern, $coverUrl) === 1
             ? self::cover($coverUrl)
-            : self::cover($slide ? 'https://slide.darkwood.com/darkwood/logos/dw512x512-uni-dark.png' : 'https://page.darkwood.com/assets/mark.svg', true);
+            : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
         $details = [];
         if ($slide) {
@@ -168,7 +180,8 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         }
 
         return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $type, 'aria-label' => $title], [
-            self::intro($cover, $product, $title, $description),
+            $this->productHeader($type, $product),
+            self::intro($cover, $title, $description),
             $details === [] ? '' : new HtmlElement('ul', ['class' => 'dw-embed-meta'], array_map(
                 static fn (string $detail): HtmlElement => new HtmlElement('li', [], Xml::escape($detail)),
                 $details,
@@ -179,22 +192,33 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
     }
 
-    private static function cover(string $url, bool $isMark = false): HtmlElement
+    private function productHeader(string $type, string $product): HtmlElement
     {
-        $attributes = ['src' => $url, 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'referrerpolicy' => 'no-referrer'];
-        if ($isMark) {
-            $attributes['class'] = 'dw-embed-mark';
-        }
+        $icon = self::PRODUCT_ICONS[$type] ?? null;
+        $logo = $type === 'page' ? 'https://page.darkwood.com/assets/mark.svg' : (
+            $icon === null ? null : $this->assetMapper->getAsset('darkwood/images/products/' . $icon)?->publicPath
+        );
 
-        return new HtmlElement('img', $attributes, '', true);
+        return new HtmlElement('div', ['class' => 'dw-embed-product'], [
+            $logo === null ? '' : new HtmlElement('span', [
+                'class' => 'dw-embed-logo',
+                'aria-hidden' => 'true',
+                'style' => "background-image: url('" . $logo . "')",
+            ]),
+            new HtmlElement('span', [], Xml::escape($product)),
+        ]);
     }
 
-    private static function intro(HtmlElement|string $cover, string $product, string $title, string $description): HtmlElement
+    private static function cover(string $url): HtmlElement
+    {
+        return new HtmlElement('img', ['src' => $url, 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'referrerpolicy' => 'no-referrer'], '', true);
+    }
+
+    private static function intro(HtmlElement|string $cover, string $title, string $description): HtmlElement
     {
         return new HtmlElement('div', ['class' => 'dw-embed-intro'], [
             $cover,
             new HtmlElement('div', [], [
-                new HtmlElement('div', ['class' => 'dw-embed-product'], $product),
                 new HtmlElement('div', ['class' => 'dw-embed-title'], Xml::escape($title)),
                 $description === '' ? '' : new HtmlElement('p', [], Xml::escape($description)),
             ]),

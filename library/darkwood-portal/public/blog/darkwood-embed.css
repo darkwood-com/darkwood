@@ -19,9 +19,32 @@
 .dw-embed-intro > div { flex: 1 1 13rem; min-width: 0; }
 .dw-embed-intro p { margin: .25rem 0 0; }
 .dw-embed-intro img { width: min(100%, 8rem); height: auto; border-radius: .4rem; }
-.dw-embed-intro img.dw-embed-mark { width: 3rem; }
-.dw-embed-product { color: var(--dw-muted, inherit); font-size: .875rem; }
 .dw-embed-title { font-weight: 700; }
+
+.dw-embed-product {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .65rem;
+  color: var(--dw-muted, inherit);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.dw-embed-product > span { min-inline-size: 0; }
+
+.dw-embed-logo {
+  flex: 0 0 2rem;
+  block-size: 2rem;
+  box-sizing: border-box;
+  padding: .25rem;
+  border-radius: .4rem;
+  background-color: #f5f7fb;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-size: contain;
+}
 
 .dw-embed-meta {
   display: flex;

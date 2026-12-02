@@ -7,13 +7,15 @@ namespace App\Tests;
 use App\Markdown\ArticleMarkdown;
 use App\Markdown\DarkwoodEmbedExtension;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\AssetMapper\AssetMapperInterface;
+use Symfony\Component\AssetMapper\MappedAsset;
 use Symfony\Component\Translation\Translator;
 
 final class ArticleMarkdownTest extends TestCase
 {
     public function testOnlySupportedPublicUrlsCreateInertPlayersInLongMarkdown(): void
     {
-        $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension(new Translator('fr')));
+        $renderer = $this->renderer(new Translator('fr'));
         $body = str_repeat("Une phrase de l'article.\n\n", 400) . "## Créations\n";
         foreach ([
             ['game', 'https://darkwaar.com/games/prime-lanterns'],
@@ -21,6 +23,7 @@ final class ArticleMarkdownTest extends TestCase
             ['set', 'https://djmatyo91.darkwood.com/sets/01a20241-c177-7ce9-a9a8-af260e305622'],
             ['workflow', 'https://uniflow.io/feed/public/lidar-canopy-classifier-2026-11-23'],
             ['job', 'https://job.darkwood.com/offers/104/backend-symfony-developer'],
+            ['map', 'https://geo.darkwood.com/maps/population-europe-2025'],
             ['job', 'https://job.darkwood.com/account/applications/104'],
             ['game', 'https://example.org/games/prime-lanterns'],
             ['clip', 'https://heroclip.darkwood.com/clips/not-an-id'],
@@ -36,7 +39,11 @@ final class ArticleMarkdownTest extends TestCase
             . "\x60\x60\x60mermaid\ngraph TD\n\x60\x60\x60\n";
 
         $html = $renderer->render($body);
-        self::assertSame(5, substr_count($html, '<template><iframe'));
+        self::assertSame(6, substr_count($html, '<template><iframe'));
+        self::assertSame(6, substr_count($html, 'class="dw-embed-logo" aria-hidden="true"'));
+        foreach (['darkwaar', 'heroclip', 'djmatyo', 'uniflow', 'job', 'geo'] as $icon) {
+            self::assertStringContainsString('/assets/darkwood/images/products/' . $icon . '.svg', $html);
+        }
         self::assertSame(6, substr_count($html, '<code class="language-darkwood-embed">'));
         self::assertStringContainsString('https://darkwaar.com/embed/games/prime-lanterns', $html);
         self::assertStringContainsString('https://heroclip.darkwood.com/embed/clips/', $html);
@@ -55,7 +62,7 @@ final class ArticleMarkdownTest extends TestCase
 
     public function testYouTubeEmbedsUseOnlyValidatedVideoIds(): void
     {
-        $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension(new Translator('fr')));
+        $renderer = $this->renderer(new Translator('fr'));
         $html = $renderer->render(
             self::block('youtube', 'https://www.youtube.com/watch?v=x-LXimv_jJA')
             . self::block('youtube', 'https://www.youtube.com.example/watch?v=x-LXimv_jJA')
@@ -77,7 +84,7 @@ final class ArticleMarkdownTest extends TestCase
             'blog.embed.page_status' => 'Status: %value%',
             'blog.embed.page_topics' => 'Topics: %value%',
         ], 'en');
-        $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension($translator));
+        $renderer = $this->renderer($translator);
         $slide = 'https://slide.darkwood.com/?presentation=laravel-pipeline-flow';
         $page = 'https://page.darkwood.com/cards/content-adventofcode/';
         $html = $renderer->render(
@@ -93,7 +100,7 @@ final class ArticleMarkdownTest extends TestCase
         self::assertSame(4, substr_count($html, '<code class="language-darkwood-embed">'));
         self::assertStringNotContainsString('<iframe', $html);
         self::assertStringNotContainsString('src="https://example.org', $html);
-        self::assertStringContainsString('src="https://page.darkwood.com/assets/mark.svg"', $html);
+        self::assertStringContainsString('https://page.darkwood.com/assets/mark.svg', $html);
         self::assertStringContainsString('src="https://slide.darkwood.com/images/flow/cover.webp"', $html);
         self::assertStringContainsString('href="' . $slide . '"', $html);
         self::assertStringContainsString('href="' . $page . '"', $html);
@@ -104,8 +111,29 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('<script>', $html);
 
         $fallback = $renderer->render(self::block('slide', $slide));
-        self::assertStringContainsString('dw512x512-uni-dark.png', $fallback);
+        self::assertStringContainsString('/assets/darkwood/images/products/slide.svg', $fallback);
+        self::assertStringNotContainsString('<img', $fallback);
         self::assertStringNotContainsString('dw-embed-meta', $fallback);
+    }
+
+    public function testMissingMappedLogoKeepsTheProductName(): void
+    {
+        $html = $this->renderer(new Translator('en'), false)->render(
+            self::block('slide', 'https://slide.darkwood.com/?presentation=laravel-pipeline-flow')
+        );
+
+        self::assertStringContainsString('<span>Darkwood Slide</span>', $html);
+        self::assertStringNotContainsString('dw-embed-logo', $html);
+    }
+
+    private function renderer(Translator $translator, bool $assetsAvailable = true): ArticleMarkdown
+    {
+        $mapper = $this->createStub(AssetMapperInterface::class);
+        $mapper->method('getAsset')->willReturnCallback(static fn (string $path): ?MappedAsset => $assetsAvailable
+            ? new MappedAsset($path, $path, publicPath: '/assets/' . $path)
+            : null);
+
+        return new ArticleMarkdown(new DarkwoodEmbedExtension($translator, $mapper));
     }
 
     private static function block(string $type, string $url, array $metadata = []): string
