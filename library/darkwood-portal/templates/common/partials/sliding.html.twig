@@ -1,7 +1,7 @@
 {# default Sliding pagination control implementation #}
 
 {% if pageCount > 1 %}
-<nav aria-label="Pagination" style="clear: both">
+<nav class="dw-navigation" aria-label="Pagination" style="clear: both">
     <ul class="pagination justify-content-center">
     {% if first is defined and current != first %}
         <li class="page-item"><a class="page-link first" href="{{ path(route, query|merge({(pageParameterName): first})) }}"><span aria-hidden="true">&laquo;</span></a></li>
@@ -15,7 +15,7 @@
         {% if page != current %}
         <li class="page-item"><a class="page-link page" href="{{ path(route, query|merge({(pageParameterName): page})) }}">{{ page }}</a></li>
         {% else %}
-            <li class="page-item active"><a class="page-link current" href="{{ path(route, query|merge({(pageParameterName): page})) }}">{{ page }}</a></li>
+            <li class="page-item"><a class="page-link current" aria-current="page" href="{{ path(route, query|merge({(pageParameterName): page})) }}">{{ page }}</a></li>
         {% endif %}
 
     {% endfor %}
