@@ -353,7 +353,7 @@ hello:
     contact: Contact
   hero:
     scroll: Suite
-    title: Hello !<br />I'm Mathieu
+    title: Bonjour !<br />Je suis Mathieu
     description: Un developpeur Freelance spécialisé en<br /><a href="https://symfony.com" target="_blank" rel="nofollow noopener noreferrer">Symfony</a>, <a href="https://fr.reactjs.org" target="_blank" rel="nofollow noopener noreferrer">React</a> et <a href="https://flow.darkwood.com/" target="_blank" rel="nofollow noopener noreferrer">Darkwood Flow</a>.
     cta: Se rencontrer
     newsletter:

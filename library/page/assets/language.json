@@ -54,7 +54,9 @@
     "projects_in_progress": "Projects in progress",
     "browse_everything": "Browse everything",
     "public_catalogue": "Public catalogue",
-    "catalogue_help": "Search descriptions, filter the collection and open any card for its canonical details."
+    "catalogue_help": "Search descriptions, filter the collection and open any card for its canonical details.",
+    "hero_lead": "Darkwood is a living collection of open-source components, products, experiments and creative work — developed together in one public monorepo.",
+    "catalogue_intro": "Every public card has a stable identity, a clear purpose and a place in the ecosystem. Products stay active, components remain reusable, and completed work keeps its provenance."
   },
   "fr": {
     "projects": "Projets",
@@ -111,7 +113,9 @@
     "projects_in_progress": "Projets en cours",
     "browse_everything": "Parcourir le catalogue",
     "public_catalogue": "Catalogue public",
-    "catalogue_help": "Recherchez dans les descriptions, filtrez la collection et ouvrez une fiche pour consulter ses informations."
+    "catalogue_help": "Recherchez dans les descriptions, filtrez la collection et ouvrez une fiche pour consulter ses informations.",
+    "hero_lead": "Darkwood réunit des composants open source, des produits, des expériences et des créations développés dans un même dépôt.",
+    "catalogue_intro": "Chaque fiche publique a un identifiant stable, un objectif et une place dans l’écosystème. Les composants restent réutilisables et les travaux terminés conservent leur provenance."
   },
   "de": {
     "projects": "Projekte",
@@ -168,6 +172,8 @@
     "projects_in_progress": "Laufende Projekte",
     "browse_everything": "Katalog durchsuchen",
     "public_catalogue": "Öffentlicher Katalog",
-    "catalogue_help": "Durchsuche Beschreibungen, filtere die Sammlung und öffne einen Eintrag für weitere Details."
+    "catalogue_help": "Durchsuche Beschreibungen, filtere die Sammlung und öffne einen Eintrag für weitere Details.",
+    "hero_lead": "Darkwood vereint Open-Source-Komponenten, Produkte, Experimente und kreative Arbeiten in einem gemeinsamen Repository.",
+    "catalogue_intro": "Jeder öffentliche Eintrag hat eine stabile Kennung, einen Zweck und einen Platz im Ökosystem. Komponenten bleiben wiederverwendbar, abgeschlossene Arbeiten behalten ihre Herkunft."
   }
 }

@@ -11,7 +11,8 @@
     "get_started": "Get started",
     "license": "Open source under the MIT license.",
     "contact": "Contact",
-    "legal": "Legal mentions"
+    "legal": "Legal mentions",
+    "hero_lead": "Compose and run asynchronous pipelines in PHP with Darkwood Flow."
   },
   "fr": {
     "Docs": "Documentation",
@@ -25,7 +26,8 @@
     "get_started": "Démarrer",
     "license": "Open source sous licence MIT.",
     "contact": "Contact",
-    "legal": "Mentions légales"
+    "legal": "Mentions légales",
+    "hero_lead": "Composez et exécutez des pipelines asynchrones en PHP avec Darkwood Flow."
   },
   "de": {
     "Docs": "Dokumentation",
@@ -39,6 +41,7 @@
     "get_started": "Erste Schritte",
     "license": "Open Source unter der MIT-Lizenz.",
     "contact": "Kontakt",
-    "legal": "Impressum"
+    "legal": "Impressum",
+    "hero_lead": "Erstelle und betreibe asynchrone Pipelines in PHP mit Darkwood Flow."
   }
 }
