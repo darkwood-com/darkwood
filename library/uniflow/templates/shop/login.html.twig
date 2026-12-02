@@ -11,7 +11,7 @@
                         <p class="alert alert-warning" role="alert">{{ message }}</p>
                     {% endfor %}
                     {% if darkwood_issuer %}
-                        <p><a class="btn btn-primary dw-product-action" href="{{ path('app_shop_darkwood_login') }}">Sign in with Darkwood Identity</a></p>
+                        <p>{{ include('@Darkwood/components/sign-in.html.twig', {href: path('app_shop_darkwood_login'), primary: true, class: 'btn btn-primary'}, with_context: false) }}</p>
                         <p class="mb-2">Already have a Uniflow account? Use the same email address to activate your Darkwood account.</p>
                         <p class="mb-2"><a href="{{ darkwood_issuer }}/resetting/request">Activate your account or reset your Darkwood password</a></p>
                         <p class="mb-2"><a href="{{ darkwood_issuer }}/register/resend-email">Send a Darkwood email verification link</a></p>

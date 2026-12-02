@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Security\OidcLoginThemeResolver;
 use App\Security\WebAuthenticationHostResolver;
+use Darkwood\Bundle\DarkwoodBundle\Security\LocalReturnPath;
 use LogicException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -34,6 +35,17 @@ class SecurityController extends AbstractController
     #[Route(path: ['fr' => '/fr/login', 'en' => '/login', 'de' => '/de/login'], name: 'security_login', defaults: ['ref' => 'login'], priority: 10)]
     public function login(Request $request, $ref): Response
     {
+        $returnTo = LocalReturnPath::normalize($request->query->getString('return_to'), [
+            '/login', '/logout', '/fr/login', '/fr/logout', '/de/login', '/de/logout', '/authorize', '/2fa', '/2fa_check',
+        ]);
+        if (null !== $returnTo) {
+            $session = $request->getSession();
+            $existingTarget = $session->get('_security.main.target_path');
+            if (!is_string($existingTarget) || '/authorize' !== parse_url($existingTarget, PHP_URL_PATH)) {
+                $session->set('_security.main.target_path', $request->getSchemeAndHttpHost() . $returnTo);
+            }
+        }
+
         if ($this->getUser()) {
             $session = $request->getSession();
             $targetPath = $session->get('_security.main.target_path');

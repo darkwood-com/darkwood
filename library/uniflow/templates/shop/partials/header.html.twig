@@ -78,9 +78,11 @@
         </li>
         {% if not app.user %}
         <li class="nav-item">
-            <a class="nav-link{{ app.current_route == 'app_shop_login' ? ' active' : '' }}" href="{{ path('app_shop_login') }}">
-                Login
-            </a>
+            {{ include('@Darkwood/components/sign-in.html.twig', {
+                href: path('app_shop_login', app.current_route == 'app_shop_login' ? {} : {return_to: app.request.requestUri}),
+                active: app.current_route == 'app_shop_login',
+                class: 'nav-link',
+            }, with_context: false) }}
         </li>
         {% endif %}
         {% if app.user and is_granted('ROLE_USER') %}
