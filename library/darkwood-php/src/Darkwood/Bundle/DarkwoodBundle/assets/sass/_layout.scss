@@ -22,3 +22,28 @@
 .dw-product-footer .dw-identity {
     margin-inline-start: auto;
 }
+
+.dw-product-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.dw-product-page > main {
+    flex-grow: 1;
+}
+
+.dw-site-footer {
+    border-block-start: 1px solid var(--dw-border);
+    color: var(--dw-muted);
+    font: 400 1rem/1.5 var(--dw-font-sans);
+}
+
+.dw-site-footer__inner {
+    padding: .5rem .75rem max(.5rem, env(safe-area-inset-bottom));
+}
+
+.dw-site-footer .dw-site-footer__link {
+    padding-inline-start: 0;
+    color: inherit;
+}
