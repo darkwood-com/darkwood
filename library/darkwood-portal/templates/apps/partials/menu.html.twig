@@ -1,7 +1,7 @@
-{% set currentUri = app.request.uri %}
+{% set currentUri = '//' ~ app.request.httpHost ~ app.request.pathInfo %}
 {% set projectActive = false %}
 {% for appLink in appLinks %}
-    {% if currentUri == appLink.link %}
+    {% if currentUri == appLink.link|replace({'https://': '//', 'http://': '//'}) %}
         {% set projectActive = true %}
     {% endif %}
 {% endfor %}
@@ -20,7 +20,7 @@
                 <ul class="dropdown-menu">
                     {% for appLink in appLinks %}
                         <li>
-                            <a href="{{ appLink.link }}" class="dropdown-item{% if currentUri == appLink.link %} active{% endif %}">
+                            <a href="{{ appLink.link }}" class="dropdown-item{% if currentUri == appLink.link|replace({'https://': '//', 'http://': '//'}) %} active{% endif %}"{% if currentUri == appLink.link|replace({'https://': '//', 'http://': '//'}) %} aria-current="page"{% endif %}>
                                 {{ appLink.label }}
                             </a>
                         </li>
@@ -74,7 +74,7 @@
         <ul class="dropdown-menu">
             {% for appLink in appLinks %}
                 <li>
-                    <a href="{{ appLink.link }}" class="dropdown-item{% if currentUri == appLink.link %} active{% endif %}">
+                    <a href="{{ appLink.link }}" class="dropdown-item{% if currentUri == appLink.link|replace({'https://': '//', 'http://': '//'}) %} active{% endif %}"{% if currentUri == appLink.link|replace({'https://': '//', 'http://': '//'}) %} aria-current="page"{% endif %}>
                         {{ appLink.label }}
                     </a>
                 </li>
