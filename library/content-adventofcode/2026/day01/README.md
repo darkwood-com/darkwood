@@ -18,10 +18,11 @@ directory contains no puzzle statement, input, generated solution or answer.
 
 ## Independent Day 1 contributions
 
-- Flow: `Inventory Intelligence` (local executable example prepared)
-- Uniflow: `Inventory Signal` (local executable program prepared)
-- Darkwaar: `Cargo Keepers` (local Godot build and smoke test passed)
-- HeroClip: `From Chaos to Clarity` (local 9:16 render validated)
+- Flow: [Inventory Intelligence](https://flow.darkwood.com/docs/getting-started/inventory-intelligence/)
+- Uniflow: `Inventory Signal` (local executable program prepared; public import requires owner action)
+- Darkwaar: [Cargo Keepers](https://darkwaar.com/games/cargo-keepers)
+- HeroClip: [From Chaos to Clarity](https://heroclip.darkwood.com/clips/01a23765-3393-7871-af24-d4adea7280f6)
+- Blog: [English](https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos), [French](https://blog.darkwood.com/fr/article/darkwood-daily-01-mettre-de-l-ordre-dans-le-chaos), [German](https://blog.darkwood.com/de/article/darkwood-daily-01-ordnung-im-chaos-finden)
 
-Public URLs are recorded here and in `../progress.json` only after independent
-verification. Publication state and social retries remain in Navi's ledger.
+The URLs above were verified on 2 December 2026. Publication state and social
+retries remain in Navi's ledger.
