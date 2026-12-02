@@ -38,7 +38,7 @@
         <h3 class="h6 text-uppercase mb-3 d-md-none">Socials</h3>
         <ul class="nav flex-column flex-md-row align-items-start align-items-md-center ms-md-auto me-md-1 dw-header-actions">
           {{ range .Site.Menus.social -}}
-            <li class="nav-item">
+            <li>
               <a class="nav-link dw-header-action dw-header-icon-button" href="{{ .URL }}" aria-label="{{ .Name }}">
                 {{ if eq .Identifier "x" -}}
                   <svg width="20" height="20" viewBox="0 0 1200 1227" fill="currentColor" aria-hidden="true" focusable="false">
