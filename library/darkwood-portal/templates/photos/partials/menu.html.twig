@@ -1,4 +1,4 @@
-<nav class="theme-nav dw-navbar row g-0 align-items-center" aria-label="Photos navigation">
+<nav class="theme-nav dw-navbar dw-header-row row g-0 align-items-center" aria-label="Photos navigation">
     <div class="theme-nav__primary col-md">
         <a class="theme-nav__brand" href="{{ path('photos_home') }}">
             <img src="{{ asset('logo.svg') }}" alt="Darkwood Photos" class="theme-nav__brand-mark">
@@ -23,9 +23,9 @@
         </ul>
     </div>
 
-    <div class="theme-nav__actions col-md-auto">
+    <div class="theme-nav__actions dw-header-actions col-md-auto">
         <div class="theme-nav__locales dropdown" aria-label="Locales">
-            <a href="{{ path('photos_home') }}" class="dropdown-toggle theme-nav__locale-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <a href="{{ path('photos_home') }}" class="dropdown-toggle theme-nav__locale-toggle dw-header-action dw-header-chevron" data-bs-toggle="dropdown" aria-expanded="false">
                 <img src="{{ asset('/common/images/site/flags/' ~ app.request.locale ~ '.png') }}" alt="{{ app.request.locale }}" class="theme-nav__flag">
             </a>
             <ul class="dropdown-menu dropdown-menu-end">

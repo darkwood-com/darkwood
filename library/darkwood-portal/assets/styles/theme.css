@@ -137,6 +137,7 @@
 .layout .theme-nav__actions
 {
 	justify-content: flex-end;
+	column-gap: var(--dw-header-gap);
 }
 
 .layout .theme-nav__actions form

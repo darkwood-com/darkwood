@@ -6,15 +6,12 @@
 .sw-library *, .sw-library *::before, .sw-library *::after { box-sizing:border-box; }
 .sw-library a { color:var(--primary-color); text-decoration:none; }
 .sw-library button { font:inherit; cursor:pointer; }
-.library-header { position:fixed; inset:0 0 auto; height:61px; padding:0 24px; display:flex; align-items:center; gap:32px; z-index:20; border-bottom:1px solid var(--border-color); backdrop-filter:blur(4px); }
+.library-header { position:fixed; inset:0 0 auto; height:61px; display:flex; align-items:center; gap:32px; z-index:20; border-bottom:1px solid var(--border-color); backdrop-filter:blur(4px); }
 .sw-library .library-brand { display:flex; align-items:center; gap:12px; color:var(--text-color); font-size:22px; }
 .library-logo { display:grid; place-items:center; width:36px; height:36px; background:white; border-radius:4px; }
 .library-logo img { width:32px; height:32px; }
 .library-section-label { color:var(--secondary-color); }
-.library-actions { display:flex; gap:8px; margin-left:auto; }
-.library-actions button { display:grid; place-items:center; width:44px; height:44px; border:0; background:transparent; color:var(--secondary-color); border-radius:4px; }
-.library-actions button:hover { color:var(--text-color); background:var(--border-color); }
-.library-actions svg { width:22px; height:22px; }
+.library-actions { margin-inline-start:auto; }
 .library-actions #library-menu { display:none; }
 .library-layout { padding-top:61px; display:grid; grid-template-columns:300px minmax(0,1fr); }
 .library-sidebar { position:sticky; top:61px; height:calc(100dvh - 61px); overflow-y:auto; -webkit-overflow-scrolling:touch; border-right:1px solid var(--border-color); padding:24px 16px; }
@@ -40,7 +37,7 @@
 @media (min-width:768px) and (max-width:991px) { .library-layout { grid-template-columns:240px minmax(0,1fr); } }
 @media (min-width:576px) and (max-width:767px) { .library-layout { grid-template-columns:180px minmax(0,1fr); } .library-main { padding:24px 16px; } }
 @media (max-width:575px) {
- .library-header { padding:0 16px; gap:12px; } .library-section-label { display:none; }
+ .library-header { gap:12px; } .library-section-label { display:none; }
  .library-actions #library-menu { display:grid; } .library-layout { display:block; }
  .library-sidebar { display:none; position:fixed; inset:61px 0 0; width:100%; height:calc(100dvh - 61px); background:var(--bg-color); z-index:15; padding:24px; }
  .sw-library.menu-is-open { overflow:hidden; } .menu-is-open .library-sidebar { display:block; }

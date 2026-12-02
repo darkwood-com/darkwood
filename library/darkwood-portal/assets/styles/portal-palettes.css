@@ -2,7 +2,6 @@
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  margin-inline: .25rem;
   color: var(--dw-text);
   font: 400 .875rem/1.2 var(--dw-font-sans);
 }

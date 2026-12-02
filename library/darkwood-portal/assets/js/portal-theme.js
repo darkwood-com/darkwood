@@ -21,7 +21,7 @@ if (portal) {
 
     function makeIcon(theme) {
         const icon = document.createElement('span');
-        icon.className = 'portal-theme-picker__icon';
+        icon.className = 'portal-theme-picker__icon dw-header-icon';
         icon.setAttribute('aria-hidden', 'true');
         icon.style.setProperty('--portal-theme-icon', `url("${icons[theme]}")`);
         return icon;
@@ -29,7 +29,7 @@ if (portal) {
 
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.className = 'portal-theme-picker__toggle';
+    toggle.className = 'portal-theme-picker__toggle dw-theme-toggle dw-header-action';
     toggle.dataset.bsToggle = 'dropdown';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'portal-theme-menu');
@@ -54,7 +54,7 @@ if (portal) {
     if (actions) {
         const locales = actions.querySelector('.theme-nav__locales');
         if (locales) {
-            locales.before(picker);
+            locales.after(picker);
         } else {
             actions.append(picker);
         }

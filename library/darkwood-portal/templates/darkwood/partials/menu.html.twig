@@ -3,7 +3,7 @@
 {% set communityActive = currentRoute in communityRoutes %}
 {% set rankActive = currentRoute == 'darkwood_rank' %}
 
-<nav class="theme-nav dw-navbar row g-0 align-items-center" aria-label="Darkwood navigation">
+<nav class="theme-nav dw-navbar dw-header-row row g-0 align-items-center" aria-label="Darkwood navigation">
     <div class="theme-nav__primary col-md">
         <a class="theme-nav__brand" href="{{ path('darkwood_home') }}">
             <img src="{{ asset('logo.svg') }}" alt="Darkwood" class="theme-nav__brand-mark">
@@ -67,9 +67,9 @@
         </ul>
     </div>
 
-    <div class="theme-nav__actions col-md-auto">
+    <div class="theme-nav__actions dw-header-actions col-md-auto">
         <div class="theme-nav__locales dropdown" aria-label="Locales">
-            <a href="{{ path('darkwood_home') }}" class="dropdown-toggle theme-nav__locale-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <a href="{{ path('darkwood_home') }}" class="dropdown-toggle theme-nav__locale-toggle dw-header-action dw-header-chevron" data-bs-toggle="dropdown" aria-expanded="false">
                 <img src="{{ asset('/common/images/site/flags/' ~ app.request.locale ~ '.png') }}" alt="{{ app.request.locale }}" class="theme-nav__flag">
             </a>
             <ul class="dropdown-menu dropdown-menu-end">

@@ -8,12 +8,12 @@
 </head>
 <body class="dw-product sw-library theme-light">
 <a class="library-skip" href="#presentation">Aller à la présentation</a>
-<header class="library-header dw-navbar">
+<header class="library-header dw-navbar dw-header-row">
     <a class="library-brand" href="{{ route('home') }}" aria-label="Slide — accueil"><span class="library-logo"><img src="/darkwood/logos/dw512x512-uni-dark.png" width="32" height="32" alt="Darkwood"></span></a>
     <span class="library-section-label">Présentations</span>
-    <div class="library-actions">
-        <button id="theme-switcher" class="dw-theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><span id="theme-icon" aria-hidden="true"></span></button>
-        <button id="library-menu" type="button" aria-expanded="false" aria-controls="library-sidebar" aria-label="Ouvrir les présentations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="library-actions dw-header-actions">
+        <button id="theme-switcher" class="dw-header-action dw-theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème"><span id="theme-icon" aria-hidden="true"></span></button>
+        <button id="library-menu" class="dw-header-action dw-header-icon-button" type="button" aria-expanded="false" aria-controls="library-sidebar" aria-label="Ouvrir les présentations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
 </header>
 <div class="library-layout">
