@@ -57,7 +57,7 @@
     <!-- Right Side Navigation -->
     <ul class="navbar-nav flex-row ms-auto dw-header-actions">
         <li class="nav-item">
-            <a class="nav-item nav-link dw-header-action{{ app.current_route == 'app_shop_changelog' ? ' active' : '' }}" href="{{ path('app_shop_changelog') }}">
+            <a class="dw-nav-link dw-header-action{{ app.current_route == 'app_shop_changelog' ? ' active' : '' }}" href="{{ path('app_shop_changelog') }}">
                 {{ display_version() }}
             </a>
         </li>
@@ -81,7 +81,6 @@
             {{ include('@Darkwood/components/sign-in.html.twig', {
                 href: path('app_shop_login', app.current_route == 'app_shop_login' ? {} : {return_to: app.request.requestUri}),
                 active: app.current_route == 'app_shop_login',
-                class: 'nav-link',
             }, with_context: false) }}
         </li>
         {% endif %}
