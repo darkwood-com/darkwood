@@ -1,0 +1,10 @@
+<section class="dw-home-hero" aria-labelledby="product-heading">
+    <div class="dw-home-identity">
+        <img src="{{ logo_url }}" width="44" height="44" alt="">
+        <h1 id="product-heading">{{ title }}</h1>
+    </div>
+    <p>{{ description }}</p>
+    {% if action_url is defined %}
+        <a class="dw-home-action dw-product-action" href="{{ action_url }}">{{ action_label }}</a>
+    {% endif %}
+</section>

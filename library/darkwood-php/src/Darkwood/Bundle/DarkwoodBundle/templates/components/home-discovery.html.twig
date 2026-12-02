@@ -1,0 +1,10 @@
+<section class="dw-home-discovery" aria-labelledby="{{ heading_id }}">
+    <header class="dw-home-section-heading">
+        <h2 id="{{ heading_id }}">{{ title }}</h2>
+        {% if description|default('') is not empty %}<p>{{ description }}</p>{% endif %}
+    </header>
+    <div class="dw-home-grid">
+        {% block cards %}{% endblock %}
+    </div>
+    <p class="dw-home-view-all"><a href="{{ all_url }}">{{ all_label }}</a></p>
+</section>
