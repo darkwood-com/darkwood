@@ -27,6 +27,16 @@ html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-
   --dw-navbar-background: var(--theme-nav-background, var(--bs-body-bg));
 }
 
+html[data-portal-palette="original"] :is(.theme-nav, .theme-mobile-nav, .main-nav, .portal-theme-toolbar) .dropdown-menu {
+  --bs-dropdown-link-active-bg: transparent;
+  --bs-dropdown-link-active-color: var(--theme-nav-dropdown-item-hover-color, var(--bs-body-color));
+}
+
+html[data-portal-palette="original"] .portal-theme-picker .dropdown-item[aria-pressed="true"] {
+  color: var(--portal-picker-highlight-text);
+  background-color: var(--portal-picker-highlight);
+}
+
 html[data-portal-palette="original"] .portal-theme-picker {
   --portal-picker-text: var(--theme-nav-link-color, var(--bs-body-color));
   --portal-picker-surface: var(--theme-nav-dropdown-background, var(--theme-nav-background, var(--bs-body-bg)));
