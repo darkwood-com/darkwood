@@ -82,9 +82,13 @@ if (form) {
     resultCount.textContent = visible;
     empty.hidden = visible !== 0;
 
-    const next = new URLSearchParams();
+    const next = new URLSearchParams(location.search);
     for (const key of ["query", "kind", "status", "sort"]) {
-      if (data[key] && !(key === "sort" && data[key] === "name-asc")) next.set(key, data[key]);
+      if (data[key] && !(key === "sort" && data[key] === "name-asc")) {
+        next.set(key, data[key]);
+      } else {
+        next.delete(key);
+      }
     }
     history.replaceState(null, "", `${location.pathname}${next.size ? `?${next}` : ""}${location.hash}`);
   };
