@@ -35,7 +35,7 @@
     color: var(--dw-navbar-link-hover-color);
 }
 
-:is(.dw-navbar, .nav-bar-bottom, .dw-navigation, .dw-identity) :is(a, button):is(.active, .is-active, .current, [aria-current]:not([aria-current="false"]), [aria-selected="true"]):not(:hover, :focus-visible) {
+:is(.dw-navbar, .nav-bar-bottom, .dw-navigation, .dw-identity) :is(a, button, summary):is(.active, .is-active, .current, [aria-current]:not([aria-current="false"]), [aria-selected="true"]):not(:hover, :focus-visible) {
     color: var(--dw-primary);
 }
 
