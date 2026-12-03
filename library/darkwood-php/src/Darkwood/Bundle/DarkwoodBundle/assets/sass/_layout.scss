@@ -55,6 +55,13 @@
 }
 
 .dw-home-hero {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
     padding-block: clamp(1.5rem, 3vw, 2.5rem);
     color: var(--dw-text);
     text-align: center;
