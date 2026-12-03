@@ -3,6 +3,7 @@
         <h2 id="{{ heading_id }}">{{ title }}</h2>
         {% if description|default('') is not empty %}<p>{{ description }}</p>{% endif %}
     </header>
+    {% block controls %}{% endblock %}
     <div class="dw-home-grid">
         {% block cards %}{% endblock %}
     </div>

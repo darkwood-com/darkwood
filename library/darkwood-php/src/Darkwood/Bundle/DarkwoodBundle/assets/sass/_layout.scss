@@ -49,18 +49,21 @@
 }
 
 .dw-home {
-    max-inline-size: var(--dw-container);
+    inline-size: 100%;
+    max-inline-size: min(var(--dw-container), calc(100vw - 2 * var(--dw-space-3)));
     margin-inline: auto;
 }
 
 .dw-home-hero {
     padding-block: clamp(1.5rem, 3vw, 2.5rem);
     color: var(--dw-text);
+    text-align: center;
 }
 
 .dw-home-identity {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--dw-space-2);
 }
 
@@ -71,7 +74,7 @@
 
 .dw-home-identity h1 {
     margin: 0;
-    font: 500 clamp(1.75rem, 3vw, 2rem)/1.2 var(--dw-font-sans);
+    font: 500 clamp(1.75rem, 3.6vw, 2.8125rem)/1.2 var(--dw-font-sans);
     letter-spacing: normal;
     overflow-wrap: anywhere;
 }
@@ -80,16 +83,20 @@
 .dw-home-section-heading > p {
     margin: var(--dw-space-2) 0 0;
     color: var(--dw-muted);
-    font-size: 1.125rem;
+    font: 400 1.125rem/1.5 var(--dw-font-sans);
 }
 
 .dw-home-hero > p {
     max-inline-size: 65ch;
+    margin-inline: auto;
 }
 
 .dw-home-action {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    font: 400 1rem/1.5 var(--dw-font-sans);
     margin-block-start: var(--dw-space-3);
     padding: var(--dw-space-2) var(--dw-space-3);
     border: 1px solid var(--dw-primary);
@@ -114,7 +121,7 @@
 
 .dw-home-section-heading h2 {
     margin: 0;
-    font: 500 clamp(1.375rem, 2.4vw, 1.75rem)/1.25 var(--dw-font-sans);
+    font: 500 clamp(1.375rem, 2.85vw, 2.25rem)/1.25 var(--dw-font-sans);
     letter-spacing: normal;
 }
 
