@@ -150,6 +150,7 @@ html[data-portal-palette]:not([data-portal-palette="original"]) .theme-nav .them
 
 html[data-portal-palette]:not([data-portal-palette="original"]) .theme-mobile-nav > li > a {
   --theme-mobile-nav-active-border-top: 0;
+  block-size: 100%;
 }
 
 html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-nav.dw-navbar {
