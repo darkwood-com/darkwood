@@ -25,6 +25,7 @@
 /* Original navigation and menu colors come from the site's skin. */
 html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-theme-toolbar) {
   --dw-navbar-background: var(--theme-nav-background, var(--bs-body-bg));
+  --dw-navbar-link-active-hover-color: var(--portal-original-active-color);
 }
 
 html[data-portal-palette="original"] .layout {
