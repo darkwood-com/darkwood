@@ -6430,6 +6430,122 @@
                 }
             ]
         },
+        "geometry-in-programming": {
+            "count": 7,
+            "slides": [
+                {
+                    "id": "geometry-in-programming-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Geometry in Programming"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-03"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A trail marker is the origin. East and north are the positive axes. The point (2, 1) records a displacement of two metres east and one metre north.",
+                            "Choose a coordinate frame"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Rotate anticlockwise around the origin. The east unit vector moves north and the north unit vector moves west. This gives (x, y) → (−y, x). A point at (2, 1) becomes (−1, 2).",
+                            "Track a quarter turn"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compare a reflection",
+                            "Reflect across the vertical axis using (x, y) → (−x, y). The distance to the axis stays the same. A turn and a reflection can produce different results when their order changes."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Divide by the cell width and take the floor. With four-metre cells, −0.2 belongs to index −1. A bounding-box lookup checks nearby cells before it tests individual points.",
+                            "Index negative positions"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "04 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Flow separates rotation, bucketing and reporting. The count next to each mean tells you how many readings it represents. A large cell can hide detail and a small cell can leave holes.",
+                            "Keep track of resolution"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "05 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "geometry-in-programming-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A game can use screen pixels and a downward-pointing vertical axis. A map can use longitude and latitude. For distances, document a suitable projected coordinate system or the metric used.",
+                            "Choose units with care"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "06 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "holding-the-core-security-engineering-through-darkwaar40-breach": {
             "count": 22,
             "slides": [
