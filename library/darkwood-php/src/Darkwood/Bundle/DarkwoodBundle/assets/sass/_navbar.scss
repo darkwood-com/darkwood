@@ -162,9 +162,60 @@
     --dw-theme-toggle-icon: url("../images/themes/sepia.svg");
 }
 
-.dw-navbar--tabs .navbar-nav .nav-link {
+/* A tab row and its wrappers stretch to the inside edge of the header. */
+.dw-nav-fill,
+.dw-navbar--tabs .navbar-nav-scroll {
+    align-self: stretch;
+}
+
+.dw-navbar--tabs .navbar-nav-scroll .nav-link {
     margin: 0;
-    padding-block: var(--dw-space-3);
+    padding-block: 0;
+}
+
+.dw-nav-tabs.dw-nav-fill > li,
+.dw-navbar--tabs .navbar-nav-scroll .nav-item {
+    display: flex;
+    align-items: stretch;
+}
+
+.dw-nav-tabs.dw-nav-fill > a,
+.dw-nav-tabs.dw-nav-fill > li > a,
+.dw-navbar--tabs .navbar-nav-scroll .nav-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dw-navbar {
+    --dw-nav-indicator-offset: -1px;
+}
+
+/* Overlay the header edge without changing the box or using the dropdown caret. */
+$navigation-tab: ':is(.dw-nav-tab, .dw-nav-tabs > a, .dw-nav-tabs > li > :is(a, summary, details > summary), .nav-bar-bottom > li > :is(a, details > summary), .dw-navbar--tabs .navbar-nav-scroll .nav-link)';
+
+html:not([data-portal-palette="original"]) #{$navigation-tab} {
+    position: relative;
+
+    &::before {
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: var(--dw-nav-indicator-offset, 0px);
+        block-size: 1px;
+        background-color: var(--dw-nav-indicator-color, transparent);
+        content: "";
+        pointer-events: none;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            --dw-nav-indicator-color: var(--dw-primary-hover);
+        }
+    }
+
+    &:is(.active, .is-active, .current, [aria-current]:not([aria-current="false"]), [aria-selected="true"]) {
+        --dw-nav-indicator-color: var(--dw-primary);
+        color: var(--dw-primary);
+    }
 }
 
 .dw-navbar :is(a, button, summary):focus-visible {
