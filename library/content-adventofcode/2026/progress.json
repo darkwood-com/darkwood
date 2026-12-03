@@ -5,7 +5,7 @@
   "officialDays": 12,
   "accountProgress": {
     "source": "official-authenticated-browser",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "displayName": "matyo91",
     "authenticationProvider": "GitHub",
     "confirmedStars": 0,
@@ -21,7 +21,7 @@
   },
   "days": [
     {"day": 1, "releaseDate": "2026-12-01", "title": "Dusty Shed", "officialUrl": "https://adventofcode.com/2026/day/1", "part1": "not-started", "part2": "not-started", "confirmedStars": 0, "language": "PHP", "implementation": "2026/day01/solve.php", "learningNote": "2026/day01/learning.md", "dailyId": "darkwood-code-calendar-2026:01", "articleUrl": "https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos", "articleUrls": {"fr": "https://blog.darkwood.com/fr/article/darkwood-daily-01-mettre-de-l-ordre-dans-le-chaos", "en": "https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos", "de": "https://blog.darkwood.com/de/article/darkwood-daily-01-ordnung-im-chaos-finden"}, "productContributions": ["Darkwood Blog", "Flow", "Uniflow", "Darkwaar", "HeroClip"], "contributionUrls": {"flow": "https://flow.darkwood.com/docs/getting-started/inventory-intelligence/", "darkwaar": "https://darkwaar.com/games/cargo-keepers", "heroclip": "https://heroclip.darkwood.com/clips/01a23765-3393-7871-af24-d4adea7280f6"}, "publicationStatus": {"flow": "published-and-verified", "uniflow": "completed-locally-manual-action-required", "darkwaar": "published-and-verified", "heroclip": "published-and-verified", "blog": "published-and-verified"}},
-    {"day": 2, "releaseDate": "2026-12-02", "title": "Fulminating Farmland", "officialUrl": "https://adventofcode.com/2026/day/2", "part1": "not-started", "part2": "not-started", "confirmedStars": 0, "language": "PHP", "implementation": "2026/day02/solve.php", "learningNote": "2026/day02/learning.md", "dailyId": "darkwood-code-calendar-2026:02", "articleUrl": null, "productContributions": ["Darkwood Blog", "Flow", "Uniflow", "HeroClip"]},
+    {"day": 2, "verifiedAt": "2026-12-03", "releaseDate": "2026-12-02", "title": "Fulminating Farmland", "officialUrl": "https://adventofcode.com/2026/day/2", "part1": "not-started", "part2": "not-started", "confirmedStars": 0, "language": "PHP", "implementation": "2026/day02/solve.php", "learningNote": "2026/day02/learning.md", "dailyId": "darkwood-code-calendar-2026:02", "articleUrl": null, "productContributions": ["Darkwood Blog", "Flow", "Uniflow", "HeroClip"]},
     {"day": 3, "releaseDate": "2026-12-03", "title": null, "officialUrl": "https://adventofcode.com/2026/day/3", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:03", "articleUrl": null, "productContributions": []},
     {"day": 4, "releaseDate": "2026-12-04", "title": null, "officialUrl": "https://adventofcode.com/2026/day/4", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:04", "articleUrl": null, "productContributions": []},
     {"day": 5, "releaseDate": "2026-12-05", "title": null, "officialUrl": "https://adventofcode.com/2026/day/5", "part1": "unreleased", "part2": "unreleased", "confirmedStars": null, "language": "PHP", "implementation": null, "learningNote": null, "dailyId": "darkwood-code-calendar-2026:05", "articleUrl": null, "productContributions": []},

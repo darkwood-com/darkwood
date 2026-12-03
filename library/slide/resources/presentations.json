@@ -168,5 +168,10 @@
         "id": "749e8b53-9a41-43bb-ac3f-af76fb77b6f9",
         "source_slug": "darkwood-weekly-2026-48",
         "title": "Darkwood Weekly — 2026-48"
+    },
+    {
+      "id": "caf7560d-6918-4783-997c-28ef800027c7",
+      "source_slug": "cycles-and-state-machines",
+      "title": "Cycles and State Machines"
     }
 ]

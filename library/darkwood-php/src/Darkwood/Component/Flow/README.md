@@ -124,6 +124,7 @@ A working script is available in the bundled `examples` directory
 
 - Native closures with placeholders · `php examples/flow-partial-application.php`
 - Inventory aggregation and ranking · `php examples/inventory-intelligence.php`
+- Periodic greenhouse telemetry · `php examples/periodic-signal-processing.php`
 - Local polling, timeout and structured errors · `php examples/flow-poll.php`
 - Run Flow : `php examples/flow.php`
 - Run Y-Combinator Flow : `php examples/yflow.php`

@@ -6,6 +6,6 @@
 - Run: `php 2026/aoc.php run 2` from the card root
 - Darkwood Daily ID: `darkwood-code-calendar-2026:02`
 
-Account completion remains unknown until Advent of Code authentication is
-verified. This directory contains no puzzle statement, input, solution or
-answer.
+On 3 December 2026 the authenticated account showed zero stars. Part 1
+was awaiting a submission and Part 2 was locked. The participant writes
+the implementation and submits answers on Advent of Code.
