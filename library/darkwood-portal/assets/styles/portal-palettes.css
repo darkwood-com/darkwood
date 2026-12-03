@@ -27,8 +27,23 @@ html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-
   --dw-navbar-background: var(--theme-nav-background, var(--bs-body-bg));
 }
 
-html[data-portal-palette="original"] .layout-darkwood :is(.theme-nav__links, .theme-mobile-nav) a:is(.active, .is-active, [aria-current="page"]) {
-  color: var(--theme-nav-link-hover-color);
+html[data-portal-palette="original"] .layout {
+  --portal-original-active-color: var(--theme-nav-link-active-color, var(--theme-nav-link-hover-color, var(--bs-link-hover-color)));
+}
+
+html[data-portal-palette="original"] .layout :is(.theme-nav__links, .theme-mobile-nav, .main-nav) a:is(.active, .is-active, [aria-current="page"]) {
+  color: var(--portal-original-active-color);
+}
+
+html[data-portal-palette="original"] .layout .dw-navigation .pagination [aria-current="page"] {
+  color: var(--theme-pagination-current-color, var(--portal-original-active-color));
+}
+
+html[data-portal-palette="original"] .layout .dw-language-selector__options {
+  --dw-primary: var(--portal-original-active-color);
+  --dw-text: var(--theme-nav-link-color, var(--bs-body-color));
+  --dw-surface: var(--theme-nav-dropdown-background, var(--bs-body-bg));
+  --dw-subtle: var(--theme-nav-dropdown-item-hover-background, var(--bs-tertiary-bg));
 }
 
 html[data-portal-palette="original"] :is(.theme-nav, .theme-mobile-nav, .main-nav, .portal-theme-toolbar) .dropdown-menu {

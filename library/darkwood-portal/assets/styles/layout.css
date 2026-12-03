@@ -124,6 +124,7 @@
 
 .layout-hello
 {
+	--theme-nav-link-active-color: #0a58ca;
 	--theme-nav-background: rgb(255 255 255 / 85%);
 	--theme-layout-background-color: #000000;
 	--theme-layout-footer-background-color: #000000;
@@ -138,6 +139,7 @@
 
 .layout-photos
 {
+	--theme-pagination-current-color: #555555;
 	--theme-layout-background-color: #007800;
 	--theme-layout-footer-background-color: #007800;
 	--theme-layout-footer-color: #333333;
@@ -200,6 +202,7 @@
 
 .layout-paper
 {
+	--theme-pagination-current-color: #692D00;
 	--theme-layout-background-color: #9b5638;
 	--theme-layout-footer-background-color: #e9c7a9;
 	--theme-layout-footer-color: #692D00;
