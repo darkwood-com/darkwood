@@ -27,6 +27,10 @@ html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-
   --dw-navbar-background: var(--theme-nav-background, var(--bs-body-bg));
 }
 
+html[data-portal-palette="original"] .layout-darkwood :is(.theme-nav__links, .theme-mobile-nav) a:is(.active, .is-active, [aria-current="page"]) {
+  color: var(--theme-nav-link-hover-color);
+}
+
 html[data-portal-palette="original"] :is(.theme-nav, .theme-mobile-nav, .main-nav, .portal-theme-toolbar) .dropdown-menu {
   --bs-dropdown-link-active-bg: transparent;
   --bs-dropdown-link-active-color: var(--theme-nav-dropdown-item-hover-color, var(--bs-body-color));
