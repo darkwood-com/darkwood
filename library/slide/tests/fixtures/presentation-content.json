@@ -383,6 +383,122 @@
                 }
             ]
         },
+        "cycles-and-state-machines": {
+            "count": 7,
+            "slides": [
+                {
+                    "id": "cycles-and-state-machines-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Cycles and State Machines"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-03"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A period tells you when a sequence repeats. Phase tells you where you are within one repeat. A greenhouse controller with four phases revisits phase 0 every four minutes.",
+                            "Period and phase"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Modulo gives a phase",
+                            "With zero-based minute n, n modulo 4 gives 0, 1, 2 or 3. Minute 10 is phase 2. Carry a timestamp-derived index when a sensor can miss a reading."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A timer can request ventilation. A controller in maintenance can defer that request. Store the mode explicitly whenever the same input can require different actions.",
+                            "An action and a state"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Give the simulation a delay, a missing reading and a manual override. Compare expected transitions with actual transitions at each tick.",
+                            "Simulate before connecting hardware"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "04 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "From signal to observations",
+                            "In the Flow example, twelve samples form three cycles. Group by phase and count the states. Phase 3 has two idle readings and one vent reading."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "05 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycles-and-state-machines-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Independent loops of length four and six return to their joint starting phase after twelve ticks. A shared resource needs an explicit rule for simultaneous requests.",
+                            "When two loops meet"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "06 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "darkwaar20": {
             "count": 16,
             "slides": [
@@ -2969,6 +3085,849 @@
                         "hooks": [],
                         "footer": [
                             "12 | 12 · Darkwood"
+                        ]
+                    }
+                }
+            ]
+        },
+        "darkwood-weekly-2026-48": {
+            "count": 32,
+            "slides": [
+                {
+                    "id": "darkwood-weekly-2026-48-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwood Weekly — 2026-48",
+                            "PHP 8.6 · Symfony 8.2 · Agents IA · Créations"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/cover.jpg"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "23–29 novembre 2026",
+                            "Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Introduction",
+                            "Jouer, voir, écouter, exécuter",
+                            "Moderniser Darkwood avec Symfony 8.2",
+                            "Symfony AI, MCP et PHP 8.6",
+                            "Une semaine, trois axes"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Agents et outils",
+                            "Du brief à un résultat vérifiable",
+                            "PHP vérifie la géométrie",
+                            "Un brief → une proposition structurée",
+                            "Une validation humaine ouvre l’export"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/mcp.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "03 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "48 × 15 cases · 4 terrains · 3 objets",
+                            "Agents et outils",
+                            "SDK PHP MCP 0.10.0",
+                            "Symfony AI 1.0.0-BETA1",
+                            "Symfony AI dans l’atelier"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "04 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Agent Symfony AI → client PHP",
+                            "Agents et outils",
+                            "Atelier MCP",
+                            "MCP relie les agents et les outils",
+                            "Outil typé → contrôle → preuve",
+                            "Transport stdio → serveur MCP"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://ai-mcp-symfony-hackathon-content.darkwood.com/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "05 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Agents et outils",
+                            "Connect Flow, Composio et Flowvox · expérimentations",
+                            "Des expériences à différents stades",
+                            "MCP Apps · publication simulée",
+                            "Mario Orchestration · exécution vérifiée",
+                            "Recherche Entreprise · API réelle"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "06 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Adoption en développement le 19 novembre",
+                            "Langage et pipelines",
+                            "Les dépendances des projets restent distinctes",
+                            "Nix · PHP, Composer, outils de validation",
+                            "PHP 8.6 en développement"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "07 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-7",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Langage et pipelines",
+                            "Le pipeline reçoit la valeur 3",
+                            "Le résultat affiché est 08",
+                            "Un argument reste à fournir"
+                        ],
+                        "code": [
+                            "yield shiftNumber(?, 1);\nyield scaleNumber(factor: 2, number: ?);\nyield sprintf('Result: %02d', ?);"
+                        ],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "08 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-8",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Branche de développement · FiberDriver par défaut",
+                            "Drivers Flow",
+                            "Flow et l’attente des entrées-sorties",
+                            "Io\\Poll · lecture et écriture disponibles",
+                            "Langage et pipelines",
+                            "Time\\Duration · délais explicites"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://flow.darkwood.com/docs/getting-started/driver/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "09 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-9",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Composer, cache, routes et assets vérifiés",
+                            "Les permissions restent propres aux produits",
+                            "Modernisation",
+                            "Symfony 8.2 dans les applications",
+                            "Symfony 8.2.0 sur les applications principales"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "10 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-10",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "FrankenPHP 1.14.0",
+                            "FrankenPHP 1.14.0 · Caddy 2.11.9",
+                            "Le runtime en production",
+                            "Modernisation",
+                            "PHP 8.6",
+                            "PHP 8.6.0 en production",
+                            "Service web et worker Navi vérifiés"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://github.com/php/frankenphp/releases/tag/v1.14.0",
+                            "https://www.php.net/releases/8.6/fr.php"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "11 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-11",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "AssetMapper · Jost · SVG",
+                            "DarkwoodBundle, le design partagé",
+                            "Modernisation",
+                            "Sass + Bootstrap → thème compilé",
+                            "Templates Twig et navigation mutualisés"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "12 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-12",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Clair, sombre et sépia",
+                            "Des interfaces adaptées à chaque produit",
+                            "Modernisation",
+                            "Original sur le portail",
+                            "Un design visible sur les produits"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/products.jpg"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "13 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-13",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwood Identity et OpenID Connect",
+                            "Darkwood Identity · fournisseur commun",
+                            "Modernisation",
+                            "Navi garde son contrôle d’accès",
+                            "Uniflow conserve son intégration précédente",
+                            "oidc_login · PKCE, nonce, signature"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "14 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-14",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Lien de connexion en validation",
+                            "Liens signés, déconnexion et preuves",
+                            "Modernisation",
+                            "Méthode pwd enregistrée dans le portail",
+                            "Twig logout_button() · POST + CSRF",
+                            "UriSigner · vérification d’adresse"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "15 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-15",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Cinq paquets publiés en 8.2.0",
+                            "DarkwoodBundle",
+                            "Diagnostic",
+                            "Flow",
+                            "IA Exception Bundle",
+                            "MediaBundle",
+                            "Navi",
+                            "Open source",
+                            "Pipelines · PHP 8.5 stable",
+                            "Scènes et assets",
+                            "Thème et composants",
+                            "Workflows et outils"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/darkwood-bundle.svg",
+                            "http://localhost/images/darkwood-weekly-2026-48/flow.svg",
+                            "http://localhost/images/darkwood-weekly-2026-48/navi.svg",
+                            "https://packagist.org/packages/darkwood/darkwood-bundle",
+                            "https://packagist.org/packages/darkwood/flow",
+                            "https://packagist.org/packages/darkwood/ia-exception-bundle",
+                            "https://packagist.org/packages/darkwood/media-bundle",
+                            "https://packagist.org/packages/darkwood/navi"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "16 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-16",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Analyse IA à la demande",
+                            "Exemple local vérifié",
+                            "IA Exception Bundle",
+                            "Open source",
+                            "Page d’exception Symfony native"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/exception.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "17 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-17",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Bridges officiels Symfony Notifier",
+                            "Contributions Symfony",
+                            "Du workflow à sa publication",
+                            "Facebook Page, Threads et Instagram",
+                            "Navi orchestre · MediaBundle prépare · Flow exécute",
+                            "Open source"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://symfony.com/blog/new-in-symfony-8-2-new-mailer-and-notifier-bridges"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "18 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-18",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Des releases que l’on peut retrouver",
+                            "Geo, Job et Navi · importmaps avec intégrité",
+                            "Monorepo public",
+                            "Monorepo → tags préfixés → dépôts de distribution",
+                            "Open source",
+                            "Packages Darkwood",
+                            "Packagist pour les installations Composer"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://github.com/darkwood-com/darkwood",
+                            "https://packagist.org/packages/darkwood/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "19 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-19",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "23",
+                            "41",
+                            "43",
+                            "Créations",
+                            "La semaine créative en chiffres",
+                            "Les offres Job et l’article Hellcats sont suivis séparément.",
+                            "créations répertoriées",
+                            "diffusions externes publiques",
+                            "premières publications"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "20 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-20",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Créations · Darkwaar",
+                            "Inspiré par Braid et RECUR",
+                            "Jouer sur Darkwaar",
+                            "Six énigmes au tour par tour",
+                            "Timebound, le temps sur une grille",
+                            "itch.io",
+                            "→ avance · ← remonte · ↑↓ temps inchangé"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/timebound.jpg",
+                            "https://darkwaar.com/games/timebound",
+                            "https://darkwoodcom.itch.io/timebound"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "21 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-21",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Créations · Darkwaar",
+                            "Position ou Actions pour calculer le temps",
+                            "Puzzles quotidiens · piste de développement",
+                            "Timebound, Undo et causalité",
+                            "Undo restaure le tour entier",
+                            "Une clé ancrée survit au retour dans le temps"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "22 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-22",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Créations · HeroClip",
+                            "HeroClip, Au-delà du volume",
+                            "Projection verticale animée",
+                            "Rotation dans deux plans",
+                            "Tesseract · 16 sommets et 32 arêtes",
+                            "Voir le clip"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/clip.jpg",
+                            "https://heroclip.darkwood.com/clips/01a20c52-286d-73ee-bdb9-c88cc277f26d"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "23 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-23",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Composition originale du 29 novembre",
+                            "Créations · DJ Matyo",
+                            "DJ Matyo, Quiet Channel",
+                            "Du rythme pour faire entendre le routage",
+                            "Trois voix puis une à la fois",
+                            "Écouter"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/quiet.jpg",
+                            "https://djmatyo91.darkwood.com/sets/01a22584-4d00-7873-91e5-14863a697503"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "24 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-24",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "24 livraisons en diffusion générale",
+                            "8 en routage ciblé · 3 / 2 / 3",
+                            "8 événements · 3 flux",
+                            "Créations · Uniflow",
+                            "Ouvrir le workflow",
+                            "Uniflow, Scoped Notifications Lab"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/workflow.jpg",
+                            "https://uniflow.io/feed/public/scoped-notifications-lab-2026-11-29"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "25 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-25",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Accès des ménages à Internet à domicile",
+                            "Créations · Geo",
+                            "Eurostat",
+                            "Eurostat · 2025 · isoc_ci_in_h",
+                            "Explorer la carte",
+                            "Geo, l’accès à Internet à domicile",
+                            "Plus de 99 % aux Pays-Bas, au Luxembourg et en Norvège"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/geo.jpg",
+                            "https://ec.europa.eu/eurostat/databrowser/view/isoc_ci_in_h/default/table?lang=fr",
+                            "https://geo.darkwood.com/maps/acces-internet-menages-europe-2025"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "26 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-26",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "160 000 à 246 000 USD de base selon la zone",
+                            "Coder · Senior Forward Deployed Engineer",
+                            "Créations · Job",
+                            "Fiche Job",
+                            "Job, une opportunité vérifiable",
+                            "Source employeur",
+                            "Temps plein · États-Unis · à distance"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/job.jpg",
+                            "https://job.darkwood.com/offers/31/senior-forward-deployed-engineer-united-states",
+                            "https://jobs.ashbyhq.com/coder/a13b2dc3-7b80-44ea-9c9f-20892c5dd0ef"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "27 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-27",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "18 diapositives sur la concurrence",
+                            "Créations · Slide",
+                            "Diffusion externe d’une présentation existante",
+                            "Lire sur Slide",
+                            "Que se passe-t-il quand une tâche bloque ?",
+                            "Slide, The Fiber Illusion",
+                            "Speaker Deck"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-48/fiber.jpg",
+                            "https://slide.darkwood.com/?presentation=the-fiber-illusion",
+                            "https://speakerdeck.com/matyo91/presentation-d5b26410-a85d-4efa-9148-2b5aee8c1115"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "28 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-28",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "23",
+                            "24",
+                            "25",
+                            "26",
+                            "27",
+                            "28",
+                            "29",
+                            "Au-delà du volume",
+                            "Canopy Relay",
+                            "Checkpoint Relay",
+                            "Darkwaar",
+                            "Forest of Signals",
+                            "Fork at Dawn",
+                            "HeroClip",
+                            "Loop Courier",
+                            "L’étoffe du silence",
+                            "Nov.",
+                            "Only the Right Light",
+                            "Packet Weave",
+                            "Parallax Shift",
+                            "Publications par jour, jeux et clips",
+                            "Publications · 23–29 novembre",
+                            "Queue Beacon",
+                            "Recovery Step",
+                            "Same Note, Three Colours",
+                            "Signal Exchange",
+                            "Signal Sort",
+                            "The Closing Loop",
+                            "The Recovering Step",
+                            "Timebound"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://darkwaar.com/games/canopy-relay",
+                            "https://darkwaar.com/games/checkpoint-relay",
+                            "https://darkwaar.com/games/loop-courier",
+                            "https://darkwaar.com/games/packet-weave",
+                            "https://darkwaar.com/games/parallax-shift",
+                            "https://darkwaar.com/games/queue-beacon",
+                            "https://darkwaar.com/games/recovery-step",
+                            "https://darkwaar.com/games/signal-sort",
+                            "https://darkwaar.com/games/timebound",
+                            "https://heroclip.darkwood.com/clips/01a20206-c1fa-7176-8638-237ea0bca708",
+                            "https://heroclip.darkwood.com/clips/01a207ec-6139-7ac4-b579-bb22f922bad7",
+                            "https://heroclip.darkwood.com/clips/01a20c52-286d-73ee-bdb9-c88cc277f26d",
+                            "https://heroclip.darkwood.com/clips/01a20cc3-5cc7-75b4-9740-3e6773b9e9ab",
+                            "https://heroclip.darkwood.com/clips/01a21220-a496-7eed-b0a2-3101594a22e9",
+                            "https://heroclip.darkwood.com/clips/01a21702-b900-7342-a4de-680102dead26",
+                            "https://heroclip.darkwood.com/clips/01a2182f-c200-7442-a6de-680102ead027",
+                            "https://heroclip.darkwood.com/clips/01a22057-49da-7442-8302-f1be1cf0c858",
+                            "https://heroclip.darkwood.com/clips/01a22584-4d00-7872-91e5-14863a697502"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "29 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-29",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "23",
+                            "24",
+                            "25",
+                            "26",
+                            "27",
+                            "28",
+                            "29",
+                            "After the Fork",
+                            "Audio Profiles — Artist Split",
+                            "Balance Recovery Classifier",
+                            "Checkpoint — Compare Branches",
+                            "Counterstep",
+                            "Crossbar Sessions",
+                            "DJ Matyo",
+                            "Forest Echoes",
+                            "LiDAR Canopy Classifier",
+                            "Nov.",
+                            "Publications par jour, musique et workflows",
+                            "Publications · 23–29 novembre",
+                            "Quiet Channel",
+                            "Return to Depot",
+                            "Route Order Lab",
+                            "Scoped Notifications Lab",
+                            "Sequence Exchange",
+                            "Signal Canopy",
+                            "Two Measures",
+                            "Uniflow"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://djmatyo91.darkwood.com/sets/01a207c3-70b8-7522-ba35-4585ebde6ed4",
+                            "https://djmatyo91.darkwood.com/sets/01a207ef-c335-7545-8d0b-b26e140d54a1",
+                            "https://djmatyo91.darkwood.com/sets/01a20cc5-7c42-79a6-81eb-39ab5cf63e0a",
+                            "https://djmatyo91.darkwood.com/sets/01a21220-a496-7f6e-9cba-958520694e56",
+                            "https://djmatyo91.darkwood.com/sets/01a21702-b900-7341-a4de-680102dead26",
+                            "https://djmatyo91.darkwood.com/sets/01a2182f-c200-7441-a6de-680102ead027",
+                            "https://djmatyo91.darkwood.com/sets/01a22057-49da-7441-8302-f1be1cf0c858",
+                            "https://djmatyo91.darkwood.com/sets/01a22584-4d00-7873-91e5-14863a697503",
+                            "https://uniflow.io/feed/public/audio-profile-artist-split-2026-11-25",
+                            "https://uniflow.io/feed/public/balance-recovery-classifier-2026-11-24",
+                            "https://uniflow.io/feed/public/compare-branches-2026-11-26",
+                            "https://uniflow.io/feed/public/lidar-canopy-classifier-2026-11-23",
+                            "https://uniflow.io/feed/public/route-order-lab-2026-11-28",
+                            "https://uniflow.io/feed/public/scoped-notifications-lab-2026-11-29",
+                            "https://uniflow.io/feed/public/sequence-exchange-2026-11-27"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "30 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-30",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "23",
+                            "24",
+                            "25",
+                            "26",
+                            "27",
+                            "28",
+                            "29",
+                            "Autres",
+                            "Chutes au travail",
+                            "Cloud payant",
+                            "Coder · Ingénierie",
+                            "Couverture forestière",
+                            "Dépenses de R&D",
+                            "Edflex · Symfony",
+                            "Geo",
+                            "Hellcats",
+                            "Internet à domicile",
+                            "Job",
+                            "Nov.",
+                            "Part du rail",
+                            "Publications par jour, Geo, Job et Slide",
+                            "Publications · 23–29 novembre",
+                            "Slide",
+                            "Slide · 13 présentations existantes diffusées sur Speaker Deck.",
+                            "Spectacles vivants",
+                            "Supercalculateurs EuroHPC",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—",
+                            "—"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-reconstruire-un-jeu-de-1991-avec-l-ia-sans-ecrire-une-ligne-de-code",
+                            "https://geo.darkwood.com/maps/acces-internet-menages-europe-2025",
+                            "https://geo.darkwood.com/maps/chutes-travail-europe-2023",
+                            "https://geo.darkwood.com/maps/foret-europe-2023",
+                            "https://geo.darkwood.com/maps/part-du-rail-voyageurs-europe-2024",
+                            "https://geo.darkwood.com/maps/pre-exascale-eurohpc-performances",
+                            "https://geo.darkwood.com/maps/recherche-europe-2024",
+                            "https://geo.darkwood.com/maps/services-cloud-payants-europe-2025",
+                            "https://geo.darkwood.com/maps/spectacles-vivants-europe-2022",
+                            "https://job.darkwood.com/offers/31/senior-forward-deployed-engineer-united-states",
+                            "https://symfony.com/jobs/5fc8056"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "31 | 32 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-48-31",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Conclusion · Darkwood",
+                            "Darkwood Update",
+                            "Darkwood.com",
+                            "Découvrez les créations et proposez vos idées",
+                            "Explorez Darkwood",
+                            "Issues GitHub",
+                            "Modernisation",
+                            "Symfony Messenger et Flow · étude en cours",
+                            "Un runtime, une identité et des outils partagés",
+                            "Weekly Creations"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://blog.darkwood.com/fr/article/darkwood-une-nouvelle-etape-avec-php-8-6-et-symfony-8-2",
+                            "https://blog.darkwood.com/fr/article/darkwood-update-symfony-ai-mcp-et-php-8-6",
+                            "https://blog.darkwood.com/fr/article/darkwood-weekly-creations-2026-48-explorer-le-temps-la-creativite-et-l-automatisation",
+                            "https://darkwood.com/",
+                            "https://github.com/darkwood-com/darkwood/issues"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "32 | 32 · Darkwood"
                         ]
                     }
                 }

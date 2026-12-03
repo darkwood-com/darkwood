@@ -4,6 +4,16 @@ This edition covers the 12 official Advent of Code 2026 days. The separate
 Darkwood Daily Code Calendar continues with original Darkwood editorial topics
 from 13–24 December; those are not official Advent of Code puzzles.
 
+## Code Calendar editions
+
+| Edition | Official reference | Darkwood Daily | Participation |
+|---|---|---|---|
+| 01 · 1 December | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Finding Order in Chaos](https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos) | [Day 01](day01/README.md) |
+| 02 · 2 December | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Finding Patterns in Motion](https://blog.darkwood.com/article/darkwood-daily-02-finding-patterns-in-motion) | [Day 02](day02/README.md) |
+
+See the [verified participation tracker](progress.json) for stars and product
+publications.
+
 ## Daily workflow
 
 1. Open the official puzzle with `php 2026/aoc.php open DAY`.

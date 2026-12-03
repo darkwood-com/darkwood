@@ -877,6 +877,7 @@
       "path": "library/content-adventofcode",
       "domain": "matyo91",
       "description": "Darkwood's independent Advent of Code participation: preserved 2020 Rust history and the active 2026 Code Calendar.",
+      "homepage": "https://github.com/darkwood-com/darkwood/blob/main/library/content-adventofcode/2026/README.md#code-calendar-editions",
       "kind": "content",
       "status": "working",
       "dependencies": [],
