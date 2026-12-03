@@ -23,7 +23,7 @@ for (const control of document.querySelectorAll("[data-theme-switcher]")) {
 }
 updateThemeControls();
 
-function updateMobileNavigation() {
+function updateNavigation() {
   const home = document.querySelector("[data-mobile-home]");
   const catalogue = document.querySelector("[data-mobile-catalogue]");
   const onHome = location.pathname === new URL(home.href).pathname;
@@ -31,10 +31,17 @@ function updateMobileNavigation() {
   catalogue.removeAttribute("aria-current");
   if (onHome && !location.hash) home.setAttribute("aria-current", "page");
   if (onHome && location.hash === "#catalogue") catalogue.setAttribute("aria-current", "location");
+  for (const link of document.querySelectorAll("[data-desktop-section]")) {
+    if (onHome && location.hash === link.dataset.desktopSection) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
 }
 
-updateMobileNavigation();
-window.addEventListener("hashchange", updateMobileNavigation);
+updateNavigation();
+window.addEventListener("hashchange", updateNavigation);
 
 const form = document.querySelector("[data-filters]");
 

@@ -6,7 +6,7 @@
             <img src="{{ asset('logo.svg') }}" alt="Darkwood Apps" class="theme-nav__brand-mark">
         </a>
 
-        <ul class="theme-nav__links">
+        <ul class="theme-nav__links dw-nav-tabs">
             <li class="dropdown">
                 <a href="#" class="dropdown-toggle{% if projectActive %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">
                     {{ 'apps.menu.apps'|trans }}
@@ -42,7 +42,7 @@
     </div>
 </nav>
 
-<ul class="theme-mobile-nav dw-navigation">
+<ul class="theme-mobile-nav dw-navigation dw-nav-tabs">
     <li class="theme-mobile-nav__home">
         <a href="{{ path('apps_home') }}" class="{% if currentRoute == 'apps_home' %}active{% endif %}">
             Apps

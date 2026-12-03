@@ -135,6 +135,23 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible 
 }
 
 /* Shared navigation colors for the opt-in palettes. */
+html[data-portal-palette]:not([data-portal-palette="original"]) .theme-nav :is(.theme-nav__primary, .theme-nav__links, .theme-nav__links > li) {
+  align-self: stretch;
+}
+
+html[data-portal-palette]:not([data-portal-palette="original"]) .theme-nav .theme-nav__links > li {
+  display: flex;
+  align-items: stretch;
+}
+
+html[data-portal-palette]:not([data-portal-palette="original"]) .theme-nav .theme-nav__links > li > a {
+  border-bottom-color: transparent;
+}
+
+html[data-portal-palette]:not([data-portal-palette="original"]) .theme-mobile-nav > li > a {
+  --theme-mobile-nav-active-border-top: 0;
+}
+
 html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-nav.dw-navbar {
   --theme-nav-link-color: var(--dw-navbar-link-color);
   --theme-nav-link-hover-color: var(--dw-navbar-link-hover-color);

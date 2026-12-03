@@ -9,7 +9,7 @@
             <img src="{{ asset('logo.svg') }}" alt="Darkwood" class="theme-nav__brand-mark">
         </a>
 
-        <ul class="theme-nav__links">
+        <ul class="theme-nav__links dw-nav-tabs">
             <li>
                 <a href="{{ path('darkwood_play') }}" class="{% if currentRoute == 'darkwood_play' %}active{% endif %}">
                     {{ 'darkwood.menu.play'|trans }}
@@ -86,7 +86,7 @@
 </nav>
 
 <nav aria-label="{{ app.request.locale == 'fr' ? 'Navigation mobile' : 'Mobile navigation' }}">
-<ul class="theme-mobile-nav dw-navigation">
+<ul class="theme-mobile-nav dw-navigation dw-nav-tabs">
     <li class="theme-mobile-nav__home">
         <a href="{{ path('darkwood_home') }}" class="{% if currentRoute == 'darkwood_home' %}active{% endif %}"{% if currentRoute == 'darkwood_home' %} aria-current="page"{% endif %}>
             <span class="dw-mobile-icon" aria-hidden="true">⌂</span>

@@ -141,15 +141,15 @@ const pageShell = ({ title, description, canonical, body, pageClass = "" }) => `
   <header class="site-header dw-navbar dw-header-row">
     <a class="brand" href="${siteUrl}" aria-label="Darkwood home"><span class="brand__mark" aria-hidden="true">D</span></a>
     <nav class="dw-header-actions" aria-label="Primary navigation" data-dw-aria-label="navigation">
-      <a class="dw-nav-link" href="${siteUrl}#projects" data-dw-text="projects">Projects</a>
-      <a class="dw-nav-link" href="${siteUrl}#catalogue" data-dw-text="catalogue">Catalogue</a>
+      <a class="dw-nav-link dw-nav-tab dw-nav-fill" href="${siteUrl}#projects" data-desktop-section="#projects" data-dw-text="projects">Projects</a>
+      <a class="dw-nav-link dw-nav-tab dw-nav-fill" href="${siteUrl}#catalogue" data-desktop-section="#catalogue" data-dw-text="catalogue">Catalogue</a>
       <a class="dw-nav-link" href="${repositoryUrl}">GitHub ${icon("external")}</a>
       <span data-dw-language-flags="${siteUrl}assets/images/flags/" data-dw-language-catalog="${siteUrl}assets/language.json?v=${assetRevision}"></span>
       <button class="theme-switcher dw-header-action dw-theme-toggle" type="button" data-theme-switcher aria-label="Change color theme"><span data-theme-icon aria-hidden="true">${themeIcons.light}</span></button>
     </nav>
   </header>
   ${body}
-  <nav class="mobile-nav" aria-label="Mobile navigation" data-dw-aria-label="mobile_navigation">
+  <nav class="mobile-nav dw-nav-tabs" aria-label="Mobile navigation" data-dw-aria-label="mobile_navigation">
     <a href="${siteUrl}" data-mobile-home><span aria-hidden="true">⌂</span><span data-dw-text="home">Home</span></a>
     <a href="${siteUrl}#catalogue" data-mobile-catalogue><span aria-hidden="true">▦</span><span data-dw-text="catalogue">Catalogue</span></a>
     <a href="${repositoryUrl}">${icon("external")}GitHub</a>

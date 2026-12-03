@@ -26,7 +26,7 @@
                 <i class="fas fa-bars"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto dw-nav-tabs">
                     {% for item in navItems %}
                         <li class="nav-item"><a class="nav-link" href="{{ item.href }}">{{ item.label }}</a></li>
                     {% endfor %}
@@ -41,7 +41,7 @@
             </div>
         </div>
     </nav>
-    <ul class="theme-mobile-nav hello-mobile-nav hello-mobile-nav--many dw-navigation">
+    <ul class="theme-mobile-nav hello-mobile-nav hello-mobile-nav--many dw-navigation dw-nav-tabs">
         {% for item in navItems %}
             <li><a href="{{ item.href }}">{{ item.label }}</a></li>
         {% endfor %}
