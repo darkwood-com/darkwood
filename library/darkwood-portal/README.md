@@ -52,20 +52,13 @@ changes; the possibilities are endless.
 
 Happy hacking !
 
-## Nix Node
+## Environnement de développement
 
-https://github.com/svanderburg/node2nix
-
-```sh
-$ nix-env -f '<nixpkgs>' -iA nodePackages.node2nix
-node2nix
-nix-env -iA nixpkgs.nodejs-18_x
-```
-
+`make nix` utilise le verrou Nixpkgs de Navi avec Node.js 22.
 ## Bref
 
 ```sh
-nix --extra-experimental-features "nix-command flakes" develop .
+make nix
 vendor/bin/bref-dev-server --assets=public # http://localhost:8000/hello
 
 # https://bref.sh/docs/local-development/event-driven-functions#api-gateway-local-development

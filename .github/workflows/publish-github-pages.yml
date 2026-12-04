@@ -9,6 +9,8 @@ on:
       - library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/data/**
       - library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/templates/components/youtube.html.twig
       - library/darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix
+      - library/darkwood-php/src/Darkwood/Component/Navi/tools/env/nixpkgs-source.nix
+      - library/darkwood-php/src/Darkwood/Component/Navi/tools/env/flake.lock
       - library/content-darkwood-memory/**
       - library/content-darkwood-intent/**
       - library/content-darkwood-ai-mcp-symfony-hackathon/**
@@ -112,6 +114,8 @@ jobs:
             library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/data
             library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/templates/components
             library/darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix
+            library/darkwood-php/src/Darkwood/Component/Navi/tools/env/nixpkgs-source.nix
+            library/darkwood-php/src/Darkwood/Component/Navi/tools/env/flake.lock
             ${{ matrix.id == 'content-darkwood-ai-mcp-symfony-hackathon' && 'library/content-mario-orquestration' || '' }}
             .github/distribution-cards.json
             .github/workflows/publish-github-pages.yml
@@ -148,7 +152,7 @@ jobs:
             selected=true
           fi
           if [[ "$EVENT_NAME" == "push" && ( "$TARGET" == "content-darkwood-memory" || "$TARGET" == "content-darkwood-intent" || "$TARGET" == "content-darkwood-ai-mcp-symfony-hackathon" ) ]] &&
-             ! git diff --quiet "$BEFORE" "$CURRENT" -- library/darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix; then
+             ! git diff --quiet "$BEFORE" "$CURRENT" -- library/darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix library/darkwood-php/src/Darkwood/Component/Navi/tools/env/nixpkgs-source.nix library/darkwood-php/src/Darkwood/Component/Navi/tools/env/flake.lock; then
             selected=true
           fi
           echo "selected=$selected" >> "$GITHUB_OUTPUT"

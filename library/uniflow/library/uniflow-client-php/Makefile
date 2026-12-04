@@ -1,4 +1,4 @@
-NIX=nix develop --extra-experimental-features nix-command --extra-experimental-features flakes
+NIX=nix develop --extra-experimental-features nix-command --extra-experimental-features flakes --file ./shell.nix
 
 ##
 ##Dev

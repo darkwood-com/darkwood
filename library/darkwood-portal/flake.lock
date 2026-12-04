@@ -1,6 +1,6 @@
 {
   "nodes": {
-    "naviPhpNixpkgs": {
+    "nixpkgs": {
       "locked": {
         "lastModified": 1795173816,
         "narHash": "sha256-CvNWU/83xjmVpfMw5OFGAcLLM5EZNFATYe6w/7V9ipc=",
@@ -16,25 +16,8 @@
         "type": "github"
       }
     },
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1773389992,
-        "narHash": "sha256-wvfdLLWJ2I9oEpDd9PfMA8osfIZicoQ5MT1jIwNs9Tk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "c06b4ae3d6599a672a6210b7021d699c351eebda",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
-        "naviPhpNixpkgs": "naviPhpNixpkgs",
         "nixpkgs": "nixpkgs"
       }
     }

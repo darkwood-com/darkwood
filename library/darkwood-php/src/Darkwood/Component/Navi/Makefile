@@ -1,6 +1,6 @@
 ENV_DIR := tools/env
 NIX_FLAGS := --extra-experimental-features nix-command --extra-experimental-features flakes
-NIX := nix develop $(NIX_FLAGS) ./$(ENV_DIR)
+NIX := nix develop $(NIX_FLAGS) --file ./$(ENV_DIR)/shell.nix
 DOCKER_COMPOSE ?= docker compose
 
 EXEC_PHP        = php -d memory_limit=-1
@@ -12,7 +12,7 @@ SYMFONY         = symfony
 ##Dev
 ##-------------
 
-nix: ## Enter Nix dev shell (tools/env flake)
+nix: ## Enter Nix dev shell (tools/env/shell.nix)
 	$(NIX)
 
 docker-up: ## Start Docker services from tools/env (Postgres)

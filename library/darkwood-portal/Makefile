@@ -8,7 +8,7 @@ SYMFONY         = symfony
 ##-------------
 
 nix: ## Start nix development
-	nix develop --extra-experimental-features nix-command --extra-experimental-features flakes
+	nix develop --extra-experimental-features nix-command --extra-experimental-features flakes --file ./shell.nix
 
 docker: ## Start docker development
 	docker-compose up -d

@@ -8,7 +8,7 @@ DOCKER_COMPOSE ?= docker compose
 DOCKER_USER ?= "$(shell id -u):$(shell id -g)"
 ENV ?= "dev"
 
-NIX=nix develop --extra-experimental-features nix-command --extra-experimental-features flakes
+NIX=nix develop --extra-experimental-features nix-command --extra-experimental-features flakes --file ./shell.nix
 EXEC_PHP        = php -d memory_limit=-1
 CONSOLE         = $(EXEC_PHP) bin/console
 COMPOSER        = composer

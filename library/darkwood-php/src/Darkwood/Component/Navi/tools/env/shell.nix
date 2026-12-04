@@ -11,12 +11,7 @@
 }:
 let
   # The native --file entry point reads only the lock, never the application tree.
-  lockedSource =
-    assert lockFile != null && builtins.baseNameOf lockFile == "flake.lock";
-    let
-      lock = builtins.fromJSON (builtins.readFile lockFile);
-      input = lock.nodes.${lock.nodes.${lock.root}.inputs.nixpkgs}.locked;
-    in builtins.fetchTree { inherit (input) type owner repo rev narHash; };
+  lockedSource = import ./nixpkgs-source.nix (if lockFile == null then ./flake.lock else lockFile);
   packageSet = if pkgs != null then pkgs else
     import lockedSource.outPath { inherit system; config = {}; overlays = []; };
   basePhp = packageSet.php86;

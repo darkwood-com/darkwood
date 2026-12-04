@@ -59,3 +59,17 @@ PHP 8.6.0 est l’unique runtime de développement du socle. Les consommateurs
 alignent leur révision Nixpkgs sur celle de Navi. Les projets incompatibles
 conservent temporairement leur environnement propre, documenté dans le bilan
 S47. Le retour au verrou et au shell précédents reste possible par Git.
+
+Les projets PHP, Node et Godot utilisent la même révision de `nixpkgs`.
+Un shell natif lit le verrou de Navi. Un flake autonome peut conserver son
+propre verrou pour fonctionner dans un dépôt exporté ou sur un checkout
+partiel. Son entrée directe `nixpkgs` doit reprendre la même révision et le
+même `narHash`. Lors d'une mise à jour, modifier d'abord le verrou Navi,
+puis mettre à jour les entrées directes des consommateurs dans les deux dépôts.
+Les outils spécifiques restent dans leurs projets.
+
+Utiliser `nix develop --file ./shell.nix` pour les shells locaux. Sur VPS-4,
+HeroClip et DJ Matyo ciblent `path:./tools/env` et Darkwaar cible
+`path:./tools/env/nix`. Ces répertoires contiennent uniquement les fichiers
+du flake. Un `nix develop .` depuis une application peut copier le monorepo
+Git. Un `path:` ciblant l'application peut aussi copier les fichiers ignorés.
