@@ -73,3 +73,15 @@ HeroClip et DJ Matyo ciblent `path:./tools/env` et Darkwaar cible
 `path:./tools/env/nix`. Ces répertoires contiennent uniquement les fichiers
 du flake. Un `nix develop .` depuis une application peut copier le monorepo
 Git. Un `path:` ciblant l'application peut aussi copier les fichiers ignorés.
+
+Sur VPS-4, le compte qui exécute les commandes Nix épingle aussi son registre
+utilisateur. Avec Nix 2.26, `nix develop --file` peut consulter ce registre
+pour lancer Bash, en plus du verrou utilisé pour les paquets du shell.
+Depuis le répertoire du verrou de Navi, synchroniser cet alias après une
+mise à jour de la révision :
+
+```sh
+nix_flags='nix-command flakes'
+revision=$(python3 -c 'import json; d=json.load(open("flake.lock")); n=d["nodes"]; print(n[n[d["root"]]["inputs"]["nixpkgs"]]["locked"]["rev"])')
+nix --extra-experimental-features "$nix_flags" registry pin nixpkgs "github:NixOS/nixpkgs/$revision"
+```
