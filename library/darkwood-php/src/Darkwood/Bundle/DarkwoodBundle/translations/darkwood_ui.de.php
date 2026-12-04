@@ -12,6 +12,7 @@ return [
     'back' => 'Zurück',
     'next' => 'Weiter',
     'previous' => 'Zurück',
+    'pagination.label' => 'Seitennavigation',
     'save' => 'Speichern',
     'cancel' => 'Abbrechen',
     'delete' => 'Löschen',

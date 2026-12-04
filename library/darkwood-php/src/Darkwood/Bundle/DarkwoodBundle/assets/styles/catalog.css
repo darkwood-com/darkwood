@@ -1,0 +1,46 @@
+.dw-catalog-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.dw-catalog-grid > * {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.dw-catalog-grid .dw-catalog-cover {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .dw-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+    .dw-catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.dw-catalog-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem 1.5rem;
+    margin: 2rem 0 1rem;
+    text-align: center;
+}
+
+.dw-catalog-pager :is(a, .is-disabled) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: .5rem;
+}
+
+.dw-catalog-pager .is-disabled { opacity: .4; }

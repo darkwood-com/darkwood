@@ -1,0 +1,19 @@
+{% if pager.pages > 1 %}
+    {% set query = app.request ? app.request.query.all : {} %}
+    {% set links = links|default({}) %}
+    <nav class="dw-catalog-pager" aria-label="{{ 'pagination.label'|trans({}, 'darkwood_ui') }}">
+        {% if pager.current > 1 %}
+            {% set previous = pager.current - 1 %}
+            <a href="{{ links[previous] ?? path(route, query|merge({page: previous == 1 ? null : previous})) }}" rel="prev">← {{ 'previous'|trans({}, 'darkwood_ui') }}</a>
+        {% else %}
+            <span class="is-disabled" aria-disabled="true">← {{ 'previous'|trans({}, 'darkwood_ui') }}</span>
+        {% endif %}
+        <span aria-current="page">{{ pager.current }} / {{ pager.pages }}</span>
+        {% if pager.current < pager.pages %}
+            {% set next = pager.current + 1 %}
+            <a href="{{ links[next] ?? path(route, query|merge({page: next})) }}" rel="next">{{ 'next'|trans({}, 'darkwood_ui') }} →</a>
+        {% else %}
+            <span class="is-disabled" aria-disabled="true">{{ 'next'|trans({}, 'darkwood_ui') }} →</span>
+        {% endif %}
+    </nav>
+{% endif %}
