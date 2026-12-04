@@ -40,7 +40,7 @@ and remain idempotent through the existing publication ledger.
   Uniflow feed can return HTTP 200 without containing the requested workflow.
 - Start every translated title with 🎄 and the edition number. Keep the actual
   publication date and put the nominal edition date in the opening paragraph.
-- In the Joplin source, set the editorial ID, campaign ID, campaign day, official
+- Create the Joplin source note in the Blog notebook. Set the editorial ID, campaign ID, campaign day, official
   reference, cover path and article type `auto`. Translate, verify all three
   language blocks, then run `navi:joplin:darkwood-publish` once. The note keeps
   the resulting article ID for in-place revisions.
