@@ -12,7 +12,7 @@ the implementation and submits answers on Advent of Code.
 
 ## Darkwood Code Calendar
 
-[EN](https://blog.darkwood.com/article/darkwood-daily-02-finding-patterns-in-motion), [FR](https://blog.darkwood.com/fr/article/darkwood-daily-02-trouver-des-motifs-dans-le-mouvement), [DE](https://blog.darkwood.com/de/article/darkwood-daily-02-muster-in-bewegung-erkennen).
+[EN](https://blog.darkwood.com/article/darkwood-adventofcode-02-finding-patterns-in-motion), [FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-02-trouver-des-motifs-dans-le-mouvement), [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-02-muster-in-bewegung-erkennen).
 
 - Flow — [Periodic Signal Processing](https://flow.darkwood.com/docs/getting-started/periodic-signal-processing/)
 - Darkwaar — [Loopbound](https://darkwaar.com/games/loopbound)

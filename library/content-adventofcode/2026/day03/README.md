@@ -11,7 +11,7 @@ The official challenge is [Foggy Forest](https://adventofcode.com/2026/day/3). O
 
 ## Code Calendar 2026
 
-[FR](https://blog.darkwood.com/fr/article/darkwood-daily-03-la-geometrie-cachee-dans-les-donnees) · [EN](https://blog.darkwood.com/article/darkwood-daily-03-geometry-hidden-in-data) · [DE](https://blog.darkwood.com/de/article/darkwood-daily-03-die-verborgene-geometrie-in-daten)
+[FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-03-la-geometrie-cachee-dans-les-donnees) · [EN](https://blog.darkwood.com/article/darkwood-adventofcode-03-geometry-hidden-in-data) · [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-03-die-verborgene-geometrie-in-daten)
 
 - [Flow — Spatial Data Pipeline](https://flow.darkwood.com/docs/getting-started/spatial-data-pipeline/)
 - [Darkwaar — Squarecraft](https://darkwaar.com/games/squarecraft)

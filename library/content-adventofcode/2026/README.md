@@ -6,13 +6,13 @@ from 13–24 December; those are not official Advent of Code puzzles.
 
 ## Code Calendar editions
 
-| Edition | Official reference | Darkwood Daily | Participation |
+| Edition | Official reference | Darkwood Adventofcode | Participation |
 |---|---|---|---|
-| 01 · 1 December | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Finding Order in Chaos](https://blog.darkwood.com/article/darkwood-daily-01-finding-order-in-chaos) | [Day 01](day01/README.md) |
-| 02 · 2 December | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Finding Patterns in Motion](https://blog.darkwood.com/article/darkwood-daily-02-finding-patterns-in-motion) | [Day 02](day02/README.md) |
-| 03 · 3 December | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Geometry Hidden in Data](https://blog.darkwood.com/article/darkwood-daily-03-geometry-hidden-in-data) | [Day 03](day03/README.md) |
-| 04 · 4 December | [Perilous Pier](https://adventofcode.com/2026/day/4) | [When Order Changes the Outcome](https://blog.darkwood.com/article/darkwood-daily-04-when-order-changes-the-outcome) | [Day 04](day04/README.md) |
-| 05 · 5 December | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Many Paths, One State](https://blog.darkwood.com/article/darkwood-daily-05-many-paths-one-state) | [Day 05](day05/README.md) |
+| 01 · 1 December | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Finding Order in Chaos](https://blog.darkwood.com/article/darkwood-adventofcode-01-finding-order-in-chaos) | [Day 01](day01/README.md) |
+| 02 · 2 December | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Finding Patterns in Motion](https://blog.darkwood.com/article/darkwood-adventofcode-02-finding-patterns-in-motion) | [Day 02](day02/README.md) |
+| 03 · 3 December | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Geometry Hidden in Data](https://blog.darkwood.com/article/darkwood-adventofcode-03-geometry-hidden-in-data) | [Day 03](day03/README.md) |
+| 04 · 4 December | [Perilous Pier](https://adventofcode.com/2026/day/4) | [When Order Changes the Outcome](https://blog.darkwood.com/article/darkwood-adventofcode-04-when-order-changes-the-outcome) | [Day 04](day04/README.md) |
+| 05 · 5 December | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Many Paths, One State](https://blog.darkwood.com/article/darkwood-adventofcode-05-many-paths-one-state) | [Day 05](day05/README.md) |
 
 See the [verified participation tracker](progress.json) for stars and product
 publications.
