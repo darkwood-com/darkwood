@@ -36,6 +36,12 @@ html[data-portal-palette="original"] .layout :is(.theme-nav__links, .theme-mobil
   color: var(--portal-original-active-color);
 }
 
+html[data-portal-palette="original"] .layout .dw-navbar .dw-sign-in-link {
+  --dw-navbar-link-color: var(--theme-nav-link-color, var(--bs-body-color));
+  --dw-navbar-link-hover-color: var(--theme-nav-link-hover-color, var(--bs-link-hover-color));
+  --dw-primary: var(--portal-original-active-color);
+}
+
 html[data-portal-palette="original"] .layout .dw-navigation .pagination [aria-current="page"] {
   color: var(--theme-pagination-current-color, var(--portal-original-active-color));
 }
