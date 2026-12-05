@@ -491,11 +491,14 @@
             </div>
             <div class="article-preview-hello mx-auto">
                 {{ include('hello/partials/article-highlights.html.twig') }}
-                <ul class="itemlist article-preview-recent list-unstyled">
-                    {% for article in articles %}
-                        <li>{{ include('blog/partials/article-preview.html.twig', {article: article}) }}</li>
-                    {% endfor %}
-                </ul>
+                {% if articles is not empty %}
+                    <h2 class="article-highlight-heading">{{ 'hello.blog.latest_articles'|trans }}</h2>
+                    <ul class="itemlist article-preview-recent list-unstyled">
+                        {% for article in articles %}
+                            <li>{{ include('blog/partials/article-preview.html.twig', {article: article}) }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
             </div>
             <div class="row pt-5">
                 <div class="col-lg-12">

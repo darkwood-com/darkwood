@@ -493,6 +493,7 @@ hello:
     title: From the blog
     description: Read my last articles from the blog
     cta_more: More articles
+    latest_articles: Latest articles
   contact:
     title: Do you wish contact me ?
     btn_send: Send Message

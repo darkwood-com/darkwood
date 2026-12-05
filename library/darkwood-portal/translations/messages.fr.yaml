@@ -491,6 +491,7 @@ hello:
     title: Blog
     description: Lire les derniers articles du blog
     cta_more: Plus d'articles
+    latest_articles: Derniers articles
   contact:
     title: Vous souhaitez me contacter ?
     btn_send: Envoyer
