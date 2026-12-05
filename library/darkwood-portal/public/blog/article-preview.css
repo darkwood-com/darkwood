@@ -28,21 +28,27 @@
 
 .article-highlights .article-preview {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    height: 100%;
-}
-
-.layout-paper .article-highlights .article-preview {
     grid-template-rows: auto 1fr;
-    align-items: start;
-}
-
-.layout-paper .article-highlights .article-preview__text h3 {
-    margin-block-start: 0;
+    align-items: stretch;
+    height: 100%;
 }
 
 .article-highlights .article-preview__cover {
     justify-self: center;
+    align-self: start;
+}
+
+.article-highlights .article-preview__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.article-highlights .article-preview__text h3 {
+    margin-block-start: 0;
+}
+
+.article-highlights .article-reactions--compact {
+    margin-block-start: auto;
 }
 
 .theme-hello .article-preview-hello {
