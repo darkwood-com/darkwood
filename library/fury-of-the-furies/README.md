@@ -19,6 +19,9 @@ Three editions of one Godot project, chosen with `--edition`:
 - **Enhanced**: the Original edition with optional modern improvements: the picture smoothed on
   the GPU now, graphics upscaled by a local model next (docs/roadmap.md).
 
+A second opus (a new game with its own characters and worlds) is maintained separately in the
+private Darkwood Core environment; this card holds the historical restoration only.
+
 ## State (2026-11-27)
 
 M1 done: the original Mac media (1.0, 1.1, demo; checksums verified) ingested and extracted,
