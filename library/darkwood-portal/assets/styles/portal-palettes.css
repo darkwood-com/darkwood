@@ -72,12 +72,8 @@ html[data-portal-palette="original"] .portal-theme-picker {
 }
 
 html[data-portal-palette="original"] .portal-theme-picker__toggle {
-  color: var(--theme-nav-brand-color, var(--portal-picker-text));
+  color: var(--theme-nav-link-color, var(--dw-navbar-link-color, var(--portal-picker-text)));
   background: transparent;
-}
-
-html[data-portal-palette="original"] .layout-sky .portal-theme-picker__toggle {
-  color: color-mix(in srgb, var(--theme-nav-brand-color) 70%, var(--theme-nav-button-color));
 }
 
 html[data-portal-palette="original"] .portal-theme-picker__toggle:hover {
@@ -87,12 +83,6 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle:hover {
 html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
-}
-
-@media (min-width: 992px) {
-  html[data-portal-palette="original"] .theme-hello .main-nav:not(.navbar-shrink) .portal-theme-picker__toggle {
-    color: var(--dw-on-primary);
-  }
 }
 
 .portal-theme-picker__icon {
