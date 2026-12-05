@@ -365,14 +365,14 @@ email_verification:
     profile_verified: "E-Mail-Adresse bestätigt."
     profile_unverified: "E-Mail-Adresse noch nicht bestätigt."
 
-hello.projects.items.job.title: Darkwood Job
+hello.projects.items.job.title: Job
 hello.projects.items.job.description: Jobs und freiberufliche Aufträge finden und Bewerbungen verfolgen.
 
 hello:
     projects:
         items:
             slide:
-                title: Darkwood Slide
+                title: Slide
                 description: Interaktive Präsentationen von Darkwood ansehen.
 
 email_login:
@@ -420,7 +420,7 @@ hello.menu.systems: "Systeme"
 hello.menu.work: "Arbeit"
 hello.projects.description: "Entdecke meine Arbeit."
 hello.projects.items.bonzai.description: "Meine Künstlerseite bei Bonzai"
-hello.projects.items.bonzai.title: "Matyo91 Bonzai"
+hello.projects.items.bonzai.title: "Bonzai"
 hello.projects.items.darkwaar.description: "Wirst du der Dunkelste in Darkwaar?"
 hello.projects.items.darkwaar.title: "Darkwaar"
 hello.projects.items.djmatyo91.description: "Mein YouTube-Kanal über Happy Hardcore"

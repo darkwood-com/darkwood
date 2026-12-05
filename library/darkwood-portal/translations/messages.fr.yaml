@@ -384,10 +384,10 @@ hello:
             title: Uniflow
             description: Concevez, organisez et exécutez des workflows automatisés.
         slide:
-            title: Darkwood Slide
+            title: Slide
             description: Consultez les présentations interactives de Darkwood.
         job:
-            title: Darkwood Job
+            title: Job
             description: Recherche d’emploi et de missions freelance, candidatures et suivi de prospection.
         navi:
             title: Navi
@@ -411,7 +411,7 @@ hello:
             title: Darkwaar
             description: Serez-vous le plus sombre à Waar ?
         bonzai:
-            title: Matyo91 Bonzai
+            title: Bonzai
             description: See my creator page on Bonzai
         wysiwyl:
             title: wysiwyl

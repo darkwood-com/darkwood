@@ -427,28 +427,33 @@
                 </div>
             </div>
             <div class="row justify-content-center g-4">
-                {% set featuredProducts = ['job', 'slide']|map(id => {
-                    id: id,
-                    name: darkwood_identity.products[id].name,
-                    primary_url: darkwood_identity.products[id].url,
-                    image_asset: 'darkwood/images/products/' ~ darkwood_identity.products[id].icon,
-                }) %}
-                {% for project in hello.projects|merge(featuredProducts) %}
+                {% set featuredProjects = ['job', 'bonzai', 'slide']|map(id => id == 'bonzai'
+                    ? hello.projects|filter(project => project.id == id)|first
+                    : {
+                        id: id,
+                        primary_url: darkwood_identity.products[id].url,
+                        image_asset: 'darkwood/images/products/' ~ darkwood_identity.products[id].icon,
+                    }
+                )|filter(project => project) %}
+                {% set otherProjects = hello.projects|filter(project => project.id != 'bonzai') %}
+                {% for project in otherProjects|merge(featuredProjects) %}
+                {% set productLogo = project.id in ['job', 'slide'] %}
+                {% set projectTitle = ('hello.projects.items.' ~ project.id ~ '.title')|trans %}
                 <div class="col-lg-4 col-md-8 col-sm-9">
                     {% if project.primary_url %}
                     <a href="{{ project.primary_url }}" target="_blank" rel="noreferrer" class="single-block">
                         <div class="mt-30">
-                            <div class="block-image">
-                                {% if project.id in ['job', 'slide'] %}
-                                <img src="{{ asset(project.image_asset) }}" alt="{{ project.name }}">
+                            <div class="block-image{{ productLogo ? ' bg-white' : '' }}">
+                                {% if productLogo %}
+                                <img src="{{ asset(project.image_asset) }}" alt="{{ projectTitle }}">
                                 {% elseif project.image_asset %}
-                                <img src="{{ asset(project.image_asset)|imagine_filter('hello_blog') }}" alt="{{ project.name }}">
+                                <img src="{{ asset(project.image_asset)|imagine_filter('hello_blog') }}" alt="{{ project.id == 'bonzai' ? projectTitle : project.name }}">
                                 {% else %}
                                 <div class="hello-api-placeholder" role="presentation" aria-hidden="true"></div>
                                 {% endif %}
                             </div>
                             <div class="block-content">
-                                <h4 class="block-title">{{ ('hello.projects.items.' ~ project.id ~ '.title')|trans }}</h4>
+                                <h4 class="block-title">{{ projectTitle }}</h4>
                                 <span>{{ ('hello.projects.items.' ~ project.id ~ '.description')|trans }}</span>
                             </div>
                         </div>
@@ -464,7 +469,7 @@
                                 {% endif %}
                             </div>
                             <div class="block-content">
-                                <h4 class="block-title">{{ ('hello.projects.items.' ~ project.id ~ '.title')|trans }}</h4>
+                                <h4 class="block-title">{{ projectTitle }}</h4>
                                 <span>{{ ('hello.projects.items.' ~ project.id ~ '.description')|trans }}</span>
                             </div>
                         </div>
