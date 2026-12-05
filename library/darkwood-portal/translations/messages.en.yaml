@@ -285,6 +285,7 @@ apps:
     home: Home
 
 blog:
+  generated_cover: 'AI-generated editorial illustration'
   embed:
     slide: 'Open the presentation'
     flow: 'View the Flow example'

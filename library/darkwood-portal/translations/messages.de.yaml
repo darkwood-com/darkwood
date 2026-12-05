@@ -285,6 +285,7 @@ apps:
     home: Startseite
 
 blog:
+  generated_cover: 'KI-generierte redaktionelle Illustration'
   embed:
     slide: 'Präsentation öffnen'
     flow: 'Flow-Beispiel ansehen'

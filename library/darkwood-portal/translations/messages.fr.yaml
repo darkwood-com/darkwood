@@ -284,6 +284,7 @@ apps:
     home: Acceuil
 
 blog:
+  generated_cover: 'Illustration éditoriale générée par IA'
   embed:
     slide: 'Ouvrir la présentation'
     flow: 'Voir l’exemple Flow'

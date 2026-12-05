@@ -16,6 +16,7 @@ use Doctrine\ORM\Tools\Pagination\Paginator;
 use finfo;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Vich\UploaderBundle\Storage\StorageInterface;
@@ -105,6 +106,105 @@ class BlogArticleService
         }
 
         return $duplicateArticleTranslation;
+    }
+
+    public function hasUsableCover(ArticleTranslation $translation): bool
+    {
+        if (null === $translation->getImageName()) {
+            return false;
+        }
+
+        $path = $this->storage->resolvePath($translation, 'image');
+        if (null === $path || !is_file($path) || false === @getimagesize($path)) {
+            return false;
+        }
+
+        $default = $this->parameterBagInterface->get('kernel.project_dir') . '/public/common/images/site/cover.png';
+
+        return !is_file($default) || hash_file('sha256', $path) !== hash_file('sha256', $default);
+    }
+
+    /** @param array<string, mixed> $payload */
+    public function updateEditorialCover(?Article $article, ArticleType $type, array $payload): array
+    {
+        if (null === $article || $type !== $article->getType()) {
+            throw new NotFoundHttpException('Published article not found.');
+        }
+
+        $locales = $this->applyEditorialCover($article, $payload);
+        if ([] !== $locales) {
+            $this->saveEditorialPublication($article, $payload, $locales);
+        }
+
+        $usable = [];
+        foreach ($article->getTranslations() as $translation) {
+            if ($this->hasUsableCover($translation)) {
+                $usable[] = $translation->getLocale();
+            }
+        }
+
+        return [
+            'id' => $article->getId(),
+            'covered_translations' => $locales,
+            'usable_cover_locales' => $usable,
+        ];
+    }
+
+    /** @param array<string, mixed> $payload
+     *  @return list<string>
+     */
+    public function applyEditorialCover(Article $article, array $payload): array
+    {
+        $encoded = $payload['editorial_cover'] ?? null;
+        if (!is_string($encoded) || strlen($encoded) > 2_800_000) {
+            return [];
+        }
+
+        $bytes = base64_decode($encoded, true);
+        $info = false === $bytes ? false : @getimagesizefromstring($bytes);
+        if (false === $info || $info[0] > 4096 || $info[1] > 4096) {
+            return [];
+        }
+        $extension = match ($info[2]) {
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_WEBP => 'webp',
+            IMAGETYPE_GIF => 'gif',
+            default => null,
+        };
+        if (null === $extension) {
+            return [];
+        }
+
+        $locales = [];
+        foreach ($article->getTranslations() as $translation) {
+            if (!$this->hasUsableCover($translation)) {
+                $this->applyTranslationImageFromContent($translation, $bytes, 'editorial-cover.' . $extension);
+                $locales[] = $translation->getLocale();
+            }
+        }
+
+        return $locales;
+    }
+
+    /** @param list<string> $coveredTranslations */
+    public function saveEditorialPublication(Article $article, array $payload, array $coveredTranslations): void
+    {
+        $this->save($article);
+        $generation = $payload['metadata']['cover_generation'] ?? null;
+        if ([] === $coveredTranslations || !is_array($generation) || 'generated' !== ($generation['status'] ?? null)) {
+            return;
+        }
+
+        $metadata = $article->getMetadata();
+        $metadata['cover_generation'] = $generation;
+        foreach ($article->getTranslations() as $translation) {
+            if (in_array($translation->getLocale(), $coveredTranslations, true)) {
+                $metadata['generated_cover_files'][$translation->getLocale()] = $translation->getImageName();
+            }
+        }
+        $article->setMetadata($metadata);
+        $this->em->flush();
     }
 
     /**

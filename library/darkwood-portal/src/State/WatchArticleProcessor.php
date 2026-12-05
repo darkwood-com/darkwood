@@ -47,12 +47,16 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
             throw new BadRequestHttpException('Field "generation_id" is required.');
         }
 
+        $existing = $this->articles->findOneByGenerationId((string) $payload['generation_id']);
+        if (true === ($payload['cover_only'] ?? false)) {
+            return $this->articleService->updateEditorialCover($existing, ArticleType::Watch, $payload);
+        }
+
         $translationsPayload = $payload['translations'] ?? null;
         if (!is_array($translationsPayload) || [] === $translationsPayload) {
             throw new BadRequestHttpException('Field "translations" must be a non-empty array.');
         }
 
-        $existing = $this->articles->findOneByGenerationId((string) $payload['generation_id']);
         $article = $existing ?? new Article();
         $article->setType(ArticleType::Watch);
 
@@ -63,7 +67,12 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
 
         $article->setIsPremium($isPremium);
         $article->setGenerationId((string) $payload['generation_id']);
-        $article->setMetadata(is_array($payload['metadata'] ?? null) ? $payload['metadata'] : []);
+        $metadata = is_array($payload['metadata'] ?? null) ? $payload['metadata'] : [];
+        unset($metadata['generated_cover_files']);
+        if (isset($article->getMetadata()['generated_cover_files'])) {
+            $metadata['generated_cover_files'] = $article->getMetadata()['generated_cover_files'];
+        }
+        $article->setMetadata($metadata);
 
         foreach ($translationsPayload as $index => $translationData) {
             if (!is_array($translationData)) {
@@ -120,7 +129,8 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
             $translation->setPremiumContent($premiumContent);
         }
 
-        $this->articleService->save($article);
+        $coveredTranslations = $this->articleService->applyEditorialCover($article, $payload);
+        $this->articleService->saveEditorialPublication($article, $payload, $coveredTranslations);
         $primaryTranslation = $article->getOneTranslation('en');
         if (!$primaryTranslation instanceof ArticleTranslation) {
             $primaryTranslation = $article->getTranslations()->first();
@@ -133,6 +143,7 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
 
         return [
             'id' => $article->getId(),
+            'covered_translations' => $coveredTranslations,
             'generation_id' => $article->getGenerationId(),
             'slug' => $primaryTranslation instanceof ArticleTranslation ? $primaryTranslation->getSlug() : null,
             'translation_slugs' => $translationSlugs,
