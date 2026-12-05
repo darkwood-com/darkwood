@@ -155,6 +155,14 @@ class BlogController extends AbstractController
         $page = $this->commonController->getPage($request, $ref);
         $article = $this->articleService->findOneBySlug($slug, $request->getLocale());
         if (!$article instanceof Article) {
+            // The first five 2026 Advent editions were shared under their original series name.
+            if ($request->isMethodSafe() && is_string($slug) && preg_match('/^darkwood-daily-(0[1-5]-.+)$/D', $slug, $legacy)) {
+                $canonicalSlug = 'darkwood-adventofcode-'.$legacy[1];
+                if ($this->articleService->findOneBySlug($canonicalSlug, $request->getLocale()) instanceof Article) {
+                    return $this->redirectToRoute('blog_article', ['slug' => $canonicalSlug], Response::HTTP_MOVED_PERMANENTLY);
+                }
+            }
+
             throw $this->createNotFoundException('Article not found !');
         }
 
