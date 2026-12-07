@@ -58,9 +58,9 @@ final class ItchEmbedTest extends TestCase
 
     private function render(array $data): string
     {
-        $translator = $this->createStub(TranslatorInterface::class);
+        $translator = self::createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
-        $mapper = $this->createStub(AssetMapperInterface::class);
+        $mapper = self::createStub(AssetMapperInterface::class);
         $renderer = new ArticleMarkdown(new DarkwoodEmbedExtension($translator, $mapper));
 
         return $renderer->render("```darkwood-embed\n" . json_encode($data, JSON_THROW_ON_ERROR) . "\n```\n");

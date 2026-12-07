@@ -15,15 +15,16 @@ use League\CommonMark\Util\Xml;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function array_slice;
 use function in_array;
 use function is_array;
+use function is_int;
 use function is_string;
 
 final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeRendererInterface
 {
-    private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
-
     public const string FRAME_POLICY = 'frame-src https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
+    private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
 
     private const array PRODUCTS = [
         'game' => ['Darkwaar', 'darkwaar.com', 'games', '[a-z0-9]+(?:-[a-z0-9]+)*', 'assets/docs/(?:blog|games)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)'],
@@ -159,6 +160,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             'loading' => 'lazy',
             'referrerpolicy' => 'no-referrer',
         ]);
+
         return new HtmlElement('section', ['class' => 'dw-embed dw-embed--landscape', 'data-darkwood-embed' => '', 'aria-label' => $title], [
             $this->productHeader('itch', 'itch.io'),
             self::intro('', $title, $description),
