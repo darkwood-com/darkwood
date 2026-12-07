@@ -5,7 +5,7 @@
 - Run: `php 2026/aoc.php run 5` from the card root
 - Learning notes: `learning.md`
 
-The official first part is available. Account progress is recorded in the verified participation tracker.
+Both parts were accepted on Advent of Code on December 6, 2026. The PHP solver uses the GMP extension for exact arithmetic.
 
 ## Code Calendar 2026
 
