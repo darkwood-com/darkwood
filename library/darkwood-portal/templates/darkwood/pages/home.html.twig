@@ -17,7 +17,7 @@
 <h2>{{ 'darkwood.home.news'|trans }}</h2>
 <ul class="itemlist article-preview-list">
     {% for article in news %}
-        <li>{{ include('blog/partials/article-preview.html.twig', {article: article, show_description: true}) }}</li>
+        <li class="pt-3 pt-sm-0">{{ include('blog/partials/article-preview.html.twig', {article: article, show_description: true}) }}</li>
     {% endfor %}
 </ul>
 {% endblock %}
