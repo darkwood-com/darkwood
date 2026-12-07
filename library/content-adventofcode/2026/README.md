@@ -14,6 +14,7 @@ from 13–24 December; those are not official Advent of Code puzzles.
 | 04 · 4 December | [Perilous Pier](https://adventofcode.com/2026/day/4) | [When Order Changes the Outcome](https://blog.darkwood.com/article/darkwood-adventofcode-04-when-order-changes-the-outcome) | [Day 04](day04/README.md) |
 | 05 · 5 December | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Many Paths, One State](https://blog.darkwood.com/article/darkwood-adventofcode-05-many-paths-one-state) | [Day 05](day05/README.md) |
 | 06 · 6 December | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [Finding Your Bearings in the Fog](https://blog.darkwood.com/article/darkwood-adventofcode-06-finding-your-bearings-in-the-fog) | 2 stars confirmed |
+| 07 · 7 December | [Lava Flows](https://adventofcode.com/2026/day/7) | [What Relative Measurements Reveal](https://blog.darkwood.com/article/darkwood-adventofcode-07-what-relative-measurements-reveal) | 2 stars confirmed |
 
 See the [verified participation tracker](progress.json) for stars and product
 publications.
