@@ -23,7 +23,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
 {
     private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
 
-    public const string FRAME_POLICY = 'frame-src https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
+    public const string FRAME_POLICY = 'frame-src https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
 
     private const array PRODUCTS = [
         'game' => ['Darkwaar', 'darkwaar.com', 'games', '[a-z0-9]+(?:-[a-z0-9]+)*', 'assets/docs/(?:blog|games)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)'],
@@ -69,6 +69,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         }
 
         $type = $data['type'];
+        if ($type === 'itch') {
+            return $this->renderItch($data);
+        }
         if ($type === 'youtube') {
             return $this->renderYouTube($data);
         }
@@ -129,6 +132,43 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
                     'aria-expanded' => 'false',
                 ], Xml::escape($label)),
                 new HtmlElement('a', ['href' => $origin . '/' . $path . '/' . $matches[1]], Xml::escape($this->translator->trans('blog.embed.original'))),
+            ]),
+            new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
+            new HtmlElement('template', [], $iframe),
+        ]);
+    }
+
+    /** The upload ID comes from itch.io's verified Embed game screen, not an arbitrary iframe URL. */
+    private function renderItch(array $data): ?HtmlElement
+    {
+        $url = $data['url'] ?? null;
+        $title = $data['title'] ?? null;
+        $upload = $data['upload_id'] ?? null;
+        if (!is_string($url) || preg_match('~\Ahttps://[a-z0-9]+(?:-[a-z0-9]+)*\.itch\.io/[a-z0-9]+(?:-[a-z0-9]+)*\z~', $url) !== 1
+            || !is_string($title) || trim($title) === '' || mb_strlen($title) > 160
+            || !is_int($upload) || $upload < 1 || $upload > 9999999999) {
+            return null;
+        }
+        $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
+        $iframe = new HtmlElement('iframe', [
+            'src' => 'https://itch.io/embed-upload/' . $upload . '?color=333333',
+            'title' => 'itch.io — ' . $title,
+            'sandbox' => 'allow-scripts allow-same-origin',
+            'allow' => "fullscreen; autoplay 'none'",
+            'allowfullscreen' => '',
+            'loading' => 'lazy',
+            'referrerpolicy' => 'no-referrer',
+        ]);
+        return new HtmlElement('section', ['class' => 'dw-embed dw-embed--landscape', 'data-darkwood-embed' => '', 'aria-label' => $title], [
+            $this->productHeader('itch', 'itch.io'),
+            self::intro('', $title, $description),
+            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
+                new HtmlElement('button', [
+                    'type' => 'button', 'hidden' => '', 'data-open-player' => '',
+                    'data-close-label' => $this->translator->trans('blog.embed.close'),
+                    'aria-expanded' => 'false',
+                ], Xml::escape($this->translator->trans('blog.embed.game'))),
+                new HtmlElement('a', ['href' => $url], Xml::escape($this->translator->trans('blog.embed.original'))),
             ]),
             new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
             new HtmlElement('template', [], $iframe),
@@ -201,9 +241,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
     private function productHeader(string $type, string $product): HtmlElement
     {
         $icon = self::PRODUCT_ICONS[$type] ?? null;
-        $logo = $type === 'page' ? 'https://page.darkwood.com/assets/mark.svg' : (
+        $logo = $type === 'itch' ? '/blog/itch-io.svg' : ($type === 'page' ? 'https://page.darkwood.com/assets/mark.svg' : (
             $icon === null ? null : $this->assetMapper->getAsset('darkwood/images/products/' . $icon)?->publicPath
-        );
+        ));
 
         return new HtmlElement('div', ['class' => 'dw-embed-product'], [
             $logo === null ? '' : new HtmlElement('span', [
