@@ -104,7 +104,7 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle {
   .dw-header-actions > details > .dw-nav-link,
   .portal-theme-picker__toggle
 ):is(.active, .is-active, [aria-current="page"], [aria-expanded="true"], details[open] > summary) {
-  --portal-header-indicator: var(--theme-nav-link-active-color, var(--dw-navbar-link-active-color, var(--dw-primary)));
+  --portal-header-indicator: var(--portal-original-active-color, var(--theme-nav-link-active-color, var(--dw-navbar-link-active-color, var(--dw-primary))));
   color: var(--portal-header-indicator);
 }
 
@@ -114,6 +114,34 @@ html[data-portal-palette="original"] .layout :is(.theme-nav, .main-nav, .portal-
 
 html[data-portal-palette="original"] .layout {
   --portal-header-hover-indicator: var(--theme-nav-link-hover-color, var(--dw-navbar-link-hover-color, var(--bs-link-hover-color)));
+}
+
+@media (min-width: 992px) {
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout :is(.theme-nav, .main-nav) .dw-header-actions {
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout :is(.theme-nav, .main-nav) .dw-header-actions .portal-theme-picker {
+    align-items: stretch;
+  }
+
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout :is(.theme-nav, .main-nav) .dw-header-actions .portal-theme-picker__toggle {
+    block-size: auto;
+  }
+
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout :is(.theme-nav, .main-nav) .dw-header-actions > details > summary {
+    block-size: 100%;
+  }
+
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout .theme-nav {
+    /* The main tabs reserve a one-pixel border below their indicators. */
+    --portal-header-indicator-offset: calc(var(--dw-nav-indicator-offset, 0px) + 1px);
+  }
+
+  html[data-portal-palette]:not(:where([data-portal-palette="original"])) .layout .main-nav.navbar-shrink {
+    --portal-header-indicator-offset: calc(var(--dw-nav-indicator-offset, 0px) + .25rem);
+  }
 }
 
 html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible {
