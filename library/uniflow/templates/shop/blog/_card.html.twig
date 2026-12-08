@@ -1,0 +1,20 @@
+{% set detail_url = path('app_shop_article', {slug: article.data.slug}) %}
+{% embed '@Darkwood/components/catalog-card.html.twig' with {
+    title: article.data.title,
+    description: article.data.short_description|default('')|striptags,
+    heading: 'h4',
+    detail_url: detail_url,
+    cover: article.data.cover|default ? asset('docs/blog/' ~ article.data.slug ~ '/' ~ article.data.cover) : '',
+    tags: article.data.tags|default([])|map(tag => {label: tag, url: path('app_shop_tag', {slug: tag})}),
+    tag_label: 'Tags',
+    actions: [{label: 'Read more', url: detail_url}],
+    author: article.data.author,
+    published_at: article.data.date,
+} only %}
+    {% block details %}
+        <p class="small">
+            <time datetime="{{ published_at|date('c') }}">{{ published_at|format_datetime('medium', 'short') }}</time> ·
+            <a href="{{ path('app_shop_contributor', {slug: author.slug}) }}">{{ author.name }}</a>
+        </p>
+    {% endblock %}
+{% endembed %}

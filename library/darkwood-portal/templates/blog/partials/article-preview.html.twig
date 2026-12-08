@@ -4,13 +4,13 @@
     <a class="article-preview__cover d-flex align-items-center justify-content-center mx-auto" href="{{ articleUrl }}" aria-label="{{ translation.title }}">
         {{ include('blog/partials/article-cover.html.twig', {translation: translation, thumbnail: true}) }}
     </a>
-    <div class="article-preview__text">
-        <h3><a href="{{ articleUrl }}">{{ translation.title }}</a></h3>
+    <div class="article-preview__text dw-listing-body">
+        <h3 class="dw-listing-title"><a href="{{ articleUrl }}">{{ translation.title }}</a></h3>
         <p><em>{{ 'blog.home.article_on'|trans }} <time datetime="{{ translation.created|date('c') }}">{{ translation.created|format_date('long') }}</time></em></p>
         {% if show_description|default(false) %}
             {% set description = translation.content|article_excerpt %}
             {% if description is not empty %}
-                <p class="article-preview__description">{{ description }}</p>
+                <p class="article-preview__description dw-listing-description">{{ description }}</p>
             {% endif %}
         {% endif %}
         {% if reactionEmojis is defined %}

@@ -19,8 +19,13 @@
 }
 
 .article-preview__text {
+    display: block;
+    padding: 0;
+    font: inherit;
     overflow-wrap: anywhere;
 }
+
+.article-preview__text .dw-listing-description { color: inherit; }
 
 .theme .theme-content.show_links .article-preview-list .article-preview h3 a:not(:hover, :focus-visible) {
     text-decoration: none;

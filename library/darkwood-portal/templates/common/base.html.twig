@@ -35,13 +35,14 @@
     {{ include('common/partials/hreflangs.html.twig', hreflang) }}
 
     <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood-shared.css') }}">
+    <link rel="stylesheet" href="{{ asset('darkwood/styles/catalog.css') }}">
     {% block css -%}
         {{ encore_entry_link_tags('app') }}
     {% endblock %}
 
 
     {% if page.page.site.ref in ['blog', 'darkwood', 'hello'] %}
-        <link rel="stylesheet" href="{{ asset('blog/article-preview.css') }}?v=7">
+        <link rel="stylesheet" href="{{ asset('blog/article-preview.css') }}?v=8">
     {% endif %}
     {% block head_extra %}{% endblock %}
 </head>
