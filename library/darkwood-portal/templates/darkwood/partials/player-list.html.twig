@@ -1,0 +1,17 @@
+{{ knp_pagination_render(users, 'common/partials/sliding.html.twig') }}
+
+<div class="d-flex flex-wrap">
+    {% for user in users %}
+        <div class="user-box h-auto">
+            {% set profileUrl = display is defined
+                ? url('darkwood_play', {'display': display, 'state': 'profile', 'username': user.username})
+                : path('common_profile', {'username': user.username}) %}
+            <a class="d-block text-break" href="{{ profileUrl }}">
+                <img src="{{ asset(vich_uploader_asset(user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user') }}" alt="{{ 'common.profile.infos.avatar'|trans }}"><br />
+                {{ user.username }}
+            </a>
+        </div>
+    {% endfor %}
+</div>
+
+{{ knp_pagination_render(users, 'common/partials/sliding.html.twig') }}
