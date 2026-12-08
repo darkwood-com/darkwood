@@ -80,6 +80,9 @@ common:
     logout_btn: Abmelden
     register: Registrieren
   footer:
+    navigation: Navigation
+    social: Soziale Medien
+    products: Darkwood-Produkte
     follow_x: Folge uns auf X
     sitemap: Sitemap
     hello: Hello

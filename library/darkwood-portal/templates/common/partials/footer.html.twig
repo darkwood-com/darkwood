@@ -1,39 +1,55 @@
-<div class="row g-0 align-items-center">
-    <div class="col-md">
-        <div class="row g-0 align-items-center">
-            <section class="col-md-auto d-flex flex-nowrap align-items-center">
-                <h4 class="footer__title">Site</h4>
-                <ul class="footer__links">
-                    <li><a href="{{ path(sitemap_route) }}">{{ 'common.footer.sitemap'|trans }}</a></li>
-                </ul>
-            </section>
+{% set locale = app.request.locale|default('en')|slice(0, 2) %}
+{% set products = darkwood_identity.products %}
 
-            <section class="col-md-auto d-flex flex-nowrap align-items-center">
-                <h4 class="footer__title">Network</h4>
-                <ul class="footer__links">
-                    <li><a href="{{ path('hello_home') }}">{{ 'common.footer.hello'|trans }}</a></li>
-                    <li><a href="{{ path('blog_home') }}">{{ 'common.footer.blog'|trans }}</a></li>
-                    <li><a href="{{ path('apps_home') }}">{{ 'common.footer.apps'|trans }}</a></li>
-                    <li><a href="{{ path('photos_home') }}">{{ 'common.footer.photos'|trans }}</a></li>
-                </ul>
-            </section>
+<div class="portal-footer">
+    <div class="portal-footer__main">
+        <nav class="portal-footer__group" aria-label="{{ 'common.footer.navigation'|trans }}">
+            <h2 class="portal-footer__title d-none d-md-block">{{ 'common.footer.navigation'|trans }}</h2>
+            <ul class="footer__links">
+                <li><a href="{{ path(sitemap_route) }}">{{ 'common.footer.sitemap'|trans }}</a></li>
+                <li><a href="{{ path('hello_home') }}">{{ 'common.footer.hello'|trans }}</a></li>
+                <li><a href="{{ path('blog_home') }}">{{ 'common.footer.blog'|trans }}</a></li>
+                <li><a href="{{ path('apps_home') }}">{{ 'common.footer.apps'|trans }}</a></li>
+                <li><a href="{{ path('photos_home') }}">{{ 'common.footer.photos'|trans }}</a></li>
+            </ul>
+        </nav>
 
-            <section class="col-md-auto d-flex flex-nowrap align-items-center">
-                <h4 class="footer__title">Social</h4>
-                <div class="footer__socials">
-                    <a class="footer__social btn btn-social-icon btn-github" aria-label="Visit our GitHub" href="https://github.com/darkwood-com" target="_blank" rel="noreferrer"><span class="fab fa-github"></span></a>
-                    <a class="footer__social btn btn-social-icon btn-github" aria-label="{{ 'common.footer.follow_x'|trans }}" href="https://x.com/darkwood_com" target="_blank" rel="noreferrer"><span>{{ include('@Darkwood/components/x-icon.html.twig') }}</span></a>
-                    <a class="footer__social btn btn-social-icon btn-linkedin" aria-label="Connect with us on LinkedIn" href="https://www.linkedin.com/company/darkwood-com" target="_blank" rel="noreferrer"><span class="fab fa-linkedin"></span></a>
-                    <a class="footer__social btn btn-social-icon btn-discord" aria-label="Join our Discord" href="https://discord.gg/TDkvp3nn3j" target="_blank" rel="noreferrer"><span class="fab fa-discord"></span></a>
-                </div>
-            </section>
+        <section class="portal-footer__group">
+            <h2 class="portal-footer__title d-none d-md-block">{{ 'common.footer.social'|trans }}</h2>
+            <div class="footer__socials">
+                <a class="footer__social btn btn-social-icon btn-github" aria-label="Visit our GitHub" href="https://github.com/darkwood-com" target="_blank" rel="noreferrer"><span class="fab fa-github"></span></a>
+                <a class="footer__social btn btn-social-icon btn-github" aria-label="{{ 'common.footer.follow_x'|trans }}" href="https://x.com/darkwood_com" target="_blank" rel="noreferrer"><span>{{ include('@Darkwood/components/x-icon.html.twig') }}</span></a>
+                <a class="footer__social btn btn-social-icon btn-linkedin" aria-label="Connect with us on LinkedIn" href="https://www.linkedin.com/company/darkwood-com" target="_blank" rel="noreferrer"><span class="fab fa-linkedin"></span></a>
+                <a class="footer__social btn btn-social-icon btn-discord" aria-label="Join our Discord" href="https://discord.gg/TDkvp3nn3j" target="_blank" rel="noreferrer"><span class="fab fa-discord"></span></a>
+            </div>
+        </section>
+
+        <nav class="portal-footer__group portal-footer__products d-none d-md-block" aria-label="{{ 'common.footer.products'|trans }}">
+            <h2 class="portal-footer__title">{{ 'common.footer.products'|trans }}</h2>
+            <ul class="dw-identity__products">
+                {% for product in products %}
+                    <li>
+                        <a class="dw-identity__link" href="{{ product.url }}">
+                            {% if product.icon is defined %}
+                                <img src="{{ asset('darkwood/images/products/' ~ product.icon) }}" width="24" height="24" alt="{{ product.name }}">
+                            {% else %}
+                                {{ product.name }}
+                            {% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+
+    <div class="portal-footer__meta">
+        <div class="d-md-none">
+            {% include '@Darkwood/components/footer.html.twig' with {product_keys: products|keys} only %}
         </div>
+        <div class="portal-footer__utility d-none d-md-flex">
+            <a class="dw-identity__link" href="{{ darkwood_identity.contact[locale]|default(darkwood_identity.contact.en) }}">{{ 'contact'|trans({}, 'darkwood_identity') }}</a>
+            <a class="dw-identity__link" href="{{ darkwood_identity.legal_mentions[locale]|default(darkwood_identity.legal_mentions.en) }}">{{ 'legal_mentions'|trans({}, 'darkwood_identity') }}</a>
+        </div>
+        <p>{{ 'common.footer.copyright'|trans({'%year%': 'now'|date('Y')}) }}</p>
     </div>
-
-    <div class="col-12 col-md-auto ms-md-auto">
-        {% include '@Darkwood/components/footer.html.twig' with {
-            product_keys: darkwood_identity.products|keys,
-        } only %}
-    </div>
-    <p class="col-12 col-md-auto ps-md-2">{{ 'common.footer.copyright'|trans({'%year%': 'now'|date('Y')}) }}</p>
 </div>

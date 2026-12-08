@@ -79,6 +79,9 @@ common:
     logout_btn: Logout
     register: Register
   footer:
+    navigation: Navigation
+    social: Social media
+    products: Darkwood products
     follow_x: Follow us on X
     sitemap: Sitemap
     hello: Hello

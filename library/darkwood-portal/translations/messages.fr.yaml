@@ -80,6 +80,9 @@ common:
     register: Inscription
     profile: Profil
   footer:
+    navigation: Navigation
+    social: Réseaux sociaux
+    products: Produits Darkwood
     follow_x: Suivez-nous sur X
     sitemap: Plan du Site
     hello: Hello
