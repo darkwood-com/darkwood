@@ -84,6 +84,31 @@
     background-color: transparent;
 }
 
+/* Match the bottom edge of full-height tabs in shared header rows. */
+.dw-navbar.dw-header-row,
+.dw-navbar .dw-header-row {
+    > .dw-header-actions {
+        align-self: stretch;
+
+        &, > .dw-header-actions {
+            align-items: stretch;
+
+            > :is(.dw-header-action, .dw-sign-in-link) {
+                block-size: auto;
+            }
+
+            > details > summary {
+                block-size: 100%;
+            }
+        }
+
+        > .nav-item > :is(.dw-header-action, .dw-sign-in-link, details),
+        > .nav-item > details > summary {
+            block-size: 100%;
+        }
+    }
+}
+
 .dw-navbar .dw-header-actions :is(.dw-header-icon-button, .dw-theme-toggle) :is(svg, .dw-header-icon, .dw-theme-toggle__icon) {
     display: block;
     inline-size: var(--dw-header-icon-size);
