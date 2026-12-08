@@ -1,6 +1,7 @@
 {% set account_label = 'account'|trans({}, 'darkwood_identity') %}
+{% set account_active = account_active|default(false) %}
 <details class="dw-account-menu{% if class|default('') %} {{ class }}{% endif %}">
-    <summary class="dw-sign-in-link dw-nav-link dw-account-menu__trigger">
+    <summary class="dw-sign-in-link dw-nav-link dw-account-menu__trigger{% if account_active %} active{% endif %}">
         {% if avatar_url|default('') %}
             <img class="dw-account-avatar" src="{{ avatar_url }}" alt="" width="24" height="24">
         {% else %}
@@ -10,7 +11,7 @@
     </summary>
     <div class="dw-account-menu__actions">
         {% if account_url|default('') %}
-            <a class="dw-account-menu__action" href="{{ account_url }}">{{ account_link_label|default(account_label) }}</a>
+            <a class="dw-account-menu__action{% if account_active %} active{% endif %}" href="{{ account_url }}"{% if account_active %} aria-current="page"{% endif %}>{{ account_link_label|default(account_label) }}</a>
         {% endif %}
         {{ logout_button('sign_out'|trans({}, 'darkwood_identity'), attr: {class: 'dw-account-menu__action'}, form_attr: logout_form_attr|default({})) }}
     </div>

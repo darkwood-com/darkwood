@@ -1,10 +1,12 @@
 <footer class="dw-site-footer">
     <div class="dw-site-footer__inner dw-product-footer">
-        {% if footer_note|default('') is not empty %}
-            <span>{{ footer_note }}</span>
-        {% endif %}
-        {% if footer_link is defined %}
-            <a class="dw-identity__link dw-site-footer__link" href="{{ footer_link.url }}">{{ footer_link.label }}</a>
+        {% if footer_note|default('') is not empty or footer_link is defined %}
+            <div class="dw-product-footer__details">
+                {% if footer_note|default('') is not empty %}<span>{{ footer_note }}</span>{% endif %}
+                {% if footer_link is defined %}
+                    <a class="dw-identity__link dw-site-footer__link" href="{{ footer_link.url }}">{{ footer_link.label }}</a>
+                {% endif %}
+            </div>
         {% endif %}
         {% include '@Darkwood/components/footer.html.twig' with {
             product_keys: ['darkwood'],

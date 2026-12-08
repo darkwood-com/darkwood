@@ -23,6 +23,108 @@
     margin-inline-start: auto;
 }
 
+.dw-product-footer__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+.dw-footer-layout__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.dw-footer-layout__group {
+    min-width: 0;
+}
+
+.dw-footer-layout__meta p {
+    margin: 0;
+}
+
+.dw-footer-layout__title {
+    margin: 0 0 6px;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .dw-product-footer:has(.dw-product-footer__details) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        .dw-identity {
+            margin-inline-start: 0;
+            padding-block-start: .5rem;
+            border-block-start: 1px solid var(--dw-border);
+            justify-content: flex-start;
+        }
+    }
+
+    .dw-footer-layout {
+        display: grid;
+        gap: 20px;
+        padding: 14px 20px 8px;
+    }
+
+    .dw-footer-layout__main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 16px;
+    }
+
+    .dw-footer-layout__products {
+        grid-column: 1 / -1;
+
+        .dw-identity__products {
+            gap: 0;
+        }
+    }
+
+    .dw-footer-layout .dw-footer-layout__main ul {
+        padding-block: 0;
+    }
+
+    .dw-footer-layout :is(.dw-footer-layout__links, .dw-identity__products) {
+        min-block-size: 44px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .dw-footer-layout__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 16px;
+        padding-top: 12px;
+        border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    }
+
+    .dw-footer-layout__utility {
+        flex-wrap: wrap;
+        gap: 6px 16px;
+    }
+}
+
+@media (min-width: 992px) {
+    .dw-footer-layout {
+        padding-inline: 24px;
+    }
+
+    .dw-footer-layout__main {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.7fr);
+    }
+
+    .dw-footer-layout__products {
+        grid-column: auto;
+    }
+}
+
 .dw-product-page {
     display: flex;
     flex-direction: column;

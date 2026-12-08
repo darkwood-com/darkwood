@@ -1,5 +1,5 @@
 {% set locale = app.request.locale|default('en')|slice(0, 2) %}
-<div class="dw-identity d-flex flex-wrap align-items-center justify-content-end">
+<div class="dw-identity d-flex flex-wrap align-items-center">
     <a class="dw-identity__link" href="{{ contact_url|default(darkwood_identity.contact[locale]|default(darkwood_identity.contact.en)) }}">
         {{ 'contact'|trans({}, 'darkwood_identity') }}
     </a>
