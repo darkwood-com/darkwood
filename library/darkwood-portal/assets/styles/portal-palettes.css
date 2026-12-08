@@ -79,7 +79,7 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle {
   .dw-header-actions > details > .dw-nav-link,
   .portal-theme-picker__toggle
 ):is(:hover, :focus-visible) {
-  --portal-header-indicator: var(--portal-header-hover-indicator, var(--dw-primary-hover));
+  --portal-header-indicator: var(--portal-header-hover-indicator, var(--portal-menu-hover-color));
   color: var(--theme-nav-link-hover-color, var(--dw-navbar-link-hover-color, var(--bs-link-hover-color)));
   background-color: transparent;
 }
@@ -179,7 +179,7 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible 
 }
 
 .layout :is(.theme-nav, .main-nav, .theme-mobile-nav, .portal-theme-toolbar) {
-  --portal-menu-hover-color: var(--dw-text);
+  --portal-menu-hover-color: var(--dw-primary-hover);
   --portal-menu-active-color: var(--portal-original-active-color, var(--theme-nav-link-active-color, var(--dw-primary)));
 }
 
@@ -287,6 +287,7 @@ html[data-portal-palette]:not([data-portal-palette="original"]) .theme-mobile-na
 }
 
 html[data-portal-palette]:not(:where([data-portal-palette="original"])) :is(.theme-nav, .main-nav).dw-navbar {
+  --dw-navbar-link-hover-color: var(--portal-menu-hover-color);
   --theme-nav-link-color: var(--dw-navbar-link-color);
   --theme-nav-link-hover-color: var(--dw-navbar-link-hover-color);
   --theme-nav-link-active-color: var(--dw-navbar-link-active-color);
@@ -377,6 +378,10 @@ html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-h
 
 html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-hello :is(.hello-mobile-nav a, .main-nav .navbar-toggler) {
   color: var(--dw-text);
+}
+
+html[data-portal-palette]:not(:where([data-portal-palette="original"])) .theme-hello .hello-mobile-nav a:is(:hover, :focus-visible):not(.active, .is-active, [aria-current]:not([aria-current="false"])) {
+  color: var(--portal-menu-hover-color);
 }
 
 @media (max-width: 767px) {
