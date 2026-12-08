@@ -60,6 +60,24 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('src="https://example.org"', $html);
     }
 
+    public function testArticleImagesCanUseBootstrapClassesAndOnlyPublicDarkwaarRuntimesCanBeFramed(): void
+    {
+        $renderer = $this->renderer(new Translator('fr'));
+        $url = 'https://darkwaar.com/game-runtime/knotwild-the-next-adventure/0.3.0-rc3/index.html';
+        $html = $renderer->render(
+            "![Knotlings](/cover.png){.d-block .mx-auto .img-fluid onerror=alert(1)}\n\n"
+            . self::block('game-runtime', $url)
+            . self::block('game-runtime', $url . '?next=/')
+            . self::block('game-runtime', str_replace('darkwaar.com', 'darkwaar.com.example.org', $url))
+        );
+
+        self::assertStringContainsString('class="d-block mx-auto img-fluid"', $html);
+        self::assertStringNotContainsString('onerror=', $html);
+        self::assertSame(1, substr_count($html, '<iframe'));
+        self::assertStringContainsString('src="' . $url . '"', $html);
+        self::assertStringContainsString('allowfullscreen=""', $html);
+    }
+
     public function testYouTubeEmbedsUseOnlyValidatedVideoIds(): void
     {
         $renderer = $this->renderer(new Translator('fr'));

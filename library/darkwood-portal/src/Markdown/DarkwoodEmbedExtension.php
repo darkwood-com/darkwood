@@ -76,6 +76,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         if ($type === 'youtube') {
             return $this->renderYouTube($data);
         }
+        if ($type === 'game-runtime') {
+            return self::renderGameRuntime($data);
+        }
         if (in_array($type, ['slide', 'page', 'flow'], true)) {
             return $this->renderLinkCard($type, $data);
         }
@@ -140,6 +143,26 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
     }
 
     /** The upload ID comes from itch.io's verified Embed game screen, not an arbitrary iframe URL. */
+    private static function renderGameRuntime(array $data): ?HtmlElement
+    {
+        $url = $data['url'] ?? null;
+        $title = $data['title'] ?? null;
+        if (!is_string($url) || preg_match('~\Ahttps://darkwaar\.com/game-runtime/[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:[.-][a-z0-9]+)*/index\.html\z~', $url) !== 1
+            || !is_string($title) || trim($title) === '' || mb_strlen($title) > 160) {
+            return null;
+        }
+
+        return new HtmlElement('div', ['class' => 'ratio ratio-16x9'], new HtmlElement('iframe', [
+            'src' => $url,
+            'title' => $title,
+            'sandbox' => 'allow-scripts allow-same-origin',
+            'allow' => 'fullscreen',
+            'allowfullscreen' => '',
+            'loading' => 'lazy',
+            'referrerpolicy' => 'no-referrer',
+        ]));
+    }
+
     private function renderItch(array $data): ?HtmlElement
     {
         $url = $data['url'] ?? null;
