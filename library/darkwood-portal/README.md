@@ -72,6 +72,23 @@ vendor/bin/bref-local my-function.php '{"name": "Jane"}'
 - reCAPTCHA: set `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET` in `.env` (in-app implementation; excelwebzone/recaptcha-bundle was removed for Symfony 8 compatibility).
 - Telegram contact notifications (optional): set `TELEGRAM_DSN` in `.env.local` (see `UPGRADE-1.0.md`).
 
+## Comptes de publication Uniflow
+
+Depuis un terminal interactif sur VPS-4, définir un mot de passe dans
+Darkwood Identity avec l’une des commandes suivantes.
+
+```sh
+cd /var/www/darkwood/library/darkwood-portal
+APP_ENV=prod APP_DEBUG=0 /usr/local/bin/frankenphp php-cli bin/console darkwood:identity:set-uniflow-password public@uniflow.io
+APP_ENV=prod APP_DEBUG=0 /usr/local/bin/frankenphp php-cli bin/console darkwood:identity:set-uniflow-password darkwaar@uniflow.io
+```
+
+La commande demande deux saisies masquées. Elle enregistre le hash avec le
+hasher Symfony, termine l’activation du compte importé et invalide les liens de
+réinitialisation existants. La vérification de l’adresse et l’authentification
+à deux facteurs conservent leur état. Pour exécuter la commande directement
+depuis un client SSH, allouer un terminal avec `ssh -t`.
+
 ## Releasing
 
 See [`RELEASING.md`](RELEASING.md) and [`CHANGELOG.md`](CHANGELOG.md).
