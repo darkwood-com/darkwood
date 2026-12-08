@@ -509,11 +509,13 @@ class FlowTest extends TestCase
             }, $jobs),
             static fn ($flow, $flowIt) => $flow ? $flow->fn($flowIt) : $flowIt
         );
-        $flow->fn(static function (ArrayObject $data) use ($resultNumber, &$count): void {
+        /** @param ArrayObject<string, int> $data */
+        $assertResult = static function (ArrayObject $data) use ($resultNumber, &$count): void {
             $count++;
             self::assertSame(ArrayObject::class, $data::class);
             self::assertSame($resultNumber, $data['number']);
-        });
+        };
+        $flow->fn($assertResult);
         $ip1 = new Ip(new ArrayObject(['number' => 0]));
         $ip2 = new Ip(new ArrayObject(['number' => 0]));
         ($flow)($ip1);
@@ -554,12 +556,18 @@ class FlowTest extends TestCase
             }, $jobs),
             static fn ($flow, $flowIt) => $flow ? $flow->fn($flowIt) : $flowIt
         );
-        $flow->fn(static function (ArrayObject $data) use ($resultNumber) {
+        /**
+         * @param ArrayObject<string, int> $data
+         *
+         * @return ArrayObject<string, int>
+         */
+        $assertResult = static function (ArrayObject $data) use ($resultNumber): ArrayObject {
             self::assertSame(ArrayObject::class, $data::class);
             self::assertSame($resultNumber, $data['number']);
 
             return $data;
-        });
+        };
+        $flow->fn($assertResult);
 
         $flow->fn(static function () use ($cancel): void {
             $cancel();

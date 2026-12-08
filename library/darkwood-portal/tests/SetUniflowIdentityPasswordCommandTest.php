@@ -90,8 +90,8 @@ final class SetUniflowIdentityPasswordCommandTest extends TestCase
 
         return new CommandTester(new SetUniflowIdentityPasswordCommand(
             $users,
-            $this->createStub(UserPasswordHasherInterface::class),
-            $this->createStub(EntityManagerInterface::class),
+            self::createStub(UserPasswordHasherInterface::class),
+            self::createStub(EntityManagerInterface::class),
         ));
     }
 }

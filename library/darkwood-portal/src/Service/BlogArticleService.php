@@ -23,10 +23,13 @@ use Vich\UploaderBundle\Storage\StorageInterface;
 
 use function array_values;
 use function count;
+use function in_array;
+use function is_array;
 use function is_dir;
 use function is_int;
 use function is_string;
 use function mkdir;
+use function strlen;
 use function uniqid;
 
 /**
@@ -151,7 +154,7 @@ class BlogArticleService
     }
 
     /** @param array<string, mixed> $payload
-     *  @return list<string>
+     * @return list<string>
      */
     public function applyEditorialCover(Article $article, array $payload): array
     {

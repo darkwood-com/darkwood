@@ -27,6 +27,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+use function is_string;
+
 #[Route(host: '%blog_host%')]
 class BlogController extends AbstractController
 {
@@ -157,7 +159,7 @@ class BlogController extends AbstractController
         if (!$article instanceof Article) {
             // The first five 2026 Advent editions were shared under their original series name.
             if ($request->isMethodSafe() && is_string($slug) && preg_match('/^darkwood-daily-(0[1-5]-.+)$/D', $slug, $legacy)) {
-                $canonicalSlug = 'darkwood-adventofcode-'.$legacy[1];
+                $canonicalSlug = 'darkwood-adventofcode-' . $legacy[1];
                 if ($this->articleService->findOneBySlug($canonicalSlug, $request->getLocale()) instanceof Article) {
                     return $this->redirectToRoute('blog_article', ['slug' => $canonicalSlug], Response::HTTP_MOVED_PERMANENTLY);
                 }

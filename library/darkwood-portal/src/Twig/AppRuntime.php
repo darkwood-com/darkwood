@@ -138,7 +138,7 @@ final class AppRuntime implements RuntimeExtensionInterface
     }
 
     /**
-     * @return list<array{pageId: int|null, label: string, link: string}>
+     * @return list<array{pageId: null|int, label: string, link: string}>
      */
     public function appMenuLinks(): array
     {

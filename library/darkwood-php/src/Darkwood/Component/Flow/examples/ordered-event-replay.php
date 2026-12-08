@@ -38,6 +38,7 @@ $flow = (new FlowFactory())->create(static function () {
                 'open' => true,
                 'close' => false,
                 'inspect' => $open,
+                default => throw new LogicException(sprintf('Unknown gate operation at sequence %d.', $sequence)),
             };
 
             printf("%d %s → %s\n", $sequence, $operation, $open ? 'open' : 'closed');

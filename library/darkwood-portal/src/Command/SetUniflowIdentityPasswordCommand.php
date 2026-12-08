@@ -18,6 +18,9 @@ use Symfony\Component\Console\Question\Question;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+use function is_string;
+use function sprintf;
+
 #[AsCommand(
     name: 'darkwood:identity:set-uniflow-password',
     description: 'Set the Darkwood Identity password for an Uniflow publishing account.',
@@ -73,7 +76,8 @@ final class SetUniflowIdentityPasswordCommand extends Command
             ->setHidden(true)
             ->setHiddenFallback(false)
             ->setTrimmable(false)
-            ->setNormalizer(static fn (?string $value): ?string => $value === null ? null : rtrim($value, "\r\n"));
+            ->setNormalizer(static fn (?string $value): ?string => $value === null ? null : rtrim($value, "\r\n"))
+        ;
 
         try {
             $password = $helper->ask($input, $output, $question(sprintf('New password for %s: ', $email)));

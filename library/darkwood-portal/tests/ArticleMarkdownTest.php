@@ -9,6 +9,7 @@ use App\Markdown\DarkwoodEmbedExtension;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\AssetMapper\MappedAsset;
+use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Translator;
 
 final class ArticleMarkdownTest extends TestCase
@@ -95,7 +96,7 @@ final class ArticleMarkdownTest extends TestCase
     public function testSlideAndPageAreClickableCardsWithOptionalCatalogMetadata(): void
     {
         $translator = new Translator('en');
-        $translator->addLoader('array', new \Symfony\Component\Translation\Loader\ArrayLoader());
+        $translator->addLoader('array', new ArrayLoader());
         $translator->addResource('array', [
             'blog.embed.slide_count' => '%count% slide|%count% slides',
             'blog.embed.page_kind' => 'Kind: %value%',
@@ -163,7 +164,7 @@ final class ArticleMarkdownTest extends TestCase
 
     private function renderer(Translator $translator, bool $assetsAvailable = true): ArticleMarkdown
     {
-        $mapper = $this->createStub(AssetMapperInterface::class);
+        $mapper = self::createStub(AssetMapperInterface::class);
         $mapper->method('getAsset')->willReturnCallback(static fn (string $path): ?MappedAsset => $assetsAvailable
             ? new MappedAsset($path, $path, publicPath: '/assets/' . $path)
             : null);
