@@ -185,7 +185,8 @@
 	color: var(--theme-nav-link-active-hover-color, var(--theme-nav-link-hover-color));
 }
 
-.layout .theme-nav .dropdown-menu
+.layout .theme-nav .dropdown-menu,
+html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__actions
 {
 	min-width: 0;
 	margin-top: 0.55rem;
@@ -197,7 +198,8 @@
 }
 
 .layout .theme-nav .dropdown-item,
-.layout .theme-nav .dropdown-item:visited
+.layout .theme-nav .dropdown-item:visited,
+html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action
 {
 	background-color: transparent;
 	display: flex;
@@ -209,10 +211,22 @@
 
 .layout .theme-nav .dropdown-item:hover,
 .layout .theme-nav .dropdown-item:focus,
-.layout .theme-nav .dropdown-item:active
+.layout .theme-nav .dropdown-item:active,
+html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action:is(:hover, :focus, :active)
 {
 	background: var(--theme-nav-dropdown-item-hover-background, transparent);
 	color: var(--theme-nav-dropdown-item-hover-color, var(--theme-nav-link-hover-color, currentColor));
+}
+
+html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__actions
+{
+	margin-top: 0.15rem;
+}
+
+html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action
+{
+	letter-spacing: 0.06em;
+	white-space: nowrap;
 }
 
 .layout .theme-nav__button,
