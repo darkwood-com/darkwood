@@ -156,10 +156,14 @@
 	display: inline-flex;
 	align-items: center;
 	padding: 10px 0;
-	border-bottom: 1px solid transparent;
 	color: var(--theme-nav-link-color, inherit);
 	letter-spacing: 0.06em;
 	text-decoration: none;
+}
+
+.layout .theme-nav__links > li > a
+{
+	border-bottom: 1px solid transparent;
 }
 
 .layout .theme-nav__links .dropdown-toggle::after
@@ -173,8 +177,8 @@
 	border-bottom-color: currentColor;
 }
 
-.layout .theme-nav__links a:hover,
-.layout .theme-nav__links a:focus-visible
+.layout .theme-nav__links > li > a:hover,
+.layout .theme-nav__links > li > a:focus-visible
 {
 	border-color: var(--theme-nav-link-hover-color, currentColor);
 	color: var(--theme-nav-link-hover-color, currentColor);
@@ -213,7 +217,6 @@ html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action
 .layout .theme-nav .dropdown-item:active,
 html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action:is(:hover, :focus, :active)
 {
-	background: var(--theme-nav-dropdown-item-hover-background, transparent);
 	color: var(--theme-nav-dropdown-item-hover-color, var(--theme-nav-link-hover-color, currentColor));
 }
 
@@ -592,14 +595,12 @@ html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action
 	.layout .theme-mobile-nav > li > a:is(.active, .is-active, [aria-current="page"])
 	{
 		color: var(--theme-nav-link-active-color, var(--theme-mobile-nav-link-hover-color, var(--theme-nav-link-hover-color, currentColor)));
-		border-top: var(--theme-mobile-nav-active-border-top, 1px solid currentColor);
 	}
 
 	.layout .theme-mobile-nav a:hover,
 	.layout .theme-mobile-nav a:focus
 	{
 		color: var(--theme-mobile-nav-link-hover-color, var(--theme-nav-link-hover-color, currentColor));
-		border-top: var(--theme-mobile-nav-active-border-top, 1px solid currentColor);
 	}
 
 	.layout .theme-mobile-nav .dropdown-menu
@@ -629,9 +630,7 @@ html[data-portal-palette="original"] .layout .theme-nav .dw-account-menu__action
 	.layout .theme-mobile-nav .dropdown-item:focus,
 	.layout .theme-mobile-nav .dropdown-item:active
 	{
-		background: var(--theme-mobile-nav-dropdown-item-hover-background, transparent);
 		color: var(--theme-mobile-nav-dropdown-item-hover-color, var(--theme-mobile-nav-link-hover-color, var(--theme-nav-link-hover-color, currentColor)));
-		border-top: 0;
 	}
 
 	.layout .theme-content-top

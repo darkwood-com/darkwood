@@ -93,8 +93,7 @@
     padding: 2rem 1.5rem;
   }
   .theme-hello .main-nav.navbar-shrink .nav-link {
-    padding: 1.5rem 1.5rem 1.25rem;
-    border-bottom: 0.25rem solid transparent;
+    padding: 1.5rem;
   }
 }
 
@@ -278,7 +277,6 @@
   .theme-hello .hello-mobile-nav a:hover,
   .theme-hello .hello-mobile-nav a:focus,
   .theme-hello .hello-mobile-nav a:active {
-    background: rgba(13, 110, 253, 0.08);
     color: #0a58ca;
   }
 

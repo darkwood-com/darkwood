@@ -22,7 +22,6 @@
 	--theme-nav-flag-border: 1px solid #2c2c2c;
 	--theme-nav-dropdown-background: rgba(8, 8, 8, 0.94);
 	--theme-nav-dropdown-border: 1px solid rgba(44, 44, 44, 0.82);
-	--theme-nav-dropdown-item-hover-background: transparent;
 	--theme-nav-dropdown-item-hover-color: #ffffff;
 	--theme-nav-button-border: 1px solid rgba(90, 90, 90, 0.72);
 	--theme-nav-button-background: rgba(25, 25, 25, 0.72);
@@ -49,10 +48,8 @@
 	--theme-mobile-nav-border-top: 1px solid rgba(44, 44, 44, 0.78);
 	--theme-mobile-nav-link-color: #808080;
 	--theme-mobile-nav-link-hover-color: #ffffff;
-	--theme-mobile-nav-active-border-top: 1px solid #ffffff;
 	--theme-mobile-nav-dropdown-background: #080808;
 	--theme-mobile-nav-dropdown-border: 1px solid rgba(44, 44, 44, 0.82);
-	--theme-mobile-nav-dropdown-item-hover-background: #161616;
 	--theme-mobile-nav-dropdown-item-hover-color: #ffffff;
 	--theme-mobile-content-offset: 15px;
 	background-color: var(--theme-layout-background-color);
@@ -82,7 +79,6 @@
 	--theme-nav-flag-border: 0 none transparent;
 	--theme-nav-dropdown-background: rgba(187, 231, 254, 0.78);
 	--theme-nav-dropdown-border: 2px solid #8ED7FE;
-	--theme-nav-dropdown-item-hover-background: transparent;
 	--theme-nav-dropdown-item-hover-color: #0099FF;
 	--theme-nav-button-border: 1px solid rgba(136, 136, 136, 0.2);
 	--theme-nav-button-background: #d7edf8;
@@ -109,10 +105,8 @@
 	--theme-mobile-nav-border-top: 2px solid #8ED7FE;
 	--theme-mobile-nav-link-color: #888888;
 	--theme-mobile-nav-link-hover-color: #0099FF;
-	--theme-mobile-nav-active-border-top: 1px solid #0099FF;
 	--theme-mobile-nav-dropdown-background: #BBE7FE;
 	--theme-mobile-nav-dropdown-border: 2px solid #8ED7FE;
-	--theme-mobile-nav-dropdown-item-hover-background: transparent;
 	--theme-mobile-nav-dropdown-item-hover-color: #0099FF;
 	--theme-mobile-content-offset: 20px;
 	background-color: var(--theme-layout-background-color);
@@ -158,7 +152,6 @@
 	--theme-nav-flag-border: 0 none transparent;
 	--theme-nav-dropdown-background: rgba(255, 221, 170, 0.78);
 	--theme-nav-dropdown-border: 2px solid #BB9966;
-	--theme-nav-dropdown-item-hover-background: transparent;
 	--theme-nav-dropdown-item-hover-color: #DDAA66;
 	--theme-nav-button-border: 1px solid rgba(51, 51, 51, 0.2);
 	--theme-nav-button-background: #9acb67;
@@ -185,10 +178,8 @@
 	--theme-mobile-nav-border-top: 2px solid #BB9966;
 	--theme-mobile-nav-link-color: #333333;
 	--theme-mobile-nav-link-hover-color: #DDAA66;
-	--theme-mobile-nav-active-border-top: 1px solid #DDAA66;
 	--theme-mobile-nav-dropdown-background: #FFDDAA;
 	--theme-mobile-nav-dropdown-border: 2px solid #BB9966;
-	--theme-mobile-nav-dropdown-item-hover-background: transparent;
 	--theme-mobile-nav-dropdown-item-hover-color: #DDAA66;
 	--theme-mobile-content-offset: 20px;
 	background-color: var(--theme-layout-background-color);
@@ -219,7 +210,6 @@
 	--theme-nav-flag-border: 0 none transparent;
 	--theme-nav-dropdown-background: rgba(255, 234, 196, 0.78);
 	--theme-nav-dropdown-border: 2px solid #f3c790;
-	--theme-nav-dropdown-item-hover-background: transparent;
 	--theme-nav-dropdown-item-hover-color: #a95e00;
 	--theme-nav-button-border: 1px solid rgba(105, 45, 0, 0.14);
 	--theme-nav-button-background: #d7b18b;
@@ -246,10 +236,8 @@
 	--theme-mobile-nav-border-top: 2px solid #f3c790;
 	--theme-mobile-nav-link-color: #692D00;
 	--theme-mobile-nav-link-hover-color: #a95e00;
-	--theme-mobile-nav-active-border-top: 1px solid #a95e00;
 	--theme-mobile-nav-dropdown-background: #FFEAC4;
 	--theme-mobile-nav-dropdown-border: 2px solid #f3c790;
-	--theme-mobile-nav-dropdown-item-hover-background: transparent;
 	--theme-mobile-nav-dropdown-item-hover-color: #a95e00;
 	--theme-mobile-content-offset: 20px;
 	background-color: var(--theme-layout-background-color);
@@ -279,7 +267,6 @@
 	--theme-nav-flag-border: 1px solid rgba(255, 255, 255, 0.12);
 	--theme-nav-dropdown-background: #1a1a1a;
 	--theme-nav-dropdown-border: 1px solid rgba(255, 255, 255, 0.08);
-	--theme-nav-dropdown-item-hover-background: transparent;
 	--theme-nav-dropdown-item-hover-color: #FFFFFF;
 	--theme-nav-button-border: 1px solid rgba(255, 255, 255, 0.12);
 	--theme-nav-button-background: #909090;
@@ -306,10 +293,8 @@
 	--theme-mobile-nav-border-top: 1px solid rgba(255, 255, 255, 0.08);
 	--theme-mobile-nav-link-color: #E0E0E0;
 	--theme-mobile-nav-link-hover-color: #FFFFFF;
-	--theme-mobile-nav-active-border-top: 1px solid #FFFFFF;
 	--theme-mobile-nav-dropdown-background: #1a1a1a;
 	--theme-mobile-nav-dropdown-border: 1px solid rgba(255, 255, 255, 0.08);
-	--theme-mobile-nav-dropdown-item-hover-background: transparent;
 	--theme-mobile-nav-dropdown-item-hover-color: #FFFFFF;
 	--theme-mobile-content-offset: 20px;
 	background-color: var(--theme-layout-background-color);
