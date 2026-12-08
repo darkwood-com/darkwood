@@ -1,0 +1,6 @@
+{% if tags %}
+    <details class="dw-catalog-tag-filter">
+        <summary>{{ label }}</summary>
+        {% include '@Darkwood/components/catalog-tags.html.twig' with {tags: tags, label: label} only %}
+    </details>
+{% endif %}

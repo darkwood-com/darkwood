@@ -1,0 +1,24 @@
+<article class="dw-listing-card">
+    {% block media %}
+        {% if cover|default or portrait|default(false) %}
+            <a class="dw-listing-media{% if portrait|default(false) %} dw-listing-media--portrait{% endif %}" href="{{ detail_url }}" aria-label="{{ title }}">
+                {% if cover|default %}<img src="{{ cover }}" alt="" loading="lazy" decoding="async">{% endif %}
+            </a>
+        {% endif %}
+    {% endblock %}
+    <div class="dw-listing-body">
+        <{{ heading }} class="dw-listing-title"><a href="{{ detail_url }}">{{ title }}</a></{{ heading }}>
+        <p class="dw-listing-description">{{ description }}</p>
+        {% block details %}{% endblock %}
+        {% if tags|default([]) %}
+            {% include '@Darkwood/components/catalog-tags.html.twig' with {tags: tags|slice(0, 3), label: tag_label} only %}
+        {% endif %}
+        {% if actions|default([]) %}
+            <div class="dw-listing-actions">
+                {% for action in actions %}
+                    <a{% if loop.first %} class="dw-listing-button"{% endif %} href="{{ action.url }}" aria-label="{{ action.label }} · {{ title }}">{{ action.label }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</article>

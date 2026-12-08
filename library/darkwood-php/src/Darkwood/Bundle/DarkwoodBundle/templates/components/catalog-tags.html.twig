@@ -1,0 +1,7 @@
+{% if tags %}
+    <ul class="dw-listing-tags" aria-label="{{ label }}">
+        {% for tag in tags %}
+            <li><a class="dw-listing-button" href="{{ tag.url }}">{{ tag.label }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}

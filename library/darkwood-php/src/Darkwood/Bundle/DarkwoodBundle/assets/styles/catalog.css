@@ -44,3 +44,102 @@
 }
 
 .dw-catalog-pager .is-disabled { opacity: .4; }
+
+.dw-listing-card {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: 1px solid var(--dw-border);
+    border-radius: var(--dw-radius);
+    background: var(--dw-background);
+}
+
+.dw-listing-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--dw-subtle);
+}
+
+.dw-listing-media--portrait { aspect-ratio: 9 / 16; }
+
+.dw-listing-media :is(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.dw-listing-media video { object-fit: contain; background: #07090f; }
+
+.dw-listing-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--dw-space-3);
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.dw-listing-body .dw-listing-title {
+    margin: .5rem 0;
+    font-size: clamp(1.35rem, 1.3rem + .35vw, 1.575rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.dw-listing-title a { color: inherit; text-decoration: none; }
+.dw-listing-title a:hover { color: var(--dw-primary-hover); }
+.dw-listing-body .dw-listing-description { margin: 0 0 1rem; color: var(--dw-text); }
+
+.dw-listing-tags,
+.dw-listing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.dw-listing-tags {
+    justify-content: center;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.dw-catalog-tag-filter {
+    margin-block: 0 1rem;
+}
+
+.dw-catalog-tag-filter summary { cursor: pointer; }
+.dw-catalog-tag-filter .dw-listing-tags { justify-content: flex-start; margin-block: .5rem 0; }
+
+.dw-listing-actions {
+    align-items: center;
+    gap: .5rem;
+    margin-block-start: auto;
+}
+
+.dw-listing-card .dw-listing-button,
+.dw-listing-tags .dw-listing-button {
+    display: inline-block;
+    padding: .375rem .75rem;
+    border: 1px solid var(--dw-primary);
+    border-radius: var(--dw-radius);
+    color: var(--dw-on-primary);
+    background: var(--dw-primary);
+    text-decoration: none;
+}
+
+.dw-listing-tags .dw-listing-button {
+    padding: .25rem .5rem;
+    border-radius: var(--dw-radius-sm);
+    font-size: .875rem;
+}
+
+.dw-listing-card .dw-listing-button:is(:hover, :focus-visible),
+.dw-listing-tags .dw-listing-button:is(:hover, :focus-visible) {
+    border-color: var(--dw-primary-hover);
+    color: var(--dw-on-primary);
+    background: var(--dw-primary-hover);
+}
