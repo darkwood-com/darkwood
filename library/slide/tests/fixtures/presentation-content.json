@@ -1,6 +1,550 @@
 {
     "referenceHead": "11953f30b3d635b921283800ad2a2ce9bfe0519a",
     "decks": {
+        "advent-01-inventory-rankings": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-01-inventory-rankings-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compare Inventory Rankings"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-01"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-01-inventory-rankings-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Count the exceptions",
+                            "Three fictional packing zones recorded damaged parcels. Fern reported 12 out of 240, Pine 8 out of 80, and Reed 6 out of 200."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-01-inventory-rankings-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Change the question",
+                            "Fern has the most damaged parcels. Pine has the highest rate at 10%, compared with 5% for Fern and 3% for Reed. The numerator and denominator answer different questions together."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-01-inventory-rankings-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Decide what the ranking is for",
+                            "Use the count to estimate the immediate rework. Use the rate to identify a zone worth investigating. Include sample sizes, since a high rate based on very few parcels can fluctuate sharply."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-02-maintenance-windows": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-02-maintenance-windows-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Find a Shared Maintenance Window"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-02"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-02-maintenance-windows-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Find the repeat interval",
+                            "Two fictional services run checks every six and eight minutes. When both start at minute zero, their first checks after the start coincide at minute 24."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-02-maintenance-windows-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Move the eight-minute checks to minutes 3, 11, 19 and 27. They now always fall on odd minutes. The six-minute service runs on even minutes, so the checks never coincide.",
+                            "Shift one service"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-02-maintenance-windows-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Combine intervals and offsets",
+                            "The combined timetable still repeats every 24 minutes. The offset determines which events, if any, coincide within each window. Inspect one complete repeat before planning maintenance."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-03-spatial-buckets": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-03-spatial-buckets-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "When Spatial Buckets Change the Picture"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-03"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-03-spatial-buckets-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Plot three readings",
+                            "Three fictional sensors lie along a straight path at positions 3.9, 4.1 and 7.8 metres. The distance between the first two is just 0.2 metres."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-03-spatial-buckets-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Move the grid",
+                            "With four-metre cells starting at zero, the first two readings land in different cells. Shift the grid origin half a metre and they share a cell. The physical distances stay the same."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-03-spatial-buckets-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Check the neighbouring cells",
+                            "If a lookup is meant to find nearby readings, consider adjacent cells before measuring exact distances. For an aggregate map, record the origin and resolution so the grouping can be reproduced."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-04-replay-with-checkpoints": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-04-replay-with-checkpoints-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Replay Events from a Checkpoint"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-04"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-04-replay-with-checkpoints-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A stockroom records 18 items after applying event 40. The durable checkpoint must associate that balance with sequence 40.",
+                            "Choose the checkpoint boundary"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-04-replay-with-checkpoints-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "After restarting, the consumer receives 42, 41 and 42. Event 41 adds three items and event 42 removes two. Apply each once in order and the balance becomes 19.",
+                            "Replay once in source order"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-04-replay-with-checkpoints-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Recomputing a balance can be safe. Repeating an email or device command could have consequences. Give side effects their own idempotency key before replaying a history.",
+                            "Separate replay from side effects"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-05-when-states-can-merge": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-05-when-states-can-merge-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "When Two States Can Merge"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-05"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-05-when-states-can-merge-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Observe two paths to the same status",
+                            "Two packages arrive at a fictional inspection station marked ready. One got its label a minute ago. The other got its label eleven minutes ago."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-05-when-states-can-merge-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "If labels expire after ten minutes, the first package can proceed and the second must be relabelled. Their future behaviour differs even though the status text is identical.",
+                            "Try an operation that distinguishes them"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-05-when-states-can-merge-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Model the information you will use later",
+                            "Retain the expiry time or evaluate it explicitly when creating the state. If there is no expiry rule, one ready state can describe both histories. Define equivalence by the operations that follow."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-06-register-two-plans": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-06-register-two-plans-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Register Two Workshop Plans"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-06"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-06-register-two-plans-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A tool cabinet sits at (1, 1) on an old plan and (20, 10) on a new one. Use the cabinet to align the origins after choosing an orientation.",
+                            "Record a fixed reference"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-06-register-two-plans-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A second landmark is two units to the right of the cabinet on the old plan and two units above it on the new one. An orientation can still be mirrored across that line. Check a third landmark off the line.",
+                            "Check orientation with another reference"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-06-register-two-plans-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "After choosing a rotation, predict the position of a fourth landmark and compare it with its measured position. An unexpected residual can reveal an incorrect unit or plan version.",
+                            "Keep a control point out of the fit"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-07-check-a-measurement-loop": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-07-check-a-measurement-loop-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Check a Measurement Loop"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-07"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-07-check-a-measurement-loop-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A relative height reading of +5 centimetres from A to B means B is higher. Travelling backwards changes the sign, so B to A reads −5 centimetres.",
+                            "Choose a sign convention"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-07-check-a-measurement-loop-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Close a three-edge loop",
+                            "If A to B is +5 and B to C is −2, the implied A to C is +3. A direct reading of +4 leaves a residual of one centimetre. The residual detects disagreement without identifying the faulty observation."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-07-check-a-measurement-loop-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A loop can agree even when every height is shifted by the same amount. Record one known height to locate the others on an absolute scale. Check residuals separately against the instruments’ precision.",
+                            "Add a height reference"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
+        "advent-08-seek-in-a-block-index": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-08-seek-in-a-block-index-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Seek in a Block Index"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-08"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-08-seek-in-a-block-index-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Three fictional strips contain 3, 5 and 2 marks. Their exclusive end offsets are 3, 8 and 10. Offsets 0–2 belong to the first strip.",
+                            "Treat end offsets as exclusive"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-08-seek-in-a-block-index-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Handle the boundary explicitly",
+                            "Offset 8 belongs to the third strip. Look for the first exclusive end greater than 8, then subtract the preceding end offset. The result is local offset zero."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-08-seek-in-a-block-index-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Build cumulative offsets once. A binary search locates each requested block in logarithmic time. Keep a direct read for the local element so a lookup does not need to expand the entire sequence.",
+                            "Store an index for repeated lookups"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "ai-mcp-symfony-hackathon-content-hackathon": {
             "count": 8,
             "slides": [

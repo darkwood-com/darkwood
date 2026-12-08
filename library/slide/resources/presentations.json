@@ -178,5 +178,45 @@
       "id": "3350df00-1996-4fcb-8c98-49a02f2f7ebb",
       "source_slug": "geometry-in-programming",
       "title": "Geometry in Programming"
+    },
+    {
+        "id": "f229c8ec-c6b7-4a2b-8571-91c0d2f6df19",
+        "source_slug": "advent-01-inventory-rankings",
+        "title": "Compare Inventory Rankings"
+    },
+    {
+        "id": "4c5ae985-65cb-44f6-9add-853b123dc64a",
+        "source_slug": "advent-02-maintenance-windows",
+        "title": "Find a Shared Maintenance Window"
+    },
+    {
+        "id": "69c5a9f1-28b5-4712-8304-1c340c0ccb31",
+        "source_slug": "advent-03-spatial-buckets",
+        "title": "When Spatial Buckets Change the Picture"
+    },
+    {
+        "id": "2befd189-16eb-4349-8feb-bd9ac750a40b",
+        "source_slug": "advent-04-replay-with-checkpoints",
+        "title": "Replay Events from a Checkpoint"
+    },
+    {
+        "id": "6db758e5-adb2-4a06-83f7-ec85afd8c1ce",
+        "source_slug": "advent-05-when-states-can-merge",
+        "title": "When Two States Can Merge"
+    },
+    {
+        "id": "55a5bfad-284d-4c54-a0f9-4b15664d633f",
+        "source_slug": "advent-06-register-two-plans",
+        "title": "Register Two Workshop Plans"
+    },
+    {
+        "id": "ace9a094-5d20-4ae9-a99e-d1c661911284",
+        "source_slug": "advent-07-check-a-measurement-loop",
+        "title": "Check a Measurement Loop"
+    },
+    {
+        "id": "025220b6-e32c-4fd2-874e-846b32fcfafb",
+        "source_slug": "advent-08-seek-in-a-block-index",
+        "title": "Seek in a Block Index"
     }
 ]
