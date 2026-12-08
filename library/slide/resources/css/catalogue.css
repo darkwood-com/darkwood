@@ -22,7 +22,6 @@
 .sw-library .library-sidebar a { display:block; position:relative; padding:8px 8px 8px 20px; color:var(--secondary-color); overflow-wrap:anywhere; line-height:1.4; border-radius:4px; }
 .library-sidebar a span, .library-sidebar a small { display:block; }
 .library-sidebar small { font-size:12px; margin-top:3px; opacity:.8; }
-.sw-library .library-sidebar a:hover { color:var(--text-color); background:var(--border-color); }
 .library-main { min-width:0; padding:36px clamp(20px,3vw,56px); }
 .library-heading { display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; margin-bottom:28px; }
 .library-heading p { color:var(--secondary-color); margin:0 0 6px; }

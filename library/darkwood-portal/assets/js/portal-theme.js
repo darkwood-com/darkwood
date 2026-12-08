@@ -61,7 +61,7 @@ if (portal) {
         }
     } else {
         const toolbar = document.createElement('div');
-        toolbar.className = 'portal-theme-toolbar';
+        toolbar.className = 'portal-theme-toolbar dw-nav-menu dw-header-actions';
         toolbar.append(picker);
         (document.querySelector('.theme > .theme-header') ?? body.firstElementChild)?.before(toolbar);
     }

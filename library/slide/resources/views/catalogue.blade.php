@@ -20,7 +20,7 @@
 <div class="library-layout">
     <aside id="library-sidebar" class="library-sidebar dw-navigation" aria-label="Presentation library" data-dw-aria-label="library">
         <h2><span data-dw-text="presentations">Presentations</span> <span>{{ count($presentations) }}</span></h2>
-        <nav aria-label="Choose a presentation" data-dw-aria-label="choose"><ul>
+        <nav aria-label="Choose a presentation" data-dw-aria-label="choose"><ul class="dw-nav-tabs">
         @foreach ($presentations as $presentation)
             <li data-presentation-id="{{ $presentation['id'] }}">
                 <a href="{{ route('home', ['presentation' => $presentation['source_slug']]) }}" data-deck-url="{{ route('slidewire.'.$presentation['source_slug']) }}" data-title="{{ $presentation['title'] }}" @if($selected['id'] === $presentation['id']) aria-current="page" @endif><span>{{ $presentation['title'] }}</span><small>{{ $presentation['source_slug'] }}</small></a>

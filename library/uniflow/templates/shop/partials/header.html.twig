@@ -89,6 +89,9 @@
         <li class="nav-item">
             {{ include('@Darkwood/components/account-menu.html.twig', {
                 display_name: app.user.username,
+                account_url: path('app_shop_settings'),
+                account_active: app.current_route == 'app_shop_settings',
+                account_link_label: 'ui.settings'|trans,
             }, with_context: false) }}
         </li>
         {% endif %}

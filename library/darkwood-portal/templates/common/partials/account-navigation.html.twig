@@ -1,16 +1,11 @@
 {% if app.user %}
     {% set profileActive = currentRoute == 'common_profile' and app.request.attributes.get('username') is null %}
-    {% set accountLabel = 'account'|trans({}, 'darkwood_identity') %}
-    <details class="dw-account-menu">
-        <summary class="dw-sign-in-link dw-nav-link dw-account-menu__trigger{% if profileActive %} active{% endif %}">
-            <img class="dw-account-avatar" src="{{ asset(vich_uploader_asset(app.user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user') }}" alt="" width="24" height="24">
-            <span class="dw-account-menu__name">{{ app.user.username }}</span>
-        </summary>
-        <div class="dw-account-menu__actions">
-            <a class="dw-account-menu__action{% if profileActive %} active{% endif %}" href="{{ path('common_profile') }}"{% if profileActive %} aria-current="page"{% endif %}>{{ accountLabel }}</a>
-            {{ logout_button('sign_out'|trans({}, 'darkwood_identity'), attr: {class: 'dw-account-menu__action'}) }}
-        </div>
-    </details>
+    {{ include('@Darkwood/components/account-menu.html.twig', {
+        display_name: app.user.username,
+        avatar_url: asset(vich_uploader_asset(app.user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user'),
+        account_url: path('common_profile'),
+        account_active: profileActive,
+    }, with_context: false) }}
 {% else %}
     {{ include('@Darkwood/components/sign-in.html.twig', {
         href: path('security_login', currentRoute == 'security_login' ? {} : {return_to: app.request.requestUri}),
