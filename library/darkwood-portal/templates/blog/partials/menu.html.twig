@@ -36,18 +36,7 @@
     <div class="theme-nav__actions dw-header-actions col-md-auto">
         {{ include('@Darkwood/components/language-selector.html.twig', {urls: pageLinks}) }}
 
-        {% if app.user %}
-            {{ include('@Darkwood/components/account-menu.html.twig', {
-                display_name: app.user.username,
-                avatar_url: asset(vich_uploader_asset(app.user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user'),
-                account_url: path('common_profile'),
-            }, with_context: false) }}
-        {% else %}
-            {{ include('@Darkwood/components/sign-in.html.twig', {
-                href: path('security_login', currentRoute == 'security_login' ? {} : {return_to: app.request.requestUri}),
-                active: currentRoute == 'security_login',
-            }, with_context: false) }}
-        {% endif %}
+        {{ include('common/partials/account-navigation.html.twig', {currentRoute: currentRoute}, with_context: false) }}
     </div>
 </nav>
 

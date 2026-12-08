@@ -103,7 +103,7 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle {
   .dw-header-actions > details > .dw-nav-link,
   .portal-theme-picker__toggle
 ):is(.active, .is-active, [aria-current="page"], [aria-expanded="true"], details[open] > summary) {
-  --portal-header-indicator: var(--portal-original-active-color, var(--theme-nav-link-active-color, var(--dw-navbar-link-active-color, var(--dw-primary))));
+  --portal-header-indicator: var(--portal-menu-active-color);
   color: var(--portal-header-indicator);
 }
 
@@ -180,6 +180,7 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle:focus-visible 
 
 .layout :is(.theme-nav, .main-nav, .theme-mobile-nav, .portal-theme-toolbar) {
   --portal-menu-hover-color: var(--dw-text);
+  --portal-menu-active-color: var(--portal-original-active-color, var(--theme-nav-link-active-color, var(--dw-primary)));
 }
 
 .layout :is(.theme-nav, .main-nav, .theme-mobile-nav, .portal-theme-toolbar) :is(
@@ -205,6 +206,14 @@ html[data-portal-palette="original"] .layout .theme-mobile-nav {
 ):not([aria-disabled="true"]):is(:hover, :focus, :active, .active, .is-active, [aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
   color: var(--portal-menu-hover-color);
   background-color: transparent;
+}
+
+.layout :is(.theme-nav, .main-nav, .theme-mobile-nav, .portal-theme-toolbar) :is(
+  .dropdown-menu > li > .dropdown-item,
+  .dw-language-selector__options :is(a, span),
+  .dw-account-menu__action
+):not([aria-disabled="true"]):is(.active, .is-active, [aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
+  color: var(--portal-menu-active-color);
 }
 
 .layout :is(
