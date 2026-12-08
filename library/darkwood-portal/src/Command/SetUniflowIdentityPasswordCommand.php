@@ -6,7 +6,6 @@ namespace App\Command;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
-use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -101,7 +100,16 @@ final class SetUniflowIdentityPasswordCommand extends Command
         unset($password, $confirmation);
 
         $changed = $this->em->wrapInTransaction(function () use ($user, $email, $username, $oldHash, $hash): bool {
-            $this->em->refresh($user, LockMode::PESSIMISTIC_WRITE);
+            // Lock only the identity row. Doctrine may join optional relations when refreshing the entity.
+            $connection = $this->em->getConnection();
+            if (false === $connection->fetchOne(
+                'SELECT id FROM ' . $connection->quoteIdentifier('user') . ' WHERE id = ? FOR UPDATE',
+                [$user->getId()],
+            )) {
+                return false;
+            }
+
+            $this->em->refresh($user);
             if ($user->getEmail() !== $email || $user->getUsername() !== $username
                 || !$user->canAuthenticate() || $user->getPassword() !== $oldHash) {
                 return false;
