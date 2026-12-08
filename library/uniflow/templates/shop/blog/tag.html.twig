@@ -1,7 +1,7 @@
 {% extends 'shop/base.html.twig' %}
 
 {% block body %}
-<section class="section container-fluid">
+<section class="section container">
     <h3>Tag</h3>
     <div class="row">
         <div class="col-sm-6 offset-sm-3">
@@ -17,14 +17,10 @@
             </p>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-12">
-            {% for article in articles %}
-                <div class="mb-3">
-                    {% include 'shop/blog/_card.html.twig' with {article: article} only %}
-                </div>
-            {% endfor %}
-        </div>
+    <div class="dw-catalog-grid">
+        {% for article in articles %}
+            {% include 'shop/blog/_card.html.twig' with {article: article} only %}
+        {% endfor %}
     </div>
 </section>
 

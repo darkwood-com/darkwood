@@ -37,13 +37,11 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-6 offset-sm-3">
-            <h3 class="page-header">Blog articles</h3>
+    <div class="container">
+        <h3 class="page-header">Blog articles</h3>
+        <div class="dw-catalog-grid">
             {% for article in articles %}
-                <div class="mb-3">
-                    {% include 'shop/blog/_card.html.twig' with {article: article} only %}
-                </div>
+                {% include 'shop/blog/_card.html.twig' with {article: article} only %}
             {% endfor %}
         </div>
     </div>
