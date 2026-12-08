@@ -71,20 +71,28 @@ html[data-portal-palette="original"] .portal-theme-picker__toggle {
 }
 
 @media (min-width: 992px) {
-  .layout :is(.theme-nav:not(html[data-portal-palette="original"] *), .main-nav) .dw-header-actions {
+  .layout .theme-nav :is(.theme-nav__primary, .theme-nav__links, .theme-nav__links > li) {
     align-self: stretch;
+  }
+
+  .layout .theme-nav .theme-nav__links > li,
+  .layout .main-nav .dw-header-actions {
     align-items: stretch;
   }
 
-  .layout :is(.theme-nav:not(html[data-portal-palette="original"] *), .main-nav) .dw-header-actions .portal-theme-picker {
-    align-items: stretch;
+  .layout .theme-nav .theme-nav__links > li {
+    display: flex;
   }
 
-  .layout :is(.theme-nav:not(html[data-portal-palette="original"] *), .main-nav) .dw-header-actions .portal-theme-picker__toggle {
+  .layout .main-nav .dw-header-actions {
+    align-self: stretch;
+  }
+
+  .layout .main-nav .dw-header-actions .portal-theme-picker__toggle {
     block-size: auto;
   }
 
-  .layout :is(.theme-nav:not(html[data-portal-palette="original"] *), .main-nav) .dw-header-actions > details > summary {
+  .layout .main-nav .dw-header-actions > details > summary {
     block-size: 100%;
   }
 

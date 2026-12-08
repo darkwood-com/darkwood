@@ -18,7 +18,7 @@ if (portal) {
     const themes = ['original', 'light', 'dark', 'sepia'];
     const preferenceKey = 'darkwood-portal-palette';
     const picker = document.createElement('div');
-    picker.className = 'portal-theme-picker dropdown';
+    picker.className = 'portal-theme-picker dropdown dw-header-actions';
 
     function makeIcon(theme) {
         const icon = document.createElement('span');

@@ -12,7 +12,7 @@
     <a class="library-brand" href="{{ route('home') }}" aria-label="Slide — home" data-dw-aria-label="home"><span class="library-logo"><img src="/darkwood/logos/dw512x512-uni-dark.png" width="32" height="32" alt="Darkwood"></span></a>
     <span class="library-section-label"><span data-dw-text="presentations">Presentations</span></span>
     <div class="library-actions dw-header-actions">
-        <span id="library-language"></span>
+        <div id="library-language" class="dw-header-actions"></div>
         <button id="theme-switcher" class="dw-header-action dw-theme-toggle" type="button" aria-label="Change theme" data-dw-aria-label="theme" title="Change theme"><span id="theme-icon" aria-hidden="true"></span></button>
         <button id="library-menu" class="dw-header-action dw-header-icon-button" type="button" aria-expanded="false" aria-controls="library-sidebar" aria-label="Open presentations" data-dw-aria-label="open_menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="menu-open" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close" d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
