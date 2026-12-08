@@ -167,6 +167,12 @@
 	margin-left: 0.5rem;
 }
 
+.layout .theme-nav__links > li > a:is(.active, .is-active, [aria-current="page"])
+{
+	color: var(--theme-nav-link-active-color, var(--theme-nav-link-hover-color, currentColor));
+	border-bottom-color: currentColor;
+}
+
 .layout .theme-nav__links a:hover,
 .layout .theme-nav__links a:focus-visible
 {
@@ -492,6 +498,12 @@
 	.layout .theme-mobile-nav .dropdown-toggle::after
 	{
 		margin-left: 0.35rem;
+	}
+
+	.layout .theme-mobile-nav > li > a:is(.active, .is-active, [aria-current="page"])
+	{
+		color: var(--theme-nav-link-active-color, var(--theme-mobile-nav-link-hover-color, var(--theme-nav-link-hover-color, currentColor)));
+		border-top: var(--theme-mobile-nav-active-border-top, 1px solid currentColor);
 	}
 
 	.layout .theme-mobile-nav a:hover,
