@@ -12,6 +12,7 @@ return [
     'back' => 'Zurück',
     'next' => 'Weiter',
     'previous' => 'Zurück',
+    'tags.count' => '{1} %count% Schlagwort|]1,Inf] %count% Schlagwörter|{0} %count% Schlagwörter',
     'pagination.label' => 'Seitennavigation',
     'save' => 'Speichern',
     'cancel' => 'Abbrechen',

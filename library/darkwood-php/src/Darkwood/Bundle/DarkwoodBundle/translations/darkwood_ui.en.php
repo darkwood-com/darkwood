@@ -12,6 +12,7 @@ return [
     'back' => 'Back',
     'next' => 'Next',
     'previous' => 'Previous',
+    'tags.count' => '{1} %count% tag|]1,Inf] %count% tags|{0} %count% tags',
     'pagination.label' => 'Pagination',
     'save' => 'Save',
     'cancel' => 'Cancel',

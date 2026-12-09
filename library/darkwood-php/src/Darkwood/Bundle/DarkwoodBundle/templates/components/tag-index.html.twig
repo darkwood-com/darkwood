@@ -1,0 +1,16 @@
+<section class="dw-tag-index">
+    <h1 class="dw-tag-index__title">{{ title }}</h1>
+    <div class="dw-tag-index__column">
+        <p class="dw-tag-index__count">{{ 'tags.count'|trans({'%count%': tags|length}, 'darkwood_ui') }}</p>
+        {% if tags %}
+            <ul class="dw-tag-index__list" aria-label="{{ title }}">
+                {% for tag in tags %}
+                    <li><a class="btn btn-primary dw-tag-index__tag" href="{{ tag.url }}">{{ tag.label }} ({{ tag.count }})</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if back is defined %}
+            <p class="dw-tag-index__back"><a href="{{ back.url }}">{{ back.label }}</a></p>
+        {% endif %}
+    </div>
+</section>
