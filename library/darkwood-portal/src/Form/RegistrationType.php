@@ -36,8 +36,9 @@ class RegistrationType extends AbstractType
         ]);
         $builder->add('recaptcha', RecaptchaType::class, [
             'mapped' => false,
+            'captcha_action' => 'register',
             'constraints' => [
-                new RecaptchaConstraint(),
+                new RecaptchaConstraint('register'),
             ],
         ]);
     }

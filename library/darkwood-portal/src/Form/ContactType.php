@@ -28,8 +28,9 @@ class ContactType extends AbstractType
         ));*/
         $builder->add('recaptcha', RecaptchaType::class, [
             'mapped' => false,
+            'captcha_action' => 'contact',
             'constraints' => [
-                new RecaptchaConstraint(),
+                new RecaptchaConstraint('contact'),
             ],
         ]);
     }

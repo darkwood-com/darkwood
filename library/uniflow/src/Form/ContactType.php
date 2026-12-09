@@ -20,12 +20,14 @@ class ContactType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', EmailType::class, [
+            'empty_data' => '',
             'constraints' => [
                 new Assert\NotBlank(message: 'Email is required'),
                 new Assert\Email(message: 'Please enter a valid email address'),
             ],
         ]);
         $builder->add('message', TextareaType::class, [
+            'empty_data' => '',
             'constraints' => [
                 new Assert\NotBlank(message: 'Message is required'),
             ],

@@ -11,20 +11,24 @@ use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
- * reCAPTCHA v2 form type (replaces excelwebzone/recaptcha-bundle for Symfony 8).
- * Uses GOOGLE_RECAPTCHA_SITE_KEY and GOOGLE_RECAPTCHA_SECRET from .env.
+ * The existing captcha field supports Turnstile when configured for the deployment.
  */
 final class RecaptchaType extends AbstractType
 {
     public function __construct(
         private readonly string $siteKey,
         private readonly bool $enabled,
+        private readonly string $turnstileSiteKey = '',
     ) {}
 
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
-        $view->vars['public_key'] = $this->siteKey;
-        $view->vars['recaptcha_enabled'] = $this->enabled && $this->siteKey !== '';
+        $turnstile = $this->turnstileSiteKey !== '';
+        $siteKey = $turnstile ? $this->turnstileSiteKey : $this->siteKey;
+        $view->vars['public_key'] = $siteKey;
+        $view->vars['recaptcha_enabled'] = $this->enabled && $siteKey !== '';
+        $view->vars['turnstile_enabled'] = $turnstile;
+        $view->vars['captcha_action'] = $options['captcha_action'];
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -32,7 +36,9 @@ final class RecaptchaType extends AbstractType
         $resolver->setDefaults([
             'mapped' => false,
             'compound' => false,
+            'captcha_action' => '',
         ]);
+        $resolver->setAllowedTypes('captcha_action', 'string');
     }
 
     #[Override]

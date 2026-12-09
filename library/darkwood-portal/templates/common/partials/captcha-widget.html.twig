@@ -1,0 +1,6 @@
+{% if captcha.turnstile_enabled %}
+    <div class="cf-turnstile {{ widget_classes|default('') }}"
+         data-sitekey="{{ captcha.public_key }}" data-action="{{ captcha.captcha_action }}" data-size="flexible"></div>
+{% else %}
+    <div class="g-recaptcha {{ widget_classes|default('') }}" data-sitekey="{{ captcha.public_key }}"></div>
+{% endif %}

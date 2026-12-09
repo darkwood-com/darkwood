@@ -14,6 +14,11 @@ final class Recaptcha extends Constraint
 {
     public string $message = 'Please complete the captcha.';
 
+    public function __construct(public readonly string $action = '')
+    {
+        parent::__construct();
+    }
+
     #[Override]
     public function validatedBy(): string
     {
