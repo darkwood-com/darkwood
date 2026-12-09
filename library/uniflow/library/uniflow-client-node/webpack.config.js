@@ -16,9 +16,9 @@ const config = {
         headers: {
             "Access-Control-Allow-Origin": "*"
         },
-        contentBase: "./dist/js",
-        publicPath: "/",
-        filename: "node.js",
+        static: {
+            directory: path.resolve(__dirname, 'dist/js')
+        },
         historyApiFallback: true
     },
     module: {
