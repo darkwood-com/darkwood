@@ -3,7 +3,7 @@ extends RefCounted
 ## The Resource Manager the original program reads its resources through: one classic resource
 ## fork (Inside Macintosh: More Macintosh Toolbox, 1-121), parsed from its bytes, never converted.
 ## The fork is the application's own (assets/<corpus>/resource_fork.bin, mirrored byte for byte by
-## tools/build_assets.py), so every payload the Original edition reads is the original one.
+## tools/build_assets.php), so every payload the Original edition reads is the original one.
 ## Only reading is implemented: Fury's code has not been shown to write its resources (UNKNOWN).
 
 var _fork := PackedByteArray()

@@ -6,16 +6,18 @@ reference and is not modified by Fury's work). Each copy, its origin and what ch
 
 | Fury file | Hellcats origin (commit) | Changes |
 |---|---|---|
-| `tools/mac/decoders.py` | `tools/resedit.py` (a0c8f998) | generic top-level definitions copied verbatim by name; Hellcats-only decoders (HEL1, MDPL, DATA 0/128, TEXT 128, PNG comparisons) left out; its DITL/MENU identity tables left empty; `decode_word_stream` and `DITL_TYPES` added verbatim |
-| `tools/mac/hfs.py` | `tools/mac_resources/hfs.py` (a0c8f998) | none |
+| `tools/mac/hfs.php` | PHP port of the Hellcats reader in `tools/mac_resources/hfs.php`, based on the original Python reader (a0c8f998) | Fury namespace and JSON formatting. Literal slashes in HFS names use the existing Fury directory layout, with component and collision checks. |
+| `tools/mac/resource_fork.php` | Hellcats PHP resource map reader in `tools/mac_resources/` and original AppleDouble decoder in `tools/resedit.py` | reads map entries and payloads from native forks and containers |
+| `tools/mac/resource_decoding.php`, `resource_fields.php`, `resource_interface.php`, `resource_metadata.php`, `resource_media.php` and `pict_opcodes.php` in `tools/mac/` | `tools/resedit.py` (a0c8f998), via the former Fury Python copy | PHP resource decoders and summary of undecoded payloads. CODE uses the existing Fury jump-table reader. Fury keeps the original set of formats and default menu and dialog item labels. |
 | `tools/ghidra/SeedEntries.java` | `tools/leyte/ghidra/SeedLeyteOverlay.java` (18c4c44f) | class name, comments |
 | `tools/ghidra/ExportCodeC.java` | `tools/leyte/ghidra/ExportLeyteC.java` (18c4c44f) | start offset and title required |
 | `godot/original/compat/c68k.gd` | `godot/original/compat/c68k.gd` (a0c8f998) | `class_name FuryC68k` |
 | `godot/original/compat/memory_68k.gd` | `godot/original/compat/memory_68k.gd` (a0c8f998) | `class_name FuryMemory68k` |
+| `tools/emu/mac68k.php` | PHP Unicorn binding pattern from the Hellcats `tools/original/unicorn68k.php` fixture harness | M68040 initialization, Fury's existing CODE and A5 loading, and original trap conventions from `tools/emu/mac68k.py`. |
 | `shell.nix` | `shell.nix` | `unar` added |
 
-The `render_pict` drawing in `tools/mac/rsrc.py` is Hellcats' `compare_pict_png` drawing,
-returned instead of compared, and declining pictures with non-bitmap drawing opcodes.
+The bitmap renderer in `tools/mac/pict_bitmap.php` ports Hellcats' `compare_pict_png`
+drawing, producing a PNG for supported bitmap pictures.
 
 Candidates for later copies, when Fury's code needs them: Hellcats' `m68k_emu.py` and the
 `gen_*_cases.py` pattern (emulator-recorded cases for each ported function),

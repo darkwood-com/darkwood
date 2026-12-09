@@ -7,7 +7,7 @@ The original Cocos2d-JS / CoffeeScript version has been removed; it lives in the
 
 - `Godot/` — the Godot project (`scenes/`, `scripts/`, `assets/`, `tests/`, GamePix SDK addon in `addons/gpx-godot-plugin`)
 - `Godot/assets/platform/` — app icons (iOS sizes, Android adaptive foreground/background/monochrome) generated from `assets/icon.png`
-- `Design/` — canonical 960x640 PSD/AI art sources and audio masters (`Godot/tools/extract_assets.py` flattens the atlases); reproducible resolution variants stay outside this tree
+- `Design/` — canonical 960x640 PSD/AI art sources and audio masters (`Godot/tools/extract_assets.php` flattens the atlases); reproducible resolution variants stay outside this tree
 - `build/build.sh` — native exports (Android, macOS, iOS)
 - `gamepix/`, `itch/` — web builds and store assets; `tools/` — headless Chrome smoke/screenshot scripts
 - `Exports/` — build outputs (gitignored)
@@ -42,6 +42,7 @@ cd Godot && godot --headless -s res://tests/test_game.gd
 Requirements: Godot 4.7.2 + matching export templates, and for Android a JDK 17 and the Android SDK
 (platform-tools, build-tools, platform 35). The Android export uses a Gradle build; the build template is installed
 into `Godot/android/` on first run (gitignored). A debug keystore is created at `~/.android/debug.keystore` if missing.
+The Web and iOS archive steps use `zip`. GamePix also uses PHP with GD to prepare its JPEG background.
 
 The GamePix SDK is only active on web builds with the GamePix shell; every call is a no-op on native platforms.
 

@@ -1,8 +1,8 @@
 extends SceneTree
-## Cross-checks the Original edition's resource layer against the Python extraction, for one
+## Cross-checks the Original edition's resource layer against the PHP extraction, for one
 ## mirrored corpus (godot/assets/<name>/):
 ##   - FuryResourceManager finds every resource of resources.json, with the same SHA-256;
-##   - FuryQuickDrawPict draws exactly the PICTs tools/extract.py rendered, pixel for pixel,
+##   - FuryQuickDrawPict draws exactly the PICTs tools/extract.php rendered, pixel for pixel,
 ##     and declines exactly the others;
 ##   - the launcher parses editions as documented.
 ## godot --headless --path godot --script res://tests/test_corpus.gd -- --corpus=<name>
@@ -20,7 +20,7 @@ func check(ok: bool, what: String) -> void:
 
 func _init() -> void:
 	check(Launcher.edition_from(PackedStringArray(), false) == "original", "default edition")
-	check(Launcher.edition_from(PackedStringArray(), true) == "enhanced", "mobile edition")
+	check(Launcher.edition_from(PackedStringArray(), true) == "enhanced_mobile", "mobile edition")
 	check(Launcher.edition_from(PackedStringArray(["--edition=native"]), false) == "native", "--edition=native")
 	check(Launcher.edition_from(PackedStringArray(["--edition=x"]), false) == "", "unknown edition")
 	var corpus := Launcher.corpus_from(OS.get_cmdline_user_args())
@@ -53,10 +53,10 @@ func check_corpus(corpus: String) -> void:
 			continue
 		var image := FuryQuickDrawPict.new().draw(payload)
 		if r["png"] == null:
-			check(image == null, "PICT %d drawn but Python declined it" % r["id"])
+			check(image == null, "PICT %d drawn but the extractor declined it" % r["id"])
 			declined += 1
 			continue
-		check(image != null, "PICT %d declined but Python drew it" % r["id"])
+		check(image != null, "PICT %d declined but the extractor drew it" % r["id"])
 		if image == null:
 			continue
 		var png: Image = (load(base + r["png"]) as Texture2D).get_image()

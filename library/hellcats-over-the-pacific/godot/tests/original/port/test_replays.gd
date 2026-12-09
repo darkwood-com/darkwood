@@ -1,7 +1,7 @@
 extends RefCounted
 
 ## The replay-only evidence: each fixture was recorded from the original 68000 code by its generator
-## (tools/original/gen_*_cases.py; the fixture's name is the generator's), and the port must
+## (tools/original/gen_*_cases.*; the line and span PHP generators take the bit depth), and the port must
 ## reproduce every case exactly. Overlay fixtures replay on pacific_conflict.gd against the original
 ## image (helpers/original_cases.gd); segment fixtures on their segment's port with logging stand-ins
 ## (helpers/segment_cases.gd). A fixture listed here is a mapping's deterministic_test.

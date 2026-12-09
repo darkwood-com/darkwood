@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_by": "tools/leyte/build_segment_methods.py",
+ "generated_by": "tools/leyte/build_segment_methods.php",
  "segments": {
   "1": {
    "0x110": "rt_udiv32",

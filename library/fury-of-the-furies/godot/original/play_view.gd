@@ -5,15 +5,15 @@ extends TextureRect
 ## tools/port68k/startup.json) runs start-up (3:0x11d8) and setup_level (3:0x141a) on a thread
 ## until play_level enters its frame loop; then play_level's frame body (3:0x812 .. 0xdf2,
 ## port/gen/frame.gd) runs once a tick. Both are generated from the original code
-## (tools/port68k/gen.py) and checked against it (tools/port68k/boot.py, replay.py). What is
+## (tools/port68k/gen.php) and checked against it (tools/port68k/boot.php, replay.php). What is
 ## shown is the game's own screen: the 640 x 480 8-bit buffer it draws into (A5-0x10a), in the
 ## colours it installed with SetEntries. Keys: arrows / keypad 4 6 8 2 move, space is the action.
 ## --play-level=N starts at level N (a QMAP id; the game's level word A5-0x544a, as
-## tools/emu/game.py sets it); change_level() starts the game again at another one.
-## --play-from=dump starts from tools/port68k/replay.py --dump's state instead (frame 1, level 0).
+## tools/emu/game.php sets it); change_level() starts the game again at another one.
+## --play-from=dump starts from tools/port68k/replay.php --dump's state instead (frame 1, level 0).
 ##
 ## Not the original yet (see docs/architecture/PROJECT_STATUS.md): the screens that wait for the
-## player (title, map, cutscenes) are skipped as in tools/emu/game.py; when play_level leaves its
+## player (title, map, cutscenes) are skipped as in tools/emu/game.php; when play_level leaves its
 ## loop, its tail and setup_level's next pass run (FuryMac.next_pass: the same level after a fall,
 ## the next one, a level's exit); the frame body was discovered on 21 levels; no sound;
 ## one frame per Godot frame, not the game's own pacing.
@@ -56,7 +56,7 @@ var _palette_tex: ImageTexture
 var _cost_ms := 0.0
 var _palette_version := -1
 var _log := false
-## --play-keys=K*n,... (tools/emu/game.py's script syntax): scripted keys instead of the keyboard.
+## --play-keys=K*n,... (tools/emu/game.php's script syntax): scripted keys instead of the keyboard.
 var _script := ""
 ## Start-up running on its thread (FuryMac.boot), then the frame loop.
 var mac: FuryMac
@@ -82,7 +82,7 @@ var _corpus := ""
 
 func start(corpus: String) -> String:
 	if not ResourceLoader.exists("res://original/port/gen/frame.gd"):
-		return "no generated frame body (tools/port68k/gen.py --recipe tools/port68k/frame.json --write -)"
+		return "no generated frame body (php tools/port68k/gen.php mac-1.1 --recipe tools/port68k/frame.json --write -)"
 	var from_dump := false
 	_start_audio()
 	for arg in OS.get_cmdline_user_args():
@@ -108,7 +108,7 @@ func start(corpus: String) -> String:
 		level = 0
 		var base := "res://assets/%s/play/level0" % corpus
 		if not FileAccess.file_exists(base + ".mem"):
-			return "no generated start-up nor start state (tools/port68k/gen.py --recipe tools/port68k/startup.json --write -)"
+			return "no generated start-up nor start state (php tools/port68k/gen.php mac-1.1 --recipe tools/port68k/startup.json --write -)"
 		cpu.gen = gen
 		var err := cpu.load_state(base)
 		if err != "":

@@ -2,13 +2,13 @@ extends SceneTree
 ## The Original edition starting the game itself: FuryMac (original/compat/mac.gd) lays out memory
 ## from the application's resources, the generated start-up (port/gen/startup.gd, recipe
 ## tools/port68k/startup.json) runs start-up and setup_level to the frame loop, then the generated
-## frame body plays the level with the scripted keys. Compared with tools/port68k/boot.py --free
-## --dump (godot/assets/<corpus>/play/boot0), the same start in Python, itself checked against the
-## original (boot.py without --free: identical at 3:0x812): the 16 MB, the registers, the time,
+## frame body plays the level with the scripted keys. Compared with tools/port68k/boot.php --free
+## --dump (godot/assets/<corpus>/play/boot0), the corresponding reference start, itself checked against the
+## original (boot.php without --free: identical at 3:0x812): the 16 MB, the registers, the time,
 ## the heap, the colours at 3:0x812, then the Tiny and the screen every frame (the original's trace).
 ## godot --headless --path godot --script res://tests/test_boot.gd -- --corpus=mac-1.1 [--frames=N] [--dump=boot0]
 ## [--native: the Native edition's CPU, whose rewrites must leave everything as the generated code]
-## (--dump: another dump of boot.py in play/, e.g. one made at another level: its level is in its .json)
+## (--dump: another reference dump in play/, e.g. one made at another level: its level is in its .json)
 ## Ends with "RESULT: PASS" / "RESULT: FAIL"; check the log for SCRIPT ERROR too.
 
 const Launcher := preload("res://launcher/launcher.gd")
@@ -36,7 +36,7 @@ func _init() -> void:
 	var ref := FuryCpu68k.new()
 	var err := ref.load_state(base)
 	if err != "":
-		print("RESULT: FAIL (", err, ": tools/port68k/boot.py --free --dump ", base, ")")
+		print("RESULT: FAIL (", err, ": tools/port68k/boot.php --free --dump ", base, ")")
 		quit(1)
 		return
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
@@ -53,7 +53,7 @@ func _init() -> void:
 	err = mac.build(corpus, c, int(meta["level"]))
 	print("memory laid out in %d ms" % (Time.get_ticks_msec() - t0))
 	var new_game = meta.get("new_game")
-	if new_game != null:                    # as boot.py --new-game: Game > New game, the name, OK
+	if new_game != null:                    # as boot.php --new-game: Game > New game, the name, OK
 		mac.menu_choices = [[257, 1]]
 		mac.dialog_answers = [{"text": {5: str(new_game)}, "hit": 1}]
 	if err == "":
@@ -74,7 +74,7 @@ func _init() -> void:
 		print("flags differ")
 		bad += 1
 	if c.ticks != ref.ticks:
-		print("ticks %d, Python %d" % [c.ticks, ref.ticks])
+		print("ticks %d, reference %d" % [c.ticks, ref.ticks])
 		bad += 1
 	if c.vbl_tasks != ref.vbl_tasks or c.block_sizes != ref.block_sizes or c.colours != ref.colours:
 		print("VBL tasks, heap blocks or colours differ")
@@ -91,7 +91,7 @@ func _init() -> void:
 				if shown >= 8:
 					break
 		bad += 1
-	print("at 3:0x812: %s" % ("identical to the Python start-up" if bad == 0 else "%d differences" % bad))
+	print("at 3:0x812: %s" % ("identical to the reference start-up" if bad == 0 else "%d differences" % bad))
 
 	c.gen = frame                           # FuryMac's high-level routines stay (data loaded in play)
 	var trace: Array = meta["trace"]
@@ -121,18 +121,18 @@ func _init() -> void:
 				print("frame %d: screen differs from the original's" % f)
 			bad += 1
 		if c.stop == 0x130DF6 and c.r8(A5 - 0x5897) != 0:
-			var k2 := TestPlay.keys_at(meta["keys"], f + 1)     # game.py's frame count has moved on
+			var k2 := TestPlay.keys_at(meta["keys"], f + 1)     # the emulator's frame count has moved on
 			c.set_keys("L" in k2, "R" in k2, "U" in k2, "D" in k2, "S" in k2)
 			var t1 := Time.get_ticks_msec()
 			var e := mac.next_pass(startup, frame)
 			if e == "ended":
 				print("frame %d: play_level's loop is left and setup_level returns: compared up to here" % f)
-				if meta.has("end"):                   # the Python port's state there (boot.py --dump)
+				if meta.has("end"):                   # the reference state there
 					var end: Dictionary = meta["end"]
 					var same: bool = md5(c.mem) == str(end["md5"]) and int(end["frame"]) == f
 					for i in 8:
 						same = same and c.d[i] == int(end["d"][i]) and c.a[i] == int(end["a"][i])
-					print("where setup_level returns: %s" % ("identical to the Python port" if same else "differs from the Python port"))
+					print("where setup_level returns: %s" % ("identical to the reference" if same else "differs from the reference"))
 					if not same:
 						bad += 1
 						break

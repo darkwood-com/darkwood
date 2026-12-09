@@ -26,7 +26,7 @@ uniform int hd_scale = 1;                      // window pixels per HD pixel
 // cell; 1 for what is drawn at the screen's own resolution (the title, the pictures).
 uniform int cell = 1;
 
-// The level (tools/enhanced/upscale_levels.py): the view's top-left is at game row view_top; in the
+// The level (tools/enhanced/upscale_levels.php): the view's top-left is at game row view_top; in the
 // frame, a level pixel is at screen pixel + origin - (0, view_top) (A5-0x51b8 / -0x51b6 as they
 // stood before the frame ran).
 uniform bool level_on = false;

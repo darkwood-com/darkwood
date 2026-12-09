@@ -8,15 +8,20 @@ against the original running in Unicorn.
 
 | Step | Tool | What it does |
 |---|---|---|
-| decode | `tools/port68k/decode.py` | the 68020 subset the game uses, written here (Capstone was found wrong on PC-relative targets and scales); anything else is refused |
-| generate | `tools/port68k/gen.py` | the call closure of some roots; one function per routine, as a loop over its blocks; flags only where read (liveness, across calls: a routine may test its caller's flags); the same statements written as Python (`tools/port68k/out/`) and GDScript (`godot/original/port/gen/`) |
+| decode | `tools/port68k/decode.php` | the 68020 subset the game uses, written here (Capstone was found wrong on PC-relative targets and scales); anything else is refused |
+| analyze | `php tools/port68k/gen.php mac-1.1 --recipe tools/port68k/frame.json` | lists reachable routines, traps and flags used at routine entry. Use `--sources DIR` to read extracted CODE and function metadata from the private companion. |
+| generate | `tools/port68k/gen.php` | the call closure of some roots; one function per routine, as a loop over its blocks; flags only where read (liveness, across calls: a routine may test its caller's flags); `--write NAME` emits replay modules in PHP (`tools/port68k/out/`) and GDScript for Godot (`godot/original/port/gen/`) |
 | recipes | `tools/port68k/frame.json`, `startup.json` | roots, stubs, stops, idles, natives, unreached jumps (addresses only) |
-| discover | `tools/port68k/discover.py` | adds to a recipe the routines a scripted run executes (calls through registers cannot be read off the code), on one level or several (`0,10,20`); `--startup`: those before the frame loop |
-| verify | `tools/port68k/verify.py` | each call of a routine in Unicorn: registers and all 16 MB compared after the generated Python ran on a copy of the state at entry; `--mac` serves traps with tools/emu/game.py's own handlers (start-up routines) |
-| replay | `tools/port68k/replay.py` | the generated frame body alone, from one snapshot, frame after frame, against the original's trace; `--dump` writes that start state for Godot |
-| boot | `tools/port68k/boot.py` | the generated start-up from the first instruction, against the original: state at 3:0x812 (16 MB, registers), `--lockstep` every routine entry; `--free` the port's own time, `--frames` then plays, `--dump` the state for `test_boot.gd`; the original's run is kept per level in `sources/extracted/<edition>/traces/boot/` (keyed by game.py, mac68k.py, the run's own code and arguments; `--fresh` runs it again) |
+| original emulation | `php tools/emu/game.php EDITION LEVEL` | executes the original Macintosh code in Unicorn and records the frame trace. Use `--sources DIR` to read the private extraction and `--routine-hits` to list executed routine entries. |
+| discover | `tools/port68k/discover.php` | adds to a recipe the routines a scripted run executes (calls through registers cannot be read off the code), on one level or several (`0,10,20`); `--startup`: those before the frame loop. The original emulator supplies the routine trace. |
+| verify | `tools/port68k/verify.php` | Compares registers and the 16 MiB address space at each routine return. The generated PHP runs on a copy of the entry state. `--mac` also copies the heap, Toolbox, tasks and sound playback state. Use `--title` for start-up routines generated with the title screen included. |
+| replay | `tools/port68k/replay.php` | the PHP frame module against a fresh Unicorn trace or an existing `--snapshot PATH`; `--dump` saves the fresh start state for Godot |
+| boot | `tools/port68k/boot.php` | Compares start-up and gameplay against the original. `--lockstep` compares routine entries, `--free` uses the port's own clock and `--dump` saves the state for `test_boot.gd`. `--fresh` refreshes the original capture and `--native` loads the four restored modules. |
 | natives | recipe `"natives"`, `native_<name>` in both runtimes | a hand port that may stand for a generated routine: the generated function calls it first and runs its own code when the native declines (its preconditions checked each call) |
-| runtime | `tools/port68k/runtime.py`, `godot/original/compat/cpu_68k.gd`, `mac.gd` | the machine: registers, condition codes, memory, shifts, 32/64-bit multiply / divide, bit fields, CMP2, and the Macintosh around it (traps, heap, the high-level routines of tools/emu/game.py) |
+| runtime | `tools/port68k/runtime.php`, `godot/original/compat/cpu_68k.gd`, `mac.gd` | the machine: registers, condition codes, memory, shifts, 32/64-bit multiply / divide, bit fields, CMP2, and the Macintosh around it (traps, heap and the high-level routines in `tools/emu/game.php`) |
+
+The sections below retain legacy Python command names where they describe historical comparisons.
+Use the PHP commands in the table for current runs.
 
 What the translation assumes, each refused at generation when it does not hold: a routine is
 what its branches reach (shared tails duplicated); calls push the real return address and rts
@@ -181,7 +186,7 @@ uses it by default (`--time cpu` for the fixed speed).
 - `verify.py … frame 3:0x812 --until 3:0xdf6,3:0xdfe`: 279 / 299 frames identical, 0 different;
   the 20 others reached a routine discovery had not yet added (since added). Bytes written by the
   VBL tasks during a frame and the low-memory Ticks are left out (the port keeps its own time).
-- `replay.py` (Python) and `godot/tests/test_play.gd` (GDScript): from the original's state at
+- `replay.php` (PHP) and `godot/tests/test_play.gd` (GDScript): from the original's state at
   frame 1, the generated frame body alone reproduces the Tiny's position, speed and form, and the
   screen buffer (MD5), on every one of 599 frames of the original's run (OBSERVED in Unicorn,
   CONFIRMED equal).
@@ -261,7 +266,7 @@ The port disagreeing with Unicorn found three errors in tools/emu/game.py, and l
   doubling (a, b -> a, a, b, b: CONFIRMED in level 0's state), so `native_present_view` writes 8
   bytes per 4 pixels, after checking the table is still exactly that (else the generated code
   runs). Checked: `verify.py` with the native, 119 / 119 frames identical to the original;
-  `replay.py` and `test_play.gd` compare the screen's MD5 with the original's on every frame.
+  `replay.php` and `test_play.gd` compare the screen's MD5 with the original's on every frame.
   Next candidates: the object copies 8:0x182e / 0x19a4 / 0x1b34 / 0x1cb4 (about half of what
   remains). Inlining memory reads in the GDScript was measured and gave nothing (kept out).
 - `q_unpack`'s stand-in leaves its stack frame (1,308 bytes: header fields, a table of words,

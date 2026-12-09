@@ -1,7 +1,7 @@
 # Level objects and sprites
 
 Each level carries its own objects, **inside its QMAP**: 10 records of 0x698 bytes from map
-+0x207E to +0x626E. Tools: `tools/formats/objects.py` (`--check`, drawing); Original port:
++0x207E to +0x626E. Tools: `tools/formats/objects.php` (`--check`, drawing); Original port:
 `godot/original/port/level_objects.gd` (checked against it on all 184 levels by
 `tests/test_levels.gd`).
 
@@ -86,7 +86,7 @@ The Tinies are not objects of the map. CONFIRMED:
   colours in place (the palette handle is edited directly, so the Palette Manager sees no change).
   The renders therefore use the colour tables, sky gradient included (it differs from the palette
   handle's red on 123 of the 127 gradient levels).
-- Ported: `tools/formats/tiny.py`, `godot/original/port/tiny.gd` (184 levels, `tests/test_levels.gd`).
+- Ported: `tools/formats/tiny.php`, `godot/original/port/tiny.gd` (184 levels, `tests/test_levels.gd`).
   The Tiny is drawn in its first frame; at level start it stands about 8 pixels above the ground
   (the first ticks probably let it fall: play is not ported).
 

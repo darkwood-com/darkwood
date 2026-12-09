@@ -4,7 +4,7 @@ const Assertions := preload("res://tests/helpers/assertions.gd")
 const ID01 := preload("res://original/port/ID01.gd")
 
 ## The ID01 32-bit divide runtime, checked against the ORIGINAL bytes:
-## tools/original/gen_id01_divide_cases.py runs ID01.bin in the m68k_emu interpreter
+## tools/original/gen_id01_divide_cases.php runs ID01.bin in Unicorn's M68020 emulator
 ## (fixtures/id01_divide_cases.json: [name, dividend, divisor, D0] for the stack entries, plus D1
 ## for the register cores).
 func run() -> bool:

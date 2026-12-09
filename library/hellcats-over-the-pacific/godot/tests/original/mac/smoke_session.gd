@@ -72,14 +72,14 @@ extends SceneTree
 ##   fields Native shares with Original (state_trace.gd NATIVE_FIELDS).
 ## --version 1.0.4: Hellcats 1.0.4 (its resources, its CODE 2 sound driver on SndPlayDoubleBuffer).
 ## --coverage <file>: the strict port runs from the instrumented copies
-##   tools/original/coverage_copies.py writes into res://.coverage (each taking over its
+##   php tools/original/coverage_copies.php writes into res://.coverage (each taking over its
 ##   original's path before the runtime's scripts load), and a passing session writes every
 ##   strict-port function that ran ("ID02.gd:main") and the runtime-written routines that ran
 ##   ("runtime:ID02+0x4a4") as a sorted JSON list.
 ## --merge: that list is added to the file's.
 ##
 ## The evidence for the mappings' runtime_verified (tests/original/mac/fixtures/smoke_coverage.json, read
-## by tools/original/check_sync.py) merges these runs, each reaching code the others cannot:
+## by tools/original/check_sync.php) merges these runs, each reaching code the others cannot:
 ##   - the full session at 8 bits, --depth 4, --depth 1 and --24bit (each depth its renderer, the
 ##     24-bit Mac the MMU swaps), and with --approach (the landing approach);
 ##   - --mission 2, 3, 4, 8 and 9, --mission 4, 7, 8 and 9 --seconds 300, and --mission 3 --haze

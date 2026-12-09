@@ -6,7 +6,7 @@ const Text := preload("res://assets/ui/resource_text.gd")
 
 ## The imported menu, string and information resources (godot/original/menu, str#, text, styl,
 ## vers, size): each decodes from its bytes as the resource evidence says
-## (fixtures/resedit_text.json, written by tools/original/import_resedit.py), and every scene
+## (fixtures/resedit_text.json, written by tools/original/import_resedit.php), and every scene
 ## draws it: the Edit menu dimmed as its enable flags say, the File menu's command keys, the
 ## 120 strings of STR# 129, TEXT 1000 in its styl run's size, TEXT 128 (binary longs) in hex.
 func run() -> bool:

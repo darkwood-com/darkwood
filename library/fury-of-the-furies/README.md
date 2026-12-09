@@ -27,7 +27,7 @@ private Darkwood Core environment; this card holds the historical restoration on
 M1 done: the original Mac media (1.0, 1.1, demo; checksums verified) ingested and extracted,
 the application's pictures shown by the three editions, every custom resource type inventoried
 ([RESOURCE_TYPES.md](docs/formats/RESOURCE_TYPES.md)). The pipeline is also proven on Hellcats'
-own media (`tools/qa/selftest.py`: PASS). Details:
+own media (`tools/qa/selftest.php`: PASS). Details:
 [PROJECT_STATUS.md](docs/architecture/PROJECT_STATUS.md), plan: [roadmap.md](docs/roadmap.md).
 
 ## Start here
@@ -50,8 +50,8 @@ companion `darkwood-core/library/fury-of-the-furies-core` preserves the missing 
 ports with an integrity manifest. From an authorized sibling `darkwood-core` checkout, run:
 
 ```sh
-python3 library/fury-of-the-furies-core/tools/restore.py --public-root ../darkwood --check
-python3 library/fury-of-the-furies-core/tools/restore.py --public-root ../darkwood --apply
+php library/fury-of-the-furies-core/tools/restore.php --public-root ../darkwood --check
+php library/fury-of-the-furies-core/tools/restore.php --public-root ../darkwood --apply
 ```
 
 A public checkout alone is not a complete playable port. The commands below describe the full
@@ -63,9 +63,9 @@ From this public card directory, with the private companion loaded in the siblin
 `darkwood-core` checkout:
 
 ```sh
-python3 tools/run.py --edition original
-python3 tools/run.py --edition native
-python3 tools/run.py --edition enhanced
+php tools/run.php --edition original
+php tools/run.php --edition native
+php tools/run.php --edition enhanced
 ```
 
 Each command verifies and restores only the selected corpus's private Godot assets and
@@ -78,8 +78,8 @@ Use `--core-root /path/to/darkwood-core` for another private checkout, `--godot 
 the Godot editor and pressing F6/F5. Game options follow `--`, for example:
 
 ```sh
-python3 tools/run.py --edition enhanced -- --play-level=0
-python3 tools/run.py --prepare-only
+php tools/run.php --edition enhanced -- --play-level=0
+php tools/run.php --prepare-only
 ```
 
 Without `--play-level`, the game opens its title and menu; choose Game > New game. The launcher
@@ -89,9 +89,9 @@ It does not clone repositories, stage files or change either repository's visibi
 To test the actual main scene, selected CPU and 90 frames of play in each edition:
 
 ```sh
-python3 tools/run.py --edition original --smoke-test
-python3 tools/run.py --edition native --smoke-test
-python3 tools/run.py --edition enhanced --smoke-test
+php tools/run.php --edition original --smoke-test
+php tools/run.php --edition native --smoke-test
+php tools/run.php --edition enhanced --smoke-test
 ```
 
 These tests start from the game's own boot code. `--smoke-test --screenshot=/absolute/file.png`
@@ -103,39 +103,57 @@ also runs the real window renderer and saves its displayed image. The reference 
 From this directory:
 
 ```sh
-nix-shell --run 'python3 tools/ingest.py'                        # originals → unpacked + manifest
-python3 tools/extract.py "sources/unpacked/furyofthefurries.zip/version_1_1/FuryOfTheFurries_1_1.dsk.unpacked/Furries 1.1/Fury of the furries" --edition mac-1.1
-python3 tools/ghidra/install_language.py                          # once: Ghidra language with Mac A-line traps
-python3 tools/ghidra/export_code.py --edition mac-1.1           # CODE → sources/CODE/mac-1.1/*.c
-python3 tools/decomp/inventory.py mac-1.1                       # registry, call graph, trap census
-python3 tools/decomp/type_loads.py mac-1.1                      # who loads which resource type
-nix-shell --run 'python3 tools/emu/q_unpack.py mac-1.1 --all'   # original decompressor, emulated
-nix-shell --run 'python3 tools/emu/level_sky.py mac-1.1'       # original sky builder, emulated
-nix-shell --run 'python3 tools/formats/qmap.py mac-1.1 0 --faithful'  # level 0 as its level bitmap
-python3 tools/build_assets.py mac-1.1                            # → godot/assets/mac-1.1/
-python3 tools/inventory_types.py                                 # → docs/formats/RESOURCE_TYPES.md
-nix-shell --run 'python3 -I tools/emu/export_traps.py'          # game.py's simple traps → godot/original/compat/mac_traps.gd
-nix-shell --run 'python3 -I tools/port68k/gen.py mac-1.1 --recipe tools/port68k/frame.json --write -'
-nix-shell --run 'python3 -I tools/port68k/gen.py mac-1.1 --recipe tools/port68k/startup.json --write -'
-nix-shell --run 'python3 -I tools/port68k/replay.py mac-1.1 0 --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/level0'
-nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --free --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/boot0'
+nix-shell --run 'php tools/ingest.php'                        # originals → unpacked + manifest
+php tools/extract.php "sources/unpacked/furyofthefurries.zip/version_1_1/FuryOfTheFurries_1_1.dsk.unpacked/Furries 1.1/Fury of the furries" --edition mac-1.1
+php tools/ghidra/install_language.php                          # once: Ghidra language with Mac A-line traps
+php tools/ghidra/export_code.php --edition mac-1.1           # CODE → sources/CODE/mac-1.1/*.c
+php tools/decomp/inventory.php mac-1.1                       # registry, call graph, trap census
+php tools/decomp/type_loads.php mac-1.1                      # who loads which resource type
+nix-shell --run 'php tools/emu/q_unpack.php mac-1.1 --all'   # original decompressor, emulated
+nix-shell --run 'php tools/emu/level_sky.php mac-1.1'       # original sky builder, emulated
+nix-shell --run 'php tools/formats/qmap.php mac-1.1 0 --faithful'  # level 0 as its level bitmap
+php tools/build_assets.php mac-1.1                            # → godot/assets/mac-1.1/
+php tools/inventory_types.php                                 # → docs/formats/RESOURCE_TYPES.md
+php tools/emu/export_traps.php                             # shared Macintosh traps → godot/original/compat/mac_traps.gd
+nix-shell --run 'php tools/port68k/gen.php mac-1.1 --recipe tools/port68k/frame.json --write -'
+nix-shell --run 'php tools/port68k/gen.php mac-1.1 --recipe tools/port68k/startup.json --write -'
+nix-shell --run 'php tools/emu/game.php mac-1.1 0 --frames 60' # original Unicorn trace
+nix-shell --run 'php tools/port68k/replay.php mac-1.1 0 --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/level0'
+nix-shell --run 'php -d memory_limit=384M tools/port68k/boot.php mac-1.1 0 --free --frames 600 --keys=-*20,R*60,U*15 --dump godot/assets/mac-1.1/play/boot0'
 /Applications/Godot.app/Contents/MacOS/Godot --path godot -- --edition=original   # opens on Play (--play-level=N; Page Up / Down)
 ```
+
+On macOS, if the Nix PHP process aborts when libffi registers an emulator callback,
+use `/opt/homebrew/bin/php` inside the same Nix shell to keep its Unicorn library.
 
 Validation:
 
 ```sh
-nix-shell --run 'python3 tools/qa/selftest.py --ghidra'          # whole chain on Hellcats media
-python3 tools/formats/q_unpack.py mac-1.1                       # port vs original, 682 resources
-python3 tools/formats/level_sky.py mac-1.1                      # port vs original, 184 levels
+nix-shell --run 'php tools/qa/selftest.php --ghidra'          # whole chain on Hellcats media
+php tools/formats/q_unpack.php mac-1.1                           # port vs original, 682 resources
+php tools/formats/level_sky.php mac-1.1                      # port vs original, 184 levels
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path godot \
   --script res://tests/test_levels.gd -- --corpus=mac-1.1         # also test_corpus, test_q_unpack, test_play, test_boot
-nix-shell --run 'python3 -I tools/port68k/verify.py mac-1.1 0 frame 3:0x812 --until 3:0xdf6,3:0xdfe --frames 300 --keys=-*20,R*60,U*15'
-nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --lockstep'   # start-up vs original, to the frame loop
-nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 105 --free --frames 600 --keys=-*20,R*60,U*15'   # any level, then play
-nix-shell --run 'python3 -I tools/port68k/boot.py mac-1.1 0 --new-game TINY --free --frames 600'   # Game > New game, the name dialog
-nix-shell --run 'python3 -I tools/port68k/discover.py tools/port68k/frame.json mac-1.1 10,20,30 --frames 600'   # routines several levels reach
+nix-shell --run 'php -d memory_limit=384M tools/port68k/verify.php mac-1.1 0 frame 3:0x812 --until 3:0xdf6,3:0xdfe --frames 300 --keys=-*20,R*60,U*15'
+nix-shell --run 'php -d memory_limit=384M tools/port68k/boot.php mac-1.1 0 --lockstep'   # start-up vs original, to the frame loop
+nix-shell --run 'php -d memory_limit=384M tools/port68k/boot.php mac-1.1 105 --free --frames 600 --keys=-*20,R*60,U*15'
+nix-shell --run 'php -d memory_limit=384M tools/port68k/boot.php mac-1.1 0 --new-game TINY --free --frames 600'
+nix-shell --run 'php tools/port68k/discover.php tools/port68k/frame.json mac-1.1 10,20,30 --frames 600'         # routines several levels reach
+nix-shell --run 'php -d memory_limit=384M tools/native/check.php mac-1.1 0 40 --frames 60 --limit 8 --fuzz 4 --provoke 1'
 ```
+
+The boot comparator keeps its Unicorn captures in the local extraction's
+`traces/boot/` directory. Use `--fresh` to refresh a capture and
+`FURY_CHECK_DIRTY=1` to cross-check the tick write log against full memory.
+To enable Native overrides from the private companion during the comparison,
+pass `--frames` and `--native` after restoring the workspace. Repeat
+`--native-module` to select module files explicitly
+(`tools/native/sound.php`, `tools/native/objects.php`, `tools/native/tiny.php`
+and `tools/native/behaviour.php`). The option also accepts absolute paths into the
+private companion. The PHP routine checker loads those four modules by default after restoration.
+Use `--fuzz` for seeded trials from a replay state and `--provoke` to exercise routines with
+synthetic inputs. It reports flag differences separately. Use the boot comparator against
+the original Macintosh execution to check the effect of live flags.
 
 ## Layout
 

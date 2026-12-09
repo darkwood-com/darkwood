@@ -10,7 +10,7 @@ extends "res://original/original_game.gd"
 ## - Motion at the screen's rate (up to 120 images a second: --fps=N): the game's frames (30 a
 ##   second, its own pace) run on their own thread (FuryPlayView.threaded); between two of them the
 ##   view's origin and the Tiny are interpolated, one game frame (33 ms) behind.
-## The levels' bitmaps come upscaled by Real-ESRGAN, locally (tools/enhanced/upscale_levels.py).
+## The levels' bitmaps come upscaled by Real-ESRGAN, locally (tools/enhanced/upscale_levels.php).
 
 const SMOOTH := preload("res://enhanced/smooth.gdshader")
 
@@ -89,7 +89,7 @@ func _process(_delta: float) -> void:
 	_grid(mat)
 	mat.set_shader_parameter("level_on", play.running and _level_layer(mat))
 
-# the level layer: tools/enhanced/upscale_levels.py's files for the level playing -------------------
+# the level layer: tools/enhanced/upscale_levels.php's files for the level playing -------------------
 const A5 := 0x400000
 const VIEW_TOP := 20                            # the view's first game row on the screen (OBSERVED)
 var _log_layer := OS.get_cmdline_user_args().has("--play-log")

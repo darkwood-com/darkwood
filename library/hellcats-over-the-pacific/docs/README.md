@@ -1,7 +1,6 @@
 # Technical documentation
 
-Use the narrowest reference that answers the task. Counts are generated (`python3
-tools/progress_stats.py`, [`generated/`](generated/)) and never copied into prose. Each fact has
+Use the narrowest reference that answers the task. Counts are generated (`php tools/progress_stats.php`, [`generated/`](generated/)) and never copied into prose. Each fact has
 one home; other places link to it.
 
 | Folder | Holds |
@@ -20,11 +19,11 @@ one home; other places link to it.
 | The original's subsystems, and its segment loader | [`architecture/SUBSYSTEM_MAP.md`](architecture/SUBSYSTEM_MAP.md), [`architecture/LOADER_CHAIN.md`](architecture/LOADER_CHAIN.md) |
 | How C becomes GDScript, and how it is verified | [`port/STRICT_PORT_FOUNDATION.md`](port/STRICT_PORT_FOUNDATION.md) |
 | Semantic reconstruction rules | [`port/DECOMPILATION_PROGRESS.md`](port/DECOMPILATION_PROGRESS.md) |
-| The function registry | [`DECOMPILATION_INVENTORY.json`](DECOMPILATION_INVENTORY.json), through `tools/re_query.py` |
+| The function registry | [`DECOMPILATION_INVENTORY.json`](DECOMPILATION_INVENTORY.json), through `tools/re_query.php` |
 | Symbols, globals and call corrections | [`reference/DECOMPILATION_SYMBOLS.md`](reference/DECOMPILATION_SYMBOLS.md) |
 | Structure layouts | [`reference/STRUCTS.md`](reference/STRUCTS.md) |
 | The overlay's definition and service tables | [`reference/OVERLAY_DEFINITION_TABLE.md`](reference/OVERLAY_DEFINITION_TABLE.md), [`reference/OVERLAY_SERVICE_TABLE.md`](reference/OVERLAY_SERVICE_TABLE.md) |
-| Resource formats and retrieval | [`reference/RESOURCE_ANALYSIS.md`](reference/RESOURCE_ANALYSIS.md), through `tools/resedit.py` |
+| Resource formats and retrieval | [`reference/RESOURCE_ANALYSIS.md`](reference/RESOURCE_ANALYSIS.md), through `tools/resedit.php` |
 | Rendering | [`topics/OVERLAY_RENDERER.md`](topics/OVERLAY_RENDERER.md), [`topics/RASTERIZER.md`](topics/RASTERIZER.md) |
 | Cockpit, sound, ships, pilots | [`topics/INSTRUMENT_PANEL.md`](topics/INSTRUMENT_PANEL.md), [`topics/SOUND_SYSTEM.md`](topics/SOUND_SYSTEM.md), [`topics/SHIP_CONTROLLERS.md`](topics/SHIP_CONTROLLERS.md), [`topics/PILOT_ROSTER.md`](topics/PILOT_ROSTER.md) |
 | Copy protection, ID09 glue | [`topics/COPY_PROTECTION_FLOW.md`](topics/COPY_PROTECTION_FLOW.md), [`topics/ID09_GLUE.md`](topics/ID09_GLUE.md) |

@@ -1,5 +1,5 @@
 // Before auto-analysis: the program switched to the 68000:BE:32:MacAline language
-// (tools/ghidra/language, installed by install_language.py), then an empty
+// (tools/ghidra/language, installed by install_language.php), then an empty
 // memory block TRAPS at 0xF00000 and, for every trap word Apple's Traps.a names
 // (tools/ghidra/mac_traps.json), a function at 0xF00000 + (word & 0xFFF) * 2 carrying the trap's
 // name, which every A-line call in the code then targets. Where Traps.a gives several names for

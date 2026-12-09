@@ -127,13 +127,16 @@ itself) that only the sound interrupt ends (CONFIRMED).
 Total: 140 routines rewritten (about 9,580 of the frame code's 32,584 instructions, 29 %, counted, counted from
 tools/port68k/out/frame.py; 36,081 across all recipes), all 140 standing for the generated
 code in the Native edition, in `tools/native/` and
-`godot/native/port/`; checked with `tools/native/check.py`, `tools/port68k/boot.py --native` and
-`godot/tests/test_boot.gd --native`. check.py counts, per routine, the checked calls that wrote
+`godot/native/port/`; the table records the historical Python checks and
+`godot/tests/test_boot.gd --native`. The current `tools/native/check.php` reports
+per routine how many checked calls wrote
 memory beside their stack: a rewrite whose real path no run exercises is not plugged in. For the
 paths play rarely takes (the Tiny at an edge, the view clamped), `--fuzz N` runs N trials per
-checked call from the real state with the routine's inputs (FUZZ in check.py) random, generated
-against rewrite, then puts the state back: synthetic inputs, not gameplay, labelled as such.
-`--every N` spreads the checked calls over a long run.
+checked call on an isolated copy of the replay state, comparing the generated and native
+routines with randomized inputs. `--provoke N` runs the fixture catalog from
+`tools/native/check_fixtures.php`. `--every N` spreads the checked calls over a long run.
+For frame-by-frame comparison with the original, use `tools/port68k/boot.php` with
+the four private modules described in the README.
 
 How a rewrite plugs in: the frame recipe declares it a native (`tools/port68k/frame.json`); the
 Original edition's CPUs decline it (the generated code runs), the Native edition's CPU

@@ -129,7 +129,7 @@ Segment 7 has two ID00 entries: stored offset 0 targets the RTS at file 0x0004, 
 
 ## 7) Implementation handoff artifact
 
-- **[PROVEN]** The proven loader targets below are checked against the jump table the game runtime links ([`godot/original/mac/data/jump_table.json`](../../godot/original/mac/data/jump_table.json), generated from `ID00.bin` by `tools/runtime/build_runtime_data.py`) by `check_loader_targets` in [`tools/qa/test_regression.py`](../../tools/qa/test_regression.py): each one's A5 offset is `jump_table_offset + id00_entry_offset - 16 + 2`, its segment and entry point as tabled here.
+- **[PROVEN]** The proven loader targets below are checked against the jump table the game runtime links ([`godot/original/mac/data/jump_table.json`](../../godot/original/mac/data/jump_table.json), generated from `ID00.bin` by `tools/runtime/build_runtime_data.php`) by `checkLoaderTargets` in [`tools/qa/test_regression.php`](../../tools/qa/test_regression.php): each one's A5 offset is `jump_table_offset + id00_entry_offset - 16 + 2`, its segment and entry point as tabled here.
 - **[UNKNOWN]** Additional targets may be added to that check only when the maintainer re-runs the proof.
 
 ## 8) Godot integration boundary

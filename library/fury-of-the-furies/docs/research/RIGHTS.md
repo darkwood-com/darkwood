@@ -25,17 +25,17 @@ missing resources. They may be restored to the local working tree, but not commi
 
 | File | Translates |
 |---|---|
-| `godot/original/port/q_unpack.gd`, `tools/formats/q_unpack.py` | CODE 2:0x3ec4 (decompressor) |
-| `godot/original/port/build_level_sky.gd`, `tools/formats/level_sky.py` | CODE 5:0x69c (sky) |
-| `godot/original/port/render_level_bitmap.gd`, `level_bitmap` in `tools/formats/qmap.py` | CODE 10:0x394 |
-| `godot/original/port/level_objects.gd`, `tools/formats/objects.py` | CODE 8:0x20ce, 10:0x4, 8:0x182e / 0x19a4 / 0x1b34 |
-| `godot/original/port/tiny.gd`, `tools/formats/tiny.py` | CODE 10:0x66c, 7:0xe4, parts of 3:0xf30, 7:0x430, 5:0x21e |
+| `godot/original/port/q_unpack.gd`, `tools/formats/q_unpack.php` | CODE 2:0x3ec4 (decompressor) |
+| `godot/original/port/build_level_sky.gd`, `tools/formats/level_sky.php` | CODE 5:0x69c (sky) |
+| `godot/original/port/render_level_bitmap.gd`, `levelBitmap` in `tools/formats/qmap.php` | CODE 10:0x394 |
+| `godot/original/port/level_objects.gd`, `tools/formats/objects.php` | CODE 8:0x20ce, 10:0x4, 8:0x182e / 0x19a4 / 0x1b34 |
+| `godot/original/port/tiny.gd`, `tools/formats/tiny.php` | CODE 10:0x66c, 7:0xe4, parts of 3:0xf30, 7:0x430, 5:0x21e |
 | `godot/original/level_loader.gd` | part of CODE 3:0x141a (call order) |
 | `godot/native/port/{behaviour,objects,sound,tiny}.gd`, `tools/native/{behaviour,objects,sound,tiny}.py` | hand-written Native translations of game routines; evidence in `docs/architecture/NATIVE_PLAN.md` |
 
 Generated translations (`tools/port68k/out/`, `godot/original/port/gen/`, written by
-`tools/port68k/gen.py` from the player's own copy) are **ignored by Git**: mechanical, like the
-Ghidra exports, and regenerated locally. So are the start states `replay.py --dump` writes under
+`tools/port68k/gen.php` from the player's own copy) are **ignored by Git**: mechanical, like the
+Ghidra exports, and regenerated locally. So are the start states `replay.php --dump` writes under
 `godot/assets/` (the game's memory). The generator, its recipes (addresses only), the runtimes
 and the tests contain no game code or data.
 
@@ -50,7 +50,7 @@ files and the omitted original media, resources, generated ports and builds are 
 the private companion. Its manifest records SHA-256 and size per file, and its restoration
 tool refuses different local content, tracked public paths and paths without public ignore
 rules. The pipeline self-test on
-Hellcats media (`tools/qa/selftest.py`) exercises the publishable extraction and rendering tools.
+Hellcats media (`tools/qa/selftest.php`) exercises the publishable extraction and rendering tools.
 
 ## Private archive authorization (2026-11-30)
 

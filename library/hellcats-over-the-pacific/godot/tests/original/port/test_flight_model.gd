@@ -13,7 +13,7 @@ const REC := 0x21900
 ## update_aircraft_entity (0xe792). Block 0 (a wreck on the ground, damage word bit 0x800, only
 ## settles and wobbles) is checked by hand from the bytes 0xe792..0xe89c with a twin overlay RNG.
 ## The flight path is checked against the ORIGINAL bytes: tools/original/
-## gen_flight_model_cases.py runs the routine on the binary image in the m68k_emu interpreter
+## gen_flight_model_cases.php runs the routine on the binary image through Unicorn
 ## and records every byte it changes outside the stack (fixtures/flight_model_cases.json); here
 ## the same image, RNG seed and writes go through the port, which must change exactly the
 ## same bytes.

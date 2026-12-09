@@ -4,7 +4,7 @@ extends RefCounted
 ## (CONFIRMED by its disassembly): DATA 0's words copied upwards from A5 - (CODE 0's below-A5
 ## size); after each zero word, as many zero bytes as the next word of ZERO 0 says; ending at A5.
 ## DREL 0's relocations (longs that become addresses by adding A5) are listed, not applied: the
-## Original edition has no flat address space yet. tools/mac/a5world.py is the same construction.
+## Original edition has no flat address space yet. tools/mac/a5world.php is the same construction.
 
 var bytes := PackedByteArray()
 var relocations := PackedInt32Array()

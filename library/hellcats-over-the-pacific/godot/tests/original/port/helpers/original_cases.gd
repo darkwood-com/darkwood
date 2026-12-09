@@ -1,6 +1,6 @@
 extends RefCounted
 
-## Replays an interpreter fixture (tools/original/gen_*_cases.py) through the strict port: each
+## Replays a fixture from tools/original/gen_*_cases.* through the strict port: each
 ## case starts from the binary image (runtime = file - 0x20), seeds the overlay RNG with
 ## overlay_rng_init(1), clears its zero ranges, applies its writes, runs its routine and must
 ## change exactly the bytes the original changed outside the stack guard, leaving a7 restored;

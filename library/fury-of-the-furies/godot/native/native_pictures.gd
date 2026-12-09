@@ -14,7 +14,7 @@ var index := 0
 func _ready() -> void:
 	var path := "res://assets/%s/resources.json" % corpus
 	if corpus == "" or not FileAccess.file_exists(path):
-		title.text = "Native edition: no corpus in godot/assets (tools/build_assets.py)."
+		title.text = "Native edition: no corpus in godot/assets (tools/build_assets.php)."
 		return
 	for r in JSON.parse_string(FileAccess.get_file_as_string(path)):
 		if r["type"] == "PICT" and r["png"] != null:

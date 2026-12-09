@@ -4468,7 +4468,7 @@ func emit_faces_unnumbered() -> void:
 	_emit_root_chains(false)
 
 ## Batch 2 of the frame step's closure (hook 10): drafted from 1.0.3's port through the placed routine pairs
-## (tools/leyte/draft_overlay_port.py) and settled against Leyte's listing. Each routine tests its loop counts before
+## (tools/leyte/draft_overlay_port.php) and settled against Leyte's listing. Each routine tests its loop counts before
 ## entering (1.0.3 jumped to the test at the bottom: the same iterations); what else differs is said with it.
 
 ## The view-vertex projection (1.0.3's _project_view_vertex), which Leyte inlines in project_prepared_object (0xb902)
@@ -4699,7 +4699,7 @@ func collect_near_objects(list: int, count_ptr: int) -> void:
 	memory.write_u32(0x219b8, C68kScript.u32(C68kScript.divs_trunc(C68kScript.s32(point - 0x21f44), 12)))
 	memory.write_u32(count_ptr, C68kScript.u32(C68kScript.asr32(C68kScript.s32(keep - list), 2)))
 
-## Batch 3 of the frame step's closure (hook 10), drafted (tools/leyte/draft_overlay_port.py) and settled against
+## Batch 3 of the frame step's closure (hook 10), drafted (tools/leyte/draft_overlay_port.php) and settled against
 ## Leyte's listing.
 
 ## 0x14c6 (1.0.3's lock_overlay_buffers 0xe3a, the same 18 instructions on the host world's moved fields): lock the host

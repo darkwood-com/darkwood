@@ -2,7 +2,7 @@
 
 The authorized archives are versioned in the private `fury-of-the-furies-core` card.
 They are no longer duplicated here by default. Restore the complete private workspace
-before running ingestion; launching Godot only needs `python3 tools/run.py`.
+before running ingestion; launching Godot only needs `php tools/run.php`.
 
 Put the original archives here exactly as downloaded, without renaming or unpacking them:
 

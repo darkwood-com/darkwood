@@ -1,5 +1,5 @@
 {
-  "about": "tools/port68k/gen.py recipe: play_level's frame body (3:0x812 .. 3:0xdf2) and every routine it reaches. Addresses only: no game data.",
+  "about": "tools/port68k/gen.php recipe: play_level's frame body (3:0x812 .. 3:0xdf2) and every routine it reaches. Addresses only: no game data.",
   "name": "frame",
   "roots": [
     "2:0x21c",
@@ -413,12 +413,12 @@
     "9:0xf02": "reached from the input routine (6:0x12ec); not followed yet (CODE 4 jump tables)",
     "10:0x2c6c": "pause / options screen: menus and the event loop",
     "9:0x65a": "write_data_resource (saves): dropped",
-    "2:0x616e": "new_offscreen: the runtime's colour port (tools/emu/game.py HLE)",
+    "2:0x616e": "new_offscreen: the runtime's colour port (tools/emu/game.php HLE)",
     "6:0xeba": "open_preferences: none; PREF from the application",
     "6:0x1014": "open_save_file: none",
     "6:0x101e": "close_save_file",
     "3:0x2a14": "build_saved_games_menu: no Menu Manager",
-    "10:0x1f22": "play_cutscenes: skipped, as in tools/emu/game.py",
+    "10:0x1f22": "play_cutscenes: skipped, as in tools/emu/game.php",
     "10:0x5b9a": "title_screen: waits for the player, skipped",
     "10:0x4eca": "planet_map_screen: an interlude, skipped",
     "10:0x130a": "the level name message, waits for a key: skipped"
@@ -490,6 +490,8 @@
     "7:0x4": "tiny_frame_pointer",
     "7:0xe4": "draw_tiny",
     "8:0x26e8": "object_fell",
+    "8:0x3a20": "spark_spawn",
+    "3:0xe2e": "level_bytes",
     "8:0x2738": "object_decide",
     "8:0x2a7c": "object_arrive",
     "8:0x2996": "object_animate",

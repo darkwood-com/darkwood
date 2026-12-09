@@ -54,7 +54,7 @@ A comment, a document or a commit never states as original behaviour what is onl
 
 | Subsystem | Look for | Status |
 |---|---|---|
-| Compressed data (`Q…` types) | `q_unpack` (2:0x3ec4) | CONFIRMED by running the original code on all 682 (tools/emu/q_unpack.py); port pending |
+| Compressed data (`Q…` types) | `q_unpack` (2:0x3ec4) | CONFIRMED by running the original code on all 682 (tools/emu/q_unpack.php); port pending |
 | Sprites, animations, palettes (`clut`, `pltt`) | `QBRT` / `BRUT` / `QBRX` / `QB16`, `QFLM` / `FILM`, `clut` 0..4 named after the Tinies, `pltt` per world | UNKNOWN (types and names CONFIRMED as data: formats/RESOURCE_TYPES.md) |
 | Layers, backgrounds, effects, UI | the level is one pre-rendered bitmap (render_level_bitmap) patched by animate_tiles; objects and sprites: formats/OBJECTS.md (draw passes 8:0x4984 / 0x479e / 0x4840) | level bitmap and object sprites CONFIRMED; the Tinies, the background picture UNKNOWN |
 | Pictures (title, menus) | `PICT` | CONFIRMED as data: 4 in the application (yellow Tiny icon 256 / 30001, interface 128 / 129), 1 in the data fork; drawn pixel-exact |

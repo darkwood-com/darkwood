@@ -8,7 +8,7 @@ const Finder := preload("res://assets/ui/finder_view.gd")
 
 ## The imported interface resources beyond the dialogs (godot/original/cntl, bndl, fref and the
 ## icon families, cicn, clut): CNTL / BNDL / FREF decode as the resource evidence says
-## (fixtures/resedit_interface.json, written by tools/original/import_resedit.py); every icon
+## (fixtures/resedit_interface.json, written by tools/original/import_resedit.php); every icon
 ## decoded from its bytes matches the PNG derived next to it wherever that PNG is opaque (all but
 ## ics8: its derived PNGs do not follow the default 8-bit table, e.g. entry 245 comes out dark blue
 ## and 255 mid grey, while the icl8 PNGs follow it exactly); every cicn matches its PNG; and every

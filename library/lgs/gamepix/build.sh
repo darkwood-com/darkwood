@@ -10,5 +10,5 @@ cd "$ROOT/Godot"
 "$GODOT" --headless --export-release GamePix "$OUT/index.html"
 cp "$ROOT/gamepix/loading-background.jpg" "$OUT/background.jpg"
 rm -f "$ROOT/Exports/lgs-gamepix.zip"
-(cd "$OUT" && python3 -m zipfile -c "$ROOT/Exports/lgs-gamepix.zip" *)
+(cd "$OUT" && zip -q -r "$ROOT/Exports/lgs-gamepix.zip" ./*)
 echo "$ROOT/Exports/lgs-gamepix.zip"

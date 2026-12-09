@@ -27,10 +27,10 @@ The Web preset excludes optional high-resolution replacements and QA captures.
 ## Local validation
 
 ```sh
-python3 tools/run.py --edition enhanced-mobile -- --touch
-python3 tools/run.py --edition enhanced-mobile --smoke-test
+php tools/run.php --edition enhanced-mobile -- --touch
+php tools/run.php --edition enhanced-mobile --smoke-test
 godot --headless --path godot --script res://tests/test_mobile_controls.gd
-python3 tools/run.py --edition enhanced-mobile --web-output builds/enhanced-mobile-web
+php tools/run.php --edition enhanced-mobile --web-output builds/enhanced-mobile-web
 ```
 
 The dedicated Godot 4.7 Web preset starts Enhanced Mobile on desktop as well as on mobile. The

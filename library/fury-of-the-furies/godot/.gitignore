@@ -1,6 +1,6 @@
 # Godot 4 ignored files
 .godot/
 *.uid
-# The original game's resources, mirrored by tools/build_assets.py: proprietary, never committed.
+# The original game's resources, mirrored by tools/build_assets.php: proprietary, never committed.
 /assets/*
 !/assets/README.md

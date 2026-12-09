@@ -8,7 +8,8 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 cd "$ROOT/Godot"
 "$GODOT" --headless --import
 "$GODOT" --headless --export-release GamePix "$OUT/index.html"
-python3 -c "from PIL import Image;Image.open('$ROOT/gamepix/cover-1360x850.jpg').convert('RGB').save('$OUT/background.jpg',quality=88)"
+php -r '$cover = imagecreatefromjpeg($argv[1]); exit($cover !== false && imagejpeg($cover, $argv[2], 88) ? 0 : 1);' \
+  "$ROOT/gamepix/cover-1360x850.jpg" "$OUT/background.jpg"
 rm -f "$ROOT/Exports/chinesepuzzle-gamepix.zip"
-(cd "$OUT" && python3 -m zipfile -c "$ROOT/Exports/chinesepuzzle-gamepix.zip" *)
+(cd "$OUT" && zip -q -r "$ROOT/Exports/chinesepuzzle-gamepix.zip" ./*)
 echo "$ROOT/Exports/chinesepuzzle-gamepix.zip"

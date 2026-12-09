@@ -1,8 +1,8 @@
 extends "res://tests/original/mac/test_unexported_routines.gd"
 
 ## The routines the runtime writes for Leyte Gulf (original/leyte/machine/leyte_runtime.gd), checked
-## against Leyte's original bytes: tools/leyte/gen_leyte_runtime_cases.py runs each on the m68k
-## interpreter (fixtures/runtime_cases.json); here the same memory goes into a machine the Leyte
+## against Leyte's original bytes: tools/leyte/gen_leyte_runtime_cases.php runs each on the m68k
+## emulator (fixtures/runtime_cases.json); here the same memory goes into a machine the Leyte
 ## profile builds, and the runtime's routine must return, leave and call the same, as
 ## test_unexported_routines.gd checks 1.0.3's (its call logging is used as it is). The profile's
 ## storage is a temporary root of this test's own (never user://leyte-gulf or user://resources),

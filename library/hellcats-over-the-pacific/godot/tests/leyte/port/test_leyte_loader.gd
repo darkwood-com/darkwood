@@ -9,7 +9,7 @@ const LeyteID08 := preload("res://original/leyte/port/ID08.gd")
 ## emulator (fixtures/loader_image.json, tools/leyte/gen_loader_fixture.py): the same header, image
 ## base, heap blocks, File Manager calls, and image and payload bytes (SHA-256), up to JT $51a, where
 ## the emulator run stops. The stand-ins serve the fork as the harness's File Manager does
-## (tools/leyte/loader_harness.py: one file, "Leyte Gulf", read at the mark; fnfErr / rfNumErr /
+## (tools/leyte/loader_harness.php: one file, "Leyte Gulf", read at the mark; fnfErr / rfNumErr /
 ## eofErr), allocate as its heap (4-aligned from 0x300000). And an external relocation record must
 ## take the loader's error path (the message A5 - 0xe2c) and drop the image.
 

@@ -8,7 +8,7 @@ is ported; this page records what is known before any port.
 
 ## How much is Hellcats 1.0.3's code
 
-`tools/mac_resources/leyte_match.py` looks for each of 1.0.3's decompiled functions in Leyte's
+`tools/mac_resources/leyte_match.php` looks for each of 1.0.3's decompiled functions in Leyte's
 code: byte for byte; then with the operands that move with the image masked (in the host segments
 A5- and PC-relative displacements, by opcode list; in the overlay PC-relative displacements and every
 long its relocation table names, 2,964 in 1.0.3's and 3,248 in Leyte's); then by instruction
@@ -26,7 +26,7 @@ for relocations); the rest is new or rewritten, so Leyte Gulf is a title of its 
 recompiled 1.0.3: a port reuses verified functions only where the first two columns say so, and
 "same instructions" functions only after their operand changes are explained.
 
-`tools/mac_resources/leyte_correspondence.py` writes the same matching per function, with the
+`tools/mac_resources/leyte_correspondence.php` writes the same matching per function, with the
 Leyte offset found, as `sources/leyte-gulf-1-0/correspondence.json` (generated; `--check` compares).
 Functions under six bytes count as not found. The overlay's 1.0.3 addresses are file offsets (the
 code starts after the 0x20-byte header) and so are the Leyte offsets written; until loop 12 both
@@ -64,7 +64,7 @@ What loading Leyte in the Original runtime needs, from that:
   a "Pacific Conflict" file, with its header (same format 0x107) and relocations.
 - The overlay port: 184 functions named so far (Leyte Gulf overlay.names.json); 274 Leyte's own.
 
-A5 offset map (`sources/leyte-gulf-1-0/a5_map.json`, tools/leyte/a5_map.py, `--check` in the QA): in the
+A5 offset map (`sources/leyte-gulf-1-0/a5_map.json`, tools/leyte/a5_map.php, `--check` in the QA): in the
 host's identical / moved pairs (171 used; 4 whose Leyte copy several 1.0.3 functions claim left out),
 an A5-relative operand at the same position names the same global or jump-table slot in both: 162
 offsets mapped (115 globals, 47 jump-table slots; 38 globals at the same offset, the others moved in
@@ -72,22 +72,22 @@ blocks: -126, -134, -62, -122... so a per-offset map, not a shift), 1 conflict (
 offsets: mapped nowhere), 98 offsets the 1.0.3 host uses not reached yet (in its same-instruction and
 new functions).
 
-Host ports (sources/leyte-gulf-1-0/host_ports.json, tools/leyte/gen_host_ports.py, checked in QA): ID01
+Host ports (sources/leyte-gulf-1-0/host_ports.json, tools/leyte/gen_host_ports.php, checked in QA): ID01
 reused unchanged (its six ported routines byte-identical); ID07 generated from 1.0.3's port, A5
 constants remapped through the map, jump-table slots verified to reach the same routines (CODE 0's
 entries and the correspondence), and one reviewed immediate (STR# 129: 123 strings in Leyte, 120 in
-1.0.3); its cases are Leyte's own CODE 7 run on the 68000 emulator (tools/leyte/gen_leyte_id07_cases.py),
+1.0.3); its cases are Leyte's own CODE 7 run on the 68000 emulator (tools/leyte/gen_leyte_id07_cases.php),
 and the port matches them (tests/leyte/port/test_leyte_id07.gd). That immediate was found by the
 emulator, not by the instruction comparison: capstone stopped at ID07's inline switch table. All
 Leyte tools now disassemble past inline data (skipdata), which also withdrew one layout name
 (animate_smoke_trail: the counts differ past its data) and found one more A5 pair.
 
 Title profile, first stage: Leyte's resource fork (113 resources) and CODE 0..9 extracted verbatim
-(tools/leyte/extract_resources.py) and mirrored in godot/assets/leyte-gulf-1.0/; the runtime's
+(tools/leyte/extract_resources.php) and mirrored in godot/assets/leyte-gulf-1.0/; the runtime's
 resource layer (assets/ui/resource_files.gd) reads them with `title = "leyte-gulf"`, never falling
 back to Hellcats' (tests/leyte/test_leyte_resources.gd).
 
-Jump table (godot/original/leyte/data/jump_table.json, tools/leyte/build_jump_table.py): Leyte's 184
+Jump table (godot/original/leyte/data/jump_table.json, tools/leyte/build_jump_table.php): Leyte's 184
 slots from its CODE 0, named where a Leyte port proves the routine (5 so far).
 
 ## Open before a port

@@ -2,7 +2,7 @@ class_name StrictID02v104
 extends RefCounted
 ## Hellcats 1.0.4's sound driver: the code its updater appends to CODE 2 (0x4e1a..0x6100), translated
 ## from sources/hellcats-1-0-4/CODE/ID02.delta.decomp.c (each function checked on the 68020
-## interpreter against the 1.0.4 bytes by tools/original/check_1_0_4_sound.py). In 1.0.4 the eight
+## interpreter against the 1.0.4 bytes by tools/original/check_1_0_4_sound.php). In 1.0.4 the eight
 ## 1.0.3 entries init_sound_system .. shutdown_sound jump here; every other ID02 function is 1.0.3's
 ## (ID02.gd); ID02_v1_0_4.gd routes them here when the runtime runs 1.0.4.
 ##

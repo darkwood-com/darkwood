@@ -11,8 +11,8 @@
 
 The private `darkwood-core/library/fury-of-the-furies-core/resources/sources/` tree is the
 versioned archive. Non-runtime source copies have been relocated there. Launching the game
-with `python3 tools/run.py` does not need to restore them. To work on ingestion, extraction
-or reconstruction, first run the private card's `tools/restore.py --public-root ../darkwood
+with `php tools/run.php` does not need to restore them. To work on ingestion, extraction
+or reconstruction, first run the private card's `tools/restore.php --public-root ../darkwood
 --apply` from the private monorepo (the default scope restores the complete workspace).
 
 Nothing under `originals/` is ever modified. Everything else here is regenerated from it, so

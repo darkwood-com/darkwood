@@ -14,7 +14,7 @@ The Macintosh the port runs on is in `../runtime/`; the original resources it re
 From the repository root, verify correspondence with:
 
 ```sh
-python3 tools/original/check_sync.py --json
+php tools/original/check_sync.php --json
 ```
 
 The command only reports. It never updates hashes or translated GDScript.

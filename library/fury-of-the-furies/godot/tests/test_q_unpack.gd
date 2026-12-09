@@ -1,7 +1,7 @@
 extends SceneTree
 ## FuryQUnpack (original/port/q_unpack.gd) against the original routine: every Q resource of the
 ## mirrored data fork unpacked and its SHA-256 compared with q_unpack_reference.json (the outputs
-## of CODE 2:0x3ec4 run in a 68040 emulator, tools/emu/q_unpack.py).
+## of CODE 2:0x3ec4 run in a 68040 emulator, tools/emu/q_unpack.php).
 ## godot --headless --path godot --script res://tests/test_q_unpack.gd -- --corpus=mac-1.1 [--type=QMAP]
 ## Ends with "RESULT: PASS" / "RESULT: FAIL"; check the log for SCRIPT ERROR too.
 

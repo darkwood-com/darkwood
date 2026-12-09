@@ -8,7 +8,7 @@ The initial 8,679 useful untracked local files are versioned with identical hash
 private `fury-of-the-furies-core` companion. The 6,928 non-runtime copies were relocated out of
 the maintained public checkout after verification against that committed archive. Caches and
 agent state are not source material.
-`tools/run.py` restores only the Godot runtime from that card, imports it and launches the real
+`tools/run.php` restores only the Godot runtime from that card, imports it and launches the real
 main scene for Original, Native or Enhanced. The default `mac-1.1` runtime is 1,751 files;
 original archives, research extractions and exported builds stay private. Local runtime
 copies remain ignored by the public repository.
@@ -25,8 +25,8 @@ actual window renderer. See the root README for launch, preparation and smoke-te
 - Editions researched; Macintosh 1.1 (68k, with the PPC half as cross-check) chosen as reference
   ([EDITIONS.md](../research/EDITIONS.md)); provenance and checksums of the Mac archives recorded
   ([SOURCES.md](../research/SOURCES.md)); rights policy written and enforced by `.gitignore`.
-- Pipeline: `ingest.py` → `extract.py` → `ghidra/export_code.py` → `build_assets.py`, proven
-  end to end on Hellcats' media by `tools/qa/selftest.py --ghidra` (PASS: 109/109 resources equal,
+- Pipeline: `ingest.php` → `extract.php` → `ghidra/export_code.php` → `build_assets.php`, proven
+  end to end on Hellcats' media by `tools/qa/selftest.php --ghidra` (PASS: 109/109 resources equal,
   3/3 PICTs pixel-exact, 291/293 exported functions found + 68 more, Godot cross-check PASS).
 - Godot: launcher with `--edition` and `--corpus`; Original opens the application's resource fork
   with its own Resource Manager and draws its PICTs with its own DrawPicture subset; Native shows
@@ -45,9 +45,9 @@ actual window renderer. See the root README for launch, preparation and smoke-te
 - Originals: the Macintosh Repository zip (1.0 floppies, 1.1 CD image, manual) and demo, and
   archive.org's flux dump of the retail floppies, which is byte-identical to the zip's 1.0. All
   published checksums match (`sources/manifest.json`).
-- `ingest.py` now joins the 1.0 three-disk Compact Pro installer into one archive (`unar`
+- `ingest.php` now joins the 1.0 three-disk Compact Pro installer into one archive (`unar`
   verifies both forks' CRCs) and keeps Finder info for files read from disk images.
-- `extract.py` also extracts a data fork that is a resource file: Fury's game data.
+- `extract.php` also extracts a data fork that is a resource file: Fury's game data.
 - Three editions extracted (`mac-1.0`, `mac-1.1`, `mac-demo`), versions read from their own
   `vers`; details in [EDITIONS.md](../research/EDITIONS.md#the-three-macintosh-builds-confirmed-m1-2026-11-27)
   and [RESOURCE_TYPES.md](../formats/RESOURCE_TYPES.md).
@@ -59,7 +59,7 @@ actual window renderer. See the root README for launch, preparation and smoke-te
 
 - Ghidra exports of 1.1 and 1.0 with Macintosh A-line traps decoded (Fury's own language variant,
   PIPELINE.md): 1.1 = 1,137 functions, 1,123 decompiled, no truncation (631 with the stock 68000).
-- Registry and call graph (`tools/decomp/inventory.py`): 874 calls through the jump table resolved,
+- Registry and call graph (`tools/decomp/inventory.php`): 874 calls through the jump table resolved,
   350 distinct traps; CODE 7 "Tiny Code" and 8 "Big" call no trap at all (pure game logic,
   INFERRED from that), [CODE_mac-1.1.md](../reverse-engineering/CODE_mac-1.1.md).
 - Type-load map: 102 sites, nearly all through one routine, [TYPE_LOADS_mac-1.1.md](../reverse-engineering/TYPE_LOADS_mac-1.1.md).
@@ -72,11 +72,11 @@ actual window renderer. See the root README for launch, preparation and smoke-te
   (`tools/emu/`, Unicorn) on all 682 compressed resources; the map grid (78 × 51 cells of 16 px)
   is confirmed by the code and checked on all 184 maps; the tile sheet, palette and background of
   each level are traced in the code (graphics set at map +0x1F18; `setup_level` 3:0x141a), and
-  maps draw as their levels in 256 colours (`tools/formats/qmap.py`).
+  maps draw as their levels in 256 colours (`tools/formats/qmap.php`).
 - The level bitmap: `render_level_bitmap` (10:0x394) pre-renders the whole level, then replaces
   colour 62 by a per-row sky colour that `build_level_sky` (5:0x69c, run in the emulator for all
   184 levels) computes as a palette gradient; maps now draw exactly as that bitmap
-  (`qmap.py --faithful`).
+  (`qmap.php --faithful`).
 
 ## First ports (M3 started)
 

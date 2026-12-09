@@ -71,7 +71,7 @@ static func replay(fixture_path: String, port_script: GDScript) -> bool:
 	ok = Assertions.assert_equal(mismatches, 0, "%s: %d cases match the original" % [fixture_path.get_file(), fixture["cases"].size()]) and ok
 	return ok
 
-## The port side of tools/original/segment_stubs.py: log the arguments (an Array argument is a
+## The port side of tools/original/segment_fixtures.php: log the arguments (an Array argument is a
 ## dereferenced buffer, logged long by long, and so is a pointer whose derefs entry is a long count; an "out" argument is a pointer the stand-in writes its
 ## long through, unlogged; "outseq" writes the value for the call's number) at base (count, then
 ## the longs of each call, or under the key "-1" = "digest" a running hash h * 31 + value) and return the long at base - 4 (or the entry's next scripted result),
@@ -111,7 +111,7 @@ static func _stub(mem, base: int, sizes: Array, result_size: int, results: Array
 		return result & 0xffff if result_size == 2 else result
 
 ## ["out", value] writes a long; ["out", value, size] a byte / word / long; a list value writes
-## several longs (a rect). The port side of segment_stubs.write_out.
+## several longs (a rect). The port side of segmentOutputValue.
 static func _write_out(mem, address: int, spec: Array) -> void:
 	if spec[1] is Array:
 		for k in spec[1].size():
@@ -126,7 +126,7 @@ static func _write_out(mem, address: int, spec: Array) -> void:
 		_:
 			mem.write_u32(address, int(spec[1]) & 0xffffffff)
 
-## The port side of segment_stubs.a0_trap: the port passes [D0, A0]; D0's low word (when the spec
+## The port side of the A0 branch of segmentRegisterTrap: the port passes [D0, A0]; D0's low word (when the spec
 ## says "d0") and the block's first spec["block"] longs are logged, the spec's "out" fields written
 ## into the block, and the result returned.
 static func _a0_stub(mem, base: int, spec: Dictionary, results: Array) -> Callable:

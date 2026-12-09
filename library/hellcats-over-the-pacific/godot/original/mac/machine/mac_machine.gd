@@ -193,7 +193,7 @@ func init_a5_world() -> void:
 		memory.write_u32(cell, (memory.read_u32(cell) + A5) & 0xffffffff)
 
 ## What ran, when recording (smoke_session.gd --coverage; null otherwise): the strict port's own
-## functions are recorded by the instrumented copies (tools/original/coverage_copies.py) into this
+## functions are recorded by the instrumented copies (tools/original/coverage_copies.php) into this
 ## same dictionary, the runtime-written routines by cover_key below.
 var coverage = null
 

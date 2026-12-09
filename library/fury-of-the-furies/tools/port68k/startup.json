@@ -1,5 +1,5 @@
 {
-  "about": "tools/port68k/gen.py recipe: start-up (3:0x11d8), then setup_level (3:0x141a) until play_level first enters its frame loop (3:0x812), and every routine they reach. Addresses only: no game data.",
+  "about": "tools/port68k/gen.php recipe: start-up (3:0x11d8), then setup_level (3:0x141a) until play_level first enters its frame loop (3:0x812), and every routine they reach. Addresses only: no game data.",
   "name": "startup",
   "roots": [
     "3:0x11d8",
@@ -223,17 +223,17 @@
     "2:0x71fc": "2:0x71ea waits for the VBL task to set A5-17"
   },
   "stubs": {
-    "9:0x47a": "load_data_resource: the runtime's resource file (tools/emu/game.py HLE)",
+    "9:0x47a": "load_data_resource: the runtime's resource file (tools/emu/game.php HLE)",
     "9:0x7d2": "open_data_file: served by load_data_resource",
     "9:0x7ec": "close_data_file",
     "9:0x65a": "write_data_resource (saves): dropped",
-    "2:0x616e": "new_offscreen: the runtime's colour port (tools/emu/game.py HLE)",
+    "2:0x616e": "new_offscreen: the runtime's colour port (tools/emu/game.php HLE)",
     "2:0x3ec4": "q_unpack: writes its decoder as code; the runtime uses the q_unpack port",
     "6:0xeba": "open_preferences: none; PREF from the application",
     "6:0x1014": "open_save_file: none",
     "6:0x101e": "close_save_file",
     "3:0x2a14": "build_saved_games_menu: no Menu Manager",
-    "10:0x1f22": "play_cutscenes: skipped, as in tools/emu/game.py",
+    "10:0x1f22": "play_cutscenes: skipped, as in tools/emu/game.php",
     "10:0x4eca": "planet_map_screen: an interlude, skipped",
     "10:0x130a": "the level name message, waits for a key: skipped"
   },
@@ -242,7 +242,8 @@
     "5:0x40dc": "a glyph's drawing code, compiled by the game into the heap (tables at A5-0x3da4 / A5-0x3da0): native_compiled_sprite does it; c.fail if that native declines"
   },
   "natives": {
-    "5:0x40dc": "compiled_sprite"
+    "5:0x40dc": "compiled_sprite",
+    "3:0xe2e": "level_bytes"
   },
   "discovered_by": [
     {

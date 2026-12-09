@@ -15,8 +15,8 @@ on an emulated Macintosh:
   Standard File). [`GAME_RUNTIME.md`](GAME_RUNTIME.md) describes it, with the
   index of the 35 routines Ghidra never defined.
 
-Run `python3 tools/progress_stats.py` for current reconstruction, translation,
-and resource counts, and `python3 tools/original/check_sync.py --json` for
+Run `php tools/progress_stats.php` for current reconstruction, translation,
+and resource counts, and `php tools/original/check_sync.php --json` for
 source-hash synchronization.
 
 ## How fixes travel
@@ -35,22 +35,22 @@ The project's next steps are in the README's
 
 ## Checkpoint
 
-- Baselines: Python QA passes in `shell.nix` (Pillow, Capstone); Godot suite 81/81 (its exit leak
+- Baselines: Python QA passes in `shell.nix` (PHP GD, Capstone); Godot suite 81/81 (its exit leak
   warnings are the segments' self-bound `code_table` Callables, README Validation); the full
   `smoke_session.gd` passes.
 - Runtime coverage 661 / 740: `smoke_session.gd --approach` (saved setting +0x0a = host +0xa4,
   STRUCTS.md; 'g' twice in phase 5's flight under the target lock) ran
   try_begin_landing_approach and its three callees.
 - Step 1 cleanup done: nothing unreferenced in godot/original/mac, resources, scenes or tools/;
-  quoted code paths are checked (`check_doc_paths.py`); the semantic C's header comments name
+  quoted code paths are checked (`check_doc_paths.php`); the semantic C's header comments name
   recovered functions as `name (FUN_*)` except false entries, runtime aliases and Ghidra labels.
 - Blocked: the refuel path (outcome 9, 5 functions) needs a touchdown and stop on a friendly
   runway; the --approach glide, flown with the target lock still held, ends "augered in" before
   phase 5's release (234.8 s), so no scripted flight lands yet.
 - GAME_RUNTIME.md's Architecture table already inventories the runtime for the native phases; its milestone 5
   now links the routine index instead of repeating it.
-- Phase 0 (README roadmap) done: `tools/resedit.py` takes every payload from the 1.0.3 floppy
-  (`tools/mac_resources/hfs.py`); the eight sounds the mirror had from 1.0.4 are now 1.0.3's and
+- Phase 0 (README roadmap) done: `tools/resedit.php` takes every payload from the 1.0.3 floppy
+  (`tools/mac_resources/hfs.php`); the eight sounds the mirror had from 1.0.4 are now 1.0.3's and
   DITL 135 is complete (544 bytes); the 1.0.4 differences are recorded per resource
   (`version_1_0_4`). Redundant media removed (`sources/mac-os-9/README.md`); the StuffIt
   archive's undecompressed third application copy is kept.
@@ -99,12 +99,12 @@ The project's next steps are in the README's
 - Phase 5, iteration 13: `sources/hellcats-1-0-4/CODE/ID02.delta.decomp.c` reconstructs 4 of the
   11 new routines (set_sound_playback_rate / release_channel_loop / silence_sound_channel /
   is_channel_playing 1.0.4) and the driver's variable layout; UNVERIFIED.
-- Phase 5, iteration 14: those 4 VERIFIED on the interpreter (`tools/original/check_1_0_4_sound.py`,
+- Phase 5, iteration 14: those 4 VERIFIED on the interpreter (`tools/original/check_1_0_4_sound.php`,
   in QA); m68k_emu.py gained the 68020 full-format base displacement and memory-indirect modes.
 - Phase 5, iteration 15: alloc_sound_buffer_node 1.0.4 (0x4fa6) reconstructed and VERIFIED; record
   +0x04 is the free-list head (as 1.0.3). 5 / 11 routines verified.
 - Closed: every 1.0.3 emulator fixture regenerated after the m68k_emu.py addressing change (all
-  `tools/original/gen_*_cases.py` and `tools/runtime/gen_runtime_cases.py`, 26 min): byte-identical;
+  `tools/original/gen_*_cases.py` and `tools/runtime/gen_runtime_cases.php`, 26 min): byte-identical;
   the only fixture differences from the index are phase 0's (the 8 sounds, DITL 135).
 - Phase 5, iteration 16: play / enqueue 1.0.4 VERIFIED (real node helper, every pool field
   compared); 7 / 11. Channels other than 0 drop the last 0x73a bytes: the 1,850 the eight replaced
@@ -120,7 +120,7 @@ The project's next steps are in the README's
 - Phase 5, iteration 20: `godot/original/port/ID02_104.gd` (StrictID02v104): the 10 driver routines
   in GDScript (`*_104`, a separate class: ID02.gd's signatures differ, e.g. void vs D0); compiles and
   runs init / play / mix / shutdown with stub traps. Not verified against the bytes yet, not wired.
-- Phase 5, iteration 21: `tools/original/gen_id02_104_sound_cases.py` (98 cases from the 1.0.4 bytes,
+- Phase 5, iteration 21: `tools/original/gen_id02_104_sound_cases.php` (98 cases from the 1.0.4 bytes,
   `--check` in QA) and `tests/original/port/test_id02_104_sound.gd`: ID02_104.gd matches on all 98.
   The 1.0.4 driver chain is complete: bytes -> delta.decomp.c (VERIFIED) -> ID02_104.gd (replayed).
 - Phase 5, iteration 22: 1.0.4 runs. `port/ID02_v1_0_4.gd` (CODE 2 with the 8 sound entries on the
@@ -137,7 +137,7 @@ The project's next steps are in the README's
   script `native/native_game.gd`): keyboard through InputMap actions (`native/input/controls.gd`,
   defaults = the original keys, posting the same Mac keys). Godot 86/86 (test_native_controls.gd).
 - Phase 8 (independent of Native), iteration 25: Leyte Gulf first estimate
-  (`tools/mac_resources/leyte_match.py`, `docs/topics/LEYTE_GULF.md`): host 175 / 297 of 1.0.3's
+  (`tools/mac_resources/leyte_match.php`, `docs/topics/LEYTE_GULF.md`): host 175 / 297 of 1.0.3's
   functions found (77 identical), overlay 67 / 443; masks are opcode lists, so a lower bound.
 - Phase 6 needs a decision: the remaining adapters (sound, dialogs, saves) replace emulated
   subsystems whose behaviour is defined by the Original machine's state, i.e. phase 7's typed
@@ -374,7 +374,7 @@ Loop 5 (Native Camera Independence, job 27dd3817):
   overlay_frame_step 0x6598 (both camera matrices, 0x1d744).
 - All of them are Native. Hand-written on the views: tick_view_attached_object,
   face_object_to_camera, shape_free_plume, update_direction_needle (with the earlier three). The
-  rest is generated: the generator (now `tools/native/gen_routed_port.py`) copies the eight functions verbatim from
+  rest is generated: the generator (now `tools/native/gen_routed_port.php`) copies the eight functions verbatim from
   pacific_conflict.gd into the generated adapters (now `native/state/routed_port.gd`) with `memory.` -> `_routed.` and
   nothing else (`--check` in the Python QA: camera-adapters); `routed_memory.gd` sends an access to
   the block to the angle state, and fails on any access that is not exactly one field (no byte or
@@ -452,7 +452,7 @@ Loop 7 (Autonomous Native development, job 569b9755), in progress:
   the heap owns once freed); the host's overlay reset (before every overlay entry) releases them
   all. Controllers first: the 25 constructors allocate through _alloc_record. Rollback switch
   `record_storage_godot`.
-- Decision (routing): the whole overlay runs routed on Native. `tools/native/gen_routed_port.py`
+- Decision (routing): the whole overlay runs routed on Native. `tools/native/gen_routed_port.php`
   (was gen_camera_adapters.py) generates `native/state/routed_port.gd` (was camera_adapters.gd):
   every Original function not hand-written in native_overlay.gd, 492, verbatim except `memory.` ->
   `_routed.` (and _alloc_record in the constructors); QA check routed-port. The hand-written
@@ -607,8 +607,8 @@ Loop 10 (Performance, Leyte Gulf, mobile, environment; job a65b2593):
 - Leyte Gulf, Ghidra: Ghidra 12.2 at /Applications/Ghidra (Java 25, 68000 language, headless
   analyzer); macOS ARM natives built (support/gradle/gradlew buildNatives) for the decompiler. MCP:
   community servers exist (none bundled with Ghidra); not installed (third-party code with file and
-  process access; the headless scripts suffice). Pipeline: tools/leyte/extract_overlay.py (the
-  overlay verbatim, QA leyte-overlay), tools/leyte/ghidra_export.py with
+  process access; the headless scripts suffice). Pipeline: tools/leyte/extract_overlay.php (the
+  overlay verbatim, QA leyte-overlay), tools/leyte/ghidra_export.php with
   tools/leyte/ghidra/{SeedLeyteOverlay,ExportLeyteC}.java: sources/leyte-gulf-1-0/CODE/Leyte Gulf
   overlay.c, 523 functions, 522 decompiled. Seeds are the exact correspondences (identical / moved:
   Ghidra's analysis finds 35 / 35 and 60 / 61 of them as functions; the instruction-shape matches
@@ -756,9 +756,9 @@ Loop 17 and close of job 04fb0336 (loops 11-17):
 
 ## Evidence and retrieval
 
-Start at `README.md`. Use `tools/re_query.py` for a single function, bounded
+Start at `README.md`. Use `tools/re_query.php` for a single function, bounded
 excerpt, caller/callee set, globals, status, symbol record, port mapping, or
-test case. Use `tools/resedit.py inspect`, `item`, `references`, and bounded
+test case. Use `tools/resedit.php inspect`, `item`, `references`, and bounded
 `raw` for one resource. Do not load project-wide histories or entire source
 corpora for a focused task.
 
@@ -1026,7 +1026,7 @@ Loop 31 (job 89a0c0a9):
   (string table -0xf46 -> -0xf84, four copy targets, HLock's slot 0x272 -> 0x28a; memmove's slot 0x4fa
   -> 0x542 verified to reach the same routine through CODE 0's entries) and one reviewed immediate:
   Leyte's STR# 129 has 123 strings (cmpi #$7c, 1.0.3 #$79). Cases: Leyte's own CODE 7 (with its CODE 1
-  / CODE 2 helpers) run on the 68000 emulator (tools/leyte/gen_leyte_id07_cases.py); the port matches
+  / CODE 2 helpers) run on the 68000 emulator (tools/leyte/gen_leyte_id07_cases.php); the port matches
   all 6 (tests/leyte/port/test_leyte_id07.gd).
 - Found by that test, not by the comparison: capstone stopped disassembling at ID07's inline switch
   table, so the instruction check missed the bound. All Leyte tools now disassemble past inline data
@@ -1043,7 +1043,7 @@ path is the user's choice).
 
 Cycle 1 of job 6ef3b3cb (20-minute cycles: Leyte, Native, mobile, iOS):
 
-- Leyte Gulf, title profile first stage (resource loading): tools/leyte/extract_resources.py extracts
+- Leyte Gulf, title profile first stage (resource loading): tools/leyte/extract_resources.php extracts
   Leyte's resource fork (113 resources) and CODE 0..9 verbatim from LeyteGulf.dsk into
   sources/leyte-gulf-1-0/ (manifest with SHA-256) and mirrors the resources into
   godot/assets/leyte-gulf-1.0/ under the 1.0.3 mirror's folder names; assets/ui/resource_files.gd has
@@ -1073,7 +1073,7 @@ Cycle 2 of job 6ef3b3cb:
   overlay layout was used; now the bars run to the screen's edges when the safe ones are too narrow,
   the safe area kept vertically (touch_controller.gd; test with that geometry, safe_override).
   Open: the doubled radio labels (Android and iOS), audio, a whole mission.
-- Leyte Gulf, title profile linkage data: tools/leyte/build_jump_table.py writes
+- Leyte Gulf, title profile linkage data: tools/leyte/build_jump_table.php writes
   godot/original/leyte/data/jump_table.json from Leyte's CODE 0 (184 slots; A5 world 0x2322 below,
   0x5e0 above) in 1.0.3's format, naming only slots a Leyte host port proves (5: ID01's four divide
   entries, ID07's init_string_pointer_groups at 0x5d2). Checked in QA. Next on that path: a Leyte
@@ -1095,7 +1095,7 @@ Cycle 3 of job 6ef3b3cb:
 
 Cycle 4 of job 6ef3b3cb:
 
-- Leyte Gulf, behavioural proof for ID05: tools/leyte/gen_leyte_host_cases.py runs 1.0.3's own case
+- Leyte Gulf, behavioural proof for ID05: tools/leyte/gen_leyte_host_cases.php runs 1.0.3's own case
   generators (gen_id05_protection_cases, gen_id05_dialog_cases) unchanged on Leyte's CODE 5, swapping
   below them the bytes, the routines' offsets (correspondence) and, before the code runs only, every
   A5-world input address and jump-table stand-in through the port's verified remap (a field moves
@@ -1134,7 +1134,7 @@ Cycle 1 of job d44decba (Leyte startup, Native, mobile):
   with the marks; with the old code it fails on DLOG 129's radios. iOS Simulator: single labels,
   circles with the current choices dotted, nothing past the dialog's edge (screenshot). The game's
   logic and the Mac's drawing unchanged.
-- Leyte Gulf host decompilation (tools/leyte/ghidra_host.py, ExportLeyteC.java taking an optional code
+- Leyte Gulf host decompilation (tools/leyte/ghidra_host.php, ExportLeyteC.java taking an optional code
   start and title): CODE 8 -> sources/leyte-gulf-1-0/CODE/ID08.c (4 functions, all decompiled, seeded
   with its jump-table targets and exact correspondences). Its FUN_00000006 is Leyte's own overlay
   loader: opens the data fork, reads the 0x20-byte header into A5 - 0x1068, NewPtr(code + data + bss +
@@ -1160,8 +1160,8 @@ Cycle 2 of job d44decba, and close:
 
 Cycle 1 of job 3d2e0c15:
 
-- Leyte's overlay loader verified on its own bytes (tools/leyte/loader_harness.py,
-  tools/leyte/loader_check.py, QA check "leyte-loader"). The harness loads Leyte's CODE 1..9, builds
+- Leyte's overlay loader verified on its own bytes (tools/leyte/loader_harness.php,
+  tools/leyte/loader_check.php, QA check "leyte-loader"). The harness loads Leyte's CODE 1..9, builds
   its jump table from CODE 0, sets CurApName "Leyte Gulf" and CurrentA5, and serves the real data fork
   through File Manager traps (_Open, _Read at the mark, _Close, _GetFPos, _GetEOF, _SetFPos; NewPtr /
   NewPtrClear on a deterministic heap; every call logged; unknown names and references get fnfErr /
@@ -1170,7 +1170,7 @@ Cycle 1 of job 3d2e0c15:
   skipped), and FUN_00000350 reads the rest of the fork. The run stops at JT $51a (the CODE 2 routine
   after relocation, which needs host state the main program sets up: a nil pointer to _GetPtrSize),
   at JT $592 (protection) or at JT $4da (the loader's error alert), whichever is reached first.
-- The data fork is an a.out OMAGIC (0x107) file. loader_check.py decodes it from that format alone
+- The data fork is an a.out OMAGIC (0x107) file. loader_check.php decodes it from that format alone
   and compares: image (132940 bytes) byte for byte, allocation size and alignment, header, and the
   File Manager read sequence. Seven corruptions are each detected: a changed image byte, a dropped
   text and a dropped data relocation, a misplaced relocation (decoded, and the loader run on that fork
@@ -1181,7 +1181,7 @@ Cycle 1 of job 3d2e0c15:
   bytes do), alloc_and_read_resource_payload (0x350) and sysbeep_and_exit_to_shell (0x340).
   tests/leyte/port/test_leyte_loader.gd runs it on the real data fork with stand-ins serving the fork
   as the harness does and matches the emulator run (fixtures/loader_image.json,
-  tools/leyte/gen_loader_fixture.py --check in QA): header, base 0x300000, heap blocks, all 4281
+  tools/leyte/gen_loader_fixture.php --check in QA): header, base 0x300000, heap blocks, all 4281
   File Manager calls, image (132940 bytes) and payload (148366 bytes) SHA-256; an external record
   takes the error alert (A5 - 0xe2c) and drops the image. Verified up to JT $51a only: the tail
   (FSClose, JT $5ba, the resource file, the protection, the volume check) is translated but unverified.
@@ -1205,16 +1205,16 @@ Cycle 2 of job 3d2e0c15:
   through computed addresses, 3 conflicting pairings, 7 others (a changed immediate in
   blit_image_clipped_to_region, muls #$160 -> #$194; jump-table slots reaching other routines in
   hlock / hunlock / hpurge / hnopurge_a5safe, poll_and_dispatch_event,
-  check_device_color_state_changed). The jump table (build_jump_table.py) names 64 of 184 slots
+  check_device_color_state_changed). The jump table (build_jump_table.php) names 64 of 184 slots
   (21 before). ID02 has no Leyte emulator cases yet: the 84 are proven by instruction comparison
   only, not yet by replay.
 - Validation: QA PASS. Godot suite pending a full rerun after the ID02 port.
-- Next: Leyte emulator cases for ID02 (the 1.0.3 generators through gen_leyte_host_cases.py,
+- Next: Leyte emulator cases for ID02 (the 1.0.3 generators through gen_leyte_host_cases.php,
   limited to the verified functions), then the 42 refused, toward JT $51a (CODE 2 +0x245a) and main.
 
 Cycle 3 of job 3d2e0c15:
 
-- Leyte ID02 replayed on the emulator (tools/leyte/gen_leyte_host_cases.py ID02, tests/leyte/port/
+- Leyte ID02 replayed on the emulator (tools/leyte/gen_leyte_host_cases.php ID02, tests/leyte/port/
   test_leyte_id02.gd): 1.0.3's generators trapfree, crt, glue, memory, draw, palette, toolbox and
   dialog run unchanged on Leyte's CODE 2; only verified functions' cases are built and kept (the
   generator's build() filtered; a case whose Leyte run stops is recorded in the fixture's
@@ -1245,7 +1245,7 @@ Cycle 4 of job 3d2e0c15:
   slot $28a is HNoPurge in 1.0.3 and HLock in Leyte. gen_host_ports.py now looks for a refused
   function among Leyte's routine entries (link a6, or the segment's jump-table targets) not taken
   by a verified function. Exactly one passing every check relocates it (host_ports.json
-  "relocated", used by build_jump_table.py and gen_leyte_host_cases.py); none or several leave it
+  "relocated", used by build_jump_table.php and gen_leyte_host_cases.php); none or several leave it
   refused, with the candidates listed. Relocated: hlock 0x1d9a, hunlock 0x1dbe, hpurge 0x1de2,
   hnopurge 0x1e06, and freemem_a5safe 0x1e2a, which the correspondence called not found.
   correspondence.json itself is left as it is: its fix belongs in leyte_correspondence.py.
@@ -1287,7 +1287,7 @@ Cycle 6 of job 3d2e0c15:
   the overlay at base + a_entry with (A5 - 0x1406, -1, TickCount) where 1.0.3 passes two arguments,
   then calls the segment's routines 0x54b8 and 0x2db2 (1.0.3 instead syncs globals and applies
   settings).
-- Its cases run Leyte's own code on the emulator (tools/leyte/gen_leyte_id02_reconstructed_cases.py
+- Its cases run Leyte's own code on the emulator (tools/leyte/gen_leyte_id02_reconstructed_cases.php
   --check in QA; tests/leyte/port/test_leyte_id02_reconstructed.gd): 3 synthetic cases pass. A variant
   with 1.0.3's two-argument entry fails all 3, so the test catches that difference.
 - The block at A5 - 0x1082 is what the CODE 8 harness found nil: Leyte's main allocates it before
@@ -1507,7 +1507,7 @@ Cycle 16 of job 3d2e0c15:
   - ID03: 38 of 45 verified (7 refused: 4 reaching refused code, 2 not found, 1 other).
   - ID04: 43 of 59 verified, 3 relocated by proof (draw_targets_destroyed_list 0x1fb8,
     refuel_dialog_filter_proc 0xfd4, scenario_selection_filter_proc 0xc2a), 16 refused.
-- Replayed on Leyte's own code (gen_leyte_host_cases.py ID03 ID04; tests/leyte/port/test_leyte_id03.gd
+- Replayed on Leyte's own code (gen_leyte_host_cases.php ID03 ID04; tests/leyte/port/test_leyte_id03.gd
   and test_leyte_id04.gd):
   - ID03: 133 cases covering 36 of the 38 verified functions, all passing.
   - ID04: 110 cases covering 42 of 43, all passing.
@@ -1528,15 +1528,15 @@ Cycle 17 of job 3d2e0c15:
 
 - Cycle 16's full Godot suite: 113/113.
 - Leyte's runtime tables, the two data files a Leyte profile needs, both checked in QA:
-  - tools/leyte/reconstructed.py: the routines written from Leyte's bytes, by segment and Leyte
+  - tools/leyte/reconstructed.php: the routines written from Leyte's bytes, by segment and Leyte
     offset (11 in CODE 2, 2 in CODE 8). check() requires each to be defined in its port file and to
     have emulator cases (CODE 8's payload helper is covered inside the loader's run).
-  - Jump table (build_jump_table.py): names them too, and every segment-2 slot now points at
+  - Jump table (build_jump_table.php): names them too, and every segment-2 slot now points at
     ID02_reconstructed.gd, which extends the generated port. 95 of 184 slots are named, among them
     every slot the start-up path calls: main $50a, reset_overlay_state $51a, the CODE 8 loader $1fa,
     copy_pascal_string $4e2, the alert $4da, CODE 4's check_system_requirements $c2 and
     show_scenery_open_error_alert $17a, CODE 7's init_string_pointer_groups $5d2.
-  - Segment methods (tools/leyte/build_segment_methods.py -> godot/original/leyte/data/
+  - Segment methods (tools/leyte/build_segment_methods.php -> godot/original/leyte/data/
     segment_methods.json): the routines ports call by offset, keyed by Leyte's offsets only (250
     across 8 segments: verified functions at their Leyte offsets, and the reconstructed ones).
     1.0.3's offsets cannot share it: they collide (CODE 2 0xad0 is a different function in each), and
@@ -1552,7 +1552,7 @@ Cycle 17 of job 3d2e0c15:
 Cycle 18 of job 3d2e0c15:
 
 - Cycle 17's full Godot suite: 113/113.
-- Leyte's CODE 9 glue mapped onto 1.0.3's (tools/leyte/build_glue_slots.py -> godot/original/leyte/
+- Leyte's CODE 9 glue mapped onto 1.0.3's (tools/leyte/build_glue_slots.php -> godot/original/leyte/
   data/glue_slots.json, checked in QA).
   - 35 of Leyte's 41 glue slots are byte-identical to exactly one 1.0.3 slot. The Leyte profile can
     re-key the runtime's existing stand-ins (which the Toolbox managers install by 1.0.3 offset)
@@ -1676,7 +1676,7 @@ Cycle 2 of job f19bd982:
   - file_manager.gd: title_files (the application's data fork by name, read-only).
   The profile wires the sandboxed volume, LeyteResources (Toolbox.overrides), the glue re-keying with the
   volume's HFS calls, CurApName "Leyte Gulf" (0x910), and the data fork. The fork is mirrored verbatim
-  to godot/assets/leyte-gulf-1.0/data_fork.bin by tools/leyte/extract_overlay.py, whose --check (QA)
+  to godot/assets/leyte-gulf-1.0/data_fork.bin by tools/leyte/extract_overlay.php, whose --check (QA)
   compares both copies with the disk's SHA-256.
 - First start (tests/leyte/leyte_start_probe.gd: a temporary save root, wiped each run, and an empty
   synthetic Hellcats save; main for one event-loop pass):
@@ -1846,7 +1846,7 @@ Cycle 7 of job f19bd982:
      Leyte's overlay and every image address through the map (and every A5 / host operand through
      a5_map.json), the others refused;
   3. emulator replay of the verified functions on Leyte's overlay bytes (the 1.0.3 overlay case
-     generators, translated like gen_leyte_host_cases.py);
+     generators, translated like gen_leyte_host_cases.php);
   4. the overlay's entry and its Leyte-only functions from Leyte's bytes.
 - Validation: QA PASS.
 - Next: step 1 (the same-instruction pairs), then step 2's generator.
@@ -1962,7 +1962,7 @@ Cycle 12 of job f19bd982:
 Cycle 13 of job f19bd982:
 
 - The first replay of Leyte's overlay port on Leyte's own overlay bytes
-  (tools/leyte/gen_leyte_overlay_cases.py --check in QA; tests/leyte/port/test_leyte_overlay.gd):
+  (tools/leyte/gen_leyte_overlay_cases.php --check in QA; tests/leyte/port/test_leyte_overlay.gd):
   1.0.3's overlay fixtures (the tools/original families; not the host id0* ones) translated case by
   case for the functions the Leyte port keeps.
   - The routine is the function's Leyte address.
@@ -2018,7 +2018,7 @@ Cycle 15 of job f19bd982:
   Several are the host world reached through a register (0x282 -> 0x2ba, 0x272 -> 0x2aa: the +0x38
   of the A5 map's shifts). The consistent pairs are published (overlay_port.json "record_layout").
   The port keeps 53 functions (35 before).
-- Case translation (gen_leyte_overlay_cases.py):
+- Case translation (gen_leyte_overlay_cases.php):
   - addresses past 1.0.3's image but inside Leyte's larger one go to scratch too;
   - the host world the case writes (the base at the overlay's host_world pointer 0x1b5a0) moves with
     its base, offsets in its first 0x600 bytes through the record-layout pairs;
@@ -2064,7 +2064,7 @@ Cycle 17 of job f19bd982:
   - It stores the host world at 0x207fc (1.0.3 0x1b5a0) and runs Leyte's initialiser 0x1ef0 (BSR.L;
     1.0.3's overlay_initialise has no counterpart found, so it is Leyte's own and not written yet).
   - It sets world +0x92 = 9 and writes 22 hooks (Leyte's routines) from world +0x322 (1.0.3: +0x2e6).
-  2 emulator cases (tools/leyte/gen_leyte_overlay_reconstructed_cases.py, --check in QA;
+  2 emulator cases (tools/leyte/gen_leyte_overlay_reconstructed_cases.php, --check in QA;
   tests/leyte/port/test_leyte_overlay_reconstructed.gd) pass.
 - A fault in the overlay case generators, found and fixed: m68k_emu's Emulator() with no binary loads
   1.0.3's overlay image, and the Leyte image only overwrote its own text and data. So the emulator side
@@ -2270,7 +2270,7 @@ Cycle 26 of job f19bd982:
     -0x132c, -0x1542, -0x1540 and -0x153e.
   - The 1-bit hook -0x10d8 runs at depth 1.
   - Then Leyte's flight session (0x4fc, word result); a nonzero result starts the next mission.
-- A fixture bug found and fixed in gen_leyte_id02_reconstructed_cases.py. The stand-ins' 0x400-byte log
+- A fixture bug found and fixed in gen_leyte_id02_reconstructed_cases.php. The stand-ins' 0x400-byte log
   slots from 0x40000 passed index 120 and reached CODE 1 at 0x5e000. The new mission stand-ins logged
   over CODE 1's bytes, so their logs were lost (a "two missions" case changed only 1 byte).
   - The emulated memory is now 0x80000 with CODE 1 at 0x7e000, plus an assert that the log table ends
@@ -2311,7 +2311,7 @@ Cycle 28 of job f19bd982:
 
 - Cycle 27's QA: PASS.
 - Leyte's runtime-written routines are now checked against Leyte's original bytes (the gap from cycle 27):
-  - tools/leyte/gen_leyte_runtime_cases.py reuses tools/runtime/gen_runtime_cases.py's runner with its
+  - tools/leyte/gen_leyte_runtime_cases.php uses the Unicorn runner in tools/runtime/runtime_fixtures.php with its
     CODE directory pointed at sources/leyte-gulf-1-0/CODE. It writes 1.0.3's cases with Leyte's operands
     (a5_map.json and the CODE 5 port's own remapping: SysEnvirons $202, HLock/HUnlock $2da/$2a2,
     HNoPurge/HPurge $29a, the string glue $33a, strcmp $562, the copy $572, DisposPtr $24a, the screen
@@ -2345,7 +2345,7 @@ Cycle 29 of job f19bd982:
     reported missing, never answered for it.
   - id04_0208: install_default_ring_item, 1.0.3's id04_01b8 with slot $ea and A5 -0x2322.
   - 4 roster cases (Cancel; OK unchanged; OK renamed, ten shown, the roster written; OK after other
-    items) in gen_leyte_runtime_cases.py: 22 in all, matching. Each roster case compares about 150
+    items) in gen_leyte_runtime_cases.php: 22 in all, matching. Each roster case compares about 150
     Toolbox and jump-table calls.
 - The probe now drives each ModalDialog with a synthetic Return (at most five) and prints the item.
   The start reaches DLOG 130 (GetNewDialog), ModalDialog ends on item 1 (OK), the names are read back
@@ -2414,7 +2414,7 @@ Cycle 32 of job f19bd982:
 - The flight session (Leyte CODE 2 +0x4fc, the main game loop; 1.0.3's run_flight_session 0x1a6c) is
   read in full. A plain disassembly stops at its first sparse switch (jsr $32(a5)) by reading the case
   table as code.
-  - tools/leyte/switch_listing.py, a read-only evidence tool, decodes CODE 1's three switch helpers'
+  - tools/leyte/switch_listing.php, a read-only evidence tool, decodes CODE 1's three switch helpers'
     inline tables and resumes after them. The table formats are taken from the helpers' own bytes:
     - $2a / $32 (sparse, word / long values): a count, that many (offset.w, value) pairs, then the
       default offset word. The helper's dbeq makes count + 1 passes; the last reads the default word.
@@ -2475,7 +2475,7 @@ Cycle 34 of job f19bd982:
 - A line-continuation slip in the case generator made it fail with an IndentationError. It was caught
   at once and fixed; the replay then ran the regenerated fixture.
 - Validation: QA and the full suite below.
-- Next: the flight loop 0x4fc (listing in hand: tools/leyte/switch_listing.py), with its callees
+- Next: the flight loop 0x4fc (listing in hand: tools/leyte/switch_listing.php), with its callees
   0x18e2, 0x552a, 0x1c92, 0x54c8, 0x54fe and 0x36d8.
 
 Cycle 35 of job f19bd982:
@@ -2527,7 +2527,7 @@ Cycle 36 of job f19bd982:
 - A runtime divergence found and fixed: GetNamedResource resolved names from 1.0.3's
   resource_names.json even for Leyte. Leyte's 'snd ' "Missle" was not found, so load_game_sounds failed
   and the sound error dialog (DLOG 139) appeared, which the original would not show.
-  - tools/leyte/extract_resources.py now writes each resource's name into the Godot mirror (39 named).
+  - tools/leyte/extract_resources.php now writes each resource's name into the Godot mirror (39 named).
   - LeyteResources builds its name table from there (case-insensitive, as before). 1.0.3 is unchanged.
   - The extractor's sources outputs were rewritten with identical bytes (--check PASS, 238 files);
     nothing under sources/ changed in content.
@@ -2557,7 +2557,7 @@ Cycle 37 of job f19bd982:
 - A registration gap fixed: confirm_end_mission (CODE 4 +0x566) was registered by offset only, so
   quit_application's JT $9a was reported missing and answered 0, cancelling the quit. Slot $9a now
   reaches the same routine.
-- Tool note: tools/leyte/switch_listing.py's END is an absolute address. Two empty listings earlier in
+- Tool note: tools/leyte/switch_listing.php's END is an absolute address. Two empty listings earlier in
   this cycle came from an END below START, not from the shell.
 - Probe (synthetic input only: Return for each ModalDialog and alert, a click for a Button wait,
   Command-Q in flight): a whole session runs from launch to quit.
@@ -2602,7 +2602,7 @@ Cycle 39 of job f19bd982:
   - Boundaries from the code itself (an unlk/rts followed by a link prologue): 1.0.3 0x5cc4..0x6c1c
     (one 0xf58-byte function, as the inventory has it), Leyte 0x5eb4..0x6e5e (0xfaa bytes). Leyte's
     0x6e5e is presumably remap_cached_panel_colours (1.0.3 0x6c1c); the correspondence finds neither.
-  - Instruction diff (tools/leyte/switch_listing.py; 1175 against 1198 lines). With A5 operands,
+  - Instruction diff (tools/leyte/switch_listing.php; 1175 against 1198 lines). With A5 operands,
     PC targets, record fields and the record size masked, 43 lines differ. All of Leyte's changes:
     1. no CurResFile save / UseResFile(A5 -0x1002) at entry and the restore at exit;
     2. the cache made 0x650 bytes (1.0.3 0x580), its entries 0x194 (1.0.3 0x160), type 'HEL3' (1.0.3
@@ -2627,7 +2627,7 @@ Cycle 39 of job f19bd982:
 Cycle 40 of job f19bd982:
 
 - A CODE 3 reconstruction, godot/original/leyte/port/ID03_reconstructed.gd. The Leyte profile's port 3
-  and reconstructed.py's PORT_FILES now include it.
+  and reconstructed.php's PORT_FILES now include it.
   - prepare_instrument_panel (0x5eb4, slot $192) from Leyte's bytes. It is 1.0.3's with Leyte's
     operands and the differences found in cycle 39: no UseResFile around it; the cache 'HEL3' / 0x194
     / 0x650 at -0x1430.
@@ -2643,7 +2643,7 @@ Cycle 40 of job f19bd982:
     release_panel_bitmaps, 0x741e remap_panel_colours_identity) are called by offset.
   - The new-panel path (0x637a..0x6df0, with its extra instrument and the three refused drawers) is not
     written yet. Its branch asserts with that message: no 1.0.3 code runs there.
-- tools/leyte/gen_leyte_id03_reconstructed_cases.py: the CODE 2 generator's runner on Leyte's ID03.bin
+- tools/leyte/gen_leyte_id03_reconstructed_cases.php: the shared reconstructed fixture runner on Leyte's ID03.bin
   with its own stand-ins. 4 cases (the current entry at depth 8; a stored entry loaded at depth 4; the
   current entry after a near miss at depth 1; the cache made), all matching
   (tests/leyte/port/test_leyte_id03_reconstructed.gd, in run_all; --check in QA).
@@ -2731,7 +2731,7 @@ Cycle 44 of job f19bd982:
 
 - Cycle 43's validation: all Leyte tests OK, QA PASS.
 - The CODE 3 case runner now starts drawing cases from Leyte's initialised A5 world
-  (gen_leyte_id03_reconstructed_cases.py a5_world):
+  (reconstructed_fixtures.php a5World):
   - DATA 0's words expanded from A5 -0x2322 up to A5, each zero word followed by ZERO 0's run of zero
     bytes, then DREL 0's cells relocated by A5, as mac_machine.gd init_a5_world builds it. 1473 writes,
     ending exactly at A5.
@@ -2826,14 +2826,14 @@ Cycle 48 of job f19bd982:
     JT_NEW_HANDLE $24a -> $25a, JT_NEW_HANDLE_CLEAR $252 -> $262, JT_VIEW_FRAME_OUTLINE $3ba -> $36a.
     The private helpers it calls (_corner_arc, _line_to, _panel_edge, _panel_colour, _h, _v,
     scale_design_480_min10) hold no unpaired A5 literal and no stale constant.
-- Case-runner work for a whole new panel (gen_leyte_id03_reconstructed_cases.py new_panel_cases):
+- Case-runner work for a whole new panel (gen_leyte_id03_reconstructed_cases.php newPanelCase):
   - QuickDraw stand-ins for every trap CODE 3 uses, signatures from quickdraw_traps.gd: regions, ovals,
     clip, text, GetFontInfo, StringWidth, OffsetRect, PtInRgn, CopyBits, OpenCPort.
   - The CODE 2 colour-port slots $34a / $44a stood in for; the overlay's cosine / sine (0x3000 /
     0x3100) and point rotation (A5 -0x10a0, 0x3200) stood in for.
-  - The four bitmap handles given master pointers, and an 80 000 000-step limit for this generator
+  - The four bitmap handles given master pointers, and an 80 000 000-instruction limit for this case
     (the 3x anti-aliased labels).
-  - New in the shared runner (gen_leyte_id02_reconstructed_cases.py): a case may ask for CODE 2's own
+  - New in the shared runner (gen_leyte_id02_reconstructed_cases.php): a case may ask for CODE 2's own
     routines behind slots (code2_slots: CODE 2 loaded at 0x10000). labs (JT $522, CODE 2 +0x1e) and
     memset ($53a, +0x2b0) run as Leyte's code, since the port computes both inline. CODE 2's own
     fixture is unchanged (--check PASS).
@@ -2879,7 +2879,7 @@ Cycle 50 of job f19bd982:
 - The new-panel divergence resolved. Three causes, one of them a fidelity error in 1.0.3's own port:
   1. Case artefact: draw_artificial_horizon calls make_inset_face_oval_region (CODE 3 0x3832) directly
      on both sides. The emulator met its stand-in (added for the set-up's _local call), the port ran it.
-     A case may now list routines that run as they are ("real", gen_leyte_id02_reconstructed_cases.py
+     A case may now list routines that run as they are ("real", gen_leyte_id02_reconstructed_cases.php
      run(); CODE 2's fixture unchanged), and the new-panel case runs 0x3832 so.
   2. Translation: _leyte_draw_new_panel called remap_panel_colours_identity as a method, where Leyte's
      code calls 0x741e like any local. It now goes through _local, as the original does.
@@ -3873,9 +3873,9 @@ Cycle 88 of job f19bd982:
 - Start probe with hook 2 registered (cycle 100's routines): clean. The mission scene starts on Leyte's code,
   its objects instantiated through the class factories, and the flight loop is entered.
 - Planning moved from one start probe per divergence to the whole call graph:
-  `tools/leyte/overlay_status.py` (read-only) lists, for every 1.0.3 overlay port function, whether Leyte has
+  `tools/leyte/overlay_status.php` (read-only) lists, for every 1.0.3 overlay port function, whether Leyte has
   it (kept by the generated port / reconstructed / missing), each of the 22 hooks' closure, and the frontier.
-- The generated port's keep rule (`tools/leyte/gen_overlay_port.py`) was rebuilt. Before: a function proven
+- The generated port's keep rule (`tools/leyte/gen_overlay_port.php`) was rebuilt. Before: a function proven
   instruction for instruction was kept only when its whole GDScript call closure was verified, and any hex
   literal inside the image that the map did not reach refused it, plain numbers such as 0x3fff included.
   76 functions were kept and 83 proven ones refused. Now a proven function is kept when its own body is
@@ -3913,12 +3913,12 @@ Cycle 88 of job f19bd982:
 - Hooks 18 (isqrt_floor) and 21 (spawn_cloud_layer) registered. Start probe: clean; only hooks 10
   (overlay_frame_step) and 14 (process_flight_input_and_outcome) are reported missing on that path.
 - Validation: all Leyte tests pass, QA passes, 51 GiB free.
-- Scale, from overlay_status.py: 542 port functions; 210 kept, 92 reconstructed, 240 missing. Hook 10's
+- Scale, from overlay_status.php: 542 port functions; 210 kept, 92 reconstructed, 240 missing. Hook 10's
   closure is 176 functions with 45 missing; hook 14's is 121 with 33 missing.
 
 ### Cycle 102 checkpoint — routine placement, the frame step's first routines (loop stopped here)
 
-- `tools/leyte/overlay_placement.py` -> `sources/leyte-gulf-1-0/overlay_placement.json`: 400 of 428 1.0.3 overlay
+- `tools/leyte/overlay_placement.php` -> `sources/leyte-gulf-1-0/overlay_placement.json`: 400 of 428 1.0.3 overlay
   routines placed in Leyte's overlay by following the code, and 518 address pairs beyond the overlay map. Seeds: the
   map's text pairs, whole-alignment correspondence rows, and routines with hand-written cases. Then votes from call
   targets, relocated longs and PC-relative operands in the aligned instructions, and similarity for the rest. Of the
@@ -3927,10 +3927,10 @@ Cycle 88 of job f19bd982:
 - gen_overlay_port.py tries a refused function at its placed routine and reads (An) as displacement 0: 161 functions
   kept (19 through the placement). 3 more hand-written routines are superseded (archived in
   leyte_overlay_superseded_overrides.md).
-- New tools: `draft_overlay_port.py` (a Leyte draft of a 1.0.3 port function from the placed pair, for hand porting)
-  and `overlay_case_coverage.py` (which instructions no emulator case executes). Coverage found an
+- New tools: `draft_overlay_port.php` (a Leyte draft of a 1.0.3 port function from the placed pair, for hand porting)
+  and `overlay_case_coverage.php` (which instructions no emulator case executes). Coverage found an
   apply_controller_velocities case setting the wrong flag byte, and spawn_cloud_layer's cloud path never run; both
-  fixed with cases. overlay_status.py shows each missing routine's Leyte address and match counts.
+  fixed with cases. overlay_status.php shows each missing routine's Leyte address and match counts.
 - 1.0.3's translated cases also run against hand-written routines: 478 cases over 82 functions.
 - Hook 10 batch 1 written with cases: transform_int3_vecs_asr_by_1d744, transform_vecs12_by_matrix3,
   scale_int3_vecs, apply_controller_velocities, tick_flagged_object_controllers, age_contact_records,
@@ -3947,7 +3947,7 @@ Cycle 88 of job f19bd982:
   labels). When both routines are laid out alike (every instruction pair the same size), it maps to the same offset
   in Leyte's routine; one that is also an immediate number of the function refuses it. This keeps
   scan_convert_edge_rows (377 instructions, labels +0xb00). 162 functions kept.
-- Hook 10 (overlay_frame_step) closure, written from drafts (tools/leyte/draft_overlay_port.py) settled against
+- Hook 10 (overlay_frame_step) closure, written from drafts (tools/leyte/draft_overlay_port.php) settled against
   Leyte's listing:
   - batch 2: project_prepared_object (object fields +2), transform_face_vertices, the shared
     _project_face_vertices with project_face_vertices_xy / _xz / _yz (vertex buffer +0x46), and _project_view_vertex
@@ -3960,7 +3960,7 @@ Cycle 88 of job f19bd982:
   - batch 4: point_in_polygon_xy / _xz / _yz. Leyte reorders the comparisons, but every path computes 1.0.3's
     result (the three listings are equal with offsets masked), so they are 1.0.3's entry points over the kept
     _point_in_polygon.
-- Coverage (overlay_case_coverage.py): every new routine is fully executed, except:
+- Coverage (overlay_case_coverage.php): every new routine is fully executed, except:
   - emit_faces_bsp's chain call in the back-facing branch, which is unreachable in Leyte's own code (every
     back-facing path sets the skip flag first);
   - collect_near_objects' retirement call, which needs a full shape to retire (a known gap).
@@ -4099,7 +4099,7 @@ Cycle 88 of job f19bd982:
     +0x619 is set it calls 0x17d8c, which applies a pending pose (+0x624 / +0x62c, or 0x177d0 through 0x36fa and
     0x1970a: about 480 instructions found only in Leyte);
   - CODE 2 jump-table entries $3e2 and $432 once the flight returns, and hook 14.
-- overlay_status.py: 66 pointer targets 1.0.3 registers still lack a Leyte port (controller ticks, pre-render,
+- overlay_status.php: 66 pointer targets 1.0.3 registers still lack a Leyte port (controller ticks, pre-render,
   destroy and collision handlers). Hooks 3 / 5 / 6 / 14 / 20 are missing.
 
 ### Cycle 117 checkpoint — contact records, the player contact
@@ -4131,7 +4131,7 @@ Cycle 88 of job f19bd982:
   - counts +0x38 / +0x3a, positions +4 / +8 / +0xc, radii +0x20;
   - a's fractal reference +0x2e;
   - the ground stored through the controller at +0 (its +0x2e / +0x2c), live-play flag 0x21058.
-  The cases are 1.0.3's terrain world (tools/original/gen_terrain_cases.py) laid out again. One branch is not
+  The cases are 1.0.3's terrain world (tools/original/gen_terrain_cases.php) laid out again. One branch is not
   executed: the ground stored with a right shift (5 instructions; no case gives a non-zero ground at shift >= 0).
 - test_object_collision (0x16812, registered; written from Leyte's listing) and point_in_face_by_axis (0x15d8c,
   frame -0x708). Leyte skips a face whose +0x13 has bit 1 (its side word kept); a bullet is a controller definition of
@@ -4314,7 +4314,7 @@ Cycle 88 of job f19bd982:
   - _hide_player_object / _show_player_object (helpers carried with 1.0.3's object +4 / +7) are overridden with
     +0x14 / +0x17;
   - the CODE host ports, overlay map and names are unchanged under the fix.
-- Generator bug 2: draft_overlay_port.py mapped DAT_ constants twice (1.0.3 -> Leyte, then as a 1.0.3 literal),
+- Generator bug 2: draft_overlay_port.php mapped DAT_ constants twice (1.0.3 -> Leyte, then as a 1.0.3 literal),
   so the controller pointer drafted as 0x27050 instead of 0x20b28. Now fixed.
 - Original fix: 1.0.3's _update_external_camera shift loop tested `reach & 0x8000`. The bytes at 0x85a4
   (`andi.w #$8000, d0; tst.l d0`) and the .decomp.c test `& 0xffff8000`. A new 1.0.3 emulator case (reach
@@ -4323,7 +4323,7 @@ Cycle 88 of job f19bd982:
   - 119 for hook 14, executing 1137 of 1328 instructions; of the 191 left, 90 are the key table's data words,
     and the rest are the crash-end camera and the 'T' search;
   - 8 for update_bailout_view (93 of 98 instructions).
-- Native: godot/native/state/routed_port.gd regenerated (tools/native/gen_routed_port.py); the one-line loop fix
+- Native: godot/native/state/routed_port.gd regenerated (tools/native/gen_routed_port.php); the one-line loop fix
   is its only change. test_native_camera_angles passes with 0 script errors.
 - Validation: Leyte suite (0 script errors), QA and git diff --check pass. Translated cases: 758 over 109
   functions. The port keeps 162 functions and refuses 321. Disk: 6.9 GiB free.
@@ -4490,8 +4490,8 @@ Cycle 88 of job f19bd982:
     Leyte"), with a fourth argument that adds two marker rects;
   - +0x1516 is a six-segment indicator over the rects at A5 - 0x1200, one bit of its argument per segment, using a
     new beveled-box polygon builder at +0x1490.
-  The three routines are written; they still need registering in tools/leyte/reconstructed.py, emulator cases in
-  gen_leyte_id02_reconstructed_cases.py and a jump-table rebuild.
+  The three routines are written; they still need registering in tools/leyte/reconstructed.php, emulator cases in
+  gen_leyte_id02_reconstructed_cases.php and a jump-table rebuild.
 - Disk: 10 GiB free.
 
 ### Cycles 147-149 checkpoint — the flight model and the AI chain
@@ -4500,7 +4500,7 @@ Cycle 88 of job f19bd982:
   - Registered 0x1ebb6 (leyte_create_ordnance_controller) in the code table. The instantiator calls class factories
     with (object, key, record word), so it is registered through a lambda.
   - CODE 2 services $3e2 (+0x127a, draw_notched_frame_pair_marked_a5safe) and $432 (+0x1516,
-    draw_six_segment_indicator_a5safe) are registered in tools/leyte/reconstructed.py, with +0x1490
+    draw_six_segment_indicator_a5safe) are registered in tools/leyte/reconstructed.php, with +0x1490
     build_beveled_box_poly. 9 emulator cases; the jump table is rebuilt (184 slots, 111 named).
   - The probe then stopped at 0xfcf6 and 0x13038.
 - Cycle 148, update_aircraft_entity (0xfcf6, 1593 instructions), translated block by block from Leyte's listing:
@@ -4683,11 +4683,11 @@ Cycle 88 of job f19bd982:
     messages move by -0x3e (A5 - 0xeXX) and -0x80 (A5 - 0x22XX). Differences: phase 3's closing line by game
     state, the medal bit 1 << (state + 6), the kill and rank stages inline;
   - summary_dialog_filter_proc 0x28f0 (slot $18a): 1.0.3's 0x2104 plus the list scroll bars' clicks.
-  Registered in tools/leyte/reconstructed.py (PORT_FILES[4]); the Leyte profile loads the reconstructed ID04.
+  Registered in tools/leyte/reconstructed.php (PORT_FILES[4]); the Leyte profile loads the reconstructed ID04.
 - CODE 2 helpers reached through the jump table: labs_jt (JT $522, CODE 2 +0x1e, the verified abs_long) and
   strlen_jt (JT $56a, +0x3e8).
 - Tests:
-  - new tools/leyte/gen_leyte_id04_reconstructed_cases.py and tests/leyte/port/test_leyte_id04_reconstructed.gd
+  - new tools/leyte/gen_leyte_id04_reconstructed_cases.php and tests/leyte/port/test_leyte_id04_reconstructed.gd
     (in run_all.gd and the QA generator list);
   - 127 ID04 cases on Leyte's code: conclude, summary, scroll bars, every summary-text stage and the filter;
   - 11 more ID02 cases (labs, strlen).

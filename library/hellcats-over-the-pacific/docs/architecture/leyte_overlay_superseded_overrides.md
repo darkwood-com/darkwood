@@ -1,6 +1,6 @@
 # Leyte overlay: hand-written routines the generated port superseded
 
-On 2026-11-17 `tools/leyte/gen_overlay_port.py` began keeping every 1.0.3 overlay function it proves
+On 2026-11-17 the generator (now `tools/leyte/gen_overlay_port.php`) began keeping every 1.0.3 overlay function it proves
 instruction for instruction against Leyte's overlay whose own body is sound, whether or not everything it
 calls is verified (a callee that is not kept stays a refusing stub). 36 routines that had been written by
 hand in `godot/original/leyte/port/pacific_conflict_reconstructed.gd` became duplicates of generated,

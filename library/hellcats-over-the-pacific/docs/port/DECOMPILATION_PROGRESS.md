@@ -2,7 +2,7 @@
 
 The semantic `*.decomp.c` files (`sources/resedit-1-0-3/CODE/`) make Ghidra's exports readable
 and correct, and are what the Original port translates. Every function is `VERIFIED` (current
-counts: `python3 tools/progress_stats.py`); CODE 0 is also complete: `ID00.c` is a byte-exact
+counts: `php tools/progress_stats.php`); CODE 0 is also complete: `ID00.c` is a byte-exact
 data export and `ID00.decomp.c` decodes its header and all 175 jump-table entries. The four
 functions Ghidra could not decompile (ID02 `FUN_000002b0` / `FUN_00004b62`, ID05 `FUN_000008b8` /
 `FUN_00000964`) are reconstructed from their bytes.
@@ -13,7 +13,7 @@ functions Ghidra could not decompile (ID02 `FUN_000002b0` / `FUN_00004b62`, ID05
   [`../DECOMPILATION_PROTECTED_CHECKSUMS.sha256`](../DECOMPILATION_PROTECTED_CHECKSUMS.sha256)
 - Semantic reconstructions: `sources/resedit-1-0-3/CODE/*.decomp.c`
 - Function registry: [`../DECOMPILATION_INVENTORY.json`](../DECOMPILATION_INVENTORY.json)
-  (`tools/re_query.py`); statuses there are reconstruction states, not Godot coverage
+  (`tools/re_query.php`); statuses there are reconstruction states, not Godot coverage
 - Names and corrections: [`../reference/DECOMPILATION_SYMBOLS.md`](../reference/DECOMPILATION_SYMBOLS.md);
   layouts: [`../reference/STRUCTS.md`](../reference/STRUCTS.md); global names: each file's
   `#define` aliases
@@ -62,17 +62,17 @@ false entry inside another routine, an epilogue a call site aliases) keep their 
   mapping the names back.
 - Ghidra names a local by its offset from the stack pointer at entry, so in a `link.w a6` frame
   `local_N` / `xStack_N` sits at `-(N - 4)(A6)`; declaration comments give that offset.
-- Section-check comments say "blk N", never "Block N", so `re_query.py excerpt --block` stays
+- Section-check comments say "blk N", never "Block N", so `re_query.php excerpt --block` stays
   unambiguous.
 
 ## Working on a function
 
 1. Inspect `git status --short`; do not overwrite unrelated edits.
 2. Retrieve only what the function needs (its body, excerpt, callers, callees, globals, test case)
-   with `tools/re_query.py`.
+   with `tools/re_query.php`.
 3. Compare the immutable `.c`, the semantic `.decomp.c` and independent disassembly.
 4. Preserve identifiers, widths, arithmetic, conditions, layouts and unresolved annotations.
-5. Regenerate the inventory (`tools/decomp/inventory_functions.py`) and run the validation in the
+5. Regenerate the inventory (`tools/decomp/inventory_functions.php`) and run the validation in the
    repository README.
 
 ## Open questions

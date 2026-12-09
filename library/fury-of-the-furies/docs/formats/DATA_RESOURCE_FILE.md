@@ -17,7 +17,7 @@ What the routine shows (disassembly and Ghidra C of 1.1):
 | Errors | `g_data_resource_error` | 5 absent, 3 positioning failed, 4 no memory |
 
 This is exactly the Resource Manager's own map format (Inside Macintosh: More Macintosh Toolbox,
-1-121), which is why `tools/extract.py` extracts it with the same parser as a resource fork and
+1-121), which is why `tools/extract.php` extracts it with the same parser as a resource fork and
 why the Godot Original edition can open it with `FuryResourceManager`.
 
 The map itself is used from memory (`g_data_resource_map`, A5−0x6c78): where and how it is read
@@ -26,4 +26,4 @@ UNKNOWN yet.
 
 Callers pass the type as an immediate: `move.l #'QMAP',-(sp)` at CODE 10:0x15a and
 `move.l #'QFLM',-(sp)` at 10:0x1d82, which is how the consumers of each type are found
-(`tools/decomp/inventory.py` lists every caller in `sources/CODE/mac-1.1/functions.json`).
+(`tools/decomp/inventory.php` lists every caller in `sources/CODE/mac-1.1/functions.json`).

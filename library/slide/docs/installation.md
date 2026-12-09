@@ -5,12 +5,18 @@
 - PHP 8.3 ou supérieur, avec les extensions demandées par Composer.
 - Composer et Node.js 22 avec npm.
 - Pour les rendus : Playwright et un navigateur Chrome/Chromium local.
-- Pour les PDF : Python avec `pypdf` ; `pypdfium2`, Pillow et `pdfplumber` pour les aperçus et contrôles.
+- Pour les exports PDF, installer qpdf 11.3 ou supérieur et les outils Poppler (`poppler-utils`). Les contrôles de typographie utilisent également `mutool` (MuPDF).
 
 Utiliser Nix pour fournir les dépendances. Dans le workspace Darkwood, l'environnement de développement est disponible avec :
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' develop ../darkwood-portal
+```
+
+Pour ajouter les outils PDF à la session de développement :
+
+```sh
+nix-shell -p qpdf poppler-utils mupdf
 ```
 
 ## Première installation
@@ -40,6 +46,6 @@ aux installations neuves. Voir le [guide de publication](publications.md).
 
 `npm run dev` lance Vite dans un second terminal. Les variables de configuration habituelles sont décrites dans `.env.example` ; les valeurs réelles restent dans `.env`, hors de Git.
 
-Les outils de rendu acceptent `CHROME` pour le navigateur, `PLAYWRIGHT_MODULE` pour le module Playwright et `PUBLICATION_PYTHON` pour le runtime Python. Le serveur local doit rester accessible pendant les tests navigateur et les exports.
+Les outils de rendu acceptent `CHROME` pour le navigateur et `PLAYWRIGHT_MODULE` pour le module Playwright. Le serveur local doit rester accessible pendant les tests navigateur et les exports.
 
 Le stockage généré est sous `storage/`. Ne pas versionner sessions, logs, captures ou exports de diagnostic. Les [commandes de maintenance](testing.md) permettent de vérifier le projet et les fichiers destinés au dépôt public.

@@ -1,6 +1,6 @@
 # Macintosh resource inventory tools
 
-For the curated `sources/resedit-1-0-3/` corpus, use `tools/resedit.py` and see
+For the curated `sources/resedit-1-0-3/` corpus, use `tools/resedit.php` and see
 `docs/reference/RESOURCE_ANALYSIS.md`. It generates resource-local binary/JSON companions,
 decodes supported formats, resolves references, and verifies metadata drift.
 The lower-level scripts in this directory remain useful for disk-image and
@@ -12,24 +12,26 @@ Deterministic, read-only inventory and HFS extraction for Hellcats Macintosh sou
 
 ```bash
 # From repo root — corpus inventory (files under sources/)
-python3 tools/mac_resources/inventory.py -o /tmp/hellcats-resources/inventory.json
+php tools/mac_resources/inventory.php -o /tmp/hellcats-resources/inventory.json
 
 # Optional classic resource-fork parse of one file
-python3 tools/mac_resources/parse_rsrc.py path/to/file.rsrc
+php tools/mac_resources/parse_rsrc.php path/to/file.rsrc
 
-# List or extract the forks of an HFS floppy (no dependencies)
-python3 tools/mac_resources/hfs.py list sources/mac-os-9/Hellcats_1_0_3.dsk
-python3 tools/mac_resources/hfs.py extract sources/mac-os-9/LeyteGulf.dsk -o /tmp/hellcats-resources/leyte
+# List or extract the forks of an HFS floppy (PHP with iconv)
+php tools/mac_resources/hfs.php list sources/mac-os-9/Hellcats_1_0_3.dsk
+php tools/mac_resources/hfs.php extract sources/mac-os-9/LeyteGulf.dsk -o /tmp/hellcats-resources/leyte
 
-# The same through machfs, optionally decoding application forks
-# (requires machfs)
-python3 tools/mac_resources/extract.py \
+# Generate an inventory of extracted forks and optionally decode application resources
+php tools/mac_resources/extract.php \
   --dsk path/to/Hellcats_1_0_3.dsk \
   -o /tmp/hellcats-resources/from_103
 
 # Re-hash extracted payloads against inventory.json
-python3 tools/mac_resources/verify.py \
+php tools/mac_resources/verify.php \
   /tmp/hellcats-resources/from_103/hfs/inventory.json
+
+# Rebuild the 1.0.4 delta in memory and verify it against the reference
+php tools/mac_resources/update_1_0_4.php --check
 ```
 
 Optional `--decode-app-rsrc` runs `resource_dasm` / `rsrcdump` on application
@@ -40,13 +42,13 @@ forks after HFS extraction.
 - Emits JSON with path, size, SHA-256, kind (inventory) or HFS entry metadata (extract).
 - Attempts classic Mac resource-map parse only for `*.rsrc` candidates.
 - On parse failure, records `parse_status: failed` and an error string — **never invents** type/ID/name lists.
-- `hfs.py` reads the `.dsk` floppies without dependencies; `tools/resedit.py`
-  takes the 1.0.3 payloads from `Hellcats_1_0_3.dsk` through it.
+- `hfs.php` reads the `.dsk` floppies with PHP and iconv; `tools/resedit.php`
+  takes the 1.0.3 payloads from `Hellcats_1_0_3.dsk` through the PHP HFS reader.
 - `Hellcats_1_0_4.appledouble` contains the 1.0.4 comparison fork used by
-  `tools/resedit.py`. `sources/mac-os-9/README.md` lists every original file.
+  `tools/resedit.php`. `sources/mac-os-9/README.md` lists every original file.
 - Output is deterministic (stable sort + `sort_keys`).
 
-## Kinds (`inventory.py`)
+## Kinds (`inventory.php`)
 
 | kind | Meaning |
 |------|---------|

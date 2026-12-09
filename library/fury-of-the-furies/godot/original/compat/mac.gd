@@ -716,7 +716,7 @@ func trap(word: int) -> bool:
 			_skip(sel >> 8)
 			_result(2, 1 if code == 0x14 else 0)
 		_:
-			if MacTraps.PASCAL.has(word):           # game.py's simple ones (tools/emu/export_traps.py)
+			if MacTraps.PASCAL.has(word):           # shared fallback traps (tools/emu/trap-spec.json)
 				var e: Array = MacTraps.PASCAL[word]
 				_pop(e[0])
 				if e[1] != 0 and e[2] is String:
@@ -956,7 +956,7 @@ func current_dialog() -> Dictionary:
 	_answer_lock.unlock()
 	return d
 
-## The results game.py makes itself (tools/emu/export_traps.py KINDS).
+## The shared traps whose return values are handles allocated at runtime.
 var _dummy := 0
 
 func _made(kind: String) -> int:

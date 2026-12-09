@@ -4,7 +4,7 @@ extends Node
 ## (`godot --path godot -- --edition=original`), as Hellcats' launcher does. Original is the
 ## default, Enhanced Mobile on mobile devices and in its dedicated Web export.
 ## `--corpus=<name>` picks the mirrored original data
-## (godot/assets/<name>/, tools/build_assets.py); without it mac-1.1, else the first one found.
+## (godot/assets/<name>/, tools/build_assets.php); without it mac-1.1, else the first one found.
 
 const EDITIONS := ["original", "native", "enhanced", "enhanced_mobile"]
 ## The reference edition (docs/research/EDITIONS.md), used when --corpus is not given.

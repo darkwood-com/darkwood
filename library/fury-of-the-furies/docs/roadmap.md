@@ -1,24 +1,24 @@
 # Roadmap
 
 One validated layer at a time; each milestone ends with something that can be seen or run, and
-with its checks passing (`tools/qa/selftest.py`, `godot/tests/test_corpus.gd`, the milestone's
+with its checks passing (`tools/qa/selftest.php`, `godot/tests/test_corpus.gd`, the milestone's
 own). Status: ✅ done · ◐ started · ○ not started.
 
 ## M0: pipeline and project (✅)
 
 Project skeleton following Hellcats; ingest, extract, PICT drawing, Ghidra export, Godot
 mirroring; three editions behind one launcher; everything proven on Hellcats' media
-(`selftest.py --ghidra`: PASS).
+(`selftest.php --ghidra`: PASS).
 
 ## M1: the original data, loaded and shown (✅)
 
 1. Download the two archives into `sources/originals/` (by hand: see its README).
-2. `nix-shell --run 'python3 tools/ingest.py'`: manifest, published SHA-1 checks, unpacked tree.
+2. `nix-shell --run 'php tools/ingest.php'`: manifest, published SHA-1 checks, unpacked tree.
 3. Identify the application(s) in `sources/unpacked/inventory.json` (APPL, creator), the data
    files beside them, the 1.0 / 1.1 / demo builds; record in `docs/research/EDITIONS.md`
    (CONFIRMED: `vers`, `SIZE`, `cfrg`, segment count).
-4. `python3 tools/extract.py <app> --edition mac-1.1` (and `mac-1.0`, `mac-demo`).
-5. `python3 tools/build_assets.py mac-1.1`, run the three editions: the title and menu PICTs on
+4. `php tools/extract.php <app> --edition mac-1.1` (and `mac-1.0`, `mac-demo`).
+5. `php tools/build_assets.php mac-1.1`, run the three editions: the title and menu PICTs on
    screen. First visible result.
 6. Inventory the unknown resource types (sizes, counts, IDs per world): first hypotheses for the
    level and sprite formats in `docs/formats/`, INFERRED until code confirms.
@@ -28,13 +28,13 @@ custom types, so the first *game* screen comes with M2 / M3, not from the PICTs.
 
 ## M2: decompilation (◐)
 
-1. `python3 tools/ghidra/export_code.py --edition mac-1.1`; record function counts per segment.
+1. `php tools/ghidra/export_code.php --edition mac-1.1`; record function counts per segment.
 2. Trap census: every A-line trap per function (Hellcats' `trap_toolbox.py` approach), which
    names the Toolbox each routine touches and finds the main loop, resource loaders, sound.
 3. Function inventory (`sources/CODE/<edition>/functions.json`, as Hellcats'
    `inventory_functions.py`): status, callers, callees, globals.
 Done 2026-11-27: step 1 (1.1 and 1.0, with the Mac A-line language: PIPELINE.md), steps 2–3
-(`tools/decomp/inventory.py`: `docs/reverse-engineering/CODE_mac-1.1.md`), the type-load map
+(`tools/decomp/inventory.php`: `docs/reverse-engineering/CODE_mac-1.1.md`), the type-load map
 (`TYPE_LOADS_mac-1.1.md`), and the first reconstruction: the game's own data-resource reader
 (`formats/DATA_RESOURCE_FILE.md`); then QMAP (`formats/QMAP.md`): the shared `q_unpack`
 decompressor run in a 68040 emulator on the original bytes (682/682 resources), the map grid
@@ -88,10 +88,12 @@ Built on the Original edition (the game itself), never changing what it does:
    640 x 480 screen while it plays); F5 smooth / original pixels, `--pixels`, F11 full screen.
 2. Done for the levels: each level's bitmap (render_level_bitmap's, with its sky) upscaled x4 by
    Real-ESRGAN (`realesrgan-x4plus-anime`, run here through shell.nix: never sent to a service,
-   docs/research/RIGHTS.md) with `tools/enhanced/upscale_levels.py` into
+   docs/research/RIGHTS.md) with `tools/enhanced/upscale_levels.php` into
    `godot/assets/<corpus>/enhanced/levels/` (ignored), each pixel then brought to the nearest of
    the colours the level uses (no dithering): sharp 4 x pixel art in the game's colours, and 3 x /
-   2 x versions (Lanczos, then the colours again). Pixel-perfect: one grid for everything, hd HD
+   2 x versions (Lanczos, then the colours again). After restoring the private tools and extracted
+   assets, run `nix-shell --run 'php tools/enhanced/upscale_levels.php mac-1.1 0 12 40'` or use
+   `mac-1.1 --all` to process every level. Pixel-perfect: one grid for everything, hd HD
    pixels per game pixel (2..4) each shown as a whole number of window pixels (hd x that as large
    as the window allows, centred, black bars); an HD pixel takes one colour, the game's picture
    at its centre: the upscaled bitmap read nearest, or xBR with hard edges. Checked on captures

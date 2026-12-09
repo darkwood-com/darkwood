@@ -26,7 +26,7 @@ les commandes de publication démarrent avec la connexion SQL désactivée.
 
 ## Exports
 
-`publications:export` compile une présentation, active ses frames dans le lecteur local et produit les pages via Playwright/Chromium. `bin/publication-merge.py` assemble le document, contrôle les polices et calcule son SHA-256.
+`publications:export` compile une présentation, active ses frames dans le lecteur local et produit les pages via Playwright/Chromium. `bin/publication-merge.php` assemble le document avec qpdf, contrôle le texte et les polices intégrées, puis calcule le SHA-256 du PDF final.
 
 Les artefacts sont conservés sous `storage/app/publications/UUID/EXPORT/`. Un manifeste de révision empêche la préparation d'un PDF obsolète. Les pages supplémentaires d'une projection statique restent reliées aux slides par `page-map.json`.
 

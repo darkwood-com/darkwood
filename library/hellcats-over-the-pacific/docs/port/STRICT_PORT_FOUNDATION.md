@@ -8,7 +8,7 @@ it runs on, its Toolbox, the loaders) is described in
 [`../architecture/GAME_RUNTIME.md`](../architecture/GAME_RUNTIME.md); it is written for the port,
 not translated, and is not evidence of original behaviour.
 
-Current counts come from `python3 tools/progress_stats.py`; they are not copied here.
+Current counts come from `php tools/progress_stats.php`; they are not copied here.
 
 ## Layout
 
@@ -83,20 +83,37 @@ variables, so it passes the rect's two longs, and says so at the call.
 
 ## Verification
 
-Each check is independent; QA (`python3 tools/qa/test_regression.py`) runs them all.
+Each check is independent; QA (`php tools/qa/test_regression.php`) runs them all.
 
-- **Sync** (`tools/original/check_sync.py --json`): every mapping's target exists, its
+- **Sync** (`tools/original/check_sync.php --json`): every mapping's target exists, its
   deterministic test exists, and the hash of its complete C definition matches the one reviewed;
   a changed definition is `SOURCE_CHANGED`. The checker never edits the manifest.
-- **Calls** (`tools/original/check_callees.py`): every mapped function a semantic C body calls
+- **Calls** (`tools/original/check_callees.php`): every mapped function a semantic C body calls
   is reached by the port (by name, slot, segment offset or overlay address, directly or through
   the file's private helpers), and the port calls no mapped function its C bodies do not. C calls
   by Ghidra name are resolved by address. A callee reached through a computed address is listed in
   `ALLOWED`, a call Ghidra left as a label in `EXTRA_ALLOWED`, each with its evidence.
-- **Behaviour** (`godot/tests/original/port/`): the generators in `tools/original/gen_*_cases.py`
-  (sharing the overlay's layout and helpers through `cases.py`; a segment family's layout stays in
-  its first generator) run the original 68000 code in `m68k_emu.py` and record, per case, every memory change and every
-  call it makes; `helpers/segment_cases.gd` (a segment) and `helpers/original_cases.gd` (the
+- **Behaviour** (`godot/tests/original/port/`): the generators in `tools/original/` run the original
+  code and record the memory changes and any logged calls. Run `php tools/original/gen_line_cases.php 4`
+  or pass `8` for the other line depth. `php tools/original/gen_span_cases.php 4` or `8` selects the
+  span fill depth. The copy and camera fixtures use `php tools/original/gen_copy_rect_cases.php` and
+  `php tools/original/gen_camera_cases.php`. These commands use the native M68020 Unicorn library from `shell.nix` and
+  accept an optional output file for comparison. The PHP generators for `dot`, `distant_dots`,
+  `cloud` and `radar_blip` also record the host calls, including any data read through pointer
+  arguments. The PHP generators for `plume`, `tracking`, `template_registration`,
+  `session_buffer`, `pre_render`, `polygon`, `view` and `small_math` include D0 in cases that
+  verify a routine's return value. `php tools/original/gen_id01_divide_cases.php` exercises the
+  stack and register entries of the original divide runtime. `php tools/original/gen_id02_crt_cases.php`
+  runs the C runtime and calls ID01 through the original segment jump table. The 1.0.4 sound fixture
+  uses `php tools/original/gen_id02_104_sound_cases.php --check` to compare the sound and memory
+  manager traps, driver state and mixed samples. `php tools/original/gen_id03_cases.php` regenerates
+  all nine dashboard suites. Pass a suite name followed by an output path to regenerate one suite
+  in isolation. Leyte's host runner reads the PHP case definitions for the C runtime, the dashboard
+  and the dialogs. The PHP segment generators for ID07 through ID09
+  replay the Toolbox call logs, including C and Pascal arguments, register-based traps and scripted
+  file reads. `php tools/leyte/gen_leyte_id07_cases.php` runs the string-table cases from Leyte's disk image.
+  `php tools/leyte/gen_leyte_overlay_reconstructed_cases.php --check` compares the checked-in
+  Leyte overlay fixture with a fresh run of its synthetic cases in the PHP Unicorn harness. `helpers/segment_cases.gd` (a segment) and `helpers/original_cases.gd` (the
   overlay) replay the case against the port and compare them exactly. `test_replays.gd` replays
   every fixture that needs nothing more; a fixture listed there is its functions'
   `deterministic_test`, and a test file only where a test checks more than a replay. The stack region is left out of the comparison. A call's arguments are logged by
@@ -114,7 +131,7 @@ cases, record the reviewed hash in the mapping, then run the checks and the test
 source folder in lower case: `ALRT` -> `alrt`, `ICN#` -> `icn#`), because Godot loads only files
 inside its project. Each resource keeps its original payload (`<id>.bin`, byte-identical), the
 media already derived next to it (PICT and ICON PNGs, `snds` MP3s), and one scene that draws it.
-CODE is not mirrored; its port is `godot/original/port/`. `tools/original/import_resedit.py` writes the mirror
+CODE is not mirrored; its port is `godot/original/port/`. `tools/original/import_resedit.php` writes the mirror
 and `assets/resources.json` (every file with its source and SHA-256); its `--check`, run by QA,
 fails on any missing, changed or extra file.
 

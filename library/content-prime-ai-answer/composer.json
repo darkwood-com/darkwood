@@ -1,0 +1,8 @@
+{
+    "name": "darkwood-com/prime-ai-answer",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "php-webdriver/webdriver": "^1.16"
+    }
+}

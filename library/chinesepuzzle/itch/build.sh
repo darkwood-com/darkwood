@@ -9,5 +9,5 @@ cd "$ROOT/Godot"
 "$GODOT" --headless --import
 "$GODOT" --headless --export-release Web "$OUT/index.html"
 rm -f "$ROOT/Exports/chinesepuzzle-itch-html5.zip"
-(cd "$OUT" && python3 -m zipfile -c "$ROOT/Exports/chinesepuzzle-itch-html5.zip" *)
+(cd "$OUT" && zip -q -r "$ROOT/Exports/chinesepuzzle-itch-html5.zip" ./*)
 echo "$ROOT/Exports/chinesepuzzle-itch-html5.zip"

@@ -7,7 +7,7 @@ const ID09 := preload("res://original/port/ID09.gd")
 
 ## The small segments - ID07's string table, ID08's beep-and-exit and payload read, ID09's
 ## SwapMMUMode glue and Pascal-to-C conversion - checked against the ORIGINAL bytes:
-## tools/original/gen_id07_09_cases.py runs each segment in the m68k_emu interpreter
+## tools/original/gen_id07_09_cases.php runs each segment in Unicorn's M68020 emulator
 ## (fixtures/id07_cases.json, id08_cases.json, id09_cases.json); helpers/segment_cases.gd replays
 ## them with the same stand-ins.
 func run() -> bool:

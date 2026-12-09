@@ -3,12 +3,12 @@ extends RefCounted
 ## The imported resource fork: byte-identical copies of sources/resedit-1-0-3/<TYPE>/<id>.bin
 ## (and the media already derived next to them) in godot/assets/<type>/, under
 ## the same file names, each folder its source folder's name lower-cased (ALRT -> alrt, ICN# ->
-## icn#, icI4 -> ici4; tools/original/import_resedit.py keeps them in sync and checks them).
+## icn#, icI4 -> ici4; tools/original/import_resedit.php keeps them in sync and checks them).
 ## Callers name a type by its source folder ("ALRT", "ICN#", "icI4"); folder() makes the path.
 
 const ROOT := "res://assets"
 
-## Mac OS Roman bytes 0x80..0xff as code points (Python's mac_roman, as tools/resedit.py decodes).
+## Mac OS Roman bytes 0x80..0xff as code points (Mac Roman, as tools/resedit.php decodes).
 const MAC_ROMAN_HIGH: Array[int] = [
 	0x00c4, 0x00c5, 0x00c7, 0x00c9, 0x00d1, 0x00d6, 0x00dc, 0x00e1, 0x00e0, 0x00e2, 0x00e4, 0x00e3,
 	0x00e5, 0x00e7, 0x00e9, 0x00e8, 0x00ea, 0x00eb, 0x00ed, 0x00ec, 0x00ee, 0x00ef, 0x00f1, 0x00f3,

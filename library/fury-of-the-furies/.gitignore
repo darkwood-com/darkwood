@@ -15,7 +15,7 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Code generated from the original's instructions by tools/port68k/gen.py: a mechanical
+# Code generated from the original's instructions by tools/port68k/gen.php: a mechanical
 # translation, regenerated from the player's own copy (docs/research/RIGHTS.md), never committed.
 /tools/port68k/out/
 /godot/original/port/gen/
@@ -26,11 +26,21 @@ __pycache__/
 /godot/original/level_loader.gd
 /godot/native/port/
 /tools/formats/level_sky.py
+/tools/formats/level_sky.php
 /tools/formats/objects.py
+/tools/formats/objects.php
 /tools/formats/q_unpack.py
+/tools/formats/q_unpack.php
+/tools/formats/format_a5.php
 /tools/formats/qmap.py
+/tools/formats/qmap.php
 /tools/formats/tiny.py
+/tools/formats/tiny.php
+/tools/native/behaviour.php
 /tools/native/behaviour.py
 /tools/native/objects.py
+/tools/native/objects.php
 /tools/native/sound.py
+/tools/native/sound.php
 /tools/native/tiny.py
+/tools/native/tiny.php

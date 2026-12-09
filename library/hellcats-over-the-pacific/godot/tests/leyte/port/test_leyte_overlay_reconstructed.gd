@@ -4,10 +4,9 @@ const Assertions := preload("res://tests/helpers/assertions.gd")
 const Memory68kScript := preload("res://original/compat/memory_68k.gd")
 const LeyteOverlayPort := preload("res://tests/leyte/port/helpers/leyte_overlay_reconstructed_port.gd")
 
-## Leyte Gulf's overlay functions written from Leyte's bytes (original/leyte/port/pacific_conflict_reconstructed.gd), against Leyte's own overlay on the 68000 emulator; the same replay as test_leyte_overlay.gd (the functions
-## tools/leyte/gen_overlay_port.py keeps) against Leyte's own overlay on the 68000 emulator:
-## fixtures/overlay_reconstructed_cases.json (tools/leyte/gen_leyte_overlay_cases.py, 1.0.3's overlay cases
-## translated through overlay_map.json). Each case starts from Leyte's image (the data fork, runtime =
+## Reconstructed Leyte Gulf overlay functions against Leyte's own overlay on the M68020 emulator.
+## The hand-written cases in fixtures/overlay_reconstructed_cases.json come from
+## tools/leyte/gen_leyte_overlay_reconstructed_cases.php. Each case starts from Leyte's image (the data fork, runtime =
 ## file - 0x20; neither side seeds the overlay RNG), clears its zero ranges, applies its writes, runs the
 ## function and must change exactly the bytes Leyte's code changed outside the stack guard, with a7
 ## restored and D0 where the case records it.

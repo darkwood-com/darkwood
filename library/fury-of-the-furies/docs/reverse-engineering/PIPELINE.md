@@ -4,10 +4,10 @@ Hellcats' chain, applied to Fury, one stage per tool, each output kept beside it
 line of GDScript traces back to the bytes it came from:
 
 ```text
-archive ──ingest.py──► Mac file (both forks) ──extract.py──► resources (+ CODE)
+archive ──ingest.php──► Mac file (both forks) ──extract.php──► resources (+ CODE)
   (sources/originals)    (sources/unpacked)                    (sources/extracted/<edition>)
                                                                      │
-        ┌───────────────────────── export_code.py (Ghidra) ◄─────────┘
+        ┌───────────────────────── export_code.php (Ghidra) ◄─────────┘
         ▼
   CODE_<n>.c (immutable) ──► CODE_<n>.decomp.c (semantic) ──► godot/original/port/*.gd ──► runtime
                               Claude Code, evidence-backed     one function to one function
@@ -15,12 +15,12 @@ archive ──ingest.py──► Mac file (both forks) ──extract.py──►
 
 | Stage | Tool | Status |
 |---|---|---|
-| 1. Unpack archives, hash everything | `tools/ingest.py` (`unar` for zip / StuffIt / BinHex / MacBinary; `tools/mac/hfs.py` for floppy images) | ready, proven on Hellcats; **waiting for the Fury media** |
-| 2. Resources | `tools/extract.py` (resource fork from native fork, AppleDouble, MacBinary or bare file; decoders copied from Hellcats; PEF and `cfrg` detection for the PowerPC half) | ready, proven |
-| 3. Pictures | `tools/mac/rsrc.py` `render_pict` (bitmap PICTs) → PNG; the same drawing in GDScript (`godot/original/mac/quickdraw_pict.gd`) | ready, proven pixel-exact |
-| 4. Ghidra | `tools/ghidra/export_code.py` + `MacTraps.java` + `SeedEntries.java` + `ExportCodeC.java`; `tools/decomp/inventory.py` (registry, jump-table call graph, trap census), `tools/decomp/type_loads.py` | done for 1.1 and 1.0 |
+| 1. Unpack archives, hash everything | `tools/ingest.php` (`unar` for zip / StuffIt / BinHex / MacBinary; `tools/mac/hfs.php` for floppy images) | ready, proven on Hellcats; **waiting for the Fury media** |
+| 2. Resources | `tools/extract.php` (resource fork from native fork, an HFS fork pair, AppleDouble, MacBinary or bare file; classic Macintosh resource decoders ported to PHP; PEF and `cfrg` detection for the PowerPC half) | ready, proven |
+| 3. Pictures | `tools/mac/pict_bitmap.php` `renderPictBitmap` (bitmap PICTs) → PNG; the same drawing in GDScript (`godot/original/mac/quickdraw_pict.gd`) | ready, proven pixel-exact |
+| 4. Ghidra | `tools/ghidra/export_code.php` + `MacTraps.java` + `SeedEntries.java` + `ExportCodeC.java`; `tools/decomp/inventory.php` (registry, jump-table call graph, trap census), `tools/decomp/type_loads.php` | done for 1.1 and 1.0 |
 | 5. Semantic `.decomp.c` | Claude Code passes over each export (functions, then variables), as Hellcats; names and evidence in `docs/reverse-engineering/symbols.json` | started: the data-resource reader (CODE 9) |
-| 6. Original port `.gd` | one-to-one GDScript in `godot/original/port/`, chain recorded in `godot/original/mappings/functions.json`; Python twins in `tools/formats/` checked against the original run in `tools/emu/` (Unicorn 68040) | started: `q_unpack` (682/682), `build_level_sky` (184/184), `render_level_bitmap` |
+| 6. Original port `.gd` | one-to-one GDScript in `godot/original/port/`, chain recorded in `godot/original/mappings/functions.json`; PHP twins in `tools/formats/` checked against reference data from the original run in `tools/emu/` (Unicorn 68040) | started: `q_unpack` (682/682), `build_level_sky` (184/184), `render_level_bitmap` |
 | 7. Runtime | the Macintosh around the port: Resource Manager, A5 world (`a5_world.gd`), QuickDraw, events, sound, segment loader | Resource Manager (both forks) and A5 world done; `level_loader.gd` sets up a level |
 
 ## Ghidra: Macintosh A-line traps (Fury's addition to the Hellcats chain)
@@ -32,9 +32,11 @@ fixes it in Ghidra itself:
 
 - `tools/ghidra/language/68040mac.slaspec`: Ghidra's 68040 (the stock `68000:BE:32:default`)
   plus one constructor, `aline`, decoding `0xAxxx` as a CALL to `0xF00000 + (word & 0xFFF) * 2`;
-- `tools/ghidra/install_language.py` compiles it with the installed Ghidra's own `68000.sinc`
+- `tools/ghidra/install_language.php` compiles it with the installed Ghidra's own `68000.sinc`
   and installs it as the user extension `FuryMac68k` (`68000:BE:32:MacAline`), outside the Ghidra
-  installation (`--remove` uninstalls it);
+  installation (`--remove` uninstalls it). The extension path follows the installed release channel,
+  including Nix. Set `GHIDRA_INSTALL_DIR` to the Ghidra directory containing `Ghidra/` and `support/`
+  when it is elsewhere. `GHIDRA_USER_DIR` overrides the per-version settings directory;
 - `tools/ghidra/MacTraps.java` (pre-analysis) switches the imported program to that language
   (`analyzeHeadless` checks `-processor` before user extensions are loaded, so the import uses the
   stock language) and creates, in an empty `TRAPS` block, one function per trap word named from
@@ -57,6 +59,10 @@ to the end is decompiled into `sources/CODE/<edition>/CODE_<n>.c` with an index
 `CODE_<n>.functions.json`. Far-model segments (header `0xFFFF`) are flagged and seeded at
 `0x28` only: their jump table is not decoded yet.
 
+Use `--out DIR` to re-export a segment whose C file or function index already exists. The exporter
+keeps partial decompilation results when Ghidra completes analysis, and returns a failing exit
+status if any functions could not be decompiled.
+
 The decompiler native for macOS ARM is the one built under
 `/Applications/Ghidra/Ghidra/Features/Decompiler/build/os/mac_arm_64/` (Ghidra 12.2, Temurin Java 25).
 
@@ -67,7 +73,7 @@ wrong), so this stays a capability of the tools only.
 
 
 A FAT application keeps its PowerPC code as a PEF container in the data fork, located by `cfrg`
-resource 0 (`extract.py` writes both and summarises them in `forks.json`). Ghidra imports PEF
+resource 0 (`extract.php` writes both and summarises them in `forks.json`). Ghidra imports PEF
 natively (PowerPC:BE:32:default, its PEF loader resolves imports from InterfaceLib etc. by name),
 which gives every Toolbox call a **name** in the PPC decompilation, where the 68k one only shows
 an A-line trap. The plan: export it as `sources/CODE/<edition>/PEF.c` and match functions 68k ↔ PPC
@@ -75,7 +81,7 @@ by their string and constant references, as Hellcats matched Leyte Gulf against 
 
 ## Self-test on Hellcats
 
-`tools/qa/selftest.py --ghidra` runs every stage above on Hellcats' own original media (read
+`tools/qa/selftest.php --ghidra` runs every stage above on Hellcats' own original media (read
 only) and compares with what that project established. Result on 2026-11-27:
 
 ```text

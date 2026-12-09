@@ -1,2 +1,2 @@
 # Execute scraper every 6 hours
-# 0 */6 * * * python /app/scraper.py >> /var/log/linkedin_scraper.log 2>&1
+# 0 */6 * * * php /app/scraper-login.php >> /var/log/linkedin_scraper.log 2>&1

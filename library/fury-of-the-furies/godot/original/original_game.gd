@@ -45,7 +45,7 @@ func _ready() -> void:
 	_title.position = Vector2(8, 4)
 	add_child(_title)
 	if corpus == "":
-		_error = "no corpus in godot/assets (tools/build_assets.py)"
+		_error = "no corpus in godot/assets (tools/build_assets.php)"
 	else:
 		_error = resources.open_file("res://assets/%s/resource_fork.bin" % corpus)
 	if _error != "":

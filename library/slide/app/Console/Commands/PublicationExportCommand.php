@@ -39,7 +39,7 @@ class PublicationExportCommand extends Command
         file_put_contents($directory.'/manifest.json', json_encode($manifest, JSON_THROW_ON_ERROR));
         $commands = [
             ['node', base_path('bin/publication-export.cjs'), $directory.'/manifest.json', $directory, $this->option('base')],
-            [getenv('PUBLICATION_PYTHON') ?: 'python3', base_path('bin/publication-merge.py'), $directory, $directory.'/presentation.pdf', (string) count($slides)],
+            [PHP_BINARY, base_path('bin/publication-merge.php'), $directory, $directory.'/presentation.pdf', (string) count($slides)],
         ];
         foreach ($commands as $command) {
             $process = new Process($command, base_path(), timeout: 600);

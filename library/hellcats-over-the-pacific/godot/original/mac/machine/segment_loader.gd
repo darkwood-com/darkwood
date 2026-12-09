@@ -2,7 +2,7 @@ extends RefCounted
 
 ## The application's CODE segments as their strict ports (godot/original/port/ID02..ID09.gd), all
 ## on the machine's one memory and A5, linked as the Segment Manager links them: every jump-table
-## slot (runtime/data/jump_table.json, built from CODE 0 by tools/runtime/build_runtime_data.py)
+## slot (runtime/data/jump_table.json, built from CODE 0 by tools/runtime/build_runtime_data.php)
 ## calls the ported routine it targets, or the runtime's own stand-in for routines that are not in
 ## the port (the ID09 Toolbox glue, a few unexported routines). Each segment port gets its own view
 ## of the slots, so a call can give the callee a stack pointer below the caller's frame.

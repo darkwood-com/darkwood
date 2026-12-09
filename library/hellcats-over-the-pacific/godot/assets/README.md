@@ -7,7 +7,7 @@ Godot loads only files inside its project.
   lower case, with the same file names: byte-identical `<id>.bin` payloads (the views decode them
   at run time, as the Resource Manager hands the original bytes to the Toolbox), the media already
   derived next to them, and one `<id>.tscn` scene per resource the views draw.
-  `tools/original/import_resedit.py` writes the mirror and checks it with `--check`;
+  `tools/original/import_resedit.php` writes the mirror and checks it with `--check`;
   `resources.json` lists every file with its source and SHA-256. Godot does not import `.bin`
   files: they are read with `FileAccess`, so an export preset must list `*.bin` (and the media)
   among its non-resource files to include.

@@ -787,7 +787,7 @@
     "vers": 1
   },
   "schema": "hellcats-resedit-inventory-v1",
-  "supporting_file_count": 12,
+  "supporting_file_count": 13,
   "supporting_files": [
     {
       "kind": "unassociated supporting file",
@@ -821,9 +821,9 @@
     },
     {
       "kind": "unassociated supporting file",
-      "path": "sources/resedit-1-0-3/CODE/hex2bin.py",
-      "sha256": "106c90505a6f8c5c490dc00d635f2c0a959028e0af1eb408f267af05421ea1d6",
-      "size": 1462
+      "path": "sources/resedit-1-0-3/CODE/hex2bin.php",
+      "sha256": "40b73edffef7694e469b7216c0a24daf0918d0fd52ab92d279a4f6c83e118a77",
+      "size": 2532
     },
     {
       "kind": "unassociated supporting file",
@@ -834,20 +834,26 @@
     {
       "kind": "unassociated supporting file",
       "path": "sources/resedit-1-0-3/CODE/tools/README.md",
-      "sha256": "27657a542ff36dab2ce999b0bd799eccc55c461f12037740c60aaa919381d984",
-      "size": 3990
+      "sha256": "1c9b64dff2dd0b81776afaec48b98810cb3a530018896229aaaff8106a7cd11b",
+      "size": 3991
     },
     {
       "kind": "unassociated supporting file",
-      "path": "sources/resedit-1-0-3/CODE/tools/inspect_pacific_conflict.py",
-      "sha256": "abccd51bf981c945548963941cd52e456f0df2292573f248063c7e570f6cc26b",
-      "size": 8740
+      "path": "sources/resedit-1-0-3/CODE/tools/inspect_pacific_conflict.php",
+      "sha256": "a57796fb7c8a2e389b348da8cf54fd637c3b72eb3791ccc02448306b397c22e1",
+      "size": 5624
     },
     {
       "kind": "unassociated supporting file",
-      "path": "sources/resedit-1-0-3/CODE/tools/scan_code_windows.py",
-      "sha256": "77ebf33a75aceb1419faa3dbc01e94d5d0c4feea1f203f41dba04bd86524cd84",
-      "size": 4324
+      "path": "sources/resedit-1-0-3/CODE/tools/pacific_conflict.php",
+      "sha256": "af6ffee3e4244743264b5b6f67cb46e956d4725d8b0e0a9ff0dec08621a4fb80",
+      "size": 3817
+    },
+    {
+      "kind": "unassociated supporting file",
+      "path": "sources/resedit-1-0-3/CODE/tools/scan_code_windows.php",
+      "sha256": "13d31083a6355a239b606481b2f08d0535ad27e0ecc26f576036da97429215ac",
+      "size": 3219
     },
     {
       "kind": "unassociated supporting file",
@@ -857,9 +863,9 @@
     },
     {
       "kind": "unassociated supporting file",
-      "path": "sources/resedit-1-0-3/CODE/trap_toolbox.py",
-      "sha256": "8ccb0ae1a8b3a730bd42922c3b8f66627a9b98685702e90db0a2ba943113a325",
-      "size": 1047
+      "path": "sources/resedit-1-0-3/CODE/trap_toolbox.php",
+      "sha256": "b0b092bf9ff6dd73e1be55cbd90ba70d6eecde4782122ea4b31fecda9a8fa93c",
+      "size": 776
     }
   ],
   "unidentified_structure_count": 1,

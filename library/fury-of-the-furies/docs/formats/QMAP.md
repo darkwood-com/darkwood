@@ -2,7 +2,7 @@
 
 184 `QMAP` resources in the data-fork resource file of 1.1 (identical in 1.0; the demo has 7, all different).
 Each is compressed; unpacked, each is **25,518 bytes (0x63AE)**. Tools:
-`tools/emu/q_unpack.py` (the game's own decompressor, emulated), `tools/formats/qmap.py`
+`tools/emu/q_unpack.php` (the game's own decompressor, emulated), `tools/formats/qmap.php`
 (decode, `--check`, draw).
 
 ## Loading (CONFIRMED, CODE 10:0x142 `load_level_map`, jump-table entry 520)
@@ -26,7 +26,7 @@ tables) and level % 10, or from another set when A5-0x51aa == 8.
 fields of 3, 9, 12, 3 bits), a code tree from which it **generates 68k code** into the
 30,000-byte buffer CODE 3:0x4 allocates (A5-0x6ece), then decodes with literals, runs, and
 back-references taken from 88 (dx, dy) pairs of static A5 tables (offset = −dx − dy × the 12-bit
-field), followed by optional delta passes. `tools/emu/q_unpack.py` runs the original bytes on a
+field), followed by optional delta passes. `tools/emu/q_unpack.php` runs the original bytes on a
 68040 (Unicorn) in the A5 world rebuilt from DATA 0 / ZERO 0 / DREL as CODE 1:0x48 does:
 **682 of 682** compressed resources of 1.1 unpack, each to the size its header announces. A
 faithful port (Python, then GDScript) checked against those outputs is the next step.
@@ -88,9 +88,10 @@ size clamped to 320 × 200):
 `g_sky_rows` and the colours it uses come from `build_level_sky` (CODE 5:0x69c, called by
 `setup_level` just before): from static per-level tables of the A5 world it writes a colour
 gradient into palette entries 0xC0–0xFE and fills the 832 rows by bands; for some ranges of
-levels (30–39, 50–59, 81–98, …) every row is 0xFF (black). `tools/emu/level_sky.py` runs it on
+levels (30–39, 50–59, 81–98, …) every row is 0xFF (black). `tools/emu/level_sky.php` runs it on
 the original bytes for every level (184/184; 127 gradients, 57 black skies), as
-`tools/emu/q_unpack.py` runs the decompressor.
+`tools/emu/q_unpack.php` runs the decompressor. Both reference commands use the Mac 1.1 CODE layout and
+check an instruction word before calling its offsets.
 
 Afterwards the bitmap is patched in place: `animate_tiles` (5:0x2c70) cycles up to five cells
 listed at map +0x1F66 through 0x301..0x304 and redraws them with `copy_tile_to_level` (5:0x34c8).
@@ -101,10 +102,10 @@ used by other routines (7:0x4 computes positions in it) whose role is UNKNOWN ye
 ## Drawing
 
 Ported: `godot/original/port/q_unpack.gd`, `build_level_sky.gd`, `render_level_bitmap.gd`
-(Python twins `tools/formats/q_unpack.py`, `level_sky.py`), checked against the original
+(reference tools `tools/formats/q_unpack.php` and `tools/formats/level_sky.php`), checked against the original
 (682 resources, 184 levels); the Godot Original edition shows the levels.
 
-`tools/formats/qmap.py mac-1.1 <id> --faithful` draws the 8-bit level bitmap as
+`tools/formats/qmap.php mac-1.1 <id> --faithful` draws the 8-bit level bitmap as
 `render_level_bitmap` builds it, with the sky rows and palette `build_level_sky` produced
 (`sky/<id>.json`): map 12 with its daytime gradient, map 0 (the desert) at night. Without
 `--faithful`, the sheet and palette pairing only (`--depth 8|4`), sky pixels left as index 62.

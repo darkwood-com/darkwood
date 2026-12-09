@@ -6,7 +6,7 @@ extends RefCounted
 
 const Files := preload("res://assets/ui/resource_files.gd")
 
-## The SIZE flags from bit 15 down, named as tools/resedit.py names them.
+## The SIZE flags from bit 15 down, named as tools/resedit.php names them.
 const SIZE_FLAGS: Array = ["save_screen", "accept_suspend_resume_events", "disable_option", "can_background",
 		"multi_finder_aware", "background_only", "dont_get_front_click", "ignore_child_died_events",
 		"is_32_bit_compatible", "high_level_event_aware", "local_and_remote_high_level_events", "stationery_aware",

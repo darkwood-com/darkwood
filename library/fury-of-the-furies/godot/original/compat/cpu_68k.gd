@@ -1,10 +1,10 @@
 class_name FuryCpu68k
 extends RefCounted
 ## The machine the generated ports run on (godot/original/port/gen/*.gd, written by
-## tools/port68k/gen.py): 68020 registers and condition codes, the flat 16 MB big-endian memory
+## tools/port68k/gen.php): 68020 registers and condition codes, the flat 16 MB big-endian memory
 ## of the emulated Macintosh, and the Macintosh traps those routines reach.
 ##
-## The same machine as tools/port68k/runtime.py (checked there against Unicorn running the
+## The same machine as tools/port68k/runtime.php (checked there against Unicorn running the
 ## original): keep both in step. Registers are unsigned 32-bit ints, condition codes 0 / 1.
 
 var mem := PackedByteArray()
@@ -360,7 +360,7 @@ func bf_reg(op: String, dn: int, off: int, wid: int, reg: int) -> void:
 		d[dn] = (((rot >> o) | (rot << (32 - o))) & 0xFFFFFFFF) if o else rot
 
 func cmp2(size: int, addr: int, val: int, is_a: int, chk: int) -> void:
-	## As tools/emu/game.py emulates CMP2 for Unicorn (which lacks it).
+	## As tools/emu/game.php emulates CMP2 for Unicorn (which lacks it).
 	var lb := 0
 	var ub := 0
 	match size:
@@ -388,8 +388,8 @@ func cmp2(size: int, addr: int, val: int, is_a: int, chk: int) -> void:
 ## d0 + d1.w * width, each word through the table at handle A5-6 (a long per word) to the screen
 ## (A5-0x5d94, row bytes A5-0x112), every second screen row skipped. Only when the table is plain
 ## doubling (a, b -> a, a, b, b), checked each call; false lets the generated code run.
-## Same as runtime.py's, which tools/port68k/verify.py checks against the original.
-## 5:0x40dc jmp (a1): a glyph drawn by code the game compiled into the heap (tools/port68k/runtime.py
+## Same as runtime.py's, which tools/port68k/verify.php checks against the original.
+## 5:0x40dc jmp (a1): a glyph drawn by code the game compiled into the heap (tools/port68k/runtime.php
 ## native_compiled_sprite: the same forms, anything else fails).
 func native_compiled_sprite() -> bool:
 	var pc: int = a[1]
@@ -1057,11 +1057,11 @@ func trap(word: int) -> void:
 		_:
 			fail("trap 0x%04x not in the Godot runtime" % word)
 
-## The start state written by tools/port68k/replay.py --dump (godot/assets/<corpus>/play/).
+## The start state written by tools/port68k/replay.php --dump (godot/assets/<corpus>/play/).
 func load_state(base: String) -> String:
 	var packed := FileAccess.get_file_as_bytes(base + ".mem")
 	if packed.is_empty():
-		return "no start state at %s.mem (tools/port68k/replay.py --dump)" % base
+		return "no start state at %s.mem (tools/port68k/replay.php --dump)" % base
 	mem = packed.decompress(0x1000000, FileAccess.COMPRESSION_DEFLATE)
 	if mem.size() != 0x1000000:
 		mem = _inflate_zlib(packed)
@@ -1093,7 +1093,7 @@ static func _inflate_zlib(packed: PackedByteArray) -> PackedByteArray:
 	## zlib = 2-byte header + deflate + adler32: Godot's DEFLATE mode reads the raw stream.
 	return packed.slice(2, packed.size() - 4).decompress(0x1000000, FileAccess.COMPRESSION_DEFLATE)
 
-## The KeyMap of the keys held: L R U D S as tools/emu/game.py (keypad 4 6 8 2, space).
+## The KeyMap of the keys held: L R U D S as tools/emu/game.php (keypad 4 6 8 2, space).
 func set_keys(left: bool, right: bool, up: bool, down: bool, action: bool) -> void:
 	keymap.fill(0)
 	var codes := []

@@ -20,13 +20,13 @@ prototype) is never a source of original behavior.
 Start with `README.md`, then retrieve only what the task needs:
 
 ```sh
-python3 tools/re_query.py function FUN_0000e792
-python3 tools/re_query.py callers FUN_0000e792
-python3 tools/re_query.py globals FUN_0000e792
-python3 tools/re_query.py status FUN_0000e792
-python3 tools/re_query.py source-map FUN_0001358c
-python3 tools/resedit.py inspect DITL 137
-python3 tools/resedit.py references ALRT 259
+php tools/re_query.php function FUN_0000e792
+php tools/re_query.php callers FUN_0000e792
+php tools/re_query.php globals FUN_0000e792
+php tools/re_query.php status FUN_0000e792
+php tools/re_query.php source-map FUN_0001358c
+php tools/resedit.php inspect DITL 137
+php tools/resedit.php references ALRT 259
 ```
 
 Do not preload whole CODE files, the full symbol registry, or all resource

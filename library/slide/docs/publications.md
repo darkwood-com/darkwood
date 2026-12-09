@@ -54,7 +54,7 @@ des sources pendant l'export invalide l'artefact.
 Vérifier le document final avec :
 
 ```sh
-python3 bin/publication-preview.py CHEMIN_DU_PDF
+php bin/publication-preview.php CHEMIN_DU_PDF
 ```
 
 Le nombre de pages PDF peut différer du nombre de slides ; le mapping doit

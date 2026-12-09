@@ -53,7 +53,7 @@ ios() {
   [ -n "${IOS_TEAM_ID:-}" ] && sed -i "s#^application/app_store_team_id=.*#application/app_store_team_id=\"$IOS_TEAM_ID\"#" export_presets.cfg
   godot --export-release iOS "$OUT/iOS/ChinesePuzzle.ipa"
   rm -f "$OUT/chinesepuzzle-ios-xcode.zip"
-  (cd "$OUT/iOS" && python3 -m zipfile -c "$OUT/chinesepuzzle-ios-xcode.zip" *)
+  (cd "$OUT/iOS" && zip -q -r "$OUT/chinesepuzzle-ios-xcode.zip" ./*)
   ls -la "$OUT/chinesepuzzle-ios-xcode.zip"
 }
 

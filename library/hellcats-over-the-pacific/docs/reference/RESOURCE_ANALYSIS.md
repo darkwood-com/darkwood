@@ -14,8 +14,8 @@ as 29. All 30 are retained exactly:
 `HELL`, `ICN#`, `ICON`, `MDPL`, `MENU`, `PICT`, `SIZE`, `STR#`, `TEXT`, `ZERO`,
 `cicn`, `clut`, `icI4`, `icI8`, `ics#`, `ics4`, `ics8`, `snds`, `styl`, `vers`.
 
-Run `python3 tools/resedit.py inventory` for authoritative detailed counts or
-`python3 tools/progress_stats.py` for the compact cross-domain summary.
+Run `php tools/resedit.php inventory` for authoritative detailed counts or
+`php tools/progress_stats.php` for the compact cross-domain summary.
 Executable references are direct type/ID references supported by decompilation
 annotations; type-level named-resource call sites remain separate. Neither is a
 claim of runtime observation or proof that every named resource executes.
@@ -24,7 +24,7 @@ claim of runtime observation or proof that every named resource executes.
 
 Every payload is the Hellcats **1.0.3** application's, read from its resource
 fork on the original floppy `sources/mac-os-9/Hellcats_1_0_3.dsk`
-(`tools/mac_resources/hfs.py`, file `Hellcats:Hellcats:Hellcats`). Each record
+(`tools/mac_resources/hfs.php`, file `Hellcats:Hellcats:Hellcats`). Each record
 states it (`evidence.source_version`, `source_container`).
 
 1. A ResEdit hexadecimal export must equal the disk payload, or be a recorded
@@ -57,11 +57,11 @@ renaming directories.
 
 ## Hellcats 1.0.4
 
-`tools/mac_resources/update_1_0_4.py --check` (run by QA) rebuilds the 1.0.4 fork from the 1.0.3
+`tools/mac_resources/update_1_0_4.php --check` (run by QA) rebuilds the 1.0.4 fork from the 1.0.3
 disk and the updater on `Version_1_0_4.dsk`, as the updater describes it, and checks
 `sources/hellcats-1-0-4/` (written by `--write`): the 13 resources 1.0.4 changes or adds, as
 `<TYPE>/<id>.bin`, and `manifest.json` with their hashes, the CODE 2 patch and the table below.
-`tools/original/import_resedit.py` mirrors the non-CODE ones into `godot/assets/hellcats-1.0.4/`,
+`tools/original/import_resedit.php` mirrors the non-CODE ones into `godot/assets/hellcats-1.0.4/`,
 and `resource_files.gd` reads them over the 1.0.3 mirror when its `version` is "1.0.4"
 (`tests/original/mac/test_resource_versions.gd`). With that version the runtime also runs CODE 2
 as `port/ID02_v1_0_4.gd` (1.0.3's with the eight sound entries on the 1.0.4 driver, `port/ID02_104.gd`)
@@ -102,7 +102,7 @@ It uses 68020 instructions (`MULU.L`, and `RTD` from the 68010), so 1.0.4 needs 
 traps are `SndNewChannel`, `SndDisposeChannel`, `_SoundDispatch`, `NewPtrClear` and
 `DisposePtr`. Running it needs the runtime's Sound Manager to provide `SndPlayDoubleBuffer`. Every routine is
 reconstructed in `sources/hellcats-1-0-4/CODE/ID02.delta.decomp.c` and checked on the interpreter
-against the bytes by `tools/original/check_1_0_4_sound.py` (in QA). Channels 1..3 are copied 1,850
+against the bytes by `tools/original/check_1_0_4_sound.php` (in QA). Channels 1..3 are copied 1,850
 bytes a buffer with no end check inside it, so a sound ending mid-buffer is read up to 1,850 bytes on:
 the padding each of the eight replaced sounds gained, which `play_sample_on_channel` takes back off
 their length. Channel 0 (the engine) alone is resampled at the playback rate.
@@ -215,23 +215,26 @@ as a link without executable or format evidence.
 From the repository root:
 
 ```sh
-python3 tools/resedit.py generate
-python3 tools/resedit.py inventory
-python3 tools/resedit.py inspect ALRT 259
-python3 tools/resedit.py inspect DITL 137 --detail
-python3 tools/resedit.py inspect clut 999
-python3 tools/resedit.py inspect HEL1 128
-python3 tools/resedit.py inspect CODE 1
-python3 tools/resedit.py search mission
-python3 tools/resedit.py references DITL 259
-python3 tools/resedit.py unknown
-python3 tools/resedit.py verify
-python3 tools/qa/test_resedit.py
+php tools/resedit.php generate
+php tools/resedit.php inventory
+php tools/resedit.php inspect ALRT 259
+php tools/resedit.php inspect DITL 137 --detail
+php tools/resedit.php inspect clut 999
+php tools/resedit.php inspect HEL1 128
+php tools/resedit.php inspect CODE 1
+php tools/resedit.php search mission
+php tools/resedit.php references DITL 259
+php tools/resedit.php unknown
+php tools/resedit.php verify
+php tools/qa/test_resedit.php
 ```
 
 `inspect` is concise by default; `--detail` exposes offsets, bytes and evidence.
 `verify` re-parses the inputs, checks metadata drift, validates every hash and
 ensures every discovered item has both binary and JSON companions.
+Both commands run entirely in PHP. PHP GD compares decoded icon and QuickDraw bitmap
+pixels with the PNG exports. Pictures that draw text still require the original System fonts
+for a pixel comparison.
 
 ## Remaining uncertainty
 

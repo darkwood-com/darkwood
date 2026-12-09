@@ -5,8 +5,8 @@ const Templates := preload("res://assets/ui/dialog_templates.gd")
 const Files := preload("res://assets/ui/resource_files.gd")
 
 ## The imported dialog resources (godot/original/alrt, dlog, ditl): the GDScript
-## decoder reads every original payload the way tools/resedit.py decodes it
-## (fixtures/resedit_dialogs.json, written by tools/original/import_resedit.py from the resource
+## decoder reads every original payload the way tools/resedit.php decodes it
+## (fixtures/resedit_dialogs.json, written by tools/original/import_resedit.php from the resource
 ## evidence), and every scene builds its drawing: the window, each item's text, its icon or
 ## picture, the alert's default-button outline.
 func run() -> bool:

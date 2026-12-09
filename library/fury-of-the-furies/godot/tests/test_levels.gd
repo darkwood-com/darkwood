@@ -1,8 +1,8 @@
 extends SceneTree
 ## The level ports against the original: for every level, FuryQUnpack (map and sheet),
-## FuryLevelSky from a zeroed table (as tools/emu/level_sky.py runs the original) and
+## FuryLevelSky from a zeroed table (as tools/emu/level_sky.php runs the original) and
 ## FuryLevelBitmap and FuryLevelObjects (bitmap with each object's first frame), their SHA-256 compared with level_reference.json (sky rows and palette:
-## the original routine in a 68040 emulator; bitmap: tools/formats/qmap.py's port).
+## the original routine in a 68040 emulator; bitmap: tools/formats/qmap.php's port).
 ## godot --headless --path godot --script res://tests/test_levels.gd -- --corpus=mac-1.1
 ## Ends with "RESULT: PASS" / "RESULT: FAIL"; check the log for SCRIPT ERROR too.
 

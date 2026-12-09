@@ -1,6 +1,6 @@
 # Background Removal Tool
 
-A Python-based tool for automatically removing backgrounds from images using the rembg library.
+A PHP command for batch background removal using the rembg CLI.
 
 ## Features
 
@@ -12,9 +12,9 @@ A Python-based tool for automatically removing backgrounds from images using the
 
 ## Installation
 
-1. Install Python dependencies:
+1. Install the rembg CLI with its CPU runtime and make it available on `PATH`.
 ```bash
-pip3 install rembg onnxruntime click
+python3 -m pip install 'rembg[cpu,cli]'
 ```
 
 2. The AI model will be downloaded automatically on first use (176MB)
@@ -23,27 +23,28 @@ pip3 install rembg onnxruntime click
 
 ### Automated Script (Recommended)
 
-Run the provided Python script to process all images in the `images/` folder:
+From the Card directory, run the PHP script to process all images in the `images/` folder.
 
 ```bash
-python3 remove_backgrounds.py
+php remove_backgrounds.php
 ```
 
 This will:
 - Process all images in the `images/` directory
 - Save results to `images-removed-background/` directory
 - Add `_no_bg.png` suffix to output files
+- Continue processing if an image fails and return exit code 1 if any image failed
 
 ### Manual CLI Usage
 
 Process single image:
 ```bash
-rembg i input.jpg output.png
+rembg i -m u2net input.jpg output.png
 ```
 
 Process entire folder:
 ```bash
-rembg p input_folder output_folder
+rembg p -m u2net input_folder output_folder
 ```
 
 Other commands:
@@ -65,13 +66,13 @@ remove-background/
 │   ├── 1839_no_bg.png
 │   ├── 20999_no_bg.png
 │   └── gros-plan-couple-delassant_no_bg.png
-├── remove_backgrounds.py           # Automation script
+├── remove_backgrounds.php          # Automation script
 └── README.md                      # This file
 ```
 
 ## How It Works
 
-The tool uses the rembg library which employs deep learning models (specifically U²-Net) to automatically detect and remove backgrounds from images. The default model (u2net) provides good results for most use cases.
+The PHP script selects the U²-Net model explicitly so the result does not depend on rembg's default model.
 
 ## Supported Image Formats
 
@@ -80,10 +81,8 @@ The tool uses the rembg library which employs deep learning models (specifically
 
 ## Requirements
 
-- Python 3.7+
-- rembg library
-- PIL (Pillow)
-- onnxruntime
+- PHP 8.0+ with CLI support and `proc_open`
+- rembg CLI with the ONNX CPU runtime
 
 ## Notes
 

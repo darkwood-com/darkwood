@@ -9,7 +9,7 @@ const DERIVED_PNG_SIZES := {131: Vector2i(135, 749), 1000: Vector2i(425, 88)}
 
 ## The imported sounds, pictures and application data (godot/original/snds, pict, data, drel,
 ## hel1, hell, mdpl, zero): every sound decodes as the resource evidence says
-## (fixtures/resedit_media.json, written by tools/original/import_resedit.py), down to the
+## (fixtures/resedit_media.json, written by tools/original/import_resedit.php), down to the
 ## SHA-256 of its samples, and becomes a playable stream of that many samples at its rate; every
 ## PICT's picSize and version match and its derived PNG has the picture frame's size (but for the two
 ## derived PNGs a few pixels short of their frame, listed in DERIVED_PNG_SIZES); every data

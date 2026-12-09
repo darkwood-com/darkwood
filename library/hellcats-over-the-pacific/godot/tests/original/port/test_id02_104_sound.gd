@@ -6,7 +6,7 @@ const Driver := preload("res://original/port/ID02_104.gd")
 const FIXTURE := "res://tests/original/port/fixtures/id02_104_sound_cases.json"
 
 ## The 1.0.4 sound driver's port (ID02_104.gd) against what the 1.0.4 bytes did on the interpreter
-## (tools/original/gen_id02_104_sound_cases.py): same set-up, same trap answers; D0, the trap calls,
+## (tools/original/gen_id02_104_sound_cases.php): same set-up, same trap answers; D0, the trap calls,
 ## every watched long and the mixer's bytes must match.
 func run() -> bool:
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE))

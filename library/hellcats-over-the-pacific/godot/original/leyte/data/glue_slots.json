@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_by": "tools/leyte/build_glue_slots.py",
+ "generated_by": "tools/leyte/build_glue_slots.php",
  "same": {
   "0x202": "0x1f2",
   "0x20a": "0x1fa",

@@ -1,6 +1,6 @@
 extends SceneTree
-## The generated frame body (godot/original/port/gen/frame.gd, tools/port68k/gen.py) played in
-## Godot from the original's start state (tools/port68k/replay.py --dump), with the keys the
+## The generated frame body (godot/original/port/gen/frame.gd, tools/port68k/gen.php) played in
+## Godot from the original's start state (tools/port68k/replay.php --dump), with the keys the
 ## original was played with: the Tiny's position, speed and form compared with the original's
 ## at every frame, and the screen buffer's MD5 (the trace in the start state, recorded from Unicorn).
 ## godot --headless --path godot --script res://tests/test_play.gd -- --corpus=mac-1.1 [--frames=N]
@@ -11,7 +11,7 @@ const A5 := 0x400000
 const FIELDS := {"x": -0x51bc, "y": -0x51ba, "vx": -0x542a, "vy": -0x5428, "form": -0x585a}
 
 static func keys_at(spec: String, frame: int) -> String:
-	## tools/emu/game.py's script: "K*n,..." ("-" none, "U+L" both).
+	## tools/emu/game.php's script: "K*n,..." ("-" none, "U+L" both).
 	for part in spec.split(",", false):
 		var p := part.split("*")
 		var n := int(p[1]) if p.size() > 1 else 1

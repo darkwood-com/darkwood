@@ -23,16 +23,33 @@ DEVICE=$(xcrun simctl list devices booted | grep -oE '\([0-9A-F-]{36}\)' | head 
 cp "$PRESETS" "$WORK/export_presets.cfg.saved"
 restore() { cp "$WORK/export_presets.cfg.saved" "$PRESETS"; }
 trap restore EXIT
-python3 - "$PRESETS" "$TEMPLATE" <<'PY'
-import sys
-p, t = sys.argv[1], sys.argv[2]
-s = open(p).read()
-head, sep, opts = s.partition("[preset.1.options]")
-assert sep, "no iOS preset"
-opts = opts.replace('custom_template/debug=""', 'custom_template/debug="%s"' % t, 1) if 'custom_template/debug=' in opts \
-    else "\n\ncustom_template/debug=\"%s\"" % t + opts
-open(p, "w").write(head + sep + opts)
-PY
+php /dev/stdin "$PRESETS" "$TEMPLATE" <<'PHP'
+<?php
+
+declare(strict_types=1);
+
+[, $path, $template] = $argv;
+$section = '[preset.1.options]';
+$contents = file_get_contents($path);
+if ($contents === false || ($offset = strpos($contents, $section)) === false) {
+    fwrite(STDERR, "Cannot read the iOS export preset.\n");
+    exit(1);
+}
+$optionsStart = $offset + strlen($section);
+$options = substr($contents, $optionsStart);
+$key = 'custom_template/debug=';
+$assignment = $key.'"'.$template.'"';
+if (!str_contains($options, $key)) {
+    $options = "\n\n".$assignment.$options;
+} elseif (($empty = strpos($options, $key.'""')) !== false) {
+    $options = substr_replace($options, $assignment, $empty, strlen($key) + 2);
+}
+$updated = substr($contents, 0, $optionsStart).$options;
+if (file_put_contents($path, $updated) !== strlen($updated)) {
+    fwrite(STDERR, "Cannot write the iOS export preset.\n");
+    exit(1);
+}
+PHP
 mkdir -p "$WORK/ios"
 "$GODOT" --headless --path "$ROOT/godot" --export-debug "iOS" "$WORK/ios/Hellcats.xcodeproj"
 restore

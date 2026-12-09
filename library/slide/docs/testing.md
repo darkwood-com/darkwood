@@ -44,12 +44,14 @@ npm run test:pdf-layout
 
 Le test de pagination vérifie le texte complet, l'ordre, les limites de pages, les captures multiples et la conservation des diagrammes statiques. Pour contrôler un export réel, suivre le [guide PDF](publications.md) et inspecter les aperçus du fichier final.
 
+Après l’export de *Symfony AI in Action*, contrôler ses 20 pages avec `php tests/Browser/publication-pdf.php CHEMIN_DU_PDF`. Lorsque les deux PDF de fin de présentation sont présents dans `storage/app/catalogue`, `php tests/Browser/catalogue-pdf.php` vérifie également les liens, images et limites de page, puis produit les aperçus PNG.
+
 ## Mapping et confidentialité
 
 ```sh
 php artisan publications:diagnose --json
 php artisan publications:manifest --export --dry-run
-nix --extra-experimental-features 'nix-command flakes' shell --inputs-from ../darkwood-com nixpkgs#gitleaks nixpkgs#python3 --command python3 bin/audit-public-repository.py
+nix --extra-experimental-features 'nix-command flakes' shell --inputs-from ../darkwood-com nixpkgs#gitleaks --command php bin/audit-public-repository.php
 ```
 
 Le contrôle local analyse l'historique accessible, l'index et les fichiers candidats avec Gitleaks. Les rapports détaillés sont masqués et conservés en stockage privé. Le contrôle refuse également les conteneurs privés ajoutés à Git. Aucun contenu n'est envoyé à un service de détection externe.

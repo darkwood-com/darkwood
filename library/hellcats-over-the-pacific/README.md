@@ -19,9 +19,9 @@ Read only the material needed for the task:
 |---|---|
 | Current state and next milestone | [`docs/architecture/PROJECT_STATUS.md`](docs/architecture/PROJECT_STATUS.md) |
 | Reconstruction checkpoint | [`docs/port/DECOMPILATION_PROGRESS.md`](docs/port/DECOMPILATION_PROGRESS.md) |
-| Semantic names, globals, fields | [`docs/reference/DECOMPILATION_SYMBOLS.md`](docs/reference/DECOMPILATION_SYMBOLS.md) via `tools/re_query.py symbol` |
+| Semantic names, globals, fields | [`docs/reference/DECOMPILATION_SYMBOLS.md`](docs/reference/DECOMPILATION_SYMBOLS.md) via `tools/re_query.php symbol` |
 | Original port: translation rules and coverage | [`docs/port/STRICT_PORT_FOUNDATION.md`](docs/port/STRICT_PORT_FOUNDATION.md) |
-| Resource corpus | [`docs/reference/RESOURCE_ANALYSIS.md`](docs/reference/RESOURCE_ANALYSIS.md) via `tools/resedit.py` |
+| Resource corpus | [`docs/reference/RESOURCE_ANALYSIS.md`](docs/reference/RESOURCE_ANALYSIS.md) via `tools/resedit.php` |
 | System navigation | [`docs/architecture/SUBSYSTEM_MAP.md`](docs/architecture/SUBSYSTEM_MAP.md) |
 | Documentation index | [`docs/README.md`](docs/README.md) |
 
@@ -29,23 +29,28 @@ Do not begin a focused task by loading all documentation or a whole CODE file.
 Use deterministic narrow retrieval:
 
 ```sh
-python3 tools/re_query.py function --segment "Pacific Conflict" FUN_0000e792
-python3 tools/re_query.py excerpt --segment "Pacific Conflict" FUN_0000e792 --address 0xf47c
-python3 tools/re_query.py callers --segment "Pacific Conflict" FUN_0000e792
-python3 tools/decomp/xrefs.py "Pacific Conflict" 0x155d8   # callers in the bytes
-python3 tools/re_query.py callees --segment "Pacific Conflict" FUN_0000e792
-python3 tools/re_query.py globals --segment "Pacific Conflict" FUN_0000e792 --access reads
-python3 tools/re_query.py tests test_effect_init --case run
-python3 tools/re_query.py symbol DAT_00026004
-python3 tools/re_query.py source-map FUN_0001358c
+php tools/re_query.php function --segment "Pacific Conflict" FUN_0000e792
+php tools/re_query.php excerpt --segment "Pacific Conflict" FUN_0000e792 --address 0xf47c
+php tools/re_query.php callers --segment "Pacific Conflict" FUN_0000e792
+php tools/decomp/xrefs.php "Pacific Conflict" 0x155d8   # callers in the bytes
+php tools/re_query.php callees --segment "Pacific Conflict" FUN_0000e792
+php tools/re_query.php globals --segment "Pacific Conflict" FUN_0000e792 --access reads
+php tools/re_query.php tests test_effect_init --case run
+php tools/re_query.php symbol DAT_00026004
+php tools/re_query.php source-map FUN_0001358c
+php tools/re_query.php evidence --segment "Pacific Conflict" FUN_0000e792 --address 0xf47c --max-tokens 4000
 
-python3 tools/resedit.py inspect DITL 137
-python3 tools/resedit.py item DITL 137 5
-python3 tools/resedit.py references ALRT 259
-python3 tools/resedit.py raw DITL 137 --offset 0 --length 32
-python3 tools/resedit.py search "Mission Navigation"
-python3 tools/progress_stats.py
+php tools/resedit.php inspect DITL 137
+php tools/resedit.php item DITL 137 5
+php tools/resedit.php references ALRT 259
+php tools/resedit.php raw DITL 137 --offset 0 --length 32
+php tools/resedit.php search "Mission Navigation"
+php tools/progress_stats.php
 ```
+
+The evidence command uses Capstone 5 through PHP FFI (available in the Nix shell).
+Its token estimate rounds up UTF-8 bytes divided by 2.5. If the required
+sections exceed the limit, use a narrower labeled window or a higher limit.
 
 ## Evidence and code layout
 
@@ -112,7 +117,7 @@ Conflict* scenery overlay) was decompiled by Ghidra into
 edited, and their checksums are protected.
 Every payload is checked against the 1.0.3 application on the original floppy
 (`sources/mac-os-9/`, whose README lists the original media), from which
-`tools/resedit.py` takes it.
+`tools/resedit.php` takes it.
 
 ### 2. A readable decompilation
 
@@ -129,7 +134,7 @@ Ghidra's output is correct but unreadable (`FUN_0000e792`, `DAT_0001b738`,
 
 Function boundaries, data widths, fixed-point arithmetic and addresses are
 preserved, and anything not yet understood stays annotated as such. The
-registry (`tools/decomp/inventory_functions.py`, `docs/reference/DECOMPILATION_SYMBOLS.md`)
+registry (`tools/decomp/inventory_functions.php`, `docs/reference/DECOMPILATION_SYMBOLS.md`)
 holds all 740 functions with their status and evidence.
 
 ### 3. The Original port
@@ -145,10 +150,9 @@ original offsets. The resource fork is mirrored byte for byte into
 
 Every function's chain (`.c` -> `.decomp.c` -> `.gd`) is recorded in
 `godot/original/mappings/functions.json`. Its behaviour is checked against
-the original machine code: `tools/original/m68k_emu.py` runs the original bytes on a
-68000 emulator, `tools/original/gen_*_cases.py` record what they do (memory,
-results, the calls they make out of their segment), and
-`godot/tests/original/port/` replays the same cases on the port.
+the original machine code. The PHP Unicorn harness runs the original bytes on
+a Motorola 68020, and the fixture generators record memory changes, return
+values and calls. `godot/tests/original/port/` replays the cases on the port.
 
 ### 4. The runtime, mapped around the port
 
@@ -211,12 +215,12 @@ switchable improvements on Native). The roadmap, one validated phase at a time
 
 ## Validation
 
-From the repository root. QA runs every Python check (retrieval, inventory, progress, resource
+From the repository root. QA runs the Python and PHP checks (retrieval, inventory, progress, resource
 metadata, sync, callees, generated cases, documentation links, comment and header rules) in
-`shell.nix`'s Python (Pillow for the resources' pixel comparisons, Capstone for the m68k checks):
+`shell.nix` (PHP GD for the resources' pixel comparisons, Capstone for the m68k checks):
 
 ```sh
-nix-shell --run 'python3 tools/qa/test_regression.py'
+nix-shell --extra-experimental-features 'nix-command flakes' --run 'php tools/qa/test_regression.php'
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path godot \
   --log-file /tmp/hellcats-godot.log --script res://tests/run_all.gd
 git diff --check

@@ -6,7 +6,7 @@
 | `FuryoftheFurries_demo.sit` | same page, download id 48571, added 2022-12-18 | `3b163f6878b3c8e3efeb69219d00ef56b2305962` | StuffIt demo (January 1995), 1,187,017 B | obtained 2026-11-27, SHA-1 matches |
 | `mac-fury1.img`, `mac-fury2.img`, `mac-fury3.img` | [archive.org `mac-fury`](https://archive.org/details/mac-fury): "Disk flux dump", dated 1994-08-18, English; imaged with FluxEngine and a Greaseweazle | `e6981908…cf`, `f4dccf57…32`, `880b105c…0f` | the retail floppies, 1,474,560 B each | obtained 2026-11-27, SHA-1 matches |
 
-## What the archives hold (CONFIRMED, read with `tools/mac/hfs.py`)
+## What the archives hold (CONFIRMED, read with `tools/mac/hfs.php`)
 
 - `furyofthefurries.zip` → `version_1_0/Disk_1..3.dsk`: volumes "Fury of the furries-Dsk#1..3"
   holding a three-part Compact Pro self-extracting installer (`Fury of the furries.sea`,
@@ -27,7 +27,7 @@ The repository's download page (`download.php?id=…`) generates a fresh link pe
 scripted requests to it with HTTP 418; guests may download once every 10 minutes. Both archives
 were therefore downloaded through a browser (the Claude desktop app's browser pane) on
 2026-11-27, then copied unchanged into `sources/originals/` ([its README](../../sources/originals/README.md)).
-`tools/ingest.py` then checks them against the SHA-1s above and records their SHA-256 in
+`tools/ingest.php` then checks them against the SHA-1s above and records their SHA-256 in
 `sources/manifest.json`.
 
 Listed facts from the page: author Atreid Concept, publisher Kalisto, 1994, architecture
