@@ -1,13 +1,17 @@
 import Container from 'typedi';
-import { Connection, createConnection, useContainer, ConnectionOptions } from 'typeorm';
+import { DataSource, DataSourceOptions, EntityTarget, ObjectLiteral } from 'typeorm';
 import config from '../config';
 import { Client, Config, Contact, Folder, Program, Tag, User } from '../models';
 import {ProgramClient, ProgramTag} from "../models";
 
-export default async (): Promise<Connection> => {
+export function getRepository<Entity extends ObjectLiteral>(entity: EntityTarget<Entity>) {
+  return Container.get(DataSource).getRepository(entity);
+}
+
+export default async (): Promise<DataSource> => {
   const dbType = await config.get('database.type') as string;
 
-  let connectionOptions: ConnectionOptions
+  let connectionOptions: DataSourceOptions
 
   switch (dbType) {
     case 'mongodb':
@@ -41,7 +45,7 @@ export default async (): Promise<Connection> => {
 
     case 'sqlite':
       connectionOptions = {
-        type: 'sqlite',
+        type: 'better-sqlite3',
         database: await config.get('database.sqlite.database') as string,
       };
       break;
@@ -50,16 +54,15 @@ export default async (): Promise<Connection> => {
       throw new Error(`The database "${dbType}" is currently not supported!`);
   }
 
-  Object.assign(connectionOptions, {
+  const dataSource = new DataSource({
+    ...connectionOptions,
     entities: [Client, Config, Contact, Folder, Program, ProgramClient, ProgramTag, Tag, User],
     synchronize: true,
     invalidWhereValuesBehavior: { null: 'throw', undefined: 'throw' },
     logging: false
   });
 
-  // typedi + typeorm@
-  useContainer(Container);
-
-  // create a connection using modified connection options
-  return await createConnection(connectionOptions);
+  await dataSource.initialize();
+  Container.set(DataSource, dataSource);
+  return dataSource;
 };

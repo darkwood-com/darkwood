@@ -1,5 +1,6 @@
 import { Service, Container } from 'typedi';
-import { Repository, getRepository } from 'typeorm';
+import { Repository } from 'typeorm';
+import { getRepository } from '../loaders/database';
 import { Program, ProgramTag } from '../models';
 import TagService from "./tag";
 

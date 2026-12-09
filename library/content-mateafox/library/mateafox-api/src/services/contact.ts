@@ -1,6 +1,7 @@
 import * as nodemailer from 'nodemailer'
 import { Service } from 'typedi';
-import { Repository, getRepository } from 'typeorm';
+import { Repository } from 'typeorm';
+import { getRepository } from '../loaders/database';
 import { Contact } from '../models';
 import config from '../config'
 

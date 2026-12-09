@@ -3,7 +3,8 @@ import request from 'axios'
 import { randomBytes } from 'crypto';
 import * as jwt from 'jsonwebtoken';
 import { Service } from 'typedi';
-import { Repository, getRepository } from 'typeorm';
+import { Repository } from 'typeorm';
+import { getRepository } from '../loaders/database';
 import config from '../config';
 import { Exception } from '../exception';
 import { User } from '../models';

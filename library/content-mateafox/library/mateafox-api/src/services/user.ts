@@ -1,5 +1,6 @@
 import { Service } from 'typedi';
-import { Repository, getRepository } from 'typeorm';
+import { Repository } from 'typeorm';
+import { getRepository } from '../loaders/database';
 import { User } from '../models';
 import slugify from "slugify";
 

@@ -1,6 +1,6 @@
 import * as bodyParser from 'body-parser';
 import {NextFunction, Request, Response} from "express";
-import { errors, isCelebrate } from 'celebrate';
+import { isCelebrateError } from 'celebrate';
 import * as cors from 'cors';
 import * as express from 'express';
 import * as helmet from 'helmet';
@@ -14,7 +14,6 @@ export default (app: express.Application, staticMiddleware: any) => {
   }));
   app.use(helmet());
   app.use(bodyParser.json());
-  app.use(errors());
 
   app.use('/api', routes);
   app.use('/', staticMiddleware);
@@ -41,10 +40,10 @@ export default (app: express.Application, staticMiddleware: any) => {
     /**
      * Handle validation error thrown by Celebrate + Joi
      */
-    if (isCelebrate(err)) {
+    if (isCelebrateError(err)) {
       return res
         .status(422)
-        .send({ error: err.joi.details })
+        .send({ error: Array.from(err.details.values()).flatMap(validation => validation.details) })
         .end();
     }
     return next(err);
