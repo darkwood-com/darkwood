@@ -23,15 +23,22 @@ use function in_array;
 #[Route('/', name: 'app_shop_')]
 class BlogController extends AbstractController
 {
+    private const int ARTICLES_PER_PAGE = 10;
+
     public function __construct(
         private readonly AppService $appService,
         private readonly Markdown $markdown,
     ) {}
 
     #[Route('/blog', name: 'blog', methods: ['GET'])]
-    public function blog(): Response
+    public function blog(Request $request): Response
     {
         $articles = $this->getBlogArticles();
+        $pages = max(1, (int) ceil(count($articles) / self::ARTICLES_PER_PAGE));
+        $requested = $request->query->all()['page'] ?? null;
+        $current = is_string($requested) && preg_match('/^-?[0-9]+$/D', $requested)
+            ? max(1, min($pages, (int) $requested))
+            : 1;
 
         return $this->render('shop/blog.html.twig', [
             'page' => new Page(
@@ -39,7 +46,8 @@ class BlogController extends AbstractController
                 title: 'Blog',
                 description: 'Blog',
             ),
-            'articles' => $articles,
+            'articles' => array_slice($articles, ($current - 1) * self::ARTICLES_PER_PAGE, self::ARTICLES_PER_PAGE),
+            'pager' => ['current' => $current, 'pages' => $pages],
         ]);
     }
 

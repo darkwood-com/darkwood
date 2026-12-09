@@ -1,12 +1,15 @@
 {% extends 'shop/base.html.twig' %}
 
 {% block body %}
-<section class="section container">
+<section class="section container-fluid">
     <h3>{{ 'ui.blog'|trans }}</h3>
-    <div class="dw-catalog-grid">
-        {% for article in articles %}
-            {% include 'shop/blog/_card.html.twig' with {article: article} only %}
-        {% endfor %}
-    </div>
+    {% for article in articles %}
+        <div class="row mb-3">
+            <div class="col-md-6 offset-md-3">
+                {% include 'shop/blog/_card.html.twig' with {article: article} only %}
+            </div>
+        </div>
+    {% endfor %}
+    {% include '@Darkwood/components/catalog-pager.html.twig' with {pager: pager, route: 'app_shop_blog'} only %}
 </section>
 {% endblock %}

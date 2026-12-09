@@ -11,6 +11,9 @@
         <meta property="og:description" content="{{ page.description }}" />
         {% set editorialRoutes = ['app_shop_home', 'app_shop_blog', 'app_shop_tags', 'app_shop_tag', 'app_shop_article', 'app_shop_doc', 'app_shop_library', 'app_shop_changelog'] %}
         {% set canonical = app.request.attributes.get('_route') in editorialRoutes ? 'https://uniflow.io' ~ app.request.pathInfo : null %}
+        {% if app.request.attributes.get('_route') == 'app_shop_blog' and pager is defined and pager.current > 1 %}
+            {% set canonical = canonical ~ '?page=' ~ pager.current %}
+        {% endif %}
         {% if canonical %}
             <link rel="canonical" href="{{ canonical }}">
         {% endif %}
