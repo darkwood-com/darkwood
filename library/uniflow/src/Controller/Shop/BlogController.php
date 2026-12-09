@@ -33,21 +33,13 @@ class BlogController extends AbstractController
     #[Route('/blog', name: 'blog', methods: ['GET'])]
     public function blog(Request $request): Response
     {
-        $articles = $this->getBlogArticles();
-        $pages = max(1, (int) ceil(count($articles) / self::ARTICLES_PER_PAGE));
-        $requested = $request->query->all()['page'] ?? null;
-        $current = is_string($requested) && preg_match('/^-?[0-9]+$/D', $requested)
-            ? max(1, min($pages, (int) $requested))
-            : 1;
-
         return $this->render('shop/blog.html.twig', [
             'page' => new Page(
                 page: 'blog',
                 title: 'Blog',
                 description: 'Blog',
             ),
-            'articles' => array_slice($articles, ($current - 1) * self::ARTICLES_PER_PAGE, self::ARTICLES_PER_PAGE),
-            'pager' => ['current' => $current, 'pages' => $pages],
+            ...$this->paginateArticles($this->getBlogArticles(), $request),
         ]);
     }
 
@@ -77,7 +69,7 @@ class BlogController extends AbstractController
     }
 
     #[Route('/blog/tag/{slug}', name: 'tag', methods: ['GET'])]
-    public function tag(string $slug): Response
+    public function tag(string $slug, Request $request): Response
     {
         $articles = $this->getBlogArticles();
         $articles = array_filter($articles, static fn ($article) => in_array($slug, $article['data']['tags'], true));
@@ -88,7 +80,7 @@ class BlogController extends AbstractController
                 title: 'Tag',
                 description: 'Tag',
             ),
-            'articles' => $articles,
+            ...$this->paginateArticles($articles, $request),
         ]);
     }
 
@@ -132,7 +124,7 @@ class BlogController extends AbstractController
     }
 
     #[Route('/contributor/{slug}', name: 'contributor', methods: ['GET'])]
-    public function contributor(string $slug): Response
+    public function contributor(string $slug, Request $request): Response
     {
         $contributor = $this->getContributors($slug);
 
@@ -150,8 +142,22 @@ class BlogController extends AbstractController
                 description: 'Contributor',
             ),
             'contributor' => $contributor,
-            'articles' => $articles,
+            ...$this->paginateArticles($articles, $request),
         ]);
+    }
+
+    private function paginateArticles(array $articles, Request $request): array
+    {
+        $pages = max(1, (int) ceil(count($articles) / self::ARTICLES_PER_PAGE));
+        $requested = $request->query->all()['page'] ?? null;
+        $current = is_string($requested) && preg_match('/^-?[0-9]+$/D', $requested)
+            ? max(1, min($pages, (int) $requested))
+            : 1;
+
+        return [
+            'articles' => array_slice($articles, ($current - 1) * self::ARTICLES_PER_PAGE, self::ARTICLES_PER_PAGE),
+            'pager' => ['current' => $current, 'pages' => $pages, 'total' => count($articles)],
+        ];
     }
 
     private function getBlogArticles(?string $slug = null): ?array

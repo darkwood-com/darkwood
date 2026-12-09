@@ -1,0 +1,19 @@
+{% for article in articles %}
+    <div class="row mb-3">
+        <div class="col-md-6 offset-md-3">
+            {% include 'shop/blog/_card.html.twig' with {article: article} only %}
+        </div>
+    </div>
+{% endfor %}
+
+{% if pager.pages > 1 %}
+    {% set route = app.request.attributes.get('_route') %}
+    {% set parameters = app.request.query.all|merge(app.request.attributes.get('_route_params', {})) %}
+    {% set previous = pager.current - 1 %}
+    {% set next = pager.current + 1 %}
+    {% set links = {
+        (previous): path(route, parameters|merge({page: previous == 1 ? null : previous})),
+        (next): path(route, parameters|merge({page: next})),
+    } %}
+    {% include '@Darkwood/components/catalog-pager.html.twig' with {pager: pager, route: route, links: links} only %}
+{% endif %}

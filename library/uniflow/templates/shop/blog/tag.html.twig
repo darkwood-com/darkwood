@@ -1,12 +1,12 @@
 {% extends 'shop/base.html.twig' %}
 
 {% block body %}
-<section class="section container">
+<section class="section container-fluid">
     <h3>Tag</h3>
     <div class="row">
         <div class="col-sm-6 offset-sm-3">
             <p>
-                {{ articles|length }} posts tagged with <strong>{{ page.title }}</strong>
+                {{ pager.total }} posts tagged with <strong>{{ app.request.attributes.get('slug') }}</strong>
             </p>
             <p>
                 <div class="d-grid">
@@ -17,11 +17,7 @@
             </p>
         </div>
     </div>
-    <div class="dw-catalog-grid">
-        {% for article in articles %}
-            {% include 'shop/blog/_card.html.twig' with {article: article} only %}
-        {% endfor %}
-    </div>
+    {% include 'shop/blog/_article-list.html.twig' with {articles: articles, pager: pager} only %}
 </section>
 
 {% endblock %}

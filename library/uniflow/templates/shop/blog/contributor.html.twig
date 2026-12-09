@@ -37,14 +37,8 @@
             </div>
         </div>
     </div>
-    <div class="container">
-        <h3 class="page-header">Blog articles</h3>
-        <div class="dw-catalog-grid">
-            {% for article in articles %}
-                {% include 'shop/blog/_card.html.twig' with {article: article} only %}
-            {% endfor %}
-        </div>
-    </div>
+    <h3 class="page-header">Blog articles</h3>
+    {% include 'shop/blog/_article-list.html.twig' with {articles: articles, pager: pager} only %}
 </section>
 
 {% endblock %}
