@@ -2,6 +2,7 @@
 /src/public/
 /src/resources/
 /src/.hugo_build.lock
+/src/assets/jsconfig.json
 /public/
 /resources/
 /src/data/darkwood_identity.json
