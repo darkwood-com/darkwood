@@ -1,7 +1,6 @@
 import React, { Component } from 'react'
 import { Link } from 'gatsby'
-import { MDXRenderer } from 'gatsby-plugin-mdx'
-import Img from 'gatsby-image'
+import { GatsbyImage } from 'gatsby-plugin-image'
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { pathTo } from '../../routes'
@@ -9,15 +8,15 @@ import { MDXProvider } from '../../components'
 
 class Article extends Component {
   render() {
-    const { article, previous, next } = this.props
+    const { article, previous, next, children } = this.props
 
     return (
       <section className="section container-fluid">
         <figure className="figure-fluid">
           {article.frontmatter.cover.childImageSharp && (
-            <Img
+            <GatsbyImage
               className="figure-img img-fluid"
-              fluid={article.frontmatter.cover.childImageSharp.fluid}
+              image={article.frontmatter.cover.childImageSharp.gatsbyImageData}
               alt="Cover"
             />
           )}
@@ -41,7 +40,7 @@ class Article extends Component {
           <div className="col-sm-12 text-center">
             {/*<small>
               Posted {article.frontmatter.date} by
-              <Img
+              <GatsbyImage
                 fixed={article.frontmatter.author.image.childImageSharp.fixed}
                 width="36"
                 height="36"
@@ -65,7 +64,7 @@ class Article extends Component {
         <div className="row mb-3">
           <div className="col-sm-12">
             <MDXProvider>
-              <MDXRenderer>{article.body}</MDXRenderer>
+              {children}
             </MDXProvider>
           </div>
         </div>

@@ -1,6 +1,7 @@
 const {createFilePath} = require(`gatsby-source-filesystem`)
 const _ = require('lodash')
-const fs = require('fs')
+const {copyFileSync} = require('node:fs')
+const {join} = require('node:path')
 const localPackages = '../'
 const activeEnv = process.env.GATSBY_ACTIVE_ENV || process.env.NODE_ENV || 'development'
 
@@ -67,10 +68,13 @@ exports.createPages = async ({graphql, actions, reporter}) => {
     {
       articles: allMdx(
         filter: {fields: {sourceName: {eq: "blog"}}},
-        sort: {fields: frontmatter___date, order: DESC}
+        sort: {frontmatter: {date: DESC}}
       ) {
         nodes {
           id
+          internal {
+            contentFilePath
+          }
           fields {
             slug
           }
@@ -108,7 +112,7 @@ exports.createPages = async ({graphql, actions, reporter}) => {
         const next = index === 0 ? null : articles.nodes[index - 1]
         createPage({
           path: `/blog/${article.fields.slug}`,
-          component: require.resolve("./src/templates/article.js"),
+          component: `${require.resolve("./src/templates/article.js")}?__contentFilePath=${article.internal.contentFilePath}`,
           context: {
               ...article,
               previous,
@@ -138,3 +142,8 @@ exports.createPages = async ({graphql, actions, reporter}) => {
 }
 
 const replacePath = _path => (_path === `/` ? _path : _path.replace(/\/$/, ``))
+
+exports.onPostBuild = ({store}) => {
+    const publicDirectory = join(store.getState().program.directory, 'public')
+    copyFileSync(join(publicDirectory, 'sitemap-index.xml'), join(publicDirectory, 'sitemap.xml'))
+}

@@ -22,7 +22,7 @@ export const query = graphql`
         fields: { sourceName: { eq: "blog" } }
         frontmatter: { tags: { eq: $tag } }
       }
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: { frontmatter: { date: DESC } }
     ) {
       edges {
         node {

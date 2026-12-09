@@ -1,9 +1,0 @@
-{
-  "name": "@mateafox-com/archive-extractor",
-  "version": "1.0.0",
-  "private": true,
-  "main": "index.cjs",
-  "dependencies": {
-    "@xhmikosr/decompress": "11.1.4"
-  }
-}

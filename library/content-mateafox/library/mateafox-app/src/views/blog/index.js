@@ -11,7 +11,7 @@ const Blog = () => (
           query ArticlesQuery {
             allMdx(
               filter: { fields: { sourceName: { eq: "blog" } } }
-              sort: { fields: frontmatter___date, order: DESC }
+              sort: { frontmatter: { date: DESC } }
             ) {
               edges {
                 node {

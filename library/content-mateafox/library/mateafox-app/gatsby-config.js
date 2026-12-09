@@ -50,22 +50,11 @@ module.exports = {
         {
             resolve: `gatsby-plugin-sitemap`,
             options: {
-                serialize: ({ site, allSitePage }) =>
-                    allSitePage.edges.map(edge => {
-                        if(edge.node.path === '/') {
-                            return {
-                                url: site.siteMetadata.siteUrl,
-                                changefreq: `daily`,
-                                priority: 1,
-                            }
-                        }
-
-                        return {
-                            url: site.siteMetadata.siteUrl + edge.node.path,
-                            changefreq: `monthly`,
-                            priority: 0.7,
-                        }
-                    })
+                serialize: ({ path }) => ({
+                    url: path,
+                    changefreq: path === '/' ? 'daily' : 'monthly',
+                    priority: path === '/' ? 1 : 0.7,
+                }),
             }
         },
         {
@@ -94,7 +83,7 @@ module.exports = {
                         query: `{
                             articles: allMdx(
                               filter: {fields: {sourceName: {eq: "blog"}}},
-                              sort: {fields: frontmatter___date, order: DESC}
+                              sort: {frontmatter: {date: DESC}}
                             ) {
                               nodes {
                                 id
@@ -112,7 +101,6 @@ module.exports = {
                                     }
                                     size
                                   }
-                                  tags
                                   date
                                 }
                               }
@@ -158,6 +146,7 @@ module.exports = {
             },
         },
         `gatsby-transformer-yaml`,
+        `gatsby-plugin-image`,
         `gatsby-transformer-sharp`,
         `gatsby-plugin-sharp`,
         {
@@ -165,7 +154,7 @@ module.exports = {
             options: {
                 extensions: [`.mdx`, `.md`],
                 gatsbyRemarkPlugins: [`gatsby-remark-images`],
-                plugins: [`gatsby-remark-images`], // https://github.com/gatsbyjs/gatsby/issues/15486#issuecomment-510153237
+                mdxOptions: { providerImportSource: `@mdx-js/react` },
             },
         },
         {

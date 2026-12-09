@@ -1,3 +1,3 @@
 @echo off
 
-node "%~dp0\mateafox" %*
+node "%~dp0\mateafox-client" %*

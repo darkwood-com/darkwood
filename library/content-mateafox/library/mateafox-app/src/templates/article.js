@@ -3,7 +3,7 @@ import { Article } from '../views'
 import { graphql } from 'gatsby'
 import { withPage } from '../helpers'
 
-export default ({ data, location, pageContext: { previous, next } }) => {
+export default function ArticleTemplate({ data, location, children, pageContext: { previous, next } }) {
   const { article } = data
 
   const ArticlePage = withPage(Article, 'article', {
@@ -14,22 +14,18 @@ export default ({ data, location, pageContext: { previous, next } }) => {
     type: 'article',
   })
 
-  return <ArticlePage article={article} previous={previous} next={next} />
+  return <ArticlePage article={article} previous={previous} next={next}>{children}</ArticlePage>
 }
 
 export const query = graphql`
   query($id: String) {
     article: mdx(id: { eq: $id }) {
-      body
-      timeToRead
       excerpt
       frontmatter {
         title
         cover {
           childImageSharp {
-            fluid {
-              ...GatsbyImageSharpFluid
-            }
+            gatsbyImageData(width: 800, placeholder: DOMINANT_COLOR)
           }
           extension
           publicURL

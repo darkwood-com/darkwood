@@ -1,7 +1,7 @@
 import React from 'react'
 import { pathTo } from '../../routes'
 import { Link, graphql } from 'gatsby'
-import Img from 'gatsby-image'
+import { GatsbyImage } from 'gatsby-plugin-image'
 import { faTag } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -14,9 +14,9 @@ const ArticleItem = ({ article }) => (
       Read More
     </Link>
     {(article.frontmatter.cover.childImageSharp && (
-      <Img
+      <GatsbyImage
         className="card-img-top"
-        fluid={article.frontmatter.cover.childImageSharp.fluid}
+        image={article.frontmatter.cover.childImageSharp.gatsbyImageData}
         style={{ maxHeight: '50vh' }}
         alt="Cover"
         width="100%"
@@ -37,7 +37,7 @@ const ArticleItem = ({ article }) => (
         {/*<div className="col-auto mr-auto">
           <small>
             Posted {article.frontmatter.date} by
-            <Img
+            <GatsbyImage
               fixed={article.frontmatter.author.image.childImageSharp.fixed}
               width="36"
               height="36"
@@ -82,9 +82,7 @@ export const query = graphql`
       title
       cover {
         childImageSharp {
-          fluid {
-            ...GatsbyImageSharpFluid
-          }
+          gatsbyImageData(width: 800, placeholder: DOMINANT_COLOR)
         }
         extension
         publicURL
@@ -92,7 +90,6 @@ export const query = graphql`
       tags
       date(formatString: "MMMM Do YYYY")
     }
-    timeToRead
   }
 `
 

@@ -8,7 +8,7 @@ NPM_BIN = ./node_modules/.bin
 build: clean ## build
 	if [ ! -f .env.$(NODE_ENV) ]; then cp .env .env.$(NODE_ENV); fi
 	$(NPM_BIN)/tsc -b
-	$(NPM_BIN)/oclif-dev manifest
+	$(NPM_BIN)/oclif manifest
 	GATSBY_ACTIVE_ENV=$(NODE_ENV) $(NPM_BIN)/gatsby build
 
 clean: ## clean
@@ -18,7 +18,7 @@ dev: ## dev
 	GATSBY_ACTIVE_ENV=development $(NPM_BIN)/gatsby develop -p 8090
 
 serve: build ## serve
-	./bin/mateafox-app
+	./bin/mateafox-client
 
 # DEFAULT
 .DEFAULT_GOAL := help
