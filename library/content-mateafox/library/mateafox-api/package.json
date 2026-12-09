@@ -23,7 +23,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=8.0.0"
+    "node": ">=22"
   },
   "main": "dist/main.ts",
   "types": "dist/main.d.ts",
@@ -69,7 +69,6 @@
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@oclif/dev-cli": "^1.22.2",
     "@types/convict": "^6",
     "@types/cors": "2.8.6",
     "@types/dotenv": "8.2.0",
@@ -80,8 +79,14 @@
     "@types/node": "^22",
     "@types/nodemailer": "^6.4.0",
     "nodemon": "^3.1.14",
+    "oclif": "^6.0.19",
     "run-script-os": "^1.1.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "11.0.12"
+    }
   }
 }
