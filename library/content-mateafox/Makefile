@@ -2,16 +2,19 @@
 ##usage :
 ##-------
 
-LERNA        = node_modules/.bin/lerna
+PROJECTS := $(patsubst %/package.json,%,$(wildcard library/*/package.json))
 
 clean: ## clean
-	$(LERNA) run clean;
-	$(LERNA) clean -y;
+	set -e; for project in $(PROJECTS); do \
+		npm --prefix "$$project" run clean --if-present; \
+		rm -rf "$$project/node_modules"; \
+	done
 	rm -rf node_modules
 
 install: ## install
-	npm install
-	$(LERNA) bootstrap --hoist --no-ci
+	set -e; for project in $(PROJECTS); do \
+		npm --prefix "$$project" ci; \
+	done
 
 # DEFAULT
 .DEFAULT_GOAL := help
