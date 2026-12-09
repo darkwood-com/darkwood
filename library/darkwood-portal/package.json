@@ -13,6 +13,11 @@
     "license": "MIT",
     "private": true,
     "workspaces": ["assets/admin"],
+    "overrides": {
+        "bootstrap-multiselect": {
+            "jquery": "3.7.1"
+        }
+    },
     "scripts": {
         "dev-server": "encore dev-server",
         "dev": "encore dev",
