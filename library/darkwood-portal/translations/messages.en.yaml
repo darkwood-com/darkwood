@@ -288,6 +288,7 @@ apps:
     home: Home
 
 blog:
+  all_tags: "All tags"
   generated_cover: 'AI-generated editorial illustration'
   embed:
     slide: 'Open the presentation'

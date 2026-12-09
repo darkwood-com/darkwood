@@ -1,0 +1,27 @@
+{% extends 'blog/base.html.twig' %}
+
+{% set tag_route = tag is defined ? 'blog_tag' : 'blog_tags' %}
+{% set tag_params = tag is defined ? {id: tag.id} : {} %}
+{% set blog_page_links = {
+    en: url(tag_route, tag_params|merge({_locale: 'en'})),
+    fr: url(tag_route, tag_params|merge({_locale: 'fr'})),
+    de: url(tag_route, tag_params|merge({_locale: 'de'})),
+} %}
+{% if tag_locales is defined %}
+    {% set blog_page_links = blog_page_links|filter((link, locale) => locale in tag_locales) %}
+{% endif %}
+{% set tag_title = tag is defined ? tag.title : 'blog.all_tags'|trans %}
+{% set canonical = blog_page_links[app.request.locale] %}
+{% if articles is defined and articles.currentPageNumber > 1 %}
+    {% set canonical = url(tag_route, tag_params|merge({page: articles.currentPageNumber})) %}
+{% endif %}
+{% set page_hreflang = {canonical: {locale: app.request.locale, url: canonical}, pageLinks: blog_page_links} %}
+
+{% block seo %}
+    {% set data = seo_data(page) %}
+    {{ include('common/partials/seo.html.twig', {data: data|merge({
+        title: tag_title ~ ' — Blog Darkwood',
+        facebook: data.facebook|merge({title: tag_title, url: canonical}),
+        twitter: data.twitter|merge({title: tag_title}),
+    })}) }}
+{% endblock %}

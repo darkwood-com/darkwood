@@ -1,0 +1,12 @@
+{% extends 'blog/pages/tag-layout.html.twig' %}
+
+{% block content %}
+    <h1>{{ tag_title }}</h1>
+    <ul class="itemlist article-preview-list">
+        {% for article in articles %}
+            <li class="pt-3 pt-sm-0">{{ include('blog/partials/article-preview.html.twig', {article: article, show_description: true}) }}</li>
+        {% endfor %}
+    </ul>
+    {{ knp_pagination_render(articles, 'common/partials/sliding.html.twig') }}
+    <p class="text-center"><a href="{{ path('blog_tags') }}">{{ 'blog.all_tags'|trans }}</a></p>
+{% endblock %}

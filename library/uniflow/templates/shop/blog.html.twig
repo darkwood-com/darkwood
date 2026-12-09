@@ -3,6 +3,7 @@
 {% block body %}
 <section class="section container-fluid">
     <h3>{{ 'ui.blog'|trans }}</h3>
+    <p class="text-center"><a href="{{ path('app_shop_tags') }}">{{ 'ui.all_blog_tags'|trans }}</a></p>
     {% include 'shop/blog/_article-list.html.twig' with {articles: articles, pager: pager} only %}
 </section>
 {% endblock %}

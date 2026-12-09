@@ -23,7 +23,7 @@
                             {% set articlesActive = activeSection == 'manual' %}
                         {% endif %}
                         {{ include('blog/partials/menu.html.twig', {
-                            pageLinks: page_links(page.page.ref, entity|default(null)),
+                            pageLinks: blog_page_links|default(page_links(page.page.ref, entity|default(null))),
                             currentRoute: currentRoute,
                             currentSection: currentSection,
                             activeSection: activeSection,

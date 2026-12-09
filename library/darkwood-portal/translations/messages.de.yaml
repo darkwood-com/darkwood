@@ -288,6 +288,7 @@ apps:
     home: Startseite
 
 blog:
+  all_tags: "Alle Schlagwörter"
   generated_cover: 'KI-generierte redaktionelle Illustration'
   embed:
     slide: 'Präsentation öffnen'

@@ -11,6 +11,8 @@ use App\Enum\ArticleReactionEmoji;
 use App\Enum\ArticleType;
 use App\Form\CommentType;
 use App\Markdown\DarkwoodEmbedExtension;
+use App\Repository\ArticleRepository;
+use App\Repository\TagRepository;
 use App\Service\ArticleReactionService;
 use App\Service\BlogArticleService;
 use App\Service\CommentService;
@@ -94,6 +96,38 @@ class BlogController extends AbstractController
             'page' => $page,
             'articles' => $articles,
             'reactionSummaries' => $this->buildReactionSummaries(iterator_to_array($articles)),
+            'reactionEmojis' => $this->articleReactionService->getAvailableEmojis(),
+            'showLinks' => true,
+        ]);
+    }
+
+    #[Route(path: ['fr' => '/fr/tags', 'en' => '/tags', 'de' => '/de/tags'], name: 'blog_tags', methods: ['GET'])]
+    public function tags(Request $request, TagRepository $tags): Response
+    {
+        return $this->render('blog/pages/tags.html.twig', [
+            'page' => $this->commonController->getPage($request, 'home'),
+            'tags' => $tags->findPublishedSummaries($request->getLocale()),
+        ]);
+    }
+
+    #[Route(
+        path: ['fr' => '/fr/tag/{id}', 'en' => '/tag/{id}', 'de' => '/de/tag/{id}'],
+        name: 'blog_tag',
+        requirements: ['id' => '[1-9][0-9]{0,9}'],
+        methods: ['GET'],
+    )]
+    public function tag(Request $request, int $id, TagRepository $tags, ArticleRepository $articles, #[MapQueryString] ?PaginationDTO $pagination): Response
+    {
+        $locale = $request->getLocale();
+        $tag = $tags->findPublishedSummaries($locale, $id)[0] ?? throw $this->createNotFoundException();
+        $listed = $this->paginator->paginate($articles->findPublishedByTagQueryBuilder($id, $locale), $pagination?->page ?? 1, 10);
+
+        return $this->render('blog/pages/tag.html.twig', [
+            'page' => $this->commonController->getPage($request, 'home'),
+            'tag' => $tag,
+            'tag_locales' => $tags->findPublishedLocales($id),
+            'articles' => $listed,
+            'reactionSummaries' => $this->buildReactionSummaries(iterator_to_array($listed)),
             'reactionEmojis' => $this->articleReactionService->getAvailableEmojis(),
             'showLinks' => true,
         ]);

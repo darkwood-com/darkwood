@@ -1,0 +1,10 @@
+{% extends 'blog/pages/tag-layout.html.twig' %}
+
+{% block content %}
+    <h1>{{ tag_title }}</h1>
+    {% include '@Darkwood/components/catalog-tags.html.twig' with {
+        tags: tags|map(item => {label: item.title ~ ' (' ~ item.count ~ ')', url: path('blog_tag', {id: item.id})}),
+        label: tag_title,
+    } only %}
+    <p class="mt-3"><a href="{{ path('blog_home') }}">{{ 'blog.home.news_heading'|trans }}</a></p>
+{% endblock %}

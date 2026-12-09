@@ -120,6 +120,19 @@ class ArticleRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function findPublishedByTagQueryBuilder(int $id, string $locale): \Doctrine\ORM\QueryBuilder
+    {
+        return $this->createQueryBuilder('n')
+            ->select('n', 'nts')
+            ->innerJoin('n.translations', 'nts')
+            ->innerJoin('n.tags', 't')
+            ->andWhere('nts.active = true AND nts.locale = :locale AND t.id = :id')
+            ->setParameter('locale', $locale)
+            ->setParameter('id', $id)
+            ->orderBy('n.created', 'DESC')
+            ->addOrderBy('n.id', 'DESC');
+    }
+
     public function findWatchActivesQueryBuilder($locale = null, $limit = null)
     {
         $qb = $this->createQueryBuilder('n')

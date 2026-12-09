@@ -16,5 +16,6 @@
 
 
 {{ knp_pagination_render(articles, 'common/partials/sliding.html.twig') }}
+<p class="text-center"><a href="{{ path('blog_tags') }}">{{ 'blog.all_tags'|trans }}</a></p>
 
 {% endblock %}

@@ -21,6 +21,44 @@ class TagRepository extends ServiceEntityRepository
         parent::__construct($registry, Tag::class);
     }
 
+    /** @return list<array{id: int, title: string, count: int}> */
+    public function findPublishedSummaries(string $locale, ?int $id = null): array
+    {
+        $query = $this->createQueryBuilder('t')
+            ->select("t.id AS id, COALESCE(localized.title, fallback.title) AS title, COUNT(DISTINCT a.id) AS count")
+            ->innerJoin('t.articles', 'a')
+            ->innerJoin('a.translations', 'articleTranslation', 'WITH', 'articleTranslation.locale = :locale AND articleTranslation.active = true')
+            ->leftJoin('t.translations', 'localized', 'WITH', 'localized.locale = :locale')
+            ->leftJoin('t.translations', 'fallback', 'WITH', "fallback.locale = 'en'")
+            ->andWhere('localized.title IS NOT NULL OR fallback.title IS NOT NULL')
+            ->setParameter('locale', $locale)
+            ->groupBy('t.id', 'localized.title', 'fallback.title')
+            ->orderBy('title', 'ASC')
+            ->addOrderBy('id', 'ASC');
+
+        if ($id !== null) {
+            $query->andWhere('t.id = :id')->setParameter('id', $id);
+        }
+
+        return $query->getQuery()->getArrayResult();
+    }
+
+    /** @return list<string> */
+    public function findPublishedLocales(int $id): array
+    {
+        return $this->createQueryBuilder('t')
+            ->select('DISTINCT articleTranslation.locale')
+            ->innerJoin('t.articles', 'a')
+            ->innerJoin('a.translations', 'articleTranslation', 'WITH', 'articleTranslation.active = true')
+            ->leftJoin('t.translations', 'localized', 'WITH', 'localized.locale = articleTranslation.locale')
+            ->leftJoin('t.translations', 'fallback', 'WITH', "fallback.locale = 'en'")
+            ->andWhere('t.id = :id')
+            ->andWhere('localized.title IS NOT NULL OR fallback.title IS NOT NULL')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
+
     public function findCachedById($id, $ttl)
     {
         $qb = $this->createQueryBuilder('t')->select('t, ts')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id', 'asc')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
