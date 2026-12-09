@@ -16796,6 +16796,74 @@
                     }
                 }
             ]
+        },
+        "advent-09-one-connected-circuit": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-09-one-connected-circuit-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One Connected Circuit"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-09"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-09-one-connected-circuit-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Every stop passes its local check",
+                            "Six stops in a fictional depot each have two neighbours. The degree at each stop tells you how many exits it has."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-09-one-connected-circuit-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Count the groups you can reach",
+                            "Start at A and mark every stop reachable by following links. If only A, B and C are marked, the planned route leaves half the depot out."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-09-one-connected-circuit-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Check degree and connectivity together",
+                            "On a finite undirected graph, degree two at every stop and a single connected component imply a single cycle. Verify both conditions before dispatching the tour."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

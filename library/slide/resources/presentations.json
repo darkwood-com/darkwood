@@ -218,5 +218,10 @@
         "id": "025220b6-e32c-4fd2-874e-846b32fcfafb",
         "source_slug": "advent-08-seek-in-a-block-index",
         "title": "Seek in a Block Index"
+    },
+    {
+        "id": "852af217-b02a-4a6a-9f8a-bb8aeec9dbb3",
+        "source_slug": "advent-09-one-connected-circuit",
+        "title": "One Connected Circuit"
     }
 ]
