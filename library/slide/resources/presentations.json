@@ -223,5 +223,90 @@
         "id": "852af217-b02a-4a6a-9f8a-bb8aeec9dbb3",
         "source_slug": "advent-09-one-connected-circuit",
         "title": "One Connected Circuit"
+    },
+    {
+        "id": "03b9a31a-719e-4e49-8d88-f71aeefb7730",
+        "source_slug": "daily-lidar-from-points-to-layers",
+        "title": "From LiDAR Points to Forest Layers"
+    },
+    {
+        "id": "d86b4768-d2da-5461-8877-00052fe86bf3",
+        "source_slug": "daily-recovery-step",
+        "title": "Reconnaître un pas de récupération"
+    },
+    {
+        "id": "15afd43a-e4c9-5d0e-8efa-c1a52b7f2821",
+        "source_slug": "daily-artist-split",
+        "title": "Reconnaître un style sans retrouver son interprète"
+    },
+    {
+        "id": "cf52aa50-1922-56c1-87d2-768d363ae718",
+        "source_slug": "daily-checkpoint-branches",
+        "title": "Explorer deux branches depuis un état partagé"
+    },
+    {
+        "id": "08905bfd-7142-51a6-9d01-d5e9e38a22c9",
+        "source_slug": "daily-sequence-exchange",
+        "title": "Redistribuer les fragments d’une séquence"
+    },
+    {
+        "id": "481feb44-4c56-5228-9cbc-4f95a701bf5c",
+        "source_slug": "daily-close-a-route",
+        "title": "Vérifier qu’une tournée ferme une seule boucle"
+    },
+    {
+        "id": "37356d53-f683-55f1-9a51-b48e3fa2a81a",
+        "source_slug": "daily-scoped-notifications",
+        "title": "Envoyer chaque signal à son flux"
+    },
+    {
+        "id": "3a32a1c4-0b5a-5752-aff2-714eb3432ef7",
+        "source_slug": "daily-workspace-isolation",
+        "title": "Donner un espace à chaque test"
+    },
+    {
+        "id": "65c629d4-0c7f-5801-ae61-3bca3e31890b",
+        "source_slug": "daily-frame-window",
+        "title": "Garder la bonne fenêtre de mesure"
+    },
+    {
+        "id": "184d907b-f353-5dfd-aecb-30915160ec80",
+        "source_slug": "daily-repeated-hour",
+        "title": "Deux occurrences de 01 h 38"
+    },
+    {
+        "id": "17100304-9d8f-5e6b-85de-eee810e0378a",
+        "source_slug": "daily-alert-deadline",
+        "title": "Choisir quand confirmer une alerte"
+    },
+    {
+        "id": "9f61379e-2f12-506d-9cf4-b26e4c0cde46",
+        "source_slug": "daily-battery-margin",
+        "title": "Comparer les erreurs cellule par cellule"
+    },
+    {
+        "id": "c61cdbf4-1acf-5e18-b606-bae943e18715",
+        "source_slug": "daily-canopy-heat",
+        "title": "Comparer des séquences de soleil et d’ombre"
+    },
+    {
+        "id": "99bf4493-b20d-59ae-98ab-e5be88508d1c",
+        "source_slug": "daily-short-write",
+        "title": "Reprendre une écriture partielle"
+    },
+    {
+        "id": "c5a919da-2388-5acd-8239-deb130010528",
+        "source_slug": "daily-reservoir-offset",
+        "title": "Repérer un décalage atypique"
+    },
+    {
+        "id": "845d2b42-419d-593f-8afb-55fa68b1e03e",
+        "source_slug": "daily-roster-check",
+        "title": "Distinguer total valide et ligne unique"
+    },
+    {
+        "id": "6d301717-7c55-59ef-b4af-955a18018568",
+        "source_slug": "daily-snow-water",
+        "title": "Convertir une épaisseur de neige en eau"
     }
 ]

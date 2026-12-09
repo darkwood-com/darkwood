@@ -16864,6 +16864,1162 @@
                     }
                 }
             ]
+        },
+        "daily-alert-deadline": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-alert-deadline-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Choisir quand confirmer une alerte"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-03"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-alert-deadline-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Fixer le seuil",
+                            "L’exercice prend un seuil de 10 et les lectures 8, 11, 9, 12, 13 et 14."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-alert-deadline-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Comparer deux décisions",
+                            "Le premier franchissement arrive à la deuxième mesure. La confirmation après trois lectures successives arrive à la sixième."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-alert-deadline-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Expliciter le délai",
+                            "Une règle de confirmation exige plusieurs observations. Le compromis dépend de la cadence, du bruit et du coût d’un retard."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-artist-split": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-artist-split-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Reconnaître un style sans retrouver son interprète"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-25"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-artist-split-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Deux titres de A et un titre de B forment le corpus fictif. Tous les titres de A restent ensemble.",
+                            "Répartir des morceaux par interprète"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-artist-split-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le test reçoit a1 et a2. L’entraînement reçoit b1. Une répartition titre par titre pourrait placer A des deux côtés.",
+                            "Réserver un groupe au test"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-artist-split-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Choisir une évaluation représentative",
+                            "Le regroupement réduit les recouvrements entre entraînement et test. Trois morceaux suffisent à illustrer la règle de séparation."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-battery-margin": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-battery-margin-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Comparer les erreurs cellule par cellule"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-04"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-battery-margin-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Deux méthodes obtiennent une erreur moyenne de cinq unités dans la simulation. Les écarts pour chaque cellule restent à comparer.",
+                            "Lire les deux moyennes"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-battery-margin-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Calculer les écarts appariés",
+                            "Les différences sont −1, +1, +1 et −1. Les améliorations et régressions compensent leur effet sur la moyenne."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-battery-margin-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Choisir une marge interprétable",
+                            "Un écart moyen se lit avec la dispersion, la taille et la composition des observations."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-canopy-heat": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-canopy-heat-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Comparer des séquences de soleil et d’ombre"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-05"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-canopy-heat-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La simulation démarre à 20 unités fictives. Chaque passage au soleil ajoute trois unités et chaque passage à l’ombre en retire deux.",
+                            "Partir d’une valeur commune"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-canopy-heat-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Soleil, soleil, ombre, soleil, ombre donnent 23, 26, 24, 27 puis 25. La trajectoire révèle le pic de 27.",
+                            "Suivre la trajectoire"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-canopy-heat-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Nommer la variable",
+                            "Une mesure satellitaire de surface et la température de l’air correspondent à des variables distinctes. Les chiffres de l’exercice illustrent une accumulation."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-checkpoint-branches": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-checkpoint-branches-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Explorer deux branches depuis un état partagé"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-26"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-checkpoint-branches-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Nommer le point de départ",
+                            "Une réserve contient six unités. Deux scénarios de travail héritent de ce même état logique."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-checkpoint-branches-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le premier scénario expédie deux unités. Le second en reçoit trois. Les stocks obtenus sont quatre et neuf.",
+                            "Séparer les effets"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-checkpoint-branches-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Conserver le point de reprise",
+                            "La réserve de départ reste à six. La démonstration vérifie l’indépendance des états sans mesurer le partage de la mémoire."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-close-a-route": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-close-a-route-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Vérifier qu’une tournée ferme une seule boucle"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-28"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-close-a-route-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Chaque lieu dispose d’une prochaine étape. Deux itinéraires locaux peuvent se refermer indépendamment.",
+                            "Lire les successeurs"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-close-a-route-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Partir du dépôt",
+                            "À chaque étape, mémoriser le lieu traversé. Au retour au dépôt, comparer les lieux atteints avec la liste prévue."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-close-a-route-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Accepter la tournée complète",
+                            "Un retour au dépôt et la visite de tous les lieux sont nécessaires. Le cas à deux boucles est signalé."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-frame-window": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-frame-window-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Garder la bonne fenêtre de mesure"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-01"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-frame-window-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Les cinq valeurs du tableau dépassent la fenêtre déclarée à quatre échantillons. Seules les trames complètes dans cette fenêtre sont retenues.",
+                            "Marquer la limite utile"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-frame-window-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Les couples (0,2 ; 0,4) et (0,3 ; 0,9) donnent des crêtes de 0,4 et 0,9. La cinquième valeur se trouve hors de la fenêtre.",
+                            "Vérifier les deux trames"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-frame-window-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La mesure résume la portion valide. Dans un traitement réel, la longueur utile doit accompagner le signal.",
+                            "Produire une métrique sur le périmètre retenu"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-lidar-from-points-to-layers": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-lidar-from-points-to-layers-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "From LiDAR Points to Forest Layers"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-23"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-lidar-from-points-to-layers-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Each return has a position. To examine forest structure, compare height above a ground reference, keeping acquisition density and occlusion in view.",
+                            "Start with the returns"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-lidar-from-points-to-layers-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Count by band and state the denominator",
+                            "In the synthetic edge tile, one of four valid returns reaches the 2 m band. One reading is missing. In the interior tile, three of five valid returns reach that band."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-lidar-from-points-to-layers-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Returns and crown area answer different questions",
+                            "The fractions, 25% and 60%, describe these sample returns. An estimate of ground area covered by crowns requires a spatial method and its own validation."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-recovery-step": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-recovery-step-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Reconnaître un pas de récupération"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-24"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-recovery-step-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le signal fictif suit les écarts 8, 4, 2, 1, 3 unités. Les valeurs 2 et 1 entrent dans la bande choisie.",
+                            "Mesurer le retour vers le repère"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-recovery-step-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Confirmer sur deux observations",
+                            "La confirmation arrive sur la quatrième mesure. La deuxième mesure à l’intérieur de la bande constitue le point de décision."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-recovery-step-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Garder la règle à son échelle",
+                            "La bande et la fenêtre sont choisies pour l’exercice. Une validation clinique demanderait des données adaptées et des critères indépendants."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-repeated-hour": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-repeated-hour-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Deux occurrences de 01 h 38"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-02"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-repeated-hour-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le 1er novembre 2026 à Los Angeles, 01 h 38 apparaît avec les décalages −07:00 puis −08:00.",
+                            "Situer les heures locales"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-repeated-hour-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Comparer les instants",
+                            "Les deux heures correspondent à 08 h 38 et 09 h 38 UTC. Leur différence est de 3 600 secondes."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-repeated-hour-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Calculer l’expiration sur un instant",
+                            "Conserver le fuseau pour l’affichage et manipuler des instants absolus pour les durées."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-reservoir-offset": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-reservoir-offset-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Repérer un décalage atypique"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-07"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-reservoir-offset-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Apparier les observations",
+                            "Comparer chaque lecture à sa référence. Trois des écarts fictifs valent 0,4 unité et le dernier 1,2."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-reservoir-offset-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Calculer un repère robuste",
+                            "La médiane vaut 0,4. L’écart de la dernière paire à ce repère vaut 0,8."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-reservoir-offset-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le seuil de 0,3 signale la dernière paire. La provenance et la qualité des mesures peuvent ensuite expliquer le signalement.",
+                            "Signaler la paire à examiner"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-roster-check": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-roster-check-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Distinguer total valide et ligne unique"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-08"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-roster-check-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Dans un registre fictif, deux lignes concernent la classe A. Chaque classe doit apparaître une seule fois.",
+                            "Vérifier l’identité de chaque ligne"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-roster-check-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Pour A, 24 présents et 2 absents font bien 26. Pour C, 18 et 3 font 21 alors que 20 sont inscrits.",
+                            "Recalculer le total de chaque ligne"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-roster-check-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A échoue à l’unicité et C au contrôle arithmétique. Le rapport indique quelle règle corriger.",
+                            "Produire deux alertes distinctes"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-scoped-notifications": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-scoped-notifications-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Envoyer chaque signal à son flux"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-29"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-scoped-notifications-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Identifier le destinataire",
+                            "Trois événements portent successivement les identifiants A, B et A. L’identifiant indique quelle boîte doit évoluer."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-scoped-notifications-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La boîte A reçoit 3 et 5. B reçoit 8. L’ordre dans chaque boîte suit l’arrivée des événements.",
+                            "Observer les deux sorties"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-scoped-notifications-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Distinguer routage et performance",
+                            "La démonstration contrôle les destinations. Mesurer un client asynchrone demande des traces et un protocole distincts."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-sequence-exchange": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-sequence-exchange-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Redistribuer les fragments d’une séquence"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-27"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-sequence-exchange-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Deux unités possèdent les fragments [1, 2] et [3, 4]. Chaque position indique sa destination.",
+                            "Partir des fragments locaux"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-sequence-exchange-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La première unité reçoit [1, 3]. La seconde reçoit [2, 4]. Les quatre valeurs sont toujours présentes.",
+                            "Regrouper par destination"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-sequence-exchange-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Avec deux unités, la redistribution revient ici à transposer une grille. Le calcul d’attention constitue une étape distincte.",
+                            "Observer l’échange"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-short-write": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-short-write-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Reprendre une écriture partielle"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-06"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-short-write-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compter les octets acceptés",
+                            "Le terminal accepte deux octets sur ABCDEF. Le programme conserve le suffixe CDEF."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-short-write-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Garder la file pendant une pause",
+                            "Une tentative acceptant zéro octet laisse CDEF intact. Après trois octets acceptés, il reste F."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-short-write-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "L’ultime écriture vide la file. Le flux reconstitué est ABCDEF, une fois et dans l’ordre.",
+                            "Vérifier l’ordre de sortie"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-snow-water": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-snow-water-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Convertir une épaisseur de neige en eau"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-09"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-snow-water-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Comparer la même épaisseur",
+                            "Deux couches font 40 cm. Leurs densités atteignent 150 et 350 kg/m³."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-snow-water-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Convertir les unités",
+                            "La profondeur multipliée par la densité et divisée par 100 donne 60 et 140 mm d’eau équivalente."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-snow-water-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Conserver les valeurs inconnues",
+                            "Une épaisseur sans densité ne produit pas de conversion. Les cartes de neige doivent aussi documenter leur couverture et leurs masques."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "daily-workspace-isolation": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-workspace-isolation-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Donner un espace à chaque test"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-11-30"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-workspace-isolation-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Deux tâches, un même nom",
+                            "Le lint et les tests unitaires produisent chacun un fichier result.json. Un chemin partagé rend les deux sorties ambiguës."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-workspace-isolation-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Donner un répertoire à chaque tâche",
+                            "Les sorties deviennent lint/result.json et unit/result.json. Le nom métier reste identique."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-workspace-isolation-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Le nettoyage du lint porte sur son dossier. Le résultat des tests unitaires demeure accessible.",
+                            "Nettoyer avec un périmètre"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

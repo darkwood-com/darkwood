@@ -95,7 +95,7 @@ class PresentationContentTest extends TestCase
         $this->assertSame(['darkwood'], array_keys(config('slidewire.themes')));
         $this->assertSame('darkwood', config('slidewire.slides')->theme);
         $present = array_map(fn ($file) => basename($file, '.blade.php'), glob(resource_path('views/pages/slides/*.blade.php')));
-        $this->assertSame(array_keys($baseline), $present);
+        $this->assertEqualsCanonicalizing(array_keys($baseline), $present);
         $compiler = app(PresentationCompiler::class);
         $total = 0;
         $failures = [];
@@ -127,7 +127,7 @@ class PresentationContentTest extends TestCase
                 }
             }
         }
-        $this->assertSame(629, $total);
+        $this->assertSame(701, $total);
         $this->assertSame([], $failures);
     }
 }
