@@ -7,15 +7,11 @@ export default async function server() {
   const app = express();
   app.use('/', express.static('./public'));
 
-  return new Promise((resolve => {
-    app.listen(PORT, (err) => {
-      if (err) {
-        console.log(err);
-        process.exit(1);
-        return;
-      }
-
-      resolve(app)
+  return new Promise<express.Application>((resolve, reject) => {
+    const listener = app.listen(PORT, () => {
+      listener.off('error', reject);
+      resolve(app);
     });
-  }))
+    listener.once('error', reject);
+  });
 }
