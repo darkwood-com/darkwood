@@ -42,11 +42,7 @@ final readonly class EmailVerifier
             ['_locale' => $locale, 'account' => $user->getUuid()],
             UrlGeneratorInterface::ABSOLUTE_URL,
         );
-        /**
-         * The browser passes the proof in a POST body, outside access logs and referrers.
-         *
-         * @phpstan-ignore arguments.count (Symfony 8.2 reads the documented version argument with func_get_arg for BC.)
-         */
+        // The browser passes the proof in a POST body, outside access logs and referrers.
         $url = str_replace('?', '#', $this->signer->sign($verificationUrl, $expiresAt, $this->verificationVersion($user)));
         $email = (new TemplatedEmail())
             ->from(new Address('no-reply@darkwood.fr', 'Darkwood'))
@@ -95,7 +91,6 @@ final readonly class EmailVerifier
     private function isValid(Request $request, User $user): bool
     {
         if ($request->query->has('_hash')) {
-            // @phpstan-ignore arguments.count (Symfony 8.2 reads the documented version argument with func_get_arg for BC.)
             return $request->query->has('_expiration') && $this->signer->checkRequest($request, $this->verificationVersion($user));
         }
 

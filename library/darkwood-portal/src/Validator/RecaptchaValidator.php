@@ -16,6 +16,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 use function is_string;
+use function strlen;
 
 final class RecaptchaValidator extends ConstraintValidator
 {

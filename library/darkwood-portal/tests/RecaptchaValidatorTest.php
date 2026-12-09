@@ -20,16 +20,7 @@ final class RecaptchaValidatorTest extends ConstraintValidatorTestCase
     private RequestStack $requests;
     private MockHttpClient $httpClient;
 
-    protected function createValidator(): RecaptchaValidator
-    {
-        $this->requests = new RequestStack();
-        $this->httpClient = new MockHttpClient();
-
-        return new RecaptchaValidator(new GoogleRecaptcha('recaptcha_disabled'), $this->requests, 'recaptcha_disabled',
-            'turnstile-site-key', 'turnstile-secret', $this->httpClient);
-    }
-
-    #[DataProvider('siteverifyResults')]
+    #[DataProvider('provideTurnstileRequiresSuccessAndMatchingHostnameAndActionCases')]
     public function testTurnstileRequiresSuccessAndMatchingHostnameAndAction(int $code, array $response, bool $valid): void
     {
         $this->requests->push(Request::create('https://darkwood.com/register', 'POST', ['cf-turnstile-response' => 'widget-token']));
@@ -51,7 +42,7 @@ final class RecaptchaValidatorTest extends ConstraintValidatorTestCase
         $this->buildViolation($constraint->message)->assertRaised();
     }
 
-    public static function siteverifyResults(): iterable
+    public static function provideTurnstileRequiresSuccessAndMatchingHostnameAndActionCases(): iterable
     {
         yield 'valid' => [200, ['success' => true, 'hostname' => 'darkwood.com', 'action' => 'register'], true];
         yield 'wrong hostname' => [200, ['success' => true, 'hostname' => 'www.darkwood.com', 'action' => 'register'], false];
@@ -79,11 +70,32 @@ final class RecaptchaValidatorTest extends ConstraintValidatorTestCase
 
             return '{"success":true}';
         });
-        $validator = new RecaptchaValidator(new GoogleRecaptcha('recaptcha-secret', $method), $this->requests,
-            'recaptcha-secret', '', '', $this->httpClient);
+        $validator = new RecaptchaValidator(
+            new GoogleRecaptcha('recaptcha-secret', $method),
+            $this->requests,
+            'recaptcha-secret',
+            '',
+            '',
+            $this->httpClient
+        );
         $validator->validateInContext(null, new Recaptcha('register'), $this->context);
 
         $this->assertNoViolation();
         self::assertSame(0, $this->httpClient->getRequestsCount());
+    }
+
+    protected function createValidator(): RecaptchaValidator
+    {
+        $this->requests = new RequestStack();
+        $this->httpClient = new MockHttpClient();
+
+        return new RecaptchaValidator(
+            new GoogleRecaptcha('recaptcha_disabled'),
+            $this->requests,
+            'recaptcha_disabled',
+            'turnstile-site-key',
+            'turnstile-secret',
+            $this->httpClient
+        );
     }
 }

@@ -45,6 +45,7 @@ final class AiConnectionControllerTest extends WebTestCase
     private function resetSchema(): void
     {
         $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->getConfiguration()->setUseSchemaEditorApi(true);
         $metadata = $em->getMetadataFactory()->getAllMetadata();
         $tool = new SchemaTool($em);
         $tool->dropSchema($metadata);
