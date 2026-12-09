@@ -8,6 +8,7 @@ use App\Entity\Article;
 use App\Enum\ArticleType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
@@ -120,7 +121,7 @@ class ArticleRepository extends ServiceEntityRepository
         return $qb;
     }
 
-    public function findPublishedByTagQueryBuilder(int $id, string $locale): \Doctrine\ORM\QueryBuilder
+    public function findPublishedByTagQueryBuilder(int $id, string $locale): QueryBuilder
     {
         return $this->createQueryBuilder('n')
             ->select('n', 'nts')
@@ -130,7 +131,8 @@ class ArticleRepository extends ServiceEntityRepository
             ->setParameter('locale', $locale)
             ->setParameter('id', $id)
             ->orderBy('n.created', 'DESC')
-            ->addOrderBy('n.id', 'DESC');
+            ->addOrderBy('n.id', 'DESC')
+        ;
     }
 
     public function findWatchActivesQueryBuilder($locale = null, $limit = null)

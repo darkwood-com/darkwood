@@ -25,7 +25,7 @@ class TagRepository extends ServiceEntityRepository
     public function findPublishedSummaries(string $locale, ?int $id = null): array
     {
         $query = $this->createQueryBuilder('t')
-            ->select("t.id AS id, COALESCE(localized.title, fallback.title) AS title, COUNT(DISTINCT a.id) AS count")
+            ->select('t.id AS id, COALESCE(localized.title, fallback.title) AS title, COUNT(DISTINCT a.id) AS count')
             ->innerJoin('t.articles', 'a')
             ->innerJoin('a.translations', 'articleTranslation', 'WITH', 'articleTranslation.locale = :locale AND articleTranslation.active = true')
             ->leftJoin('t.translations', 'localized', 'WITH', 'localized.locale = :locale')
@@ -34,7 +34,8 @@ class TagRepository extends ServiceEntityRepository
             ->setParameter('locale', $locale)
             ->groupBy('t.id', 'localized.title', 'fallback.title')
             ->orderBy('title', 'ASC')
-            ->addOrderBy('id', 'ASC');
+            ->addOrderBy('id', 'ASC')
+        ;
 
         if ($id !== null) {
             $query->andWhere('t.id = :id')->setParameter('id', $id);
@@ -56,7 +57,8 @@ class TagRepository extends ServiceEntityRepository
             ->andWhere('localized.title IS NOT NULL OR fallback.title IS NOT NULL')
             ->setParameter('id', $id)
             ->getQuery()
-            ->getSingleColumnResult();
+            ->getSingleColumnResult()
+        ;
     }
 
     public function findCachedById($id, $ttl)

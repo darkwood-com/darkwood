@@ -19,6 +19,7 @@ use function array_slice;
 use function count;
 use function hash;
 use function in_array;
+use function is_string;
 
 #[Route('/', name: 'app_shop_')]
 class BlogController extends AbstractController
