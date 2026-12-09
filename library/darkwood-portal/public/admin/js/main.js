@@ -77,17 +77,16 @@ $(document).ready(function() {
         language: 'fr'
     });
 
-    $('.multiselect').multiselect({
-        enableCaseInsensitiveFiltering: true,
-        buttonWidth: '100%',
-        buttonClass: 'btn btn-primary',
-        selectAllText: 'Tout cocher',
-        onDropdownShow: function(event) {
-            $('.panel-body').addClass('overflowVisi');
-        },
-        onDropdownHide: function(event) {
-            $('.panel-body').removeClass('overflowVisi');
-        }
+    $('.multiselect').selectpicker({
+        liveSearch: true,
+        width: '100%',
+        style: 'btn-primary',
+        actionsBox: true,
+        selectAllText: 'Tout cocher'
+    }).on('show.bs.select', function() {
+        $(this).closest('.panel-body').addClass('overflowVisi');
+    }).on('hidden.bs.select', function() {
+        $(this).closest('.panel-body').removeClass('overflowVisi');
     });
 
     $('.bootstrap-switch-label').click(function(e){

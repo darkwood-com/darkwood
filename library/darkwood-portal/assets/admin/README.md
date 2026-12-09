@@ -43,8 +43,6 @@ Le chargement des anciens plugins graphiques ou formulaires inutilisés n’est 
 conservé. Pour ajouter un widget, déclarer son package et son utilisation plutôt
 que réintroduire une bibliothèque dans `public/admin`.
 
-Cette extraction des bibliothèques n’est pas une refonte du thème Bootstrap 3 :
-plusieurs plugins restent anciens et des avis npm modérés demeurent. En particulier,
-Multiselect 0.9.15 installe un jQuery 2 transitif qui n’est ni copié dans le build
-ni chargé par l’admin ; le seul jQuery servi est 3.7.1. Examiner `npm audit` avant
-une modernisation fonctionnelle ultérieure, sans mise à niveau forcée des pairs.
+Les sélecteurs multiples utilisent Bootstrap Select. Le script admin prend en
+charge les champs existants portant la classe `.multiselect`, avec recherche et
+sélection globale. Le thème admin dépend encore de Bootstrap 3.

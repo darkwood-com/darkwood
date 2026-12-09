@@ -12,7 +12,6 @@ const adminPackages = {
     'animate.css': ['.'],
     'bootstrap-social': ['.'],
     'bootstrap-datepicker': ['dist'],
-    'bootstrap-multiselect': ['dist'],
     'bootstrap-select': ['dist'],
     'bootstrap-switch': ['dist'],
     'jquery-slimscroll': ['.'],

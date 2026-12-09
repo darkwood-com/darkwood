@@ -38,8 +38,13 @@ const server = http.createServer((req,res) => {
   await page.locator('#article').fill('<p>Source <strong>conservée</strong></p>');
   const html=await page.evaluate(()=>{document.querySelector('#sample').addEventListener('submit',e=>e.preventDefault());document.querySelector('#sample').requestSubmit();return new FormData(document.querySelector('#sample')).get('article[body]');});
   assert.match(html,/<strong>conservée<\/strong>/);
-  await page.evaluate(()=>{jQuery('#multi').multiselect('select',['a','b']);jQuery('#switch').bootstrapSwitch('state',true);jQuery('#date').datepicker('setDate',new Date(2026,10,18));jQuery('#select').selectpicker('val','b');jQuery('#tags').tagit('createTag','nouveau');});
+  const multiselect = page.locator('.bootstrap-select').filter({has: page.locator('#multi')});
+  await multiselect.locator('.dropdown-toggle').click();
+  assert.equal(await multiselect.locator('.bs-searchbox input').isVisible(), true);
+  await multiselect.getByRole('button', {name: 'Tout cocher'}).click();
   assert.deepEqual(await page.locator('#multi').evaluate(el=>[...el.selectedOptions].map(o=>o.value)),['a','b']);
+  await page.keyboard.press('Escape');
+  await page.evaluate(()=>{jQuery('#switch').bootstrapSwitch('state',true);jQuery('#date').datepicker('setDate',new Date(2026,10,18));jQuery('#select').selectpicker('val','b');jQuery('#tags').tagit('createTag','nouveau');});
   assert.equal(await page.locator('#switch').isChecked(),true);
   assert.equal(await page.locator('#date').inputValue(),'18/11/2026');
   assert.equal(await page.locator('#select').inputValue(),'b');
