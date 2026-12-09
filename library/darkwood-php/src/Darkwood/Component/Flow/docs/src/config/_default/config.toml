@@ -5,8 +5,7 @@ disableHugoGeneratorInject = true
 enableEmoji = true
 enableGitInfo = false
 enableRobotsTXT = true
-languageCode = "en-US"
-paginate = 7
+locale = "en-US"
 rssLimit = 10
 
 # Multilingual
@@ -47,10 +46,11 @@ isPlainText = true
 noUgly = true
 rel  = "sitemap"
 
-[caches]
-  [caches.getjson]
-    dir = ":cacheDir/:project"
-    maxAge = "10s"
+[pagination]
+  pagerSize = 7
+
+[security.node.permissions]
+  allowRead = [".", "../node_modules"]
 
 [sitemap]
   changefreq = "weekly"
@@ -69,7 +69,7 @@ rel  = "sitemap"
 [module]
   [module.hugoVersion]
     extended = true
-    min = "0.80.0"
+    min = "0.169.2"
     max = ""
   [[module.mounts]]
     source = "assets"

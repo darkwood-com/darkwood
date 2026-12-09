@@ -1,6 +1,7 @@
 /node_modules/
 /src/public/
 /src/resources/
+/src/.hugo_build.lock
 /public/
 /resources/
 /src/data/darkwood_identity.json

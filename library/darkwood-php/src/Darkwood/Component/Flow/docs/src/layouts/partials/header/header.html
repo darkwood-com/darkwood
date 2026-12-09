@@ -11,7 +11,7 @@
 <header class="dw-navbar navbar navbar-expand-md navbar-light doks-navbar py-0">
   <nav class="container-fluid dw-header-row flex-wrap flex-md-nowrap" aria-label="Main navigation">
     <a class="navbar-brand dw-product-brand p-0 me-auto" href="{{ "/" | relLangURL }}" aria-label="{{ .Site.Params.Title }}">
-      <img src="{{ printf "darkwood/images/products/%s" .Site.Data.darkwood_identity.products.flow.icon | relURL }}" width="36" height="36" alt="">
+      <img src="{{ printf "darkwood/images/products/%s" hugo.Data.darkwood_identity.products.flow.icon | relURL }}" width="36" height="36" alt="">
     </a>
 
     <div class="offcanvas offcanvas-start border-0 align-self-md-stretch" tabindex="-1" id="offcanvasDoks" data-bs-backdrop="true" aria-labelledby="offcanvasDoksLabel">
