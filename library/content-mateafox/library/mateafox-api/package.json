@@ -65,9 +65,9 @@
     "open": "^7.0.3",
     "reflect-metadata": "0.1.13",
     "slugify": "^1.4.0",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "typedi": "0.8.0",
-    "typeorm": "^0.2.45"
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@oclif/dev-cli": "^1.22.2",
@@ -82,7 +82,7 @@
     "@types/morgan": "1.7.37",
     "@types/node": "^22",
     "@types/nodemailer": "^6.4.0",
-    "nodemon": "2.0.2",
+    "nodemon": "2.0.22",
     "run-script-os": "^1.1.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9"
