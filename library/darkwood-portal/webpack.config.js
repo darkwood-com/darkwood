@@ -10,7 +10,6 @@ const adminPackages = {
     'bootstrap': ['dist'],
     'font-awesome': ['css', 'fonts'],
     'animate.css': ['.'],
-    'bootstrap-social': ['.'],
     'bootstrap-datepicker': ['dist'],
     'bootstrap-select': ['dist'],
     'bootstrap-switch': ['dist'],
@@ -98,15 +97,16 @@ Encore
 
 for (const [name, directories] of Object.entries(adminPackages)) {
     const root = path.dirname(adminRequire.resolve(`${name}/package.json`));
+    const output = name === 'bootstrap' ? 'bootstrap-debian/3.4.1-deb12u2' : name;
     Encore.copyFiles({
         from: root,
-        to: `admin/vendor/${name}/[path][name].[ext]`,
+        to: `admin/vendor/${output}/[path][name].[ext]`,
         pattern: /(?:^|[/\\])(?:LICENSE|LICENCE|COPYING)(?:[^/\\]*)$/i,
     });
     for (const directory of directories) {
         Encore.copyFiles({
             from: path.join(root, directory),
-            to: `admin/vendor/${name}/${directory === '.' ? '' : `${directory}/`}[path][name].[ext]`,
+            to: `admin/vendor/${output}/${directory === '.' ? '' : `${directory}/`}[path][name].[ext]`,
             pattern: /\.(?:js|css|woff2?|ttf|eot|svg|png|gif)$/,
         });
     }

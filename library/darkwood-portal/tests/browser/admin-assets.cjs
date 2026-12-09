@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 const template = fs.readFileSync(path.join(root, 'templates/admin/base.html.twig'), 'utf8');
 const assets = [...template.matchAll(/<(?:link|script)[^>]+(?:href|src)="\{\{ asset\('([^']+)'\) \}\}"[^>]*(?:><\/script>|\/?>)/g)].map(m => m[0].replace(/\{\{ asset\('([^']+)'\) \}\}/g, '$1'));
-const fixture = `<!doctype html><html><head><meta charset="utf-8">${assets.join('\n')}</head><body><div id="page-container"><div class="panel-body"><form id="sample"><textarea class="ckeditor" id="article" name="article[body]"><p>Texte <strong>initial</strong></p></textarea><input class="date" id="date"><select id="select" class="selectpicker"><option value="a">A</option><option value="b">B</option></select><select id="multi" class="multiselect" multiple><option value="a">A</option><option value="b">B</option></select><input type="checkbox" class="switch-button" id="switch"><input id="tags" value="initial"><a data-toggle="dropdown" href="#" class="dropdown-toggle">Menu</a><ul class="dropdown-menu"><li>Item</li></ul></form></div></div><script>$(function(){App.init();$('#tags').tagit();});</script></body></html>`;
+const fixture = `<!doctype html><html><head><meta charset="utf-8">${assets.join('\n')}</head><body><div id="page-container"><div class="panel-body"><form id="sample"><textarea class="ckeditor" id="article" name="article[body]"><p>Texte <strong>initial</strong></p></textarea><input class="date" id="date"><select id="select" class="selectpicker"><option value="a">A</option><option value="b">B</option></select><select id="multi" class="multiselect" multiple><option value="a">A</option><option value="b">B</option></select><input type="checkbox" class="switch-button" id="switch"><input id="tags" value="initial"><span class="glyphicon glyphicon-calendar" aria-hidden="true"></span><button type="button" id="loading" data-loading-text="Chargement…">Enregistrer</button><button type="button" id="tooltip" data-toggle="tooltip" title="Aide">Informations</button><button type="button" id="popover" data-toggle="popover" title="Aide" data-content="Détails">Détails</button><a data-toggle="dropdown" href="#" class="dropdown-toggle">Menu</a><ul class="dropdown-menu"><li>Item</li></ul></form></div></div><script>$(function(){App.init();$('#tags').tagit();});</script></body></html>`;
 const mime = {'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.woff':'font/woff','.html':'text/html'};
 const failures = [], errors = [];
 const server = http.createServer((req,res) => {
@@ -29,6 +29,18 @@ const server = http.createServer((req,res) => {
   await page.waitForSelector('.trumbowyg-editor');
   assert.equal(await page.evaluate(()=>jQuery.fn.jquery),'3.7.1');
   assert.equal(await page.evaluate(()=>jQuery.fn.tooltip.Constructor.VERSION),'3.4.1');
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.evaluate(() => document.fonts.check('16px "Glyphicons Halflings"')), true);
+  await page.evaluate(() => jQuery('#loading').button('loading'));
+  await page.waitForFunction(() => document.querySelector('#loading').textContent === 'Chargement…');
+  await page.evaluate(() => jQuery('#loading').button('reset'));
+  await page.waitForFunction(() => document.querySelector('#loading').textContent === 'Enregistrer');
+  await page.evaluate(() => jQuery('#tooltip').tooltip('show'));
+  await page.getByText('Aide', {exact: true}).waitFor();
+  await page.evaluate(() => jQuery('#tooltip').tooltip('hide'));
+  await page.locator('#popover').click();
+  assert.equal(await page.locator('.popover-content').innerText(), 'Détails');
+  await page.locator('#popover').click();
   await page.locator('.trumbowyg-editor').fill('Nouveau texte français');
   await page.locator('.trumbowyg-editor').press('Tab');
   assert.match(await page.locator('#article').inputValue(),/Nouveau texte français/);
@@ -54,6 +66,6 @@ const server = http.createServer((req,res) => {
   await page.waitForTimeout(300);
   if (process.env.ADMIN_SCREENSHOT) await page.screenshot({path:process.env.ADMIN_SCREENSHOT,fullPage:true});
   assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({status:'ok',asset_tags:assets.length,checks:['jquery3','bootstrap3','rich-text','visual-textarea-sync','html-source-submit','word-count','date-fr','multiselect','selectpicker','switch','tags','dropdown'],page_errors:errors,missing_assets:failures}));
+  console.log(JSON.stringify({status:'ok',asset_tags:assets.length,checks:['jquery3','bootstrap3','glyphicons','loading-button','tooltip','popover','rich-text','visual-textarea-sync','html-source-submit','word-count','date-fr','multiselect','selectpicker','switch','tags','dropdown'],page_errors:errors,missing_assets:failures}));
  } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);console.error({errors,failures});server.close();process.exitCode=1;});

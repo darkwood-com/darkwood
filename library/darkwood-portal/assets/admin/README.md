@@ -15,8 +15,8 @@ npm run test:admin-assets
 
 Le déploiement doit inclure `public/build`, comme pour le site public. Les URLs
 de l’admin utilisent désormais `/build/admin/vendor/...`. Aucune ressource n’est
-chargée depuis un CDN. Bootstrap 3.4.1 est résolu depuis ce workspace ; le site
-public conserve son Bootstrap 5. Les versions de compatibilité sont épinglées.
+chargée depuis un CDN. L’admin utilise [Bootstrap 3.4.1 corrigé par Debian](bootstrap-debian/README.md).
+Le site public utilise Bootstrap 5. Les versions de compatibilité sont épinglées.
 
 Le test navigateur sert une page locale synthétique avec les scripts et styles
 extraits du template réel. Il bloque les requêtes externes et vérifie les widgets,
@@ -45,4 +45,4 @@ que réintroduire une bibliothèque dans `public/admin`.
 
 Les sélecteurs multiples utilisent Bootstrap Select. Le script admin prend en
 charge les champs existants portant la classe `.multiselect`, avec recherche et
-sélection globale. Le thème admin dépend encore de Bootstrap 3.
+sélection globale.

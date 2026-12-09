@@ -1,0 +1,7 @@
+{
+    "name": "@darkwood-com/bootstrap-debian",
+    "version": "3.4.1",
+    "private": true,
+    "description": "Bootstrap admin assets from Debian 3.4.1+dfsg-3+deb12u2",
+    "license": "MIT"
+}
