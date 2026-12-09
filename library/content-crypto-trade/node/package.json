@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.json",
     "lint": "tslint --fix --project .",
     "clean": "rm -rf build/",
-    "doc": "typedoc --out docs src"
+    "doc": "typedoc --out docs"
   },
   "dependencies": {
     "axios": "^1.22.0",
@@ -47,6 +47,9 @@
     },
     "tslint": {
       "glob": "14.0.9"
+    },
+    "typedoc": {
+      "minimatch": "11.0.12"
     }
   }
 }
