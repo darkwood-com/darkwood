@@ -24,13 +24,14 @@ export default class TagService {
   }
   
   public async findOne(id?: string | number): Promise<Tag | undefined> {
-    return await this.tagRepository.findOne(id);
+    if (id === undefined) return undefined;
+    return (await this.tagRepository.findOneBy({ id: Number(id) })) ?? undefined;
   }
 
   public async findOrCreateByNames(names: string[]): Promise<Tag[]> {
     let tags = []
     for(const name of names) {
-      let tag = await this.tagRepository.findOne({name})
+      let tag = await this.tagRepository.findOneBy({ name })
       if(!tag) {
         tag = new Tag()
         tag.name = name

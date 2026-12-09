@@ -17,8 +17,8 @@ export default class ProgramTagService {
     return await this.programTagRepository.save(programTag);
   }
 
-  public async findOne(id?: string | number): Promise<ProgramTag | undefined> {
-    return await this.programTagRepository.findOne(id);
+  public async findOne(programId: number, tagId: number): Promise<ProgramTag | undefined> {
+    return (await this.programTagRepository.findOneBy({ programId, tagId })) ?? undefined;
   }
 
   public async manageByProgramAndTagNames(program: Program, names: string[]): Promise<ProgramTag[]> {

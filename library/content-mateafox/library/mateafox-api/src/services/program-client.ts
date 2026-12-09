@@ -17,8 +17,8 @@ export default class ProgramClientService {
     return await this.programClientRepository.save(programClient);
   }
 
-  public async findOne(id?: string | number): Promise<ProgramClient | undefined> {
-    return await this.programClientRepository.findOne(id);
+  public async findOne(programId: number, clientId: number): Promise<ProgramClient | undefined> {
+    return (await this.programClientRepository.findOneBy({ programId, clientId })) ?? undefined;
   }
 
   public async manageByProgramAndClientNames(program: Program, names: string[]): Promise<ProgramClient[]> {

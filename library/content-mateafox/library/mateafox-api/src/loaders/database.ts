@@ -14,7 +14,6 @@ export default async (): Promise<Connection> => {
       connectionOptions = {
         type: 'mongodb',
         url: await config.get('database.mongodb.connectionUrl') as string,
-        useNewUrlParser: true,
       };
       break;
 
@@ -54,6 +53,7 @@ export default async (): Promise<Connection> => {
   Object.assign(connectionOptions, {
     entities: [Client, Config, Contact, Folder, Program, ProgramClient, ProgramTag, Tag, User],
     synchronize: true,
+    invalidWhereValuesBehavior: { null: 'throw', undefined: 'throw' },
     logging: false
   });
 

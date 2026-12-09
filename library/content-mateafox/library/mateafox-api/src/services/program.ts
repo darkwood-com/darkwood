@@ -33,7 +33,7 @@ export default class ProgramService {
       .leftJoinAndSelect('p.folder', 'f')
       .andWhere('p.id = :id').setParameter('id', id)
 
-    return await qb.getOne();
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findOneByUser(user: User, id: string | number): Promise<Program | undefined> {
@@ -44,7 +44,7 @@ export default class ProgramService {
       .andWhere('p.id = :id').setParameter('id', id)
       .andWhere('p.user = :user').setParameter('user', user.id)
 
-    return await qb.getOne();
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findOneByUserAndPath(user: User, path: string[]): Promise<Program | undefined> {
@@ -72,7 +72,7 @@ export default class ProgramService {
       qb.andWhere('p.folder is NULL')
     }
 
-    return await qb.getOne();
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findLastPublic(limit?: number): Promise<Program[]> {
@@ -175,7 +175,7 @@ export default class ProgramService {
       strict: true,
     })
     
-    const program = await this.programRepository.findOne({user, slug})
+    const program = await this.programRepository.findOneBy({ user: { id: user.id }, slug })
     if(program) {
       const suffix = Math.floor(Math.random() * 1000) + 1 // returns a random integer from 1 to 1000
       return await this.generateUniqueSlug(user, `${slug}-${suffix}` )

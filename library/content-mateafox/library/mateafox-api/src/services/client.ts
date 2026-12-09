@@ -15,13 +15,14 @@ export default class ClientService {
   }
 
   public async findOne(id?: string | number): Promise<Client | undefined> {
-    return await this.clientRepository.findOne(id);
+    if (id === undefined) return undefined;
+    return (await this.clientRepository.findOneBy({ id: Number(id) })) ?? undefined;
   }
 
   public async findOrCreateByNames(names: string[]): Promise<Client[]> {
     let clients = []
     for(const name of names) {
-      let client = await this.clientRepository.findOne({name})
+      let client = await this.clientRepository.findOneBy({ name })
       if(!client) {
         client = new Client()
         client.name = name

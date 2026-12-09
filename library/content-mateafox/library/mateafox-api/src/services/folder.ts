@@ -25,7 +25,7 @@ export default class FolderService {
       .leftJoinAndSelect('f.parent', 'parent')
       .andWhere('f.id = :id').setParameter('id', id)
 
-    return await qb.getOne();
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findOneByUser(user: User, id: string | number): Promise<Folder | undefined> {
@@ -35,7 +35,7 @@ export default class FolderService {
       .andWhere('f.id = :id').setParameter('id', id)
       .andWhere('f.user = :user').setParameter('user', user.id)
 
-    return await qb.getOne();
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findOneByUserAndPath(user: User, path: string[]): Promise<Folder | undefined> {
@@ -61,7 +61,7 @@ export default class FolderService {
       qb.andWhere('f.parent is NULL')
     }
 
-    return await qb.getOne()
+    return (await qb.getOne()) ?? undefined;
   }
 
   public async findOneParent(folder: Folder): Promise<Folder | undefined> {
@@ -116,7 +116,7 @@ export default class FolderService {
       strict: true,
     })
     
-    const folder = await this.folderRepository.findOne({user, slug})
+    const folder = await this.folderRepository.findOneBy({ user: { id: user.id }, slug })
     if(folder) {
       const suffix = Math.floor(Math.random() * 1000) + 1 // returns a random integer from 1 to 1000
       return await this.generateUniqueSlug(user, `${slug}-${suffix}` )

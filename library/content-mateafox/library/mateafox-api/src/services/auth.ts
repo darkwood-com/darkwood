@@ -54,8 +54,8 @@ export default class AuthService {
 
   public async login(username: string, password: string): Promise<{ user: User; token: string }> {
     const userRecord = 
-      await this.userRepository.findOne({ username })
-      || await this.userRepository.findOne({ email: username });
+      await this.userRepository.findOneBy({ username })
+      || await this.userRepository.findOneBy({ email: username });
 
     if (!userRecord) {
       throw new Exception('Bad credentials', 401);
@@ -98,9 +98,9 @@ export default class AuthService {
     const facebookEmail = `${tokenResponse.data.id}@facebook.com`;
 
     if (!user) {
-      user = await this.userRepository.findOne({ facebookId });
+      user = (await this.userRepository.findOneBy({ facebookId })) ?? undefined;
       if (!user) {
-        user = await this.userRepository.findOne({ email: facebookEmail });
+        user = (await this.userRepository.findOneBy({ email: facebookEmail })) ?? undefined;
       }
     }
 
@@ -156,9 +156,9 @@ export default class AuthService {
     const githubEmail = `${tokenResponse.data.id}@github.com`;
 
     if (!user) {
-      user = await this.userRepository.findOne({ githubId });
+      user = (await this.userRepository.findOneBy({ githubId })) ?? undefined;
       if (!user) {
-        user = await this.userRepository.findOne({ email: githubEmail });
+        user = (await this.userRepository.findOneBy({ email: githubEmail })) ?? undefined;
       }
     }
 

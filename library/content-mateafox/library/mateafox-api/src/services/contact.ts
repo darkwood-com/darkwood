@@ -17,7 +17,8 @@ export default class ContactService {
   }
 
   public async findOne(id?: string | number): Promise<Contact | undefined> {
-    return await this.contactRepository.findOne(id);
+    if (id === undefined) return undefined;
+    return (await this.contactRepository.findOneBy({ id: Number(id) })) ?? undefined;
   }
   
   public async send(contact: Contact): Promise<boolean> {

@@ -16,11 +16,12 @@ export default class UserService {
   }
 
   public async findOne(id?: string | number): Promise<User | undefined> {
-    return await this.userRepository.findOne(id);
+    if (id === undefined) return undefined;
+    return (await this.userRepository.findOneBy({ id: Number(id) })) ?? undefined;
   }
 
   public async findOneByUsername(username: string): Promise<User | undefined> {
-    return await this.userRepository.findOne({username});
+    return (await this.userRepository.findOneBy({ username })) ?? undefined;
   }
 
   public async generateUniqueUsername(username: string): Promise<string> {
@@ -30,7 +31,7 @@ export default class UserService {
       strict: true,
     })
 
-    const user = await this.userRepository.findOne({username})
+    const user = await this.userRepository.findOneBy({ username })
     if(user) {
       const suffix = Math.floor(Math.random() * 1000) + 1 // returns a random integer from 1 to 1000
       return await this.generateUniqueUsername(`${username}-${suffix}` )

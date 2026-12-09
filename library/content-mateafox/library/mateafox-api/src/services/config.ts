@@ -15,7 +15,8 @@ export default class ConfigService {
   }
 
   public async findOne(id?: string | number): Promise<Config | undefined> {
-    return await this.configRepository.findOne(id);
+    if (id === undefined) return (await this.configRepository.find({ take: 1, order: { id: 'ASC' } }))[0];
+    return (await this.configRepository.findOneBy({ id: Number(id) })) ?? undefined;
   }
 
   public async isValid(config: Config): Promise<boolean> {
