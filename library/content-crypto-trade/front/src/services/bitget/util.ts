@@ -4,7 +4,7 @@ import * as Console from 'console';
 import {API_CONFIG} from './config';
 import {BIZ_CONSTANT} from './contant';
 
-export interface BitgetApiHeader {
+export type BitgetApiHeader = {
     'ACCESS-SIGN': string
     'ACCESS-TIMESTAMP': number | string
     'ACCESS-KEY': string

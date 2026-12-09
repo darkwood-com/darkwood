@@ -32,8 +32,10 @@ export class BitgetWsClient extends EventEmitter {
         this.passphrase = passphrase;
 
         this.socket.on('open', () => this.onOpen());
-        this.socket.on('close', (code, reason) => this.onClose(code, reason));
-        this.socket.on('message', data => this.onMessage(data));
+        this.socket.on('close', (code, reason) => this.onClose(code, reason.toString()));
+        this.socket.on('message', (data, isBinary) => {
+            if (!isBinary) this.callBack?.reveice(data.toString());
+        });
     }
 
     login() {
@@ -64,6 +66,7 @@ export class BitgetWsClient extends EventEmitter {
         const that = this;
         if (!this.socket) throw Error('socket is not open');
         const jsonStr = toJsonString(messageObject);
+        if (jsonStr === null) throw Error('WebSocket request could not be serialized');
         Console.info('sendInfo:'+jsonStr)
 
         setInterval(() => {
@@ -86,12 +89,6 @@ export class BitgetWsClient extends EventEmitter {
                 this.socket.send('ping');
             }
         }, 5000);
-    }
-
-    private onMessage(data: WebSocket.Data) {
-        if (typeof data === 'string') {
-            this.callBack?.reveice(data);
-        }
     }
 
     private onClose(code: number, reason: string) {

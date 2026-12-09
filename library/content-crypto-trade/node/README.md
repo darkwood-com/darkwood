@@ -89,25 +89,25 @@ describe('ApiTest', () => {
 ## websocket示例
 
 ```javascript
-var bitgetApi = require("bitget-openapi")
+const { BitgetWsClient, Listenner, SubscribeReq } = require("bitget-api-node-sdk")
 var Console = require("console")
 
 const apiKey = '';
 const secretKey = '';
 const passphrase = '';
 //处理消息的实现类
-class ListennerObj extends bitgetApi.Listenner{
+class ListennerObj extends Listenner{
     reveice(message){
         Console.info('>>>'+message);
     }
 }
 
 const listenner = new ListennerObj();
-const bitgetWsClient = new bitgetApi.BitgetWsClient(listenner,apiKey,secretKey,passphrase);
+const bitgetWsClient = new BitgetWsClient(listenner,apiKey,secretKey,passphrase);
 const subArr = new Array();
 
-const subscribeOne = new bitgetApi.SubscribeReq('mc','ticker','BTCUSD');
-const subscribeTow = new bitgetApi.SubscribeReq('SP','candle1W','BTCUSDT');
+const subscribeOne = new SubscribeReq('mc','ticker','BTCUSD');
+const subscribeTow = new SubscribeReq('SP','candle1W','BTCUSDT');
 
 subArr.push(subscribeOne);
 subArr.push(subscribeTow);

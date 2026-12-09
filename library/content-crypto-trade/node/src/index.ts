@@ -7,6 +7,9 @@ import {SpotAccountApi} from './lib/v1/SpotAccountApi';
 import {SpotWalletApi} from './lib/v1/SpotWalletApi';
 import {BitgetApi} from './lib/BitgetApi';
 
+export {BitgetWsClient, Listenner} from './lib/ws/BitgetWsClient';
+export {SubscribeReq} from './lib/model/ws/SubscribeReq';
+
 export default {
   MixAccountApi,
   MixMarketApi,
