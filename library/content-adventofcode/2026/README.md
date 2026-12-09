@@ -16,6 +16,7 @@ from 13–24 December; those are not official Advent of Code puzzles.
 | 06 · 6 December | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [Finding Your Bearings in the Fog](https://blog.darkwood.com/article/darkwood-adventofcode-06-finding-your-bearings-in-the-fog) | 2 stars confirmed |
 | 07 · 7 December | [Lava Flows](https://adventofcode.com/2026/day/7) | [What Relative Measurements Reveal](https://blog.darkwood.com/article/darkwood-adventofcode-07-what-relative-measurements-reveal) | 2 stars confirmed |
 | 08 · 8 December | [Word Pass](https://adventofcode.com/2026/day/8) | [Reading Ahead Without Expanding](https://blog.darkwood.com/article/darkwood-adventofcode-08-reading-ahead-without-expanding) | 2 stars confirmed |
+| 09 · 9 December | [Peaceful Parlor](https://adventofcode.com/2026/day/9) | [One Circuit for Every Stop](https://blog.darkwood.com/article/darkwood-adventofcode-09-one-circuit-for-every-stop) | 2 stars confirmed |
 
 See the [verified participation tracker](progress.json) for stars and product
 publications.
