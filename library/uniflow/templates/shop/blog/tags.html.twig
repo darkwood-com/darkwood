@@ -1,5 +1,9 @@
 {% extends 'shop/base.html.twig' %}
 
+{% block page_stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/blog-tags.css') }}">
+{% endblock %}
+
 {% block body %}
     {% include '@Darkwood/components/tag-index.html.twig' with {
         title: 'ui.all_blog_tags'|trans,
