@@ -1,8 +1,15 @@
 {
-  "extends": "stylelint-config-standard",
+  "extends": ["stylelint-config-recommended-scss", "@stylistic/stylelint-config"],
   "rules": {
     "no-empty-source": null,
-    "string-quotes": "double",
+    "no-descending-specificity": true,
+    "unit-no-unknown": true,
+    "@stylistic/string-quotes": "double",
+    "@stylistic/max-line-length": null,
+    "@stylistic/scss/max-line-length": null,
+    "scss/at-extend-no-missing-placeholder": null,
+    "scss/comment-no-empty": null,
+    "scss/no-global-function-names": null,
     "at-rule-no-unknown": [
       true,
       {

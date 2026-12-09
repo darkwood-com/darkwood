@@ -48,6 +48,7 @@
     "@babel/core": "^7.15",
     "@babel/preset-env": "^7.15",
     "@fullhuman/postcss-purgecss": "^4.0",
+    "@stylistic/stylelint-config": "^6.1.0",
     "auto-changelog": "^2.3.0",
     "autoprefixer": "^10.3",
     "babel-eslint": "^10.1.0",
@@ -68,8 +69,8 @@
     "purgecss-whitelister": "^2.4",
     "sass-embedded": "^1.109.0",
     "shx": "^0.3.3",
-    "stylelint": "^13.13",
-    "stylelint-config-standard": "^22.0"
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended-scss": "^18.0.0"
   },
   "deployment": {
     "order": [
@@ -83,5 +84,10 @@
         "branch": "gh-pages"
       }
     ]
+  },
+  "overrides": {
+    "micromark-extension-math": {
+      "katex": "0.19.1"
+    }
   }
 }
