@@ -98,3 +98,7 @@
         width: 100%;
     }
 }
+
+.theme-paper a.dw-tag-index-link {
+    color: var(--primary-input-color, var(--dw-on-primary, #fff));
+}
