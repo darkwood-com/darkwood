@@ -3,15 +3,10 @@
 namespace App\Controller;
 
 use App\Service\Bitget;
-use bitget\internal\BitgetRestClient;
-use bitget\internal\BitgetWsHandle;
-use bitget\internal\Listener;
-use bitget\model\ws\SubscribeReq;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use WebSocket\Client;
 
 class TradeController extends AbstractController
 {

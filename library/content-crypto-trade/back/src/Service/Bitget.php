@@ -58,8 +58,6 @@ class Bitget
         $headerArray = $this->getHead(self::GET, $url, null);
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $requestUrl);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, FALSE);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headerArray);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
@@ -76,8 +74,6 @@ class Bitget
         $headerArray = $this->getHead(self::POST, $url, $data);
         $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $requestUrl);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, FALSE);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, FALSE);
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headerArray);

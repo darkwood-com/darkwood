@@ -2,9 +2,6 @@
 
 namespace App\Command;
 
-use bitget\internal\BitgetWsHandle;
-use bitget\internal\Listener;
-use bitget\model\ws\SubscribeReq;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
