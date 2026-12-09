@@ -7,7 +7,7 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "darkwood/flow": "^8.1.6",
+        "darkwood/flow": "^8.2.0",
         "php-etl/pipeline": "^0.6.1",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",

@@ -24,6 +24,7 @@ final readonly class OpenAiBatchTranscriptionProvider implements TranscriptionPr
 
     /** @var list<string> */
     private const ALLOWED_MODELS = [
+        'gpt-transcribe',
         'gpt-4o-transcribe',
         'gpt-4o-mini-transcribe',
         'gpt-4o-transcribe-diarize',

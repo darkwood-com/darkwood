@@ -2,7 +2,7 @@ parameters:
   nolife.ai.enabled: false
   nolife.ai.default_agent_service: 'ai.agent.nolife_demo'
   nolife.ai.demo_agent_service: 'ai.agent.nolife_demo'
-  nolife.ai.default_model: 'gpt-5-mini'
+  nolife.ai.default_model: 'gpt-5.4-mini'
 
 ai:
   agent:

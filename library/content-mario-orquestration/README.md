@@ -44,7 +44,7 @@ The five-minute path is an installation guide, not a guaranteed network or model
 1. `DesignLevelCommand` starts the Symfony AI Agent named `level_designer` with one typed tool in the official `Toolbox`.
 2. The adapter forwards the real SDK input schema (including its 2000-character prompt bound) to the official Toolbox. The agent interprets the user's brief and invokes `generate_original_level` exactly once.
 3. `McpLevelTool` connects the official `Mcp\Client\Client` to the existing `bin/mcp.php` over SDK `StdioTransport`, discovers its tool and calls it.
-4. That existing server uses `Mcp\Server\Server` and the Symfony AI `level_generator` agent to generate original JSON through OpenAI `gpt-5-mini`.
+4. The server uses `Mcp\Server\Server` and the Symfony AI `level_generator` agent to generate original JSON. Both `level_designer` and `level_generator` use OpenAI `gpt-5.4-mini`.
 5. PHP validates the actual payload. The designer explains it; the optional exporter produces JSON, evidence and a geometry preview after CLI approval.
 
 The `symfony/ai-agent`, `symfony/ai-platform`, OpenAI bridge and AI Bundle are locked to **1.0.0-BETA1**; **mcp/sdk is locked to 0.10.0**. The Symfony application keeps its existing AI Bundle and services. Navi and Flow remain installed historical dependencies, **not execution stages claimed for this demonstration**.

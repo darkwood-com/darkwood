@@ -9,7 +9,7 @@
         "ext-ffi": "*",
         "ext-gd": "*",
         "ext-iconv": "*",
-        "darkwood/flow": "^8.1.6",
+        "darkwood/flow": "^8.2.0",
         "symfony/asset": "8.2.*",
         "symfony/asset-mapper": "8.2.*",
         "symfony/console": "8.2.*",
@@ -20,8 +20,8 @@
         "symfony/runtime": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
         "symfony/uid": "8.2.*",
-        "symfony/ux-dropzone": "^3.7",
-        "symfony/ux-turbo": "^3.7",
+        "symfony/ux-dropzone": "^3.8",
+        "symfony/ux-turbo": "^3.8",
         "symfony/yaml": "8.2.*"
     },
     "config": {

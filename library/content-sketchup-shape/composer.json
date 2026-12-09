@@ -7,7 +7,7 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "darkwood/navi": "^8.1.6",
+        "darkwood/navi": "^8.2.0",
         "symfony/ai-bundle": "1.0.0-BETA1",
         "symfony/ai-ollama-platform": "1.0.0-BETA1",
         "symfony/console": "8.2.*",

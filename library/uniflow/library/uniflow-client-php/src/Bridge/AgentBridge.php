@@ -16,7 +16,7 @@ class AgentBridge extends Agent {
     {
         return new OpenAI(
             key: $this->apiKey,
-            model: 'gpt-4.1'
+            model: 'gpt-5.4-mini'
         );
     }
 

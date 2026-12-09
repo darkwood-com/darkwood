@@ -5,7 +5,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.5",
-        "darkwood/flow": "^8.1.6",
+        "darkwood/flow": "^8.2.0",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "symfony/console": "8.2.*",

@@ -7,10 +7,10 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "darkwood/flow": "^8.1.6",
-        "darkwood/ia-exception-bundle": "^8.1.6",
-        "darkwood/media-bundle": "^8.1.6",
-        "darkwood/navi": "^8.1.6",
+        "darkwood/flow": "^8.2.0",
+        "darkwood/ia-exception-bundle": "^8.2.0",
+        "darkwood/media-bundle": "^8.2.0",
+        "darkwood/navi": "^8.2.0",
         "symfony/ai-agent": "^0.12.0",
         "symfony/ai-bundle": "^0.12.0",
         "symfony/ai-open-ai-platform": "^0.12.0",
@@ -22,7 +22,7 @@
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.4.8"
+        "phpunit/phpunit": "^13.5.2"
     },
     "config": {
         "allow-plugins": {

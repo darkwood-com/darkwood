@@ -4,8 +4,8 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "darkwood/flow": "^8.1.6",
-        "darkwood/navi": "^8.1.6",
+        "darkwood/flow": "^8.2.0",
+        "darkwood/navi": "^8.2.0",
         "doctrine/doctrine-bundle": "^3.4.2",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.8.0",
@@ -34,8 +34,8 @@
         "symfony/serializer": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
         "symfony/uid": "8.2.*",
-        "symfony/ux-native": "^3.7",
-        "symfony/ux-turbo": "^3.7",
+        "symfony/ux-native": "^3.8",
+        "symfony/ux-turbo": "^3.8",
         "symfony/yaml": "8.2.*",
         "textalk/websocket": "^1.5"
     },

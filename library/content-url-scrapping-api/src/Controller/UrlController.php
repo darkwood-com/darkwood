@@ -41,12 +41,13 @@ class UrlController extends AbstractController
 
                     // Get summary and tags from ChatGPT
                     $result = $client->chat()->create([
-                        'model' => 'gpt-4o-mini',
+                        'model' => 'gpt-6-luna',
+                        'reasoning_effort' => 'none',
                         'messages' => [
                             ['role' => 'system', 'content' => 'First provide a concise summary of the webpage content. Then on a new line after "TAGS:", list up to 10 relevant single-word or short-phrase tags, separated by commas.'],
                             ['role' => 'user', 'content' => $content],
                         ],
-                        'max_tokens' => 400
+                        'max_completion_tokens' => 400
                     ]);
 
                     // Split the response into summary and tags

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Mario\Application\Command;
 
 use App\Mario\Infrastructure\AI\DarkwoodStateTool;
+use App\Mario\Infrastructure\AI\MarioMultiAgentFactory;
 use Mcp\Client\Client;
 use Mcp\Client\Transport\HttpTransport;
 use Symfony\AI\Agent\Agent;
@@ -58,7 +59,7 @@ final class ObserveDarkwoodCommand extends Command
             $http = new \Symfony\Component\HttpClient\Psr18Client(\Symfony\Component\HttpClient\HttpClient::create(['timeout' => 15, 'max_duration' => 30]), $factory, $factory);
             $client->connect(new HttpTransport($endpoint, $headers, $http, $factory, $factory));
             $tool = new DarkwoodStateTool($client);
-            $agent = new Agent(Factory::createPlatform($key), 'gpt-5-mini', [new SystemPromptInputProcessor('Read the actual Darkwood state with get_darkwood_state exactly once. Explain only returned facts. Propose at most one next step, without executing it. Do not infer life, inventory or resources when absent. This client has no action tool and cannot approve an action.')], name: 'darkwood_observer', toolbox: new Toolbox([$tool], toolFactory: $tool), maxToolCalls: 1);
+            $agent = new Agent(Factory::createPlatform($key), MarioMultiAgentFactory::OPENAI_MODEL, [new SystemPromptInputProcessor('Read the actual Darkwood state with get_darkwood_state exactly once. Explain only returned facts. Propose at most one next step, without executing it. Do not infer life, inventory or resources when absent. This client has no action tool and cannot approve an action.')], name: 'darkwood_observer', toolbox: new Toolbox([$tool], toolFactory: $tool), maxToolCalls: 1);
             $summary = $agent->call('Observe the current player and explain what the API returned. No game action is authorized.', ['max_output_tokens' => 2000])->asText();
             if (1 !== count($tool->observations())) {
                 throw new \RuntimeException('The agent did not perform exactly one observation.');

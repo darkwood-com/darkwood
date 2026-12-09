@@ -19,6 +19,7 @@ final class AiCostTable
         'claude-sonnet-4-5' => ['input' => 3.00, 'output' => 15.00, 'cache_write' => 3.75, 'cache_read' => 0.30],
         'claude-sonnet-4-6' => ['input' => 3.00, 'output' => 15.00, 'cache_write' => 3.75, 'cache_read' => 0.30],
         'claude-haiku-4-5' => ['input' => 1.00, 'output' => 5.00, 'cache_write' => 1.25, 'cache_read' => 0.10],
+        'gpt-6-luna' => ['input' => 0.10, 'output' => 0.50, 'cache_write' => 0.125, 'cache_read' => 0.01],
         'gpt-4o-mini' => ['input' => 0.15, 'output' => 0.60, 'cache_write' => null, 'cache_read' => 0.075],
         'gpt-4.1-mini' => ['input' => 0.40, 'output' => 1.60, 'cache_write' => null, 'cache_read' => 0.10],
     ];

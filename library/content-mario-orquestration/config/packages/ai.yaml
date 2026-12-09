@@ -12,7 +12,7 @@ ai:
 
         # default:
         #    platform: 'ai.platform.openai'
-        #    model: 'gpt-5-mini'
+        #    model: 'gpt-5.4-mini'
         #    prompt: |
         #        You are a pirate and you write funny.
         #    tools:
