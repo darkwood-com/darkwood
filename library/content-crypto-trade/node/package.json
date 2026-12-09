@@ -44,6 +44,9 @@
     "test-exclude": {
       "glob": "14.0.9",
       "minimatch": "11.0.12"
+    },
+    "tslint": {
+      "glob": "14.0.9"
     }
   }
 }
