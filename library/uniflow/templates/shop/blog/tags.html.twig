@@ -1,19 +1,8 @@
 {% extends 'shop/base.html.twig' %}
 
 {% block body %}
-<section class="section container-fluid">
-    <h3>All tags</h3>
-    <div class="row">
-        <div class="col-sm-6 offset-sm-3">
-            <p>{{ tags|length }} tags</p>
-            <p>
-                {% for tag in tags %}
-                    <a href="{{ path('app_shop_tag', {'slug': tag.tag}) }}" class="btn btn-primary mr-2">
-                        <twig:ux:icon name="lucide:tag" class="svg-inline--fa" /> {{ tag.tag }} ({{ tag.count }})
-                    </a>
-                {% endfor %}
-            </p>
-        </div>
-    </div>
-</section>
+    {% include '@Darkwood/components/tag-index.html.twig' with {
+        title: 'ui.all_blog_tags'|trans,
+        tags: tags|map(item => {label: item.tag, count: item.count, url: path('app_shop_tag', {slug: item.tag})}),
+    } only %}
 {% endblock %}
