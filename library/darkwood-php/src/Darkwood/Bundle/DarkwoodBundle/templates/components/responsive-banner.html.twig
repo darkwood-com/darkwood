@@ -1,0 +1,8 @@
+<picture>
+    {% if mobile_webp is defined %}
+        <source media="{{ mobile_media }}" type="image/webp" srcset="{{ mobile_webp }}">
+    {% endif %}
+    <source type="image/webp" srcset="{{ desktop_webp }}">
+    <img src="{{ fallback }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"
+         fetchpriority="high"{% if async_decode|default(false) %} decoding="async"{% endif %}>
+</picture>

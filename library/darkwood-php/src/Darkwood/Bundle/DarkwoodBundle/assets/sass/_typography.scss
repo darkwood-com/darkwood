@@ -2,7 +2,7 @@
   @each $style, $suffix in (normal: '', italic: Italic) {
     @font-face {
       font-family: Jost;
-      src: url('../fonts/Jost-#{$weight}-#{$name}#{$suffix}.otf') format('opentype');
+      src: url('../fonts/Jost-#{$weight}-#{$name}#{$suffix}.woff2') format('woff2');
       font-weight: $weight;
       font-style: $style;
       font-display: swap;

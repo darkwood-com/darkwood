@@ -1,0 +1,32 @@
+{# default Sliding pagination control implementation #}
+
+{% if pageCount > 1 %}
+<nav class="dw-navigation" aria-label="{{ 'pagination.label'|trans({}, 'darkwood_ui') }}" style="clear: both">
+    <ul class="pagination justify-content-center">
+    {% if first is defined and current != first %}
+        <li class="page-item"><a class="page-link first" href="{{ path(route, query|merge({(pageParameterName): first})) }}" aria-label="{{ 'pagination.first'|trans({}, 'darkwood_ui') }}"><span aria-hidden="true">&laquo;</span></a></li>
+    {% endif %}
+
+    {% if previous is defined %}
+        <li class="page-item"><a class="page-link previous" href="{{ path(route, query|merge({(pageParameterName): previous})) }}" aria-label="{{ 'pagination.previous'|trans({}, 'darkwood_ui') }}"><span aria-hidden="true">&lt;</span></a></li>
+    {% endif %}
+
+    {% for page in pagesInRange %}
+        {% if page != current %}
+        <li class="page-item"><a class="page-link page" href="{{ path(route, query|merge({(pageParameterName): page})) }}">{{ page }}</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link current" aria-current="page" href="{{ path(route, query|merge({(pageParameterName): page})) }}">{{ page }}</a></li>
+        {% endif %}
+
+    {% endfor %}
+
+    {% if next is defined %}
+        <li class="page-item"><a class="page-link next" href="{{ path(route, query|merge({(pageParameterName): next})) }}" aria-label="{{ 'pagination.next'|trans({}, 'darkwood_ui') }}"><span aria-hidden="true">&gt;</span></a></li>
+    {% endif %}
+
+    {% if last is defined and current != last %}
+        <li class="page-item"><a class="page-link last" href="{{ path(route, query|merge({(pageParameterName): last})) }}" aria-label="{{ 'pagination.last'|trans({}, 'darkwood_ui') }}"><span aria-hidden="true">&raquo;</span></a></li>
+    {% endif %}
+    </ul>
+</nav>
+{% endif %}
