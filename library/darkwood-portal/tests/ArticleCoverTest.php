@@ -10,6 +10,9 @@ use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 
+use function array_slice;
+use function dirname;
+
 final class ArticleCoverTest extends WebTestCase
 {
     public function testPortalImageFiltersPreserveTheirDimensionsInWebp(): void
