@@ -12,7 +12,9 @@
     "open_separately": "Open presentation in a new tab",
     "hint": "Use the slide controls or click in the player to navigate with the keyboard.",
     "selection": "Selected presentation",
-    "presentation": "Slide presentation"
+    "presentation": "Slide presentation",
+    "contact": "Contact",
+    "legal_mentions": "Legal mentions"
   },
   "fr": {
     "skip": "Aller à la présentation",
@@ -27,7 +29,9 @@
     "open_separately": "Ouvrir la présentation dans un nouvel onglet",
     "hint": "Utilisez les commandes de la présentation ou cliquez dans le lecteur pour naviguer au clavier.",
     "selection": "Présentation sélectionnée",
-    "presentation": "présentation Slide"
+    "presentation": "présentation Slide",
+    "contact": "Contact",
+    "legal_mentions": "Mentions légales"
   },
   "de": {
     "skip": "Zur Präsentation springen",
@@ -42,6 +46,8 @@
     "open_separately": "Präsentation in einem neuen Tab öffnen",
     "hint": "Nutze die Foliensteuerung oder klicke in den Player, um mit der Tastatur zu navigieren.",
     "selection": "Ausgewählte Präsentation",
-    "presentation": "Slide-Präsentation"
+    "presentation": "Slide-Präsentation",
+    "contact": "Kontakt",
+    "legal_mentions": "Impressum"
   }
 }

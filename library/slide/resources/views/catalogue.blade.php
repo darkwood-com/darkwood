@@ -35,5 +35,16 @@
         <p id="library-announcement" class="library-sr" aria-live="polite"></p>
     </main>
 </div>
+<footer class="dw-site-footer">
+    <div class="dw-site-footer__inner dw-product-footer">
+        <div class="dw-identity">
+            <a class="dw-identity__link" href="https://darkwood.com/contact" data-dw-text="contact">Contact</a>
+            <a class="dw-identity__link" href="https://darkwood.com/legal-mentions" data-dw-text="legal_mentions">Legal mentions</a>
+            <a class="dw-identity__link" href="https://darkwood.com/">
+                <img class="library-footer-logo" src="/darkwood/logos/dw512x512-uni-dark.png" width="24" height="24" alt="Darkwood">
+            </a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

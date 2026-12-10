@@ -1,8 +1,15 @@
 import { setupLanguageSelector } from '../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/js/language.js';
+import { contact, legal_mentions } from '../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/data/identity.json';
 import catalog from './catalogue-languages.json';
 const flagAssets = import.meta.glob('../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/images/flags/*.png', { eager: true, query: '?url', import: 'default' });
 const flags = Object.fromEntries(Object.entries(flagAssets).map(([path, url]) => [path.split('/').at(-1).slice(0, -4), url]));
 const t = setupLanguageSelector(document.getElementById('library-language'), (language) => flags[language], catalog);
+const language = document.documentElement.lang;
+const footer = document.querySelector('.dw-site-footer');
+for (const [label, urls] of Object.entries({ contact, legal_mentions })) {
+    const link = footer.querySelector(`[data-dw-text="${label}"]`);
+    link.href = urls[language] ?? urls.en;
+}
 
 // Home-page shell only. Deck scripts execute inside their own iframe.
 const body = document.body;
@@ -17,6 +24,7 @@ function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', t(open ? 'close_menu' : 'open_menu'));
     main.inert = open;
+    footer.inert = open;
     if (open) sidebar.querySelector('[aria-current="page"]')?.scrollIntoView({block:"nearest"});
 }
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));

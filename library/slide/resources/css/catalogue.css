@@ -1,6 +1,4 @@
-@import "../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles/tokens.css";
-@import "../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles/typography.css";
-@import "../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles/navbar.css";
+@import "../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/styles/darkwood-shared.css";
 
 /* Library layout loaded by the catalogue only. */
 .sw-library { --text-color:var(--dw-text); --bg-color:var(--dw-background); --border-color:var(--dw-border); --primary-color:var(--dw-primary); --secondary-color:var(--dw-muted); margin:0; background:var(--bg-color); color:var(--text-color); font-family:var(--dw-font-sans); font-weight:400; font-size:16px; line-height:1.5; }
@@ -31,6 +29,9 @@
 .library-player { width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid var(--border-color); background:#fff; }
 .library-player iframe { display:block; width:100%; height:100%; border:0; }
 .library-hint { color:var(--secondary-color); font-size:14px; margin-top:18px; }
+.sw-library .dw-site-footer a { color:inherit; }
+.sw-library .dw-site-footer a:is(:hover, :focus-visible) { color:var(--text-color); text-decoration:underline; }
+.library-footer-logo { background:#fff; border-radius:4px; }
 .library-sr, .library-skip:not(:focus) { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .library-skip:focus { position:fixed; top:8px; left:8px; z-index:40; background:var(--bg-color); padding:8px; }
 .menu-close { display:none; }
