@@ -55,7 +55,7 @@
       </div>
     </div>
     <div class="dw-header-actions">
-    <span data-dw-language-flags="{{ "darkwood/images/flags/" | relURL }}" data-dw-language-catalog="{{ "languages.json" | relURL }}"></span>
+    <div class="dw-header-actions" data-dw-language-flags="{{ "darkwood/images/flags/" | relURL }}" data-dw-language-catalog="{{ "languages.json" | relURL }}"></div>
     <script type="module" src="{{ "darkwood/js/language.js" | relURL }}"></script>
     {{ if .Site.Params.options.darkMode -}}
     <button id="mode" class="dw-theme-toggle dw-header-action btn btn-link order-1" type="button" aria-label="Toggle user interface mode" data-dw-aria-label="theme">
