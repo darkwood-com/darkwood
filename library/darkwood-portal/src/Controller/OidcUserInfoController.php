@@ -36,7 +36,7 @@ final class OidcUserInfoController extends AbstractController
         $token = $this->tokens->getToken();
         $user = $this->getUser();
         $standalone = $token instanceof OAuth2Token && in_array($token->getOAuthClientId(), [
-            'darkwaar-native', 'darkwaar-local-web',
+            'darkwaar-native', 'darkwaar-local-web', 'darkwaar-ios',
         ], true);
         $standaloneRoute = $request->attributes->get('_route') === 'darkwaar_standalone_userinfo';
         if (!$token instanceof OAuth2Token || !$user instanceof User

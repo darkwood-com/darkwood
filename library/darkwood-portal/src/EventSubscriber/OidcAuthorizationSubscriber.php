@@ -44,7 +44,7 @@ final readonly class OidcAuthorizationSubscriber implements EventSubscriberInter
         $user = $event->getUser();
         $eligible = $user instanceof User && $user->canAuthenticate();
         $client = $event->getClient()->getIdentifier();
-        if (!$eligible || !in_array($client, ['darkwaar-native', 'darkwaar-local-web'], true)) {
+        if (!$eligible || !in_array($client, ['darkwaar-native', 'darkwaar-local-web', 'darkwaar-ios'], true)) {
             $event->resolveAuthorization($eligible);
 
             return;
@@ -76,13 +76,16 @@ final readonly class OidcAuthorizationSubscriber implements EventSubscriberInter
         }
 
         $token = $this->csrf->getToken('darkwaar-game')->getValue();
+        $callbackSource = $client === 'darkwaar-ios'
+            ? 'com.darkwaar.flagship.preview:'
+            : 'http://127.0.0.1:* http://localhost:8785 https://localhost:8785';
         $event->setResponse(new Response($this->twig->render('oauth/darkwaar-standalone.html.twig', [
             'csrf_token' => $token,
             'intent' => hash_hmac('sha256', $intent, $token),
             'player' => $user->getUsername(),
         ]), headers: [
             'Cache-Control' => 'private, no-store',
-            'Content-Security-Policy' => "default-src 'none'; form-action 'self' http://127.0.0.1:* http://localhost:8785 https://localhost:8785; frame-ancestors 'none'; base-uri 'none'",
+            'Content-Security-Policy' => "default-src 'none'; form-action 'self' $callbackSource; frame-ancestors 'none'; base-uri 'none'",
             'Referrer-Policy' => 'no-referrer',
         ]));
     }

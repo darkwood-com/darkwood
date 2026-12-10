@@ -11,6 +11,7 @@ use League\Bundle\OAuth2ServerBundle\Event\AuthorizationRequestResolveEvent;
 use League\Bundle\OAuth2ServerBundle\Model\Client;
 use League\Bundle\OAuth2ServerBundle\ValueObject\Scope;
 use League\OAuth2\Server\RequestTypes\AuthorizationRequest;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -21,7 +22,9 @@ use Twig\Loader\FilesystemLoader;
 
 final class DarkwaarStandaloneConsentTest extends TestCase
 {
-    public function testConsentIsBoundToTheOriginalPublicClientRequest(): void
+    #[TestWith(['darkwaar-native', 'http://127.0.0.1:49153/auth-return', 'http://127.0.0.1:*'])]
+    #[TestWith(['darkwaar-ios', 'com.darkwaar.flagship.preview:/oauth-callback', 'com.darkwaar.flagship.preview:'])]
+    public function testConsentIsBoundToTheOriginalPublicClientRequest(string $clientId, string $redirect, string $cspSource): void
     {
         $csrf = $this->createMock(CsrfTokenManagerInterface::class);
         $csrf->method('getToken')->with('darkwaar-game')->willReturn(new CsrfToken('darkwaar-game', 'fixture'));
@@ -39,8 +42,8 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $request->setCodeChallengeMethod('S256');
         $request->setCodeChallenge(str_repeat('b', 43));
         $request->setState(str_repeat('a', 64));
-        $request->setRedirectUri('http://127.0.0.1:49153/auth-return');
-        $client = new Client('Darkwaar Native', 'darkwaar-native', null);
+        $request->setRedirectUri($redirect);
+        $client = new Client('Darkwaar Native', $clientId, null);
         $scopes = [new Scope('profile'), new Scope('entitlements')];
 
         $stack->push(Request::create('/authorize'));
@@ -48,6 +51,7 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $subscriber->onAuthorizationRequestResolve($event);
         $response = $event->getResponse();
         self::assertNotNull($response);
+        self::assertStringContainsString($cspSource, $response->headers->get('Content-Security-Policy', ''));
         self::assertStringContainsString('test-player', (string) $response->getContent());
         self::assertSame(1, preg_match('/name="intent" value="([a-f0-9]{64})"/', (string) $response->getContent(), $match));
         self::assertFalse($event->getAuthorizationResolution());
