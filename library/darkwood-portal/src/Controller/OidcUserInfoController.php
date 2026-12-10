@@ -10,6 +10,7 @@ use League\Bundle\OAuth2ServerBundle\Security\Authentication\Token\OAuth2Token;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -29,14 +30,22 @@ final class OidcUserInfoController extends AbstractController
     ) {}
 
     #[Route('/userinfo', name: 'openid_connect_userinfo', methods: ['GET'])]
-    public function __invoke(): JsonResponse
+    #[Route('/userinfo/standalone', name: 'darkwaar_standalone_userinfo', methods: ['GET'])]
+    public function __invoke(Request $request): JsonResponse
     {
         $token = $this->tokens->getToken();
         $user = $this->getUser();
+        $standalone = $token instanceof OAuth2Token && in_array($token->getOAuthClientId(), [
+            'darkwaar-native', 'darkwaar-local-web',
+        ], true);
+        $standaloneRoute = $request->attributes->get('_route') === 'darkwaar_standalone_userinfo';
         if (!$token instanceof OAuth2Token || !$user instanceof User
-            || (!$this->isClient($token->getOAuthClientId(), $this->heroClipClientId)
-                && !$this->isClient($token->getOAuthClientId(), $this->darkwaarClientId))) {
+            || ($standaloneRoute ? !$standalone : (
+                !$this->isClient($token->getOAuthClientId(), $this->heroClipClientId)
+                && !$this->isClient($token->getOAuthClientId(), $this->darkwaarClientId)
+            ))) {
             return $this->json(['error' => 'invalid_token'], Response::HTTP_UNAUTHORIZED, [
+                'Cache-Control' => 'no-store',
                 'WWW-Authenticate' => 'Bearer error="invalid_token"',
             ]);
         }
@@ -51,7 +60,10 @@ final class OidcUserInfoController extends AbstractController
             $claims['preferred_username'] = $user->getUsername();
             $claims['name'] = trim(sprintf('%s %s', (string) $user->getFirstname(), (string) $user->getLastname()));
         }
-        if ($this->isClient($token->getOAuthClientId(), $this->darkwaarClientId)
+        if ($standalone) {
+            $claims['client_id'] = $token->getOAuthClientId();
+        }
+        if (($standalone || $this->isClient($token->getOAuthClientId(), $this->darkwaarClientId))
             && in_array('entitlements', $scopes, true)) {
             $claims['entitlements'] = $this->entitlements->activeCodes($user);
         }

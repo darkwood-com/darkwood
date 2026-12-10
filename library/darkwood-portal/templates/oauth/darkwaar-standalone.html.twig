@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Darkwaar</title>
+<h1>Connect Darkwaar</h1>
+<p>Share the Darkwood profile and active game entitlements for <strong>{{ player }}</strong> with the Darkwaar game requesting access.</p>
+<p>Approve only if you just selected Login in the game.</p>
+<form method="post">
+    <input type="hidden" name="_token" value="{{ csrf_token }}">
+    <input type="hidden" name="intent" value="{{ intent }}">
+    <button type="submit" name="decision" value="allow">Connect</button>
+    <button type="submit" name="decision" value="deny">Cancel</button>
+</form>
+</html>

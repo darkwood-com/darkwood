@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests;
+
+use App\Entity\User;
+use App\EventSubscriber\OidcAuthorizationSubscriber;
+use App\Repository\UserRepository;
+use League\Bundle\OAuth2ServerBundle\Event\AuthorizationRequestResolveEvent;
+use League\Bundle\OAuth2ServerBundle\Model\Client;
+use League\Bundle\OAuth2ServerBundle\ValueObject\Scope;
+use League\OAuth2\Server\RequestTypes\AuthorizationRequest;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+
+final class DarkwaarStandaloneConsentTest extends TestCase
+{
+    public function testConsentIsBoundToTheOriginalPublicClientRequest(): void
+    {
+        $csrf = $this->createMock(CsrfTokenManagerInterface::class);
+        $csrf->method('getToken')->with('darkwaar-game')->willReturn(new CsrfToken('darkwaar-game', 'fixture'));
+        $csrf->method('isTokenValid')->willReturnCallback(static fn (CsrfToken $token): bool => $token->getValue() === 'fixture');
+        $csrf->expects(self::once())->method('removeToken')->with('darkwaar-game');
+        $stack = new RequestStack();
+        $subscriber = new OidcAuthorizationSubscriber(
+            $this->createMock(UserRepository::class),
+            $stack,
+            $csrf,
+            new Environment(new FilesystemLoader(dirname(__DIR__) . '/templates')),
+        );
+        $user = (new User())->setEnabled(true)->setUsername('test-player')->setIsVerified(true);
+        $request = new AuthorizationRequest();
+        $request->setCodeChallengeMethod('S256');
+        $request->setCodeChallenge(str_repeat('b', 43));
+        $request->setState(str_repeat('a', 64));
+        $request->setRedirectUri('http://127.0.0.1:49153/auth-return');
+        $client = new Client('Darkwaar Native', 'darkwaar-native', null);
+        $scopes = [new Scope('profile'), new Scope('entitlements')];
+
+        $stack->push(Request::create('/authorize'));
+        $event = new AuthorizationRequestResolveEvent($request, $scopes, $client, $user);
+        $subscriber->onAuthorizationRequestResolve($event);
+        $response = $event->getResponse();
+        self::assertNotNull($response);
+        self::assertStringContainsString('test-player', (string) $response->getContent());
+        self::assertSame(1, preg_match('/name="intent" value="([a-f0-9]{64})"/', (string) $response->getContent(), $match));
+        self::assertFalse($event->getAuthorizationResolution());
+        $stack->pop();
+
+        $stack->push(Request::create('/authorize', 'POST', ['_token' => 'fixture', 'intent' => $match[1], 'decision' => 'allow']));
+        $request->setState(str_repeat('c', 64));
+        $event = new AuthorizationRequestResolveEvent($request, $scopes, $client, $user);
+        $subscriber->onAuthorizationRequestResolve($event);
+        self::assertFalse($event->getAuthorizationResolution());
+
+        $request->setState(str_repeat('a', 64));
+        $event = new AuthorizationRequestResolveEvent($request, $scopes, $client, $user);
+        $subscriber->onAuthorizationRequestResolve($event);
+        self::assertTrue($event->getAuthorizationResolution());
+    }
+}
