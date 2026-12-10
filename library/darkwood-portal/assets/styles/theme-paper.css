@@ -27,15 +27,30 @@
 	{
         height: 450px;
         width: 100%;
-        background: transparent url('../../public/common/images/components/theme-paper/site/header/paper.jpg') no-repeat center top;
-		background-size: auto 100%;
+        position: relative;
+        overflow: hidden;
 	}
+
+    .theme-paper .theme-header-logo img
+    {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 100%;
+        width: auto;
+        max-width: none;
+    }
 
 	@media(max-width:767px) {
 		.theme-paper .theme-header-logo
         {
             height: 320px;
-            background-position-y: -45px;
+        }
+
+        .theme-paper .theme-header-logo img
+        {
+            top: -45px;
 		}
 	}
 

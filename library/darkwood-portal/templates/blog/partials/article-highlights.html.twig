@@ -12,7 +12,10 @@
             {% for article in highlights %}
                 <li class="col">
                     <article class="article-highlights__card h-100 p-3">
-                        {{ include('blog/partials/article-preview.html.twig', {article: article}) }}
+                        {{ include('blog/partials/article-preview.html.twig', {
+                            article: article,
+                            prioritize_cover: loop.first and prioritize_first_cover|default(false),
+                        }) }}
                     </article>
                 </li>
             {% endfor %}

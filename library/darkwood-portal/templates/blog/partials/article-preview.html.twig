@@ -2,7 +2,11 @@
 {% set articleUrl = path('blog_article', {slug: translation.slug, _locale: translation.locale}) %}
 <div class="article-preview">
     <a class="article-preview__cover d-flex align-items-center justify-content-center mx-auto" href="{{ articleUrl }}" aria-label="{{ translation.title }}">
-        {{ include('blog/partials/article-cover.html.twig', {translation: translation, thumbnail: true}) }}
+        {{ include('blog/partials/article-cover.html.twig', {
+            translation: translation,
+            thumbnail: true,
+            prioritize_cover: prioritize_cover|default(false),
+        }) }}
     </a>
     <div class="article-preview__text dw-listing-body">
         <h3 class="dw-listing-title"><a href="{{ articleUrl }}">{{ translation.title }}</a></h3>

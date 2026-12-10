@@ -79,6 +79,8 @@ final class ArticleCoverTest extends WebTestCase
             self::assertSame('320', $cover->attr('width'));
             self::assertSame('320', $cover->attr('height'));
             self::assertSame('Article cover test', $cover->attr('alt'));
+            self::assertSame('lazy', $cover->attr('loading'));
+            self::assertNull($cover->attr('fetchpriority'));
             self::assertStringContainsString('/resolve/article_cover_square/', $cover->attr('src'));
 
             $client->request('GET', $cover->attr('src'));
@@ -92,6 +94,10 @@ final class ArticleCoverTest extends WebTestCase
 
             $cover = (new Crawler($twig->render('blog/partials/article-cover.html.twig', $context)))->filter('img');
             self::assertStringEndsWith($cacheUrl, $cover->attr('src'));
+
+            $priority = (new Crawler($twig->render('blog/partials/article-cover.html.twig', $context + ['prioritize_cover' => true])))->filter('img');
+            self::assertSame('eager', $priority->attr('loading'));
+            self::assertSame('high', $priority->attr('fetchpriority'));
 
             $detail = new Crawler($twig->render('blog/partials/article-cover.html.twig', ['translation' => $translation]));
             self::assertStringEndsWith('/media/articles/' . $name . '.png', $detail->filter('img')->attr('src'));
