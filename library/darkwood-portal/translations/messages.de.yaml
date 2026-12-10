@@ -1,10 +1,4 @@
 common:
-  pagination:
-    label: Seitennavigation
-    first: Erste Seite
-    previous: Vorherige Seite
-    next: Nächste Seite
-    last: Letzte Seite
   seo:
     title: Darkwood
     description: Darkwood entwickelt Darkwood Flow für asynchrone Orchestrierung in PHP und Uniflow für die Workflow-Automatisierung.

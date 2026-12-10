@@ -17,18 +17,16 @@
     <div class="container-fluid theme theme-darkwood">
         <div class="row theme-header">
             <div class="theme-header-logo">
-                <picture>
-                    <source media="{{ mobile_banner_media }}" type="image/webp" srcset="{{ mobile_banner }}">
-                    <source type="image/webp" srcset="{{ desktop_banner }}">
-                    <img
-                        src="{{ asset('common/images/components/theme-dark/site/header/darkwood.png') }}"
-                        width="1800"
-                        height="250"
-                        alt="Darkwood"
-                        decoding="async"
-                        fetchpriority="high"
-                    >
-                </picture>
+                {{ include('@Darkwood/components/responsive-banner.html.twig', {
+                    mobile_webp: mobile_banner,
+                    desktop_webp: desktop_banner,
+                    mobile_media: mobile_banner_media,
+                    fallback: asset('common/images/components/theme-dark/site/header/darkwood.png'),
+                    width: 1800,
+                    height: 250,
+                    alt: 'Darkwood',
+                    async_decode: true,
+                }, with_context: false) }}
             </div>
         </div>
 

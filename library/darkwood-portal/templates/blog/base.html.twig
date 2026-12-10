@@ -8,17 +8,15 @@
     <div class="container-fluid theme theme-paper">
         <div class="row theme-header">
             <div class="theme-header-logo">
-                <picture>
-                    <source media="(max-width: 767px)" type="image/webp" srcset="{{ asset('build/images/blog-header/paper-1152.webp') }}">
-                    <source type="image/webp" srcset="{{ asset('build/images/blog-header/paper-1600.webp') }}">
-                    <img
-                        src="{{ asset('common/images/components/theme-paper/site/header/paper.jpg') }}"
-                        width="1600"
-                        height="450"
-                        alt=""
-                        fetchpriority="high"
-                    >
-                </picture>
+                {{ include('@Darkwood/components/responsive-banner.html.twig', {
+                    mobile_webp: asset('build/images/blog-header/paper-1152.webp'),
+                    desktop_webp: asset('build/images/blog-header/paper-1600.webp'),
+                    mobile_media: '(max-width: 767px)',
+                    fallback: asset('common/images/components/theme-paper/site/header/paper.jpg'),
+                    width: 1600,
+                    height: 450,
+                    alt: '',
+                }, with_context: false) }}
             </div>
         </div>
 

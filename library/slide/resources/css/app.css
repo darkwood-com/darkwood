@@ -18,14 +18,14 @@
 @font-face {
     font-family: 'Jost';
     font-display: swap;
-    src: url('/darkwood/fonts/Jost/Jost-400-Book.otf') format('opentype');
+    src: url('../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/fonts/Jost-400-Book.woff2') format('woff2');
     font-weight: 400;
 }
 
 @font-face {
     font-family: 'Jost';
     font-display: swap;
-    src: url('/darkwood/fonts/Jost/Jost-700-Bold.otf') format('opentype');
+    src: url('../../../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/assets/fonts/Jost-700-Bold.woff2') format('woff2');
     font-weight: 700;
 }
 
