@@ -19,6 +19,7 @@ use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 final class DarkwaarStandaloneConsentTest extends TestCase
 {
@@ -31,11 +32,14 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $csrf->method('isTokenValid')->willReturnCallback(static fn (CsrfToken $token): bool => $token->getValue() === 'fixture');
         $csrf->expects(self::once())->method('removeToken')->with('darkwaar-game');
         $stack = new RequestStack();
+        $twig = new Environment(new FilesystemLoader(dirname(__DIR__) . '/templates'));
+        $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => $path));
+        $twig->addFunction(new TwigFunction('encore_entry_link_tags', static fn (string $entry): string => '<link rel="stylesheet" href="/build/' . $entry . '.css">', ['is_safe' => ['html']]));
         $subscriber = new OidcAuthorizationSubscriber(
-            $this->createMock(UserRepository::class),
+            $this->createStub(UserRepository::class),
             $stack,
             $csrf,
-            new Environment(new FilesystemLoader(dirname(__DIR__) . '/templates')),
+            $twig,
         );
         $user = (new User())->setEnabled(true)->setUsername('test-player')->setIsVerified(true);
         $request = new AuthorizationRequest();
@@ -51,7 +55,13 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $subscriber->onAuthorizationRequestResolve($event);
         $response = $event->getResponse();
         self::assertNotNull($response);
-        self::assertStringContainsString($cspSource, $response->headers->get('Content-Security-Policy', ''));
+        $csp = $response->headers->get('Content-Security-Policy', '');
+        self::assertStringContainsString($cspSource, $csp);
+        self::assertStringContainsString("default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self';", $csp);
+        self::assertStringContainsString('login-shell login-theme-oidc login-theme-darkwaar', (string) $response->getContent());
+        self::assertStringContainsString('/common/images/oidc/darkwaar-logo.svg', (string) $response->getContent());
+        self::assertStringContainsString('/build/app.css', (string) $response->getContent());
+        self::assertStringNotContainsString('<script', (string) $response->getContent());
         self::assertStringContainsString('test-player', (string) $response->getContent());
         self::assertSame(1, preg_match('/name="intent" value="([a-f0-9]{64})"/', (string) $response->getContent(), $match));
         self::assertFalse($event->getAuthorizationResolution());

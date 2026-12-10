@@ -1,15 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect Darkwaar</title>
-<h1>Connect Darkwaar</h1>
-<p>Share the Darkwood profile and active game entitlements for <strong>{{ player }}</strong> with the Darkwaar game requesting access.</p>
-<p>Approve only if you just selected Login in the game.</p>
-<form method="post">
-    <input type="hidden" name="_token" value="{{ csrf_token }}">
-    <input type="hidden" name="intent" value="{{ intent }}">
-    <button type="submit" name="decision" value="allow">Connect</button>
-    <button type="submit" name="decision" value="deny">Cancel</button>
-</form>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connect Darkwaar</title>
+    {{ encore_entry_link_tags('app') }}
+</head>
+<body class="theme-body min-vh-100">
+    <main class="login-shell login-theme-oidc login-theme-darkwaar">
+        <div class="login-brand">
+            <img src="{{ asset('/common/images/oidc/darkwaar-logo.svg') }}" width="56" height="56" alt="">
+            <h1>Connect Darkwaar</h1>
+            <p class="login-subcopy">Share the Darkwood profile and active game entitlements for <strong>{{ player }}</strong> with Darkwaar.</p>
+        </div>
+
+        <p>Approve only if you just selected Login in the game.</p>
+
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token }}">
+            <input type="hidden" name="intent" value="{{ intent }}">
+            <div class="actions">
+                <button class="btn btn-dark" type="submit" name="decision" value="allow">Connect</button>
+                <button class="btn btn-outline-secondary bg-transparent" type="submit" name="decision" value="deny">Cancel</button>
+            </div>
+        </form>
+
+        <p class="login-footer">Authentication secured by Darkwood Identity.</p>
+    </main>
+</body>
 </html>
