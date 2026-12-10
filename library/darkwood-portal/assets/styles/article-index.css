@@ -1,0 +1,17 @@
+/* Keep the public app's cascade order for the styles used by both indexes. */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "../libs/fontawesome-free-5.11.2/css/brands.css";
+@import "../libs/bootstrap-social/bootstrap-social.css";
+@import "./layout.css";
+@import "./theme.css";
+@import "./theme-darkwood.css";
+@import "./theme-paper.css";
+@import "../../vendor/darkwood/darkwood-bundle/assets/styles/tokens.css";
+@import "./darkwood-design.css";
+@import "./portal-palettes.css";
+@import "../../public/blog/article-preview.css";
+
+/* The shared footer uses these three glyphs from the bundled Brands font. */
+.fa-discord::before { content: "\f392"; }
+.fa-github::before { content: "\f09b"; }
+.fa-linkedin::before { content: "\f08c"; }

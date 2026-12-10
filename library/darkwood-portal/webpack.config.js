@@ -41,9 +41,14 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/js/app.js')
+    .addStyleEntry('article-index', './assets/styles/article-index.css')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()
+    .configureSplitChunks((options) => {
+        // Keep the article indexes on a single render-blocking Encore stylesheet.
+        options.chunks = (chunk) => chunk.name !== 'article-index';
+    })
 
     // will require an extra script tag for runtime.js
     // but, you probably want this, unless you're building a single-page app

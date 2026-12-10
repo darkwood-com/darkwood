@@ -39,13 +39,15 @@
     <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood-shared.css') }}">
     <link rel="stylesheet" href="{{ asset('darkwood/styles/catalog.css') }}">
     {% block css -%}
-        {{ encore_entry_link_tags('app') }}
+        {% if app.request.attributes.get('_route') in ['darkwood_home', 'blog_home', 'blog_section'] %}
+            {{ encore_entry_link_tags('article-index') }}
+        {% else %}
+            {{ encore_entry_link_tags('app') }}
+            {% if page.page.site.ref in ['blog', 'darkwood', 'hello'] %}
+                <link rel="stylesheet" href="{{ asset('blog/article-preview.css') }}?v=9">
+            {% endif %}
+        {% endif %}
     {% endblock %}
-
-
-    {% if page.page.site.ref in ['blog', 'darkwood', 'hello'] %}
-        <link rel="stylesheet" href="{{ asset('blog/article-preview.css') }}?v=9">
-    {% endif %}
     {% block head_extra %}{% endblock %}
 </head>
 <body class="dw-theme {% block layout %}layout{% endblock %}">
