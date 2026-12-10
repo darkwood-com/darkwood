@@ -18020,6 +18020,84 @@
                     }
                 }
             ]
+        },
+        "daily-renewable-work": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-renewable-work-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Les métiers des renouvelables"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "10 décembre 2026",
+                            "Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-renewable-work-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La série d’emploi brut couvre l’Allemagne de 2016 à 2025 et distingue cinq groupes de technologies. Elle permet de comparer un même groupe entre Länder ou au fil du temps.",
+                            "L’emploi dans les 16 Länder",
+                            "Philip Ulrich, Regional Renewable Energy Jobs in Germany"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://zenodo.org/records/24937382"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "24-04-2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-renewable-work-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Banque mondiale, indicateur EG.ELC.RNEW.ZS",
+                            "En Allemagne, 39,8 % de l’électricité produite en 2021 provient de sources renouvelables selon cet indicateur. Le dénominateur est la production totale d’électricité de la même année.",
+                            "La part de l’électricité renouvelable"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://data.worldbank.org/indicator/EG.ELC.RNEW.ZS?locations=DE"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "24-04-2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-renewable-work-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Dans un exemple fictif, deux charges de 2 unités dépassent la capacité de 3 d’un créneau. Vérifier les autres créneaux autorisés avant de déplacer une charge.",
+                            "Déplacer une charge dans le temps",
+                            "Exemple Flow à exécuter"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://flow.darkwood.com/docs/getting-started/renewable-load-windows/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "24-04-2026"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

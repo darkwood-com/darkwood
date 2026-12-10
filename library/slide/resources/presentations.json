@@ -308,5 +308,10 @@
         "id": "6d301717-7c55-59ef-b4af-955a18018568",
         "source_slug": "daily-snow-water",
         "title": "Convertir une épaisseur de neige en eau"
+    },
+    {
+        "id": "dda9d2b3-0ccf-4efb-859b-4a2d30241210",
+        "source_slug": "daily-renewable-work",
+        "title": "Les métiers des renouvelables"
     }
 ]
