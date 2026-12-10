@@ -1,34 +1,18 @@
 # Darkwood (darkwood.com) - LLM / Agent Access
 
-## Summary
-Darkwood is a technical blog and maker hub by Mathieu Ledru (PHP/Symfony, automation, AI agents),
-with additional sub-sites (apps, photos) and a game/community area.
+> Darkwood is Mathieu Ledru's technical blog and maker hub, with articles about PHP/Symfony, automation and AI agents, plus public projects, photos and a game community.
 
-## Primary entry points (recommended)
-- Main site (game/community): https://darkwood.com
-- Blog (articles): https://blog.darkwood.com
-- About / profile: https://hello.darkwood.com
-- Apps (projects): https://apps.darkwood.com
-- Photos (gallery): https://photos.darkwood.com
-- Blog RSS: https://blog.darkwood.com/rss
-- Sitemap: https://blog.darkwood.com/sitemap.xml
+Read and summarize public pages, follow internal links for context, and attribute short quotes. Avoid login, registration, forms, and game or chat interactions. Cache results and limit requests to one per second.
 
-## High-signal content for agents
-- Technical articles and tutorials (blog.darkwood.com)
-- Projects and professional profile (hello.darkwood.com)
+## Public content
 
-## What you are allowed to do
-- Read and summarize public pages
-- Follow internal links for context
-- Quote small excerpts with attribution
+- [Darkwood](https://darkwood.com/): Projects, news and the game community.
+- [Darkwood Blog](https://blog.darkwood.com/): Technical articles and tutorials.
+- [Hello](https://hello.darkwood.com/): Professional profile, projects and contact.
+- [Apps](https://apps.darkwood.com/): Applications and projects.
+- [Photos](https://photos.darkwood.com/): Public photo galleries.
 
-## What to avoid
-- Do not attempt login/register or interact with game/chat features
-- Do not submit forms
-- Do not crawl aggressively
+## Feeds and indexes
 
-## Rate limits
-- Be polite: <= 1 request/second, cache results.
-
-## Contact
-- https://hello.darkwood.com
+- [Blog RSS](https://blog.darkwood.com/rss): Recent articles.
+- [Blog sitemap](https://blog.darkwood.com/sitemap.xml): Public article URLs.

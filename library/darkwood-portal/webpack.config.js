@@ -42,6 +42,11 @@ Encore
      */
     .addEntry('app', './assets/js/app.js')
     .addStyleEntry('article-index', './assets/styles/article-index.css')
+    .copyFiles({
+        from: './assets/images/blog-header',
+        to: 'images/blog-header/[name].[hash:8].[ext]',
+        pattern: /\.webp$/,
+    })
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()

@@ -1,4 +1,10 @@
 common:
+  pagination:
+    label: Pagination
+    first: First page
+    previous: Previous page
+    next: Next page
+    last: Last page
   seo:
     title: Darkwood
     description: Darkwood develops Darkwood Flow for asynchronous PHP orchestration and Uniflow for workflow automation.

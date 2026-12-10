@@ -29,7 +29,10 @@ class DarkwoodTest extends CommonWebTestCase
         $path = dirname(__DIR__) . '/public/llms.txt';
 
         self::assertFileExists($path, 'public/llms.txt should exist');
-        self::assertStringContainsString('LLM / Agent Access', (string) file_get_contents($path), 'llms.txt should include "LLM / Agent Access"');
+        $contents = (string) file_get_contents($path);
+
+        self::assertStringContainsString('LLM / Agent Access', $contents, 'llms.txt should include "LLM / Agent Access"');
+        self::assertMatchesRegularExpression('/^- \[[^\]\n]+\]\(https:\/\/[^\s)]+\)/m', $contents);
     }
 
     #[DataProvider('provideW3CCases')]

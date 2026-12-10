@@ -8,13 +8,17 @@
     <div class="container-fluid theme theme-paper">
         <div class="row theme-header">
             <div class="theme-header-logo">
-                <img
-                    src="{{ asset('common/images/components/theme-paper/site/header/paper.jpg') }}"
-                    width="1600"
-                    height="450"
-                    alt=""
-                    fetchpriority="high"
-                >
+                <picture>
+                    <source media="(max-width: 767px)" type="image/webp" srcset="{{ asset('build/images/blog-header/paper-1152.webp') }}">
+                    <source type="image/webp" srcset="{{ asset('build/images/blog-header/paper-1600.webp') }}">
+                    <img
+                        src="{{ asset('common/images/components/theme-paper/site/header/paper.jpg') }}"
+                        width="1600"
+                        height="450"
+                        alt=""
+                        fetchpriority="high"
+                    >
+                </picture>
             </div>
         </div>
 
@@ -41,9 +45,9 @@
                 </div>
 
                 <div class="row theme-content{% if showLinks is defined %} show_links{% endif %}">
-                    <div class="col-md-12 theme-content-top">
+                    <main class="col-md-12 theme-content-top">
                         {% block content %}{% endblock %}
-                    </div>
+                    </main>
                 </div>
             </div>
         </div>
