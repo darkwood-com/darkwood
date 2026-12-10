@@ -10,6 +10,9 @@ liip_imagine:
             web_path:
                 web_root:     '%kernel.project_dir%/public'
                 cache_prefix: media/cache
+        webp:
+            format_extension:
+                resolver: default
         loaders:
             web_path:
                 web_root: '%kernel.project_dir%/public'
@@ -19,6 +22,11 @@ liip_imagine:
             filesystem:
                 data_root: '%kernel.project_dir%/public/media/articles'
                 allow_unresolvable_data_roots: true
+
+    default_filter_set_settings:
+        cache: webp
+        format: webp
+        quality: 80
 
     filter_sets:
         cache: ~
