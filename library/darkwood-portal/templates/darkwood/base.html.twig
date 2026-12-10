@@ -4,8 +4,13 @@
 
 {% block layout %}layout layout-darkwood{% endblock %}
 
+{% set mobile_banner = asset('build/images/darkwood-header/darkwood-900.webp') %}
+{% set desktop_banner = asset('common/images/components/theme-dark/site/header/darkwood.webp') %}
+{% set mobile_banner_media = '(max-width: 767px)' %}
+
 {% block head_extra %}
-    <link rel="preload" as="image" type="image/webp" href="{{ asset('common/images/components/theme-dark/site/header/darkwood.webp') }}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="{{ mobile_banner }}" media="{{ mobile_banner_media }}" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="{{ desktop_banner }}" media="not all and {{ mobile_banner_media }}" fetchpriority="high">
 {% endblock %}
 
 {% block body %}
@@ -13,7 +18,8 @@
         <div class="row theme-header">
             <div class="theme-header-logo">
                 <picture>
-                    <source type="image/webp" srcset="{{ asset('common/images/components/theme-dark/site/header/darkwood.webp') }}">
+                    <source media="{{ mobile_banner_media }}" type="image/webp" srcset="{{ mobile_banner }}">
+                    <source type="image/webp" srcset="{{ desktop_banner }}">
                     <img
                         src="{{ asset('common/images/components/theme-dark/site/header/darkwood.png') }}"
                         width="1800"

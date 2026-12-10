@@ -42,17 +42,22 @@ Encore
      */
     .addEntry('app', './assets/js/app.js')
     .addStyleEntry('article-index', './assets/styles/article-index.css')
+    .addStyleEntry('darkwood-home', [
+        './vendor/darkwood/darkwood-bundle/assets/styles/catalog.css',
+        './assets/styles/bootstrap-darkwood-home.scss',
+        './assets/styles/darkwood-home.css',
+    ])
     .copyFiles({
-        from: './assets/images/blog-header',
-        to: 'images/blog-header/[name].[hash:8].[ext]',
-        pattern: /\.webp$/,
+        from: './assets/images',
+        to: 'images/[path][name].[hash:8].[ext]',
+        pattern: /(?:^|[/\\])(?:blog-header|darkwood-header)[/\\][^/\\]+\.webp$/,
     })
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()
     .configureSplitChunks((options) => {
-        // Keep the article indexes on a single render-blocking Encore stylesheet.
-        options.chunks = (chunk) => chunk.name !== 'article-index';
+        // Keep each article index on a single render-blocking Encore stylesheet.
+        options.chunks = (chunk) => !['article-index', 'darkwood-home'].includes(chunk.name);
     })
 
     // will require an extra script tag for runtime.js
@@ -88,8 +93,7 @@ Encore
         config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: '3.49' }]);
     })
 
-    // enables Sass/SCSS support
-    //.enableSassLoader()
+    .enableSassLoader()
 
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()

@@ -6,12 +6,4 @@
 @import "./theme.css";
 @import "./theme-darkwood.css";
 @import "./theme-paper.css";
-@import "../../vendor/darkwood/darkwood-bundle/assets/styles/tokens.css";
-@import "./darkwood-design.css";
-@import "./portal-palettes.css";
-@import "../../public/blog/article-preview.css";
-
-/* The shared footer uses these three glyphs from the bundled Brands font. */
-.fa-discord::before { content: "\f392"; }
-.fa-github::before { content: "\f09b"; }
-.fa-linkedin::before { content: "\f08c"; }
+@import "./article-index-shared.css";

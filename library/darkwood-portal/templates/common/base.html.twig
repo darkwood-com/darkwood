@@ -37,9 +37,14 @@
     {{ include('common/partials/hreflangs.html.twig', hreflang) }}
 
     <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood-shared.css') }}">
-    <link rel="stylesheet" href="{{ asset('darkwood/styles/catalog.css') }}">
+    {% set current_route = app.request.attributes.get('_route') %}
+    {% if current_route != 'darkwood_home' %}
+        <link rel="stylesheet" href="{{ asset('darkwood/styles/catalog.css') }}">
+    {% endif %}
     {% block css -%}
-        {% if app.request.attributes.get('_route') in ['darkwood_home', 'blog_home', 'blog_section'] %}
+        {% if current_route == 'darkwood_home' %}
+            {{ encore_entry_link_tags('darkwood-home') }}
+        {% elseif current_route in ['blog_home', 'blog_section'] %}
             {{ encore_entry_link_tags('article-index') }}
         {% else %}
             {{ encore_entry_link_tags('app') }}
