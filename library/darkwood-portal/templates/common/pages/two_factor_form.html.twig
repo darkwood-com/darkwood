@@ -33,14 +33,16 @@
     {% endif %}
 
     <form action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" method="post">
-        <label for="_auth_code">Authentication code</label>
+        <label for="otp">Authentication code</label>
         <input
-            id="_auth_code"
+            id="otp"
             type="text"
             name="{{ authCodeParameterName }}"
             autocomplete="one-time-code"
             inputmode="numeric"
-            pattern="[0-9]*"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required
             autofocus
             class="form-control"
         >
