@@ -173,9 +173,9 @@
 	outline-offset: 3px;
 }
 
-/* Soften surrounding page chrome when Darkwaar OIDC login is active */
+/* Keep the dark login background within the Darkwood skin. */
 .theme-darkwood:has(.login-theme-oidc) .theme-content-top,
-.theme-body:has(.login-theme-oidc) {
+.theme-darkwood .theme-body:has(.login-theme-oidc) {
 	background: #091a28;
 }
 
