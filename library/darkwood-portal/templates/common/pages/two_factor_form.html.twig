@@ -32,7 +32,7 @@
         <div class="error">{{ authenticationError|trans(authenticationErrorData, 'SchebTwoFactorBundle') }}</div>
     {% endif %}
 
-    <form action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" method="post">
+    <form id="two-factor-verification" action="{{ checkPathUrl ? checkPathUrl : path(checkPathRoute) }}" method="post">
         <label for="otp">Authentication code</label>
         <input
             id="otp"
@@ -50,12 +50,12 @@
         {% if isCsrfProtectionEnabled %}
             <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
         {% endif %}
-
-        <div class="actions">
-            <button type="submit" class="btn btn-dark">Verify</button>
-            <a class="btn btn-outline-secondary" href="{{ logoutPath }}">Cancel</a>
-        </div>
     </form>
+
+    <div class="actions">
+        <button type="submit" form="two-factor-verification" class="btn btn-dark">Verify</button>
+        {{ logout_button('Cancel', attr: {class: 'btn btn-outline-secondary'}, form_attr: {class: 'd-inline-block m-0'}) }}
+    </div>
 
     {% if login_theme != 'default' %}
         <p class="login-footer">Authentication secured by Darkwood Identity.</p>

@@ -17,7 +17,6 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
-use Symfony\Component\Security\Http\Logout\LogoutUrlGenerator;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 
 use function str_contains;
@@ -28,7 +27,6 @@ class TwoFactorFormController extends AbstractController
         private readonly TokenStorageInterface $tokenStorage,
         private readonly TwoFactorProviderRegistry $providerRegistry,
         private readonly TwoFactorFirewallContext $twoFactorFirewallContext,
-        private readonly LogoutUrlGenerator $logoutUrlGenerator,
         private readonly CommonController $commonController,
         private readonly ParameterBagInterface $parameterBag,
         private readonly OidcLoginThemeResolver $loginThemeResolver,
@@ -72,7 +70,6 @@ class TwoFactorFormController extends AbstractController
             'csrfTokenId' => $config->getCsrfTokenId(),
             'checkPathRoute' => $isRoute ? $checkPath : null,
             'checkPathUrl' => $isRoute ? null : $checkPath,
-            'logoutPath' => $this->logoutUrlGenerator->getLogoutPath(),
             'site_ref' => $siteRef,
             'login_theme' => $this->loginThemeResolver->resolve($request),
         ];
