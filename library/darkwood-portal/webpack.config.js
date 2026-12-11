@@ -44,7 +44,7 @@ Encore
     .addStyleEntry('article-index', './assets/styles/article-index.css')
     .addStyleEntry('darkwood-home', [
         './vendor/darkwood/darkwood-bundle/assets/styles/catalog.css',
-        './assets/styles/bootstrap-darkwood-home.scss',
+        './vendor/darkwood/darkwood-bundle/assets/styles/bootstrap-darkwood-home.css',
         './assets/styles/darkwood-home.css',
     ])
     .copyFiles({
@@ -92,8 +92,6 @@ Encore
     .configureBabel((config) => {
         config.plugins.push(['polyfill-corejs3', { method: 'usage-global', version: '3.49' }]);
     })
-
-    .enableSassLoader()
 
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()
