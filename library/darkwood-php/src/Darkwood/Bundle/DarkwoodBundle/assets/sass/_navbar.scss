@@ -203,7 +203,7 @@
 }
 
 /* Keep the indicator on the item's edge without using the dropdown caret. */
-$navigation-item: ':is(.dw-nav-tab, .dw-nav-tabs > a, .dw-nav-tabs > li > :is(a, summary, details > summary, form > button), .nav-bar-bottom > li > :is(a, details > summary), .dw-navbar .navbar-nav .nav-link, .dw-header-actions :is(.dw-nav-link, .dw-theme-toggle, .dw-header-action), :is(.dw-navbar, .dw-navigation, .dw-nav-menu) .dropdown-menu .dropdown-item, .dw-account-menu__action, .dw-language-selector__options :is(a, span))';
+$navigation-item: ':is(.dw-nav-tab, .dw-nav-tabs > a, :is(.dw-nav-tabs, .nav-bar-bottom) > li > :is(a, summary), :is(.dw-nav-tabs, .nav-bar-bottom) > li > details > summary, :is(.dw-nav-tabs, .nav-bar-bottom) > li > form > button, .dw-navbar .navbar-nav .nav-link, .dw-header-actions :is(.dw-nav-link, .dw-theme-toggle, .dw-header-action), :is(.dw-navbar, .dw-navigation, .dw-nav-menu) .dropdown-menu .dropdown-item, .dw-account-menu__action, .dw-language-selector__options :is(a, span))';
 $current-navigation-item: ':is(.active, .is-active, .current, [aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"], [aria-expanded="true"], details[open] > summary)';
 
 #{$navigation-item} {
@@ -234,9 +234,14 @@ $current-navigation-item: ':is(.active, .is-active, .current, [aria-current]:not
     }
 }
 
-:is(.theme-mobile-nav, .nav-bar-bottom) > li > :is(a, summary, details > summary, form > button) {
-    --dw-nav-indicator-start: 0px;
-    --dw-nav-indicator-end: auto;
+:is(.theme-mobile-nav, .nav-bar-bottom) > li {
+    > a,
+    > summary,
+    > details > summary,
+    > form > button {
+        --dw-nav-indicator-start: 0px;
+        --dw-nav-indicator-end: auto;
+    }
 }
 
 :is(.dw-navbar, .dw-navigation, .dw-nav-menu) .dropdown-menu,
