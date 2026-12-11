@@ -3,6 +3,9 @@
 {% block body %}
 <section id="settings" class="section container-fluid">
     <h3 class="box-title">{{ 'ui.settings'|trans }}</h3>
+    {% if is_granted('ROLE_SUPER_ADMIN') %}
+        <p class="d-md-none"><a href="{{ path('app_shop_admin') }}">{{ 'ui.admin'|trans }}</a></p>
+    {% endif %}
 
     {% for message in app.flashes('success') %}
         <div class="alert alert-success" role="alert">

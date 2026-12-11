@@ -1,6 +1,6 @@
 {% set docsPath = path('app_shop_doc') %}
 {% set docsActive = app.current_route == 'app_shop_doc' or app.request.pathInfo == docsPath or app.request.pathInfo starts with docsPath ~ '/' %}
-{% set moreActive = docsActive or app.current_route in ['app_shop_settings', 'app_shop_admin'] or app.current_route starts with 'app_shop_blog' %}
+{% set blogActive = app.current_route in ['app_shop_blog', 'app_shop_article', 'app_shop_tags', 'app_shop_tag', 'app_shop_contributor'] %}
 <header class="dw-navbar dw-navbar--sticky dw-navbar--tabs dw-header-row navbar navbar-top navbar-expand flex-row">
     <!-- Logo/Brand -->
     <a class="navbar-brand dw-product-brand me-2" href="{{ path('app_shop_home') }}" aria-label="Uniflow">
@@ -47,7 +47,7 @@
             </li>
             {% endif %}
             <li class="nav-item">
-                <a class="nav-link{{ app.current_route starts with 'app_shop_blog' ? ' active' : '' }}" href="{{ path('app_shop_blog') }}">
+                <a class="nav-link{{ blogActive ? ' active' : '' }}" href="{{ path('app_shop_blog') }}">
                     {{ 'ui.blog'|trans }}
                 </a>
             </li>
@@ -102,52 +102,31 @@
 <nav class="d-md-none" aria-label="{{ 'navigation.mobile'|trans({}, 'darkwood_ui') }}">
 <ul class="nav nav-bar-bottom fixed-bottom d-flex">
     <li class="nav-item">
-        <a class="nav-link{{ app.current_route == 'app_shop_flows' ? ' active' : '' }}" href="{{ path('app_shop_flows') }}"{% if app.current_route == 'app_shop_flows' %} aria-current="page"{% endif %}>
+        <a class="nav-link small px-1{{ app.current_route == 'app_shop_flows' ? ' active' : '' }}" href="{{ path('app_shop_flows') }}"{% if app.current_route == 'app_shop_flows' %} aria-current="page"{% endif %}>
             <span aria-hidden="true">↝</span>{{ 'ui.flows'|trans }}
         </a>
     </li>
     {% if app.user and is_granted('ROLE_USER') %}
     <li class="nav-item">
-        <a class="nav-link{{ app.current_route == 'app_shop_feed' ? ' active' : '' }}" href="{{ path('app_shop_feed') }}"{% if app.current_route == 'app_shop_feed' %} aria-current="page"{% endif %}>
-            <span aria-hidden="true">▥</span>{{ 'ui.dashboard'|trans }}
+        <a class="nav-link small px-1{{ app.current_route == 'app_shop_feed' ? ' active' : '' }}" href="{{ path('app_shop_feed') }}"{% if app.current_route == 'app_shop_feed' %} aria-current="page"{% endif %}>
+            <span aria-hidden="true">▥</span><span class="text-break">{{ 'ui.dashboard'|trans }}</span>
         </a>
     </li>
     {% endif %}
     <li class="nav-item">
-        <a class="nav-link{{ app.current_route == 'app_shop_library' ? ' active' : '' }}" href="{{ path('app_shop_library') }}"{% if app.current_route == 'app_shop_library' %} aria-current="page"{% endif %}>
-            <span aria-hidden="true">▦</span>{{ 'ui.library'|trans }}
+        <a class="nav-link small px-1{{ app.current_route == 'app_shop_library' ? ' active' : '' }}" href="{{ path('app_shop_library') }}"{% if app.current_route == 'app_shop_library' %} aria-current="page"{% endif %}>
+            <span aria-hidden="true">▦</span><span class="text-break">{{ 'ui.library'|trans }}</span>
         </a>
     </li>
     <li class="nav-item">
-        <details class="mobile-more">
-            <summary class="nav-link{{ moreActive ? ' active' : '' }}"><span aria-hidden="true">…</span>{{ 'ui.more'|trans }}</summary>
-            <ul class="mobile-more__links dw-nav-tabs">
-            <li class="nav-item">
-                <a class="nav-link{{ docsActive ? ' active' : '' }}" href="{{ path('app_shop_doc') }}"{% if docsActive %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">≡</span>{{ 'ui.docs'|trans }}
-                </a>
-            </li>
-            {% if app.user and is_granted('ROLE_USER') %}
-            <li class="nav-item">
-                <a class="nav-link{{ app.current_route == 'app_shop_settings' ? ' active' : '' }}" href="{{ path('app_shop_settings') }}"{% if app.current_route == 'app_shop_settings' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">⚙</span>{{ 'ui.settings'|trans }}
-                </a>
-            </li>
-            {% endif %}
-            {% if app.user and is_granted('ROLE_SUPER_ADMIN') %}
-            <li class="nav-item">
-                <a class="nav-link{{ app.current_route == 'app_shop_admin' ? ' active' : '' }}" href="{{ path('app_shop_admin') }}"{% if app.current_route == 'app_shop_admin' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">⚙</span>{{ 'ui.admin'|trans }}
-                </a>
-            </li>
-            {% endif %}
-            <li class="nav-item">
-                <a class="nav-link{{ app.current_route starts with 'app_shop_blog' ? ' active' : '' }}" href="{{ path('app_shop_blog') }}"{% if app.current_route starts with 'app_shop_blog' %} aria-current="page"{% endif %}>
-                    <span aria-hidden="true">≡</span>{{ 'ui.blog'|trans }}
-                </a>
-            </li>
-            </ul>
-        </details>
+        <a class="nav-link small px-1{{ docsActive ? ' active' : '' }}" href="{{ docsPath }}"{% if docsActive %} aria-current="{{ app.request.pathInfo == docsPath ? 'page' : 'true' }}"{% endif %}>
+            <span aria-hidden="true">≡</span><span class="text-break">{{ 'ui.docs'|trans }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link small px-1{{ blogActive ? ' active' : '' }}" href="{{ path('app_shop_blog') }}"{% if blogActive %} aria-current="{{ app.current_route == 'app_shop_blog' ? 'page' : 'true' }}"{% endif %}>
+            <span aria-hidden="true">≡</span>{{ 'ui.blog'|trans }}
+        </a>
     </li>
 </ul>
 </nav>
