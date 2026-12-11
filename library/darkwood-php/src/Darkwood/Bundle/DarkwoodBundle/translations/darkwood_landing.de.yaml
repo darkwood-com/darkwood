@@ -1,0 +1,23 @@
+email:
+    label: E-Mail-Adresse
+    subject: "Bestätige deine Anmeldung für %title%"
+    body: |
+        Bestätige deine Anmeldung für %title% innerhalb von 48 Stunden.
+        %confirm%
+
+        Über diesen Link kannst du deine Anfrage zurückziehen oder dich von dieser Liste abmelden.
+        %unsubscribe%
+
+action:
+    confirm: Meine Anmeldung bestätigen
+    unsubscribe: Von dieser Liste abmelden
+
+notice:
+    signup_closed: Die Anmeldung öffnet in Kürze.
+    check_email: Falls eine Bestätigung erforderlich ist, erhältst du eine E-Mail. Prüfe bitte auch den Spam-Ordner.
+    confirmed: Deine Anmeldung ist bestätigt.
+    unsubscribed: Du hast dich von dieser Liste abgemeldet.
+    invalid_link: Dieser Link ist nicht mehr gültig.
+    invalid_email: Gib eine gültige E-Mail-Adresse ein.
+    rate_limited: Zu viele Anfragen. Versuche es in ein paar Minuten erneut.
+    delivery_failed: Die Bestätigung konnte nicht gesendet werden. Versuche es in zehn Minuten erneut.

@@ -4,12 +4,61 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle;
 
+use Darkwood\Bundle\DarkwoodBundle\Landing\LandingController;
+use Darkwood\Bundle\DarkwoodBundle\Landing\LandingExportCommand;
+use Darkwood\Bundle\DarkwoodBundle\Landing\LandingSubscriptions;
+use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
+
 final class DarkwoodBundle extends AbstractBundle
 {
+    public function configure(DefinitionConfigurator $definition): void
+    {
+        $definition->rootNode()
+            ->children()
+                ->arrayNode('landing')->canBeEnabled()
+                    ->children()
+                        ->scalarNode('layout')->defaultValue('@Darkwood/landing/base.html.twig')->end()
+                        ->scalarNode('origin')->defaultValue('')->end()
+                        ->scalarNode('sender_email')->defaultValue('')->end()
+                        ->scalarNode('sender_name')->defaultValue('Darkwood')->end()
+                        ->scalarNode('accept_signups')->defaultTrue()->end()
+                    ->end()
+                ->end()
+            ->end();
+    }
+
+    public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
+    {
+        $landing = $config['landing'];
+        if (!$landing['enabled']) {
+            return;
+        }
+
+        $services = $container->services();
+        $services->set(LandingSubscriptions::class)
+            ->autowire()
+            ->arg('$secret', '%kernel.secret%');
+        $services->set(LandingController::class)
+            ->autowire()
+            ->public()
+            ->tag('controller.service_arguments')
+            ->arg('$signupLimiter', service('limiter.darkwood_landing_signup'))
+            ->arg('$layout', $landing['layout'])
+            ->arg('$origin', rtrim($landing['origin'], '/'))
+            ->arg('$senderEmail', $landing['sender_email'])
+            ->arg('$senderName', $landing['sender_name'])
+            ->arg('$acceptSignups', $landing['accept_signups']);
+        $services->set(LandingExportCommand::class)
+            ->autowire()
+            ->autoconfigure()
+            ->arg('$origin', rtrim($landing['origin'], '/'));
+    }
+
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
         $catalogue = $this->getPath().'/data/identity.json';

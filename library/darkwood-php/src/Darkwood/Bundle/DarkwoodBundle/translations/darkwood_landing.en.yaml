@@ -1,0 +1,23 @@
+email:
+    label: Email address
+    subject: "Confirm your subscription to %title%"
+    body: |
+        Confirm your subscription to %title% within 48 hours.
+        %confirm%
+
+        Use this link to cancel your request or unsubscribe from this list.
+        %unsubscribe%
+
+action:
+    confirm: Confirm my subscription
+    unsubscribe: Unsubscribe from this list
+
+notice:
+    signup_closed: Signups will open soon.
+    check_email: If confirmation is needed, you will receive an email. Please check your junk folder too.
+    confirmed: Your subscription is confirmed.
+    unsubscribed: You have unsubscribed from this list.
+    invalid_link: This link is no longer valid.
+    invalid_email: Enter a valid email address.
+    rate_limited: Too many requests. Try again in a few minutes.
+    delivery_failed: The confirmation could not be sent. Please try again in ten minutes.

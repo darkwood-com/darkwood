@@ -1,0 +1,23 @@
+email:
+    label: Adresse e-mail
+    subject: "Confirmez votre inscription à %title%"
+    body: |
+        Confirmez votre inscription à %title% dans les 48 heures.
+        %confirm%
+
+        Vous pouvez annuler cette demande ou vous désinscrire de cette liste ici.
+        %unsubscribe%
+
+action:
+    confirm: Confirmer mon inscription
+    unsubscribe: Me désinscrire de cette liste
+
+notice:
+    signup_closed: Les inscriptions ouvriront prochainement.
+    check_email: Si une confirmation est nécessaire, vous recevrez un e-mail. Vérifiez aussi vos courriers indésirables.
+    confirmed: Votre inscription est confirmée.
+    unsubscribed: Vous êtes désinscrit de cette liste.
+    invalid_link: Ce lien n’est plus valide.
+    invalid_email: Saisissez une adresse e-mail valide.
+    rate_limited: Trop de demandes. Réessayez dans quelques minutes.
+    delivery_failed: La confirmation n’a pas pu être envoyée. Réessayez dans dix minutes.

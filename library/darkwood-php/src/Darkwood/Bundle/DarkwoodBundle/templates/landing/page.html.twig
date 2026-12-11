@@ -1,0 +1,32 @@
+{% extends layout %}
+{% trans_default_domain 'darkwood_landing' %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-7">
+                <h1>{{ copy.title }}</h1>
+                {% if action == 'signup' %}
+                    <p>{{ copy.description }}</p>
+                {% endif %}
+
+                {% set notices = notice ? [notice] : app.flashes('darkwood_landing:' ~ landing.slug) %}
+                {% for message in notices %}
+                    {% set error = message in ['delivery_failed', 'invalid_email', 'invalid_link', 'rate_limited'] %}
+                    <p class="alert {{ error ? 'alert-danger' : 'alert-success' }}" role="{{ error ? 'alert' : 'status' }}">{{ ('notice.' ~ message)|trans }}</p>
+                {% endfor %}
+
+                {% if action != 'done' %}
+                    <form method="post">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        {% if action == 'signup' %}
+                            <label for="landing-email" class="form-label">{{ 'email.label'|trans }}</label>
+                            <input id="landing-email" class="form-control mb-3" type="email" name="email" maxlength="254" autocomplete="email" required>
+                        {% endif %}
+                        <button class="btn btn-primary" type="submit">{{ action == 'signup' ? copy.button : ('action.' ~ action)|trans }}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

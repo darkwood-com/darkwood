@@ -102,3 +102,13 @@ Use public `https://x.com/` links and the X mark from the [official brand toolki
 ```
 
 AssetMapper exposes the SVG as `darkwood/images/social/x.svg`. Static sites can use the same source file. Keep protocol-level API, OAuth, embed and card identifiers compatible with their providers.
+
+## Landing pages
+
+Enable `darkwood.landing` in the product and configure `origin` (the canonical HTTPS origin), `sender_email` and `sender_name`. A product can provide a Twig `layout` with a `body` block or use the bundle layout. Use `accept_signups: false` until the confirmation transport has been tested. Install Doctrine ORM/DoctrineBundle, Symfony Mailer, Security CSRF and Rate Limiter in products that enable the feature.
+
+Import `@DarkwoodBundle/src/Landing/LandingController.php` as attribute routes. Map the bundle's `src/Landing/Entity` directory as attributes with the prefix `Darkwood\Bundle\DarkwoodBundle\Landing\Entity` in the product's ORM configuration. Keep the two `darkwood_landing_*` tables within the product's schema filter. Use the existing migrations workflow to create the tables and seed each page. The Darkwaar migration provides a PostgreSQL example. Configure the `darkwood_landing_signup` limiter and a real mailer transport.
+
+Seed each `LandingPage` with a stable slug, the title, description and button by locale, and a consent version. Preserve the wording associated with past consent versions when updating the copy. The route is `/landing/{slug}`. An address is unique per landing. Confirmation links expire after 48 hours. Confirmation and unsubscribe links require a POST from the landing, so visiting the URL alone leaves the subscription unchanged.
+
+Run `php bin/console darkwood:landing:export <slug>` from the product's private console to export active confirmed subscriptions as JSON Lines, including the confirmation date, consent version and per-list unsubscribe URL. Keep the export outside the web root and use its per-recipient unsubscribe URL when sending updates.
