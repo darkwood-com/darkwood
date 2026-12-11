@@ -213,7 +213,8 @@ $current-navigation-item: ':is(.active, .is-active, .current, [aria-current]:not
     &::before {
         position: absolute;
         inset-inline: 0;
-        inset-block-end: var(--dw-nav-indicator-offset, 0px);
+        inset-block-start: var(--dw-nav-indicator-start, auto);
+        inset-block-end: var(--dw-nav-indicator-end, var(--dw-nav-indicator-offset, 0px));
         block-size: 1px;
         background-color: var(--dw-nav-indicator-color, transparent);
         content: "";
@@ -231,6 +232,11 @@ $current-navigation-item: ':is(.active, .is-active, .current, [aria-current]:not
         color: var(--dw-nav-indicator-color);
         background-color: transparent;
     }
+}
+
+:is(.theme-mobile-nav, .nav-bar-bottom) > li > :is(a, summary, details > summary, form > button) {
+    --dw-nav-indicator-start: 0px;
+    --dw-nav-indicator-end: auto;
 }
 
 :is(.dw-navbar, .dw-navigation, .dw-nav-menu) .dropdown-menu,
