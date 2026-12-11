@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Repository\UserRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -30,6 +31,7 @@ final readonly class EmailVerifier
         private int $lifetime,
         private MailerInterface $mailer,
         private EntityManagerInterface $entityManager,
+        private UserRepository $users,
         private TranslatorInterface $translator,
         private LoggerInterface $logger,
     ) {}
@@ -83,6 +85,7 @@ final readonly class EmailVerifier
             }
 
             $user->setIsVerified(true);
+            $this->users->attachVerifiedCustomer($user);
 
             return true;
         });
@@ -95,7 +98,7 @@ final readonly class EmailVerifier
         }
 
         try {
-            $this->legacyHelper->validateEmailConfirmationFromRequest($request, $user->getUuid() . ':' . $user->getEmailVerificationVersion(), $user->getEmail());
+            $this->legacyHelper->validateEmailConfirmationFromRequest($request, $user->getUuid() . ':' . $user->getEmailVerificationVersion(), $user->getAccountEmail());
 
             return true;
         } catch (VerifyEmailExceptionInterface) {
@@ -105,6 +108,6 @@ final readonly class EmailVerifier
 
     private function verificationVersion(User $user): string
     {
-        return implode("\0", ['verify-email', $user->getUuid(), $user->getEmail(), (string) $user->getEmailVerificationVersion(), $user->isVerified() ? 'verified' : 'pending']);
+        return implode("\0", ['verify-email', $user->getUuid(), $user->getAccountEmail(), (string) $user->getEmailVerificationVersion(), $user->isVerified() ? 'verified' : 'pending']);
     }
 }

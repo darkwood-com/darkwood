@@ -6,6 +6,7 @@ namespace App\Service;
 
 use App\Entity\Contact;
 use App\Repository\ContactRepository;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
@@ -20,7 +21,8 @@ class ContactService
     protected ContactRepository $contactRepository;
 
     public function __construct(
-        protected EntityManagerInterface $em
+        protected EntityManagerInterface $em,
+        private readonly Customers $customers,
     ) {
         /** @var ContactRepository $repository */
         $repository = $em->getRepository(Contact::class);
@@ -32,9 +34,13 @@ class ContactService
      */
     public function save(Contact $contact): Contact
     {
-        $contact->setUpdated(new DateTime('now'));
-        $this->em->persist($contact);
-        $this->em->flush();
+        $this->em->wrapInTransaction(function () use ($contact): void {
+            if ($contact->needsCustomer()) {
+                $contact->setCustomerUid($this->customers->findOrCreate($contact->getEmail())['uid']);
+            }
+            $contact->setUpdated(new DateTime('now'));
+            $this->em->persist($contact);
+        });
 
         return $contact;
     }

@@ -7,6 +7,7 @@ namespace App\Entity;
 use App\Entity\Game\Player;
 use App\Entity\Traits\TimestampTrait;
 use App\Repository\UserRepository;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -28,7 +29,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[Vich\Uploadable]
-#[UniqueEntity('email', message: "The email '{{ value }}' is already used.")]
+#[UniqueEntity('email', repositoryMethod: 'findForUniqueEmail', message: "The email '{{ value }}' is already used.")]
 #[UniqueEntity('username', message: "The username '{{ value }}' is already taken.")]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -54,6 +55,10 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     #[Assert\Email(message: "The email '{{ value }}' is not a valid email.", mode: 'strict')]
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: false)]
     protected string $email;
+
+    #[ORM\OneToOne]
+    #[ORM\JoinColumn(name: 'customer_id', nullable: true)]
+    private ?Customer $customer = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     protected $civility = 'm';
@@ -267,12 +272,29 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function getEmail(): mixed
     {
+        return $this->customer?->getEmail() ?? $this->email;
+    }
+
+    // Existing signed account links use the address as originally stored.
+    public function getAccountEmail(): string
+    {
         return $this->email;
+    }
+
+    public function setCustomer(Customer $customer): void
+    {
+        $this->customer = $customer;
     }
 
     public function setEmail(mixed $email): void
     {
-        if (isset($this->email) && $this->email !== $email) {
+        $email = Customer::normalizeEmail((string) $email);
+        if (isset($this->email)) {
+            if (Customer::normalizeEmail($this->email) === $email) {
+                return;
+            }
+
+            $this->customer = null;
             $this->setIsVerified(false);
             $this->emailVerificationRequired = true;
             $this->emailVerificationVersion++;

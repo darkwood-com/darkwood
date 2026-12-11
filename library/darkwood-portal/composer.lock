@@ -500,21 +500,24 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53"
+                "reference": "3dec2cfabff29dea650ff85e024c3f0f5d483eb5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53",
-                "reference": "9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/3dec2cfabff29dea650ff85e024c3f0f5d483eb5",
+                "reference": "3dec2cfabff29dea650ff85e024c3f0f5d483eb5",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
                 "symfony/asset": "^7.4 || ^8.1",
                 "symfony/asset-mapper": "^7.4 || ^8.1",
+                "symfony/dotenv": "^7.4 || ^8.1",
                 "symfony/framework-bundle": "^7.4 || ^8.1",
+                "symfony/mailer": "^7.4 || ^8.1",
                 "symfony/translation": "^7.4 || ^8.1",
-                "symfony/twig-bundle": "^7.4 || ^8.1"
+                "symfony/twig-bundle": "^7.4 || ^8.1",
+                "symfony/uid": "^7.4 || ^8.1"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -539,8 +542,7 @@
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
                 "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-11T13:45:17+00:00",
-            "published-time": "2026-12-11T13:45:22+00:00"
+            "time": "2026-12-11T23:05:47+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",

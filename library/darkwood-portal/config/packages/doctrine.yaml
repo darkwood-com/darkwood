@@ -1,3 +1,6 @@
+darkwood:
+    customer_connection: default
+
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
@@ -19,6 +22,11 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
                 alias: App
+            DarkwoodCustomer:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/vendor/darkwood/darkwood-bundle/src/Customer/Entity'
+                prefix: 'Darkwood\Bundle\DarkwoodBundle\Customer\Entity'
         dql:
             numeric_functions:
                 DEGREES: DoctrineExtensions\Query\Mysql\Degrees

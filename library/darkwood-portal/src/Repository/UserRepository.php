@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\User;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
@@ -25,7 +27,7 @@ use function sprintf;
  */
 class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface, UserLoaderInterface
 {
-    public function __construct(ManagerRegistry $registry)
+    public function __construct(ManagerRegistry $registry, private readonly Customers $customers)
     {
         parent::__construct($registry, User::class);
     }
@@ -46,10 +48,31 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
     public function loadUserByIdentifier(string $usernameOrEmail): ?UserInterface
     {
-        $qb = $this->createQueryBuilder('u')->select('u');
-        $qb->where($qb->expr()->orX('u.username = :query', 'u.email = :query'))->setParameter('query', $usernameOrEmail);
+        return $this->findOneBy(['username' => $usernameOrEmail]) ?? $this->findOneByEmail($usernameOrEmail);
+    }
 
-        return $qb->getQuery()->getOneOrNullResult();
+    public function findOneByEmail(string $email): ?User
+    {
+        return $this->createQueryBuilder('u')
+            ->leftJoin('u.customer', 'customer')
+            ->where('customer.email = :email OR (u.customer IS NULL AND u.email = :email)')
+            ->setParameter('email', Customer::normalizeEmail($email))
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /** @param array{email: string} $criteria */
+    public function findForUniqueEmail(array $criteria): array
+    {
+        $user = $this->findOneByEmail($criteria['email']);
+
+        return null === $user ? [] : [$user];
+    }
+
+    public function attachVerifiedCustomer(User $user): void
+    {
+        $customer = $this->customers->findOrCreate($user->getAccountEmail());
+        $user->setCustomer($this->getEntityManager()->getReference(Customer::class, $customer['id']));
     }
 
     public function findOneByUuid(string $uuid): ?User

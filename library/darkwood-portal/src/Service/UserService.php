@@ -78,7 +78,7 @@ class UserService
      */
     public function findOneByEmail($email): mixed
     {
-        return $this->userRepository->findOneBy(['email' => $email]);
+        return $this->userRepository->findOneByEmail($email);
     }
 
     /**

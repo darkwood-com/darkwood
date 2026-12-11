@@ -8,6 +8,7 @@ use App\Entity\Page;
 use App\Entity\PageTranslation;
 use App\Entity\Site;
 use App\Entity\User;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\UriSigner;
@@ -28,6 +29,10 @@ final class EmailVerificationTest extends WebTestCase
         $this->seedPages($entityManager);
 
         $address = 'verification-' . $suffix . '@example.com';
+        $customer = new Customer(strtoupper($address));
+        $entityManager->persist($customer);
+        $entityManager->flush();
+        $customerId = $customer->getId();
         $password = 'QA-' . $suffix . '-password';
         $crawler = $client->request('GET', '/register');
         self::assertResponseIsSuccessful();
@@ -62,6 +67,10 @@ final class EmailVerificationTest extends WebTestCase
         $user = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(User::class)->findOneBy(['email' => $address]);
         self::assertInstanceOf(User::class, $user);
         self::assertTrue($user->isEmailVerificationPending());
+        self::assertNull($client->getContainer()->get(EntityManagerInterface::class)->getConnection()->fetchOne(
+            'SELECT customer_id FROM "user" WHERE id = ?', [$user->getId()],
+        ));
+        $accountUid = $user->getUuid();
 
         foreach ([$address, 'absent-' . $suffix . '@example.com'] as $requestedAddress) {
             $crawler = $client->request('GET', '/register/resend-email');
@@ -116,6 +125,10 @@ final class EmailVerificationTest extends WebTestCase
         self::assertArrayHasKey(AuthenticationMethod::PASSWORD, $token->getAuthenticationProofs());
         $entityManager = $client->getContainer()->get(EntityManagerInterface::class);
         $user = $entityManager->getRepository(User::class)->findOneBy(['email' => $address]);
+        self::assertSame($accountUid, $user->getUuid());
+        self::assertSame($customerId, (int) $entityManager->getConnection()->fetchOne(
+            'SELECT customer_id FROM "user" WHERE id = ?', [$user->getId()],
+        ));
         $user->setEnabled(false);
         $entityManager->flush();
 

@@ -47,7 +47,7 @@ final class EmailLoginController extends AbstractController
             && $this->ipLimiter->create($request->getClientIp() ?? 'unknown')->consume()->isAccepted()
             && filter_var($email, FILTER_VALIDATE_EMAIL)
             && $this->addressLimiter->create(hash('sha256', mb_strtolower($email)))->consume()->isAccepted()) {
-            $user = $this->users->findOneBy(['email' => $email]);
+            $user = $this->users->findOneByEmail($email);
             if ($user instanceof User && $user->isVerified() && $user->canAuthenticate()) {
                 $details = $this->loginLinks->createLoginLink($user, $request);
                 $message = (new TemplatedEmail())

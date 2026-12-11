@@ -7,6 +7,7 @@ namespace App\Security;
 use App\Entity\Site;
 use App\Entity\User;
 use App\Service\SiteService;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use KnpU\OAuth2ClientBundle\Client\OAuth2ClientInterface;
@@ -27,6 +28,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
     public function __construct(
         private readonly ClientRegistry $clientRegistry,
         private readonly EntityManagerInterface $em,
+        private readonly UserRepository $users,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly ParameterBagInterface $parameterBag,
         private readonly SiteService $siteService
@@ -61,7 +63,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
 
         $username = $facebookUser->getName();
         // 2) find or create new user
-        $user = $this->em->getRepository(User::class)->findOneBy(['email' => $facebookUser->getEmail()]);
+        $user = $this->users->findOneByEmail((string) $email);
         if ($user === null) {
             $user = new User();
             $user->setEmail($email);

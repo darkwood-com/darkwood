@@ -62,7 +62,10 @@ final class SetUniflowIdentityPasswordCommand extends Command
             return Command::INVALID;
         }
 
-        $user = $this->users->findOneBy(['email' => $email, 'username' => $username]);
+        $user = $this->users->findOneByEmail($email);
+        if ($user?->getUsername() !== $username) {
+            $user = null;
+        }
         if (!$user instanceof User || !$user->canAuthenticate()) {
             $io->error('The matching Darkwood Identity account is missing or cannot authenticate.');
 

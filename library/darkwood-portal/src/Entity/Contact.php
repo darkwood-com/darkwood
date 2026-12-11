@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampTrait;
 use App\Repository\ContactRepository;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -25,9 +26,16 @@ class Contact
     #[ORM\GeneratedValue(strategy: 'AUTO')]
     private ?int $id = null;
 
+    #[ORM\Column(length: 36, nullable: true)]
+    private ?string $customerUid = null;
+
+    // Retained for unresolved historical contacts.
+    #[ORM\Column(name: 'email', length: 255, nullable: true)]
+    private ?string $legacyEmail = null;
+
     #[Assert\NotBlank(message: 'common.comment.required_email')]
     #[Assert\Email(message: '{{ value }} is invalid.', mode: 'strict')]
-    #[ORM\Column(name: 'email', type: Types::STRING, length: 255)]
+    #[Assert\Length(max: 255)]
     private ?string $email = null;
 
     #[ORM\Column(name: 'website', type: Types::STRING, length: 255, nullable: true)]
@@ -55,7 +63,23 @@ class Contact
      */
     public function setEmail($email): void
     {
-        $this->email = $email;
+        $this->email = Customer::normalizeEmail((string) $email);
+    }
+
+    public function getCustomerUid(): ?string
+    {
+        return $this->customerUid;
+    }
+
+    public function setCustomerUid(string $uid): void
+    {
+        $this->customerUid = $uid;
+        $this->legacyEmail = null;
+    }
+
+    public function needsCustomer(): bool
+    {
+        return null === $this->legacyEmail || Customer::normalizeEmail($this->getEmail()) !== Customer::normalizeEmail($this->legacyEmail);
     }
 
     /**
@@ -63,7 +87,7 @@ class Contact
      */
     public function getEmail(): string
     {
-        return $this->email;
+        return $this->email ?? $this->legacyEmail ?? '';
     }
 
     /**

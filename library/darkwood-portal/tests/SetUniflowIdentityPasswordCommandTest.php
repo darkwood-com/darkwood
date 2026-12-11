@@ -52,7 +52,7 @@ final class SetUniflowIdentityPasswordCommandTest extends TestCase
         // Imported identities can sign in without a verified mailbox.
         new ReflectionProperty(User::class, 'emailVerificationRequired')->setValue($user, false);
         $users = $this->createMock(UserRepository::class);
-        $users->expects(self::once())->method('findOneBy')->with(['email' => 'public@uniflow.io', 'username' => 'public'])->willReturn($user);
+        $users->expects(self::once())->method('findOneByEmail')->with('public@uniflow.io')->willReturn($user);
         new ReflectionProperty(User::class, 'id')->setValue($user, 23);
         $connection = $this->createMock(Connection::class);
         $connection->expects(self::once())->method('quoteIdentifier')->with('user')->willReturn('"user"');
@@ -86,7 +86,7 @@ final class SetUniflowIdentityPasswordCommandTest extends TestCase
     private function commandWithoutDatabase(): CommandTester
     {
         $users = $this->createMock(UserRepository::class);
-        $users->expects(self::never())->method('findOneBy');
+        $users->expects(self::never())->method('findOneByEmail');
 
         return new CommandTester(new SetUniflowIdentityPasswordCommand(
             $users,

@@ -109,7 +109,7 @@ class RegistrationController extends AbstractController
             && filter_var($email, FILTER_VALIDATE_EMAIL)
             && $this->addressLimiter->create(hash('sha256', mb_strtolower($email)))->consume()->isAccepted()
         ) {
-            $user = $this->users->findOneBy(['email' => $email]);
+            $user = $this->users->findOneByEmail($email);
             if ($user instanceof User && $user->isEnabled() && !$user->isVerified() && '' !== $user->getPassword()) {
                 $this->emailVerifier->sendEmailConfirmation($user, $request->getLocale());
             }
