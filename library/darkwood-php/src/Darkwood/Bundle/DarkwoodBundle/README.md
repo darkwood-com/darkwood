@@ -77,6 +77,10 @@ Une page qui utilise le Bootstrap du bundle peut charger
 Une application qui fournit déjà son Bootstrap, comme Portal,
 charge `asset('darkwood/styles/darkwood-shared.css')`. Cette sortie utilise
 les mêmes partiels Sass et comprend les tokens, Jost et Darkwood Identity.
+Le bundle compile aussi la variante Bootstrap de l’accueil Portal dans
+`darkwood/styles/bootstrap-darkwood-home.css`. Le Portail l’intègre à son
+entrée CSS d’accueil pour conserver une seule feuille critique. Les applications
+peuvent aussi la référencer directement par AssetMapper.
 Uniflow charge `darkwood/styles/darkwood.css` puis `darkwood/styles/uniflow.css`.
 Cette deuxième feuille compile les ajustements du shop dans
 `assets/sass/uniflow/` sans inclure une deuxième copie de Bootstrap.
