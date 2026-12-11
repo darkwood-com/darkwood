@@ -75,7 +75,6 @@ services:
         arguments:
             $providerRegistry: '@scheb_two_factor.provider_registry'
             $twoFactorFirewallContext: '@scheb_two_factor.firewall_context'
-            $logoutUrlGenerator: '@security.logout_url_generator'
 
     App\Service\Newsletter\NewsletterUnsubscribeTokenService:
         arguments:
