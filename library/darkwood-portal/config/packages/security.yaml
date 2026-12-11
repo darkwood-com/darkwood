@@ -27,7 +27,7 @@ security:
             security: false
         oidc_userinfo:
             user_checker: App\Security\IdentityUserChecker
-            pattern: ^/userinfo(?:/standalone)?$
+            pattern: ^/userinfo(?:/standalone|/navi-memory)?$
             stateless: true
             provider: oidc_subject_provider
             oauth2: true
@@ -113,6 +113,7 @@ security:
         - { path: ^/jwks, roles: PUBLIC_ACCESS }
         - { path: ^/token$, roles: PUBLIC_ACCESS }
         - { path: ^/userinfo/standalone$, roles: ROLE_OAUTH2_PROFILE }
+        - { path: ^/userinfo/navi-memory$, roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/userinfo$, roles: ROLE_OAUTH2_OPENID }
         # Remember-me is an authenticated Darkwood session and must be accepted
         # by SSO. Requiring a fresh login here loops between /authorize and
