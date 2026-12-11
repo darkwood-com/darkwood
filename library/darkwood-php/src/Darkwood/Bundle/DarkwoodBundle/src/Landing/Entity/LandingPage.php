@@ -7,7 +7,7 @@ namespace Darkwood\Bundle\DarkwoodBundle\Landing\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'darkwood_landing_page')]
+#[ORM\Table(name: 'darkwood_bundle_landing_page')]
 final class LandingPage
 {
     /** @param array<string, array{title: string, description: string, button: string}> $content */

@@ -24,7 +24,7 @@ final readonly class Customers
 
         // PostgreSQL arbitrates conflicting inserts even when two products use different databases.
         $this->connection->executeStatement(
-            'INSERT INTO darkwood_customer (email, uid) VALUES (?, ?) ON CONFLICT (email) DO NOTHING',
+            'INSERT INTO darkwood_bundle_customer (email, uid) VALUES (?, ?) ON CONFLICT (email) DO NOTHING',
             [$email, $customer->getUid()],
         );
 
@@ -35,7 +35,7 @@ final readonly class Customers
     public function findByEmail(string $email): ?array
     {
         $row = $this->connection->fetchAssociative(
-            'SELECT id, uid FROM darkwood_customer WHERE email = ?',
+            'SELECT id, uid FROM darkwood_bundle_customer WHERE email = ?',
             [Customer::normalizeEmail($email)],
         );
 
@@ -44,7 +44,7 @@ final readonly class Customers
 
     public function email(string $uid): string
     {
-        $email = $this->connection->fetchOne('SELECT email FROM darkwood_customer WHERE uid = ?', [$uid]);
+        $email = $this->connection->fetchOne('SELECT email FROM darkwood_bundle_customer WHERE uid = ?', [$uid]);
 
         return false === $email ? throw new RuntimeException('Unknown customer UID.') : $email;
     }

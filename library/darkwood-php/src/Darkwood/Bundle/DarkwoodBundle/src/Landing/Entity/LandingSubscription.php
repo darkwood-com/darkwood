@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'darkwood_landing_subscription')]
+#[ORM\Table(name: 'darkwood_bundle_landing_subscription')]
 #[ORM\UniqueConstraint(name: 'dw_landing_subscription_customer', columns: ['landing_slug', 'customer_uid'])]
 #[ORM\UniqueConstraint(name: 'dw_landing_subscription_confirmation', columns: ['confirmation_hash'])]
 #[ORM\UniqueConstraint(name: 'dw_landing_subscription_nonce', columns: ['unsubscribe_nonce'])]

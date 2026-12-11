@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'darkwood_customer')]
+#[ORM\Table(name: 'darkwood_bundle_customer')]
 class Customer
 {
     #[ORM\Id]
