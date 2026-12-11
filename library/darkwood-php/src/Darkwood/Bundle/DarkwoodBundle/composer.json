@@ -13,7 +13,8 @@
         "symfony/framework-bundle": "^7.4 || ^8.1",
         "symfony/mailer": "^7.4 || ^8.1",
         "symfony/translation": "^7.4 || ^8.1",
-        "symfony/twig-bundle": "^7.4 || ^8.1"
+        "symfony/twig-bundle": "^7.4 || ^8.1",
+        "symfony/uid": "^7.4 || ^8.1"
     },
     "autoload": {
         "psr-4": {

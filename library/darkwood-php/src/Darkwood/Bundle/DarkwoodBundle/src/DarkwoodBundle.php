@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle;
 
+use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use Darkwood\Bundle\DarkwoodBundle\Landing\LandingController;
 use Darkwood\Bundle\DarkwoodBundle\Landing\LandingExportCommand;
 use Darkwood\Bundle\DarkwoodBundle\Landing\LandingSubscriptions;
@@ -21,6 +22,7 @@ final class DarkwoodBundle extends AbstractBundle
     {
         $definition->rootNode()
             ->children()
+                ->scalarNode('customer_connection')->defaultNull()->end()
                 ->arrayNode('landing')->canBeEnabled()
                     ->children()
                         ->scalarNode('layout')->defaultValue('@Darkwood/landing/base.html.twig')->end()
@@ -35,12 +37,17 @@ final class DarkwoodBundle extends AbstractBundle
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        $services = $container->services();
         $landing = $config['landing'];
+        if (null !== $config['customer_connection'] || $landing['enabled']) {
+            $services->set(Customers::class)
+                ->arg('$connection', service('doctrine.dbal.'.($config['customer_connection'] ?? 'default').'_connection'));
+        }
+
         if (!$landing['enabled']) {
             return;
         }
 
-        $services = $container->services();
         $services->set(LandingSubscriptions::class)
             ->autowire()
             ->arg('$secret', '%kernel.secret%');

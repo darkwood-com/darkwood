@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Darkwood\Bundle\DarkwoodBundle\Landing;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Darkwood\Bundle\DarkwoodBundle\Landing\Entity\LandingPage;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -68,7 +69,7 @@ final readonly class LandingController
             return $this->page($landing, $request, 'signup', 'rate_limited', Response::HTTP_TOO_MANY_REQUESTS);
         }
 
-        $email = strtolower(trim($request->request->getString('email')));
+        $email = Customer::normalizeEmail($request->request->getString('email'));
         if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return $this->page($landing, $request, 'signup', 'invalid_email', Response::HTTP_UNPROCESSABLE_ENTITY);
         }

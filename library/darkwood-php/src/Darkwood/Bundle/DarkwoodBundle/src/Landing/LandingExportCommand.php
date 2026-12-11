@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle\Landing;
 
+use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use Doctrine\ORM\EntityManagerInterface;
 use Darkwood\Bundle\DarkwoodBundle\Landing\Entity\LandingPage;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -19,6 +20,7 @@ final class LandingExportCommand extends Command
     public function __construct(
         private readonly EntityManagerInterface $entities,
         private readonly LandingSubscriptions $subscriptions,
+        private readonly Customers $customers,
         private readonly string $origin,
     ) {
         parent::__construct();
@@ -42,7 +44,7 @@ final class LandingExportCommand extends Command
 
         foreach ($this->subscriptions->confirmed($landing) as $subscription) {
             $output->writeln(json_encode([
-                'email' => $subscription->email,
+                'email' => $this->customers->email($subscription->customerUid),
                 'confirmed_at' => $subscription->confirmedAt()?->format(DATE_ATOM),
                 'consent_version' => $subscription->consentVersion(),
                 'unsubscribe_url' => $this->origin.$this->subscriptions->unsubscribePath($subscription),

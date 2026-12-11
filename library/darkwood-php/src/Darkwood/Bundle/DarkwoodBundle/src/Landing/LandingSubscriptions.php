@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle\Landing;
 
+use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\DBAL\LockMode;
@@ -16,6 +17,7 @@ final readonly class LandingSubscriptions
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
+        private Customers $customers,
         private UrlGeneratorInterface $urls,
         private string $secret,
     ) {}
@@ -25,10 +27,11 @@ final readonly class LandingSubscriptions
     {
         return $this->entityManager->wrapInTransaction(function () use ($landing, $email): ?array {
             $this->entityManager->lock($landing, LockMode::PESSIMISTIC_WRITE);
+            $customerUid = $this->customers->findOrCreate($email)['uid'];
             $subscription = $this->entityManager->getRepository(LandingSubscription::class)->findOneBy([
                 'landingPage' => $landing,
-                'email' => $email,
-            ]) ?? new LandingSubscription($landing, $email);
+                'customerUid' => $customerUid,
+            ]) ?? new LandingSubscription($landing, $customerUid);
             $token = bin2hex(random_bytes(32));
             if (!$subscription->requestConfirmation($token, $this->now())) {
                 return null;

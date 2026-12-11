@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'darkwood_landing_subscription')]
-#[ORM\UniqueConstraint(name: 'dw_landing_subscription_email', columns: ['landing_slug', 'email'])]
+#[ORM\UniqueConstraint(name: 'dw_landing_subscription_customer', columns: ['landing_slug', 'customer_uid'])]
 #[ORM\UniqueConstraint(name: 'dw_landing_subscription_confirmation', columns: ['confirmation_hash'])]
 #[ORM\UniqueConstraint(name: 'dw_landing_subscription_nonce', columns: ['unsubscribe_nonce'])]
 final class LandingSubscription
@@ -41,8 +41,8 @@ final class LandingSubscription
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(name: 'landing_slug', referencedColumnName: 'slug', nullable: false)]
         public readonly LandingPage $landingPage,
-        #[ORM\Column(length: 254)]
-        public readonly string $email,
+        #[ORM\Column(length: 36)]
+        public readonly string $customerUid,
     ) {}
 
     public function requestConfirmation(string $token, DateTimeImmutable $now): bool
