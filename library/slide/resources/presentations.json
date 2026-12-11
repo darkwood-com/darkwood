@@ -313,5 +313,10 @@
         "id": "dda9d2b3-0ccf-4efb-859b-4a2d30241210",
         "source_slug": "daily-renewable-work",
         "title": "Les métiers des renouvelables"
+    },
+    {
+        "id": "dda9d2b3-0ccf-4efb-859b-4a2d30241211",
+        "source_slug": "daily-dispatch-ledger",
+        "title": "Un seul effet par message"
     }
 ]
