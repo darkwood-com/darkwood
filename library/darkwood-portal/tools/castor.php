@@ -33,6 +33,18 @@ function ciFixtures(): void
     $environment = json_decode($variables, true, flags: JSON_THROW_ON_ERROR);
     $environment['APP_RUNTIME_OPTIONS'] = '{"disable_dotenv":true}';
 
+    if ('true' === getenv('GITHUB_ACTIONS')) {
+        run([
+            'docker', 'run', '--detach', '--rm', '--name', 'darkwood-portal-ci-postgres',
+            '--publish', '127.0.0.1:5433:5432', '--env', 'POSTGRES_USER=darkwood',
+            '--env', 'POSTGRES_PASSWORD=darkwood', 'postgres:17',
+        ]);
+        run([
+            'timeout', '60', 'sh', '-ec',
+            'until docker exec darkwood-portal-ci-postgres pg_isready -h 127.0.0.1 -q; do sleep 1; done',
+        ]);
+    }
+
     $context = context()->withEnvironment($environment);
     run(['php', dirname(__DIR__) . '/bin/console', '--env=test', 'doctrine:database:create', '--if-not-exists'], $context);
     run(['php', dirname(__DIR__) . '/bin/console', '--env=test', 'doctrine:schema:update', '--force'], $context);

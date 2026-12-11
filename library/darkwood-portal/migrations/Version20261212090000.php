@@ -9,6 +9,10 @@ use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
+use function count;
+use function sprintf;
+use function strlen;
+
 final class Version20261212090000 extends AbstractMigration
 {
     public function getDescription(): string
@@ -43,8 +47,8 @@ final class Version20261212090000 extends AbstractMigration
         $accountAddresses = [];
         foreach ($accounts as $account) {
             $email = Customer::normalizeEmail($account['email']);
-            $this->abortIf('' === $email || strlen($email) > 255, 'Unusable account address on account '.$account['id'].'.');
-            $this->abortIf(isset($accountIds[$email]), 'Ambiguous accounts '.$account['id'].' and '.($accountIds[$email] ?? '').'.');
+            $this->abortIf('' === $email || strlen($email) > 255, 'Unusable account address on account ' . $account['id'] . '.');
+            $this->abortIf(isset($accountIds[$email]), 'Ambiguous accounts ' . $account['id'] . ' and ' . ($accountIds[$email] ?? '') . '.');
             $accountIds[$email] = (int) $account['id'];
             $accountAddresses[$account['id']] = $email;
         }
@@ -55,12 +59,13 @@ final class Version20261212090000 extends AbstractMigration
             $email = Customer::normalizeEmail($contact['email']);
             if ('' === $email || strlen($email) > 255 || (null !== $contact['user_id'] && ($accountAddresses[$contact['user_id']] ?? null) !== $email)) {
                 $unresolved[] = (int) $contact['id'];
+
                 continue;
             }
 
             $contactAddresses[$contact['id']] = $email;
         }
-        $this->write('Unresolved contact IDs: '.implode(', ', $unresolved));
+        $this->write('Unresolved contact IDs: ' . implode(', ', $unresolved));
 
         $identities = [];
         foreach (array_unique([...$accountAddresses, ...$contactAddresses]) as $email) {

@@ -6,8 +6,8 @@ namespace App\Security;
 
 use App\Entity\Site;
 use App\Entity\User;
-use App\Service\SiteService;
 use App\Repository\UserRepository;
+use App\Service\SiteService;
 use Doctrine\ORM\EntityManagerInterface;
 use KnpU\OAuth2ClientBundle\Client\ClientRegistry;
 use KnpU\OAuth2ClientBundle\Client\OAuth2ClientInterface;

@@ -9,8 +9,9 @@ use League\Bundle\OAuth2ServerBundle\Manager\ClientManagerInterface;
 use League\Bundle\OAuth2ServerBundle\Model\ClientInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
-#[AsDecorator(decorates: 'league.oauth2_server.manager.doctrine.client')]
+#[AsDecorator(decorates: 'league.oauth2_server.manager.doctrine.client', onInvalid: ContainerInterface::IGNORE_ON_INVALID_REFERENCE)]
 final readonly class OAuthRedirectFilteringClientManager implements ClientManagerInterface
 {
     public function __construct(#[AutowireDecorated] private ClientManagerInterface $inner) {}
@@ -41,7 +42,8 @@ final readonly class OAuthRedirectFilteringClientManager implements ClientManage
         $requiredUris = array_map(strval(...), $clientFilter->getRedirectUris());
         $remaining = ClientFilter::create()
             ->addGrantCriteria(...$clientFilter->getGrants())
-            ->addScopeCriteria(...$clientFilter->getScopes());
+            ->addScopeCriteria(...$clientFilter->getScopes())
+        ;
 
         return array_values(array_filter(
             $this->inner->list($remaining),

@@ -24,7 +24,8 @@ final class OAuthRedirectFilteringClientManagerTest extends TestCase
         $matching = (new Client('Matching', 'matching', null))->setRedirectUris($callback, $second);
         $partial = (new Client('Partial', 'partial', null))->setRedirectUris($callback);
         $nearMatch = (new Client('Near match', 'near-match', null))
-            ->setRedirectUris(new RedirectUri('https://example.test/firstXcallback'), $second);
+            ->setRedirectUris(new RedirectUri('https://example.test/firstXcallback'), $second)
+        ;
 
         $inner = $this->createMock(ClientManagerInterface::class);
         $inner->expects(self::once())->method('list')->with(self::callback(
@@ -36,7 +37,8 @@ final class OAuthRedirectFilteringClientManagerTest extends TestCase
         $filter = ClientFilter::create()
             ->addGrantCriteria($grant)
             ->addScopeCriteria($scope)
-            ->addRedirectUriCriteria($callback, $second);
+            ->addRedirectUriCriteria($callback, $second)
+        ;
 
         self::assertSame([$matching], (new OAuthRedirectFilteringClientManager($inner))->list($filter));
         self::assertSame([$callback, $second], $filter->getRedirectUris());

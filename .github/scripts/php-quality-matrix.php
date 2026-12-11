@@ -69,12 +69,13 @@ foreach (array_filter($paths) as $path) {
         'extensions' => implode(', ', array_unique(array_filter(array_merge(
             array_map(static fn (string $key): string => substr($key, 4), array_filter(array_keys($requirements), static fn (string $key): bool => str_starts_with($key, 'ext-'))),
             explode(', ', $mirror['phpExtensions'] ?? ''),
+            $card === 'darkwood-portal' ? ['pdo_pgsql'] : [],
         )))),
         ...$tools,
         'prepare-dotenv' => $tools['phpunit'] && !$hasDotenv && ($dir === 'library/slide' || isset($files["$dir/tests/bootstrap.php"])),
         // Bootstrapping deployed applications is separate from installing their CI dependencies.
         'composer-scripts' => !isset($composer['scripts']['auto-scripts']) || ($hasDotenv && !$runtimeBootBlocked),
-        'mysql' => $mirror['mysql'] ?? in_array($card, ['darkwood-portal', 'uniflow'], true),
+        'mysql' => $mirror['mysql'] ?? ($card === 'uniflow'),
         'prepare-task' => in_array($dir, ['library/darkwood-portal', 'library/slide'], true) ? 'ci-fixtures' : '',
         'symfony-lsp' => ($mirror['packageId'] ?? '') === 'media-bundle'
             || (($mirror['packageId'] ?? '') === 'navi' && isset($files["$dir/bin/console"])),

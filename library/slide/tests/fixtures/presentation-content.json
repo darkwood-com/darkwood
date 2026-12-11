@@ -17273,6 +17273,84 @@
                 }
             ]
         },
+        "daily-dispatch-ledger": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-dispatch-ledger-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Un seul effet par message"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "11 décembre 2026",
+                            "Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-dispatch-ledger-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Pourquoi un message revient",
+                            "Symfony Messenger, gestionnaires idempotents",
+                            "Un service traite le colis A3. S’il s’arrête avant l’accusé de réception, le transport peut livrer A3 une seconde fois."
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://symfony.com/doc/current/messenger.html#writing-idempotent-handlers"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-dispatch-ledger-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Consulter l’exemple Symfony",
+                            "La clé identifie le même événement",
+                            "Les deux livraisons portent la même clé métier A3. Une contrainte d’unicité persistante protège le registre lorsque deux traitements arrivent en même temps."
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://symfony.com/doc/current/messenger.html#writing-idempotent-handlers"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-dispatch-ledger-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Exécuter l’exemple Flow",
+                            "Trois états dans le registre",
+                            "Un essai en échec reste à reprendre. Une livraison réussie valide la clé. Un nouveau passage avec cette clé devient un doublon."
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://flow.darkwood.com/docs/getting-started/dispatch-ledger/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-frame-window": {
             "count": 4,
             "slides": [

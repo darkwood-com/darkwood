@@ -15,6 +15,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
+use function strlen;
+
 final readonly class NaviMemoryIdentityController
 {
     #[Route('/userinfo/navi-memory', name: 'navi_memory_identity', methods: ['GET'])]

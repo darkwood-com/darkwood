@@ -21,6 +21,8 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
+use function dirname;
+
 final class DarkwaarStandaloneConsentTest extends TestCase
 {
     #[TestWith(['darkwaar-native', 'http://127.0.0.1:49153/auth-return', 'http://127.0.0.1:*'])]
@@ -28,7 +30,7 @@ final class DarkwaarStandaloneConsentTest extends TestCase
     public function testConsentIsBoundToTheOriginalPublicClientRequest(string $clientId, string $redirect, string $cspSource): void
     {
         $csrf = $this->createMock(CsrfTokenManagerInterface::class);
-        $csrf->method('getToken')->with('darkwaar-game')->willReturn(new CsrfToken('darkwaar-game', 'fixture'));
+        $csrf->expects(self::atLeastOnce())->method('getToken')->with('darkwaar-game')->willReturn(new CsrfToken('darkwaar-game', 'fixture'));
         $csrf->method('isTokenValid')->willReturnCallback(static fn (CsrfToken $token): bool => $token->getValue() === 'fixture');
         $csrf->expects(self::once())->method('removeToken')->with('darkwaar-game');
         $stack = new RequestStack();
@@ -36,7 +38,7 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => $path));
         $twig->addFunction(new TwigFunction('encore_entry_link_tags', static fn (string $entry): string => '<link rel="stylesheet" href="/build/' . $entry . '.css">', ['is_safe' => ['html']]));
         $subscriber = new OidcAuthorizationSubscriber(
-            $this->createStub(UserRepository::class),
+            self::createStub(UserRepository::class),
             $stack,
             $csrf,
             $twig,

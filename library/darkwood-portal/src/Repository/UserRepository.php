@@ -58,7 +58,8 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->where('customer.email = :email OR (u.customer IS NULL AND u.email = :email)')
             ->setParameter('email', Customer::normalizeEmail($email))
             ->getQuery()
-            ->getOneOrNullResult();
+            ->getOneOrNullResult()
+        ;
     }
 
     /** @param array{email: string} $criteria */

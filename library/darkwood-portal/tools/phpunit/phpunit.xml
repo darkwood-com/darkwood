@@ -36,13 +36,14 @@
 	<env name="PODCASTS_HOST" value="podcasts.darkwood.localhost" />
 	<env name="ADMIN_HOST" value="admin.darkwood.localhost" />
 	<env name="API_HOST" value="api.darkwood.localhost" />
-	<env name="DATABASE_URL" value="mysql://root:root@127.0.0.1:3311/darkwood?serverVersion=5.7" />
-	<env name="DATABASE_SERVER_VERSION" value="5.7" />
-	<env name="DATABASE_CHARSET" value="utf8mb4" />
+	<env name="DATABASE_URL" value="postgresql://darkwood:darkwood@127.0.0.1:5433/darkwood?serverVersion=17.0.0" />
+	<env name="DATABASE_SERVER_VERSION" value="17.0.0" />
+	<env name="DATABASE_CHARSET" value="utf8" />
 	<env name="COOKIE_DOMAIN" value=".darkwood.localhost" />
 	<env name="MAILER_DSN" value="null://null" />
 	<env name="CORS_ALLOW_ORIGIN" value="^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$" />
 	<env name="ENABLE_IA_EXCEPTION" value="false" />
+	<env name="DARKWOOD_EMAIL_VERIFICATION_TTL" value="86400" />
 	<env name="DARKWOOD_MCP_ENABLED" value="false" />
 	<env name="SENTRY_DSN" value="" />
 	<env name="GOOGLE_RECAPTCHA_SITE_KEY" value="" />

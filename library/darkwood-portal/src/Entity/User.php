@@ -56,10 +56,6 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: false)]
     protected string $email;
 
-    #[ORM\OneToOne]
-    #[ORM\JoinColumn(name: 'customer_id', nullable: true)]
-    private ?Customer $customer = null;
-
     #[ORM\Column(length: 255, nullable: true)]
     protected $civility = 'm';
 
@@ -110,6 +106,10 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
      */
     #[ORM\OneToMany(targetEntity: Contact::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
     protected Collection $contacts;
+
+    #[ORM\OneToOne]
+    #[ORM\JoinColumn(name: 'customer_id', nullable: true)]
+    private ?Customer $customer = null;
 
     /**
      * Id.

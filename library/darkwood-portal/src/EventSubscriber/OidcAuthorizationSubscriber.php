@@ -17,6 +17,8 @@ use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Twig\Environment;
 
+use function in_array;
+
 /**
  * Auto-approves authorization for authenticated first-party OIDC clients.
  *
@@ -85,7 +87,7 @@ final readonly class OidcAuthorizationSubscriber implements EventSubscriberInter
             'player' => $user->getUsername(),
         ]), headers: [
             'Cache-Control' => 'private, no-store',
-            'Content-Security-Policy' => "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self' $callbackSource; frame-ancestors 'none'; base-uri 'none'",
+            'Content-Security-Policy' => "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self' {$callbackSource}; frame-ancestors 'none'; base-uri 'none'",
             'Referrer-Policy' => 'no-referrer',
         ]));
     }

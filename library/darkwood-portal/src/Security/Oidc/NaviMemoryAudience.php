@@ -13,6 +13,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RequestStack;
 
+use function in_array;
+
 final readonly class NaviMemoryAudience
 {
     public const string READ = 'navi.memory.read';
