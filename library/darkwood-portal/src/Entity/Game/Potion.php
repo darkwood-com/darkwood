@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity\Game;
 
-use App\Entity\Traits\TimestampTrait;
 use App\Repository\Game\PotionRepository;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

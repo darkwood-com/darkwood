@@ -500,12 +500,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "3dec2cfabff29dea650ff85e024c3f0f5d483eb5"
+                "reference": "a7807b806cfb72997afcd43fdda91b95f1d174f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/3dec2cfabff29dea650ff85e024c3f0f5d483eb5",
-                "reference": "3dec2cfabff29dea650ff85e024c3f0f5d483eb5",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/a7807b806cfb72997afcd43fdda91b95f1d174f1",
+                "reference": "a7807b806cfb72997afcd43fdda91b95f1d174f1",
                 "shasum": ""
             },
             "require": {
@@ -542,7 +542,7 @@
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
                 "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-11T23:05:47+00:00"
+            "time": "2026-12-11T23:16:54+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",

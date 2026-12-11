@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity\Game;
 
-use App\Entity\Traits\TimestampTrait;
 use App\Entity\User;
 use App\Repository\Game\PlayerRepository;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;

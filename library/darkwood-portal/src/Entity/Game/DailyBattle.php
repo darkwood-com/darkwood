@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity\Game;
 
-use App\Entity\Traits\TimestampTrait;
 use App\Repository\Game\DailyBattleRepository;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;

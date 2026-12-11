@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Traits\TimestampTrait;
 use App\Repository\SiteRepository;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

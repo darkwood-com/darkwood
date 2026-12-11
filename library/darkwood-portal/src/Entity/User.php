@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Entity\Game\Player;
-use App\Entity\Traits\TimestampTrait;
 use App\Repository\UserRepository;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;

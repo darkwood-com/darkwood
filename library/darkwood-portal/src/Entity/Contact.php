@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Traits\TimestampTrait;
 use App\Repository\ContactRepository;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
