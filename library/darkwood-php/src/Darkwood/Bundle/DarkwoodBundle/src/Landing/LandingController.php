@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
-use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -35,7 +35,7 @@ final readonly class LandingController
     public function __construct(
         private readonly EntityManagerInterface $entities,
         private readonly LandingSubscriptions $subscriptions,
-        private readonly MailerInterface $mailer,
+        private readonly TransportInterface $mailTransport,
         private readonly RateLimiterFactoryInterface $signupLimiter,
         private readonly TranslatorInterface $translator,
         private readonly LoggerInterface $logger,
@@ -87,7 +87,7 @@ final readonly class LandingController
                 ->subject($t('email.subject', ['%title%' => $title]))
                 ->text($t('email.body', ['%title%' => $title, '%confirm%' => $confirm, '%unsubscribe%' => $unsubscribe]));
             try {
-                $this->mailer->send($message);
+                $this->mailTransport->send($message);
             } catch (TransportExceptionInterface $exception) {
                 $this->logger->warning('Landing confirmation delivery failed.', ['landing' => $slug, 'exception_type' => $exception::class]);
 

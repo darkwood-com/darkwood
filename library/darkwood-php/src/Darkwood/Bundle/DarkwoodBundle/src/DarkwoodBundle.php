@@ -10,6 +10,7 @@ use Darkwood\Bundle\DarkwoodBundle\Landing\LandingSubscriptions;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -24,8 +25,8 @@ final class DarkwoodBundle extends AbstractBundle
                     ->children()
                         ->scalarNode('layout')->defaultValue('@Darkwood/landing/base.html.twig')->end()
                         ->scalarNode('origin')->defaultValue('')->end()
-                        ->scalarNode('sender_email')->defaultValue('')->end()
-                        ->scalarNode('sender_name')->defaultValue('Darkwood')->end()
+                        ->scalarNode('sender_email')->defaultValue('%env(DARKWOOD_MAIL_FROM_ADDRESS)%')->end()
+                        ->scalarNode('sender_name')->defaultValue('%env(DARKWOOD_MAIL_FROM_NAME)%')->end()
                         ->scalarNode('accept_signups')->defaultTrue()->end()
                     ->end()
                 ->end()
@@ -61,6 +62,15 @@ final class DarkwoodBundle extends AbstractBundle
 
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
+        $envFile = $this->getPath().'/.env';
+        $container->fileExists($envFile);
+        foreach (new Dotenv()->parse(file_get_contents($envFile), $envFile) as $key => $value) {
+            $parameter = sprintf('env(%s)', $key);
+            if (!$container->hasParameter($parameter)) {
+                $container->setParameter($parameter, $value);
+            }
+        }
+
         $catalogue = $this->getPath().'/data/identity.json';
         $container->fileExists($catalogue);
         $container->prependExtensionConfig('twig', [
@@ -68,6 +78,9 @@ final class DarkwoodBundle extends AbstractBundle
         ]);
 
         $container->prependExtensionConfig('framework', [
+            'mailer' => [
+                'dsn' => '%env(MAILER_DSN)%',
+            ],
             'asset_mapper' => [
                 'paths' => [
                     $this->getPath().'/assets/fonts' => 'darkwood/fonts',

@@ -105,7 +105,9 @@ AssetMapper exposes the SVG as `darkwood/images/social/x.svg`. Static sites can 
 
 ## Landing pages
 
-Enable `darkwood.landing` in the product and configure `origin` (the canonical HTTPS origin), `sender_email` and `sender_name`. A product can provide a Twig `layout` with a `body` block or use the bundle layout. Use `accept_signups: false` until the confirmation transport has been tested. Install Doctrine ORM/DoctrineBundle, Symfony Mailer, Security CSRF and Rate Limiter in products that enable the feature.
+The bundle provides Symfony Mailer. Its `.env` supplies default values for `MAILER_DSN`, `DARKWOOD_MAIL_FROM_ADDRESS` and `DARKWOOD_MAIL_FROM_NAME`. Set the real DSN and any sender overrides in the application's environment or secrets. The bundled null transport discards mail when no transport is configured.
+
+Enable `darkwood.landing` in the product and configure `origin` (the canonical HTTPS origin). The landing inherits the shared sender. Override `sender_email` and `sender_name` per product when needed. A product can supply a Twig `layout` with a `body` block or use the bundle layout. Use `accept_signups: false` until the confirmation transport has been tested. Install Doctrine ORM/DoctrineBundle, Security CSRF and Rate Limiter in products that enable the feature.
 
 Import `@DarkwoodBundle/src/Landing/LandingController.php` as attribute routes. Map the bundle's `src/Landing/Entity` directory as attributes with the prefix `Darkwood\Bundle\DarkwoodBundle\Landing\Entity` in the product's ORM configuration. Keep the two `darkwood_landing_*` tables within the product's schema filter. Use the existing migrations workflow to create the tables and seed each page. The Darkwaar migration provides a PostgreSQL example. Configure the `darkwood_landing_signup` limiter and a real mailer transport.
 
