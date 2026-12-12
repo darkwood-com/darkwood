@@ -139,10 +139,15 @@ class BlogArticleService
             $this->saveEditorialPublication($article, $payload, $locales);
         }
 
-        $usable = [];
+        $localesToCover = $usable = $generated = [];
         foreach ($article->getTranslations() as $translation) {
+            $locale = $translation->getLocale();
+            $localesToCover[] = $locale;
             if ($this->hasUsableCover($translation)) {
-                $usable[] = $translation->getLocale();
+                $usable[] = $locale;
+                if ($this->matchesGeneratedCover($article, $translation)) {
+                    $generated[] = $locale;
+                }
             }
         }
 
@@ -150,6 +155,8 @@ class BlogArticleService
             'id' => $article->getId(),
             'covered_translations' => $locales,
             'usable_cover_locales' => $usable,
+            'generated_cover_locales' => $generated,
+            'translation_locales' => $localesToCover,
         ];
     }
 
@@ -179,15 +186,22 @@ class BlogArticleService
             return [];
         }
 
+        $generated = 'generated' === ($payload['metadata']['cover_generation']['status'] ?? null);
         $locales = [];
         foreach ($article->getTranslations() as $translation) {
-            if (!$this->hasUsableCover($translation)) {
+            if (!$this->hasUsableCover($translation) || ($generated && !$this->matchesGeneratedCover($article, $translation))) {
                 $this->applyTranslationImageFromContent($translation, $bytes, 'editorial-cover.' . $extension);
                 $locales[] = $translation->getLocale();
             }
         }
 
         return $locales;
+    }
+
+    private function matchesGeneratedCover(Article $article, ArticleTranslation $translation): bool
+    {
+        return null !== $translation->getImageName()
+            && $translation->getImageName() === ($article->getMetadata()['generated_cover_files'][$translation->getLocale()] ?? null);
     }
 
     /** @param list<string> $coveredTranslations */

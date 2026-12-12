@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use App\Entity\Article;
 use App\Entity\ArticleTranslation;
+use App\Enum\ArticleType;
+use App\Service\BlogArticleService;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Filesystem\Filesystem;
@@ -15,6 +18,51 @@ use function dirname;
 
 final class ArticleCoverTest extends WebTestCase
 {
+    public function testGeneratedCoverReplacesSourceCoversButKeepsValidGeneratedCovers(): void
+    {
+        self::bootKernel();
+        $service = self::getContainer()->get(BlogArticleService::class);
+        $media = self::getContainer()->getParameter('kernel.project_dir') . '/public/media/articles';
+        $filesystem = new Filesystem();
+        $name = 'editorial-cover-test-' . bin2hex(random_bytes(6)) . '.png';
+        $original = $media . '/' . $name;
+        $article = new Article();
+        $article->setType(ArticleType::Creator);
+        $translations = [];
+        foreach (['fr', 'en'] as $locale) {
+            $translation = new ArticleTranslation();
+            $translation->setLocale($locale);
+            $translation->setTitle('Editorial cover test');
+            $translation->setImageName($name);
+            $article->addTranslation($translation);
+            $translations[$locale] = $translation;
+        }
+        $article->setMetadata(['generated_cover_files' => ['en' => $name]]);
+
+        try {
+            $filesystem->mkdir($media);
+            $image = imagecreatetruecolor(32, 32);
+            self::assertTrue(imagepng($image, $original));
+            imagefill($image, 0, 0, 0x25445E);
+            ob_start();
+            imagepng($image);
+            $generated = (string) ob_get_clean();
+            $payload = ['editorial_cover' => base64_encode($generated)];
+            $inspection = $service->updateEditorialCover($article, ArticleType::Creator, []);
+            self::assertSame(['en'], $inspection['generated_cover_locales']);
+            self::assertSame(['fr', 'en'], $inspection['translation_locales']);
+            self::assertSame([], $service->applyEditorialCover($article, $payload));
+            self::assertSame(['fr'], $service->applyEditorialCover($article, $payload + [
+                'metadata' => ['cover_generation' => ['status' => 'generated']],
+            ]));
+            self::assertSame($generated, $translations['fr']->getImage()->getContent());
+            self::assertNull($translations['en']->getImage());
+        } finally {
+            $file = $translations['fr']->getImage();
+            $filesystem->remove($file instanceof \SplFileInfo ? [$original, $file->getPathname()] : $original);
+        }
+    }
+
     public function testPortalImageFiltersPreserveTheirDimensionsInWebp(): void
     {
         $client = self::createClient();
