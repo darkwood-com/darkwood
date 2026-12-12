@@ -559,3 +559,7 @@ darkwood.home.heading: "Welcome to Darkwood"
 apps.home.heading: "Welcome to Darkwood App"
 
 photos.home.heading: "Welcome to Darkwood Photo"
+
+podcasts.all: "Browse all podcasts"
+podcasts.intro: "Choose an episode and listen right here on Darkwood."
+podcasts.empty: "No episodes are available yet."

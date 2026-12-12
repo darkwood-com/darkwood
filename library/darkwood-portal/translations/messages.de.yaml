@@ -460,3 +460,7 @@ hello.section.showreel: "Showreel"
 hello.section.skills: "Werkzeuge"
 hello.section.systems: "Systeme"
 hello.section.work: "Arbeit"
+
+podcasts.all: "Alle Podcasts anzeigen"
+podcasts.intro: "Wähle eine Folge und höre sie direkt auf Darkwood an."
+podcasts.empty: "Derzeit sind keine Folgen verfügbar."

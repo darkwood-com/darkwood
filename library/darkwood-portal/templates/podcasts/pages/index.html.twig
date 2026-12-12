@@ -1,0 +1,45 @@
+{% extends 'podcasts/base.html.twig' %}
+
+{% block seo %}
+    {% set data = seo_data(page) %}
+    {% set title = 'Podcasts — Darkwood' %}
+    {{ include('common/partials/seo.html.twig', {data: data|merge({
+        title: title,
+        facebook: data.facebook|merge({title: title, url: languages[app.request.locale]}),
+        twitter: data.twitter|merge({title: title}),
+    })}) }}
+{% endblock %}
+
+{% block podcast_content %}
+    <section aria-labelledby="podcast-title">
+        <header class="py-5 text-center">
+            <h1 id="podcast-title">Podcasts</h1>
+            <p>{{ 'podcasts.intro'|trans }}</p>
+        </header>
+        <div class="dw-catalog-grid">
+            {% for episode in podcasts %}
+                {% embed '@Darkwood/components/catalog-card.html.twig' with {
+                    title: episode.title,
+                    description: episode.description,
+                    heading: 'h2',
+                    detail_url: path('podcasts_home', {slug: episode.id}),
+                    cover: episode.cover,
+                    episode: episode,
+                } only %}
+                    {% block media %}
+                        <a class="dw-listing-media" style="aspect-ratio: 1" href="{{ detail_url }}" aria-label="{{ title }}">
+                            <img src="{{ cover }}" alt="" loading="lazy" decoding="async">
+                        </a>
+                    {% endblock %}
+                    {% block details %}
+                        <audio class="w-100 mt-auto" controls preload="none" aria-label="{{ title }}">
+                            <source src="{{ episode.audio_file }}" type="audio/mpeg">
+                        </audio>
+                    {% endblock %}
+                {% endembed %}
+            {% else %}
+                <p>{{ 'podcasts.empty'|trans }}</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

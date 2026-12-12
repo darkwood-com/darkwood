@@ -1,5 +1,13 @@
 {% extends 'common/base.html.twig' %}
 
+{% set catalogue = app.current_route == 'podcasts_index' %}
+{% set routeParams = podcast ? {slug: podcast.id} : {} %}
+{% set languages = {} %}
+{% for locale in ['fr', 'en', 'de'] %}
+    {% set languages = languages|merge({(locale): url(app.current_route, routeParams|merge({_locale: locale}))}) %}
+{% endfor %}
+{% set page_hreflang = {canonical: {locale: app.request.locale, url: languages[app.request.locale]}, pageLinks: languages} %}
+
 {% block layout %}layout layout-podcasts dw-product-page{% endblock %}
 
 {% block darkwood_styles %}
@@ -15,16 +23,10 @@
     {% set home = path('podcasts_home') %}
     {% set portal = url('darkwood_home', {_locale: 'en'})|trim('/', 'right') %}
     {% set accountUrl = portal ~ path(app.user ? 'common_profile' : 'security_login') %}
-    {% set languages = {} %}
-    {% for locale in ['fr', 'en', 'de'] %}
-        {% set languages = languages|merge({(locale): path('podcasts_home', {_locale: locale, slug: podcast.id|default(null)})}) %}
-    {% endfor %}
     {% set navigation %}
         <li class="nav-item">
-            <a class="nav-link active" href="{{ home }}" aria-current="{{ podcast ? 'true' : 'page' }}">Podcast</a>
+            <a class="nav-link{{ catalogue or podcast ? ' active' : '' }}" href="{{ path('podcasts_index') }}"{% if catalogue or podcast %} aria-current="{{ catalogue ? 'page' : 'true' }}"{% endif %}>Podcasts</a>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{{ path('blog_home') }}">Blog</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ path('podcasts_rss') }}">RSS</a></li>
     {% endset %}
 
     <header class="main-nav dw-navbar dw-navbar--sticky dw-navbar--tabs dw-header-row navbar navbar-expand flex-row">
@@ -35,9 +37,6 @@
             <ul class="navbar-nav flex-row">{{ navigation }}</ul>
         </nav>
         <div class="dw-header-actions ms-auto">
-            <a class="nav-link dw-header-action dw-header-icon-button" href="https://x.com/darkwood_com" target="_blank" rel="noopener noreferrer" aria-label="X">
-                {{ include('@Darkwood/components/x-icon.html.twig') }}
-            </a>
             {{ include('@Darkwood/components/language-selector.html.twig', {urls: languages}) }}
             <div class="d-none d-md-flex align-items-stretch">
                 {% if app.user %}
@@ -51,6 +50,9 @@
 
     <nav class="d-md-none">
         <ul class="nav nav-bar-bottom fixed-bottom justify-content-center">
+            <li class="nav-item">
+                <a class="nav-link{{ not catalogue and not podcast ? ' active' : '' }}" href="{{ home }}"{% if not catalogue and not podcast %} aria-current="page"{% endif %}>{{ 'home'|trans({}, 'darkwood_ui') }}</a>
+            </li>
             {{ navigation }}
             <li class="nav-item"><a class="nav-link" href="{{ accountUrl }}">{{ (app.user ? 'account' : 'sign_in')|trans({}, 'darkwood_identity') }}</a></li>
         </ul>

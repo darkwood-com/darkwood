@@ -73,7 +73,10 @@
 	</div>
 
     {% if podcast is null %}
-    {% for episode in podcasts %}
+    <div class="text-center mb-4">
+        <a class="btn btn-primary" href="{{ path('podcasts_index') }}">{{ 'podcasts.all'|trans }}</a>
+    </div>
+    {% for episode in podcasts|slice(0, 1) %}
     <div class="row">
         <div class="col-md-12">
             <div class="card">

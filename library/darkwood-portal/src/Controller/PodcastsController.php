@@ -43,6 +43,21 @@ class PodcastsController extends AbstractController
         ], $response);
     }
 
+    #[Route(path: ['fr' => '/fr/podcasts', 'de' => '/de/podcasts', 'en' => '/podcasts'], name: 'podcasts_index')]
+    public function index(Request $request): Response
+    {
+        $episodes = $this->publishedPodcasts->episodes();
+        if (null === $episodes) {
+            throw new ServiceUnavailableHttpException(60, 'The episode catalogue is temporarily unavailable.');
+        }
+
+        return $this->render('podcasts/pages/index.html.twig', [
+            'page' => $this->commonController->getPage($request, 'home'),
+            'podcasts' => $episodes,
+            'podcast' => null,
+        ]);
+    }
+
     #[Route(path: ['fr' => '/fr/{slug}', 'de' => '/de/{slug}', 'en' => '/{slug}'], name: 'podcasts_home', defaults: ['ref' => 'home', 'slug' => null])]
     public function home(Request $request, $ref, ?string $slug = null): Response
     {
