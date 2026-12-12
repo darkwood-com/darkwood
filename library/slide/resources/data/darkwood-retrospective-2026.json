@@ -1,0 +1,259 @@
+{
+  "cover": {
+    "file": "couverture.png",
+    "alt": "Knotwild, capture de jeu dans le monde souterrain",
+    "url": "https://darkwoodcom.itch.io/knotwild-the-next-adventure"
+  },
+  "months": [
+    {
+      "month": "Janvier",
+      "title": "Décider et donner le rythme",
+      "points": [
+        "Je veux savoir qui peut trancher et à quel moment une décision peut encore changer le résultat.",
+        "En musique, le set UK Hardcore pose la question de la progression. Ce travail se retrouvera dans la timeline du Studio."
+      ],
+      "images": [
+        {
+          "file": "janvier.webp",
+          "alt": "Couverture du set UK Hardcore et Happy Hardcore de janvier",
+          "url": "https://blog.darkwood.com/fr/article/dj-matyo-live-uk-hardcore-happy-hardcore-janvier-2026"
+        }
+      ],
+      "links": []
+    },
+    {
+      "month": "Février",
+      "title": "Isoler pour mieux vérifier",
+      "points": [
+        "Au FOSDEM, je découvre de près les pratiques de l’open source, dont celles de Joplin.",
+        "Je teste les worktrees Git avec deux agents et transcris une première dictée en local avec Whisper.cpp."
+      ],
+      "images": [
+        {
+          "file": "fevrier.webp",
+          "alt": "Couverture du reportage au FOSDEM 2026",
+          "url": "https://blog.darkwood.com/fr/article/fosdem-2026-signaux-structurels-de-l-ecosysteme-open-source-1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Worktrees et agents",
+          "url": "https://blog.darkwood.com/article/parallel-ai-development-with-cursor-and-git-worktrees"
+        }
+      ]
+    },
+    {
+      "month": "Mars",
+      "title": "Une règle, puis une interface",
+      "points": [
+        "Un prototype tactique se joue déjà par API. Je peux tester la boucle observer, agir, vérifier.",
+        "Avec MCP Apps, j’expérimente la rédaction et la revue d’un brouillon dans la conversation.",
+        "Le 30 mars, j’ouvre les archives du Macintosh de Hellcats."
+      ],
+      "images": [
+        {
+          "file": "mars.webp",
+          "alt": "Couverture du récit sur l’ouverture des archives de Hellcats",
+          "url": "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-ouverture-des-archives-1"
+        }
+      ],
+      "links": [
+        {
+          "label": "Prototype PHP MCP Apps",
+          "url": "https://blog.darkwood.com/article/building-a-php-mcp-app-to-publish-darkwood-articles"
+        }
+      ]
+    },
+    {
+      "month": "Avril",
+      "title": "Savoir où l’agent doit s’arrêter",
+      "points": [
+        "Au hackathon AI Tinkerers Paris, le code produit par les petits modèles doit s’exécuter.",
+        "Avec Hermes et Paperclip, le workflow attend une approbation humaine avant de passer à l’étape suivante."
+      ],
+      "images": [
+        {
+          "file": "avril.webp",
+          "alt": "Couverture du compte rendu du hackathon sur les petits modèles",
+          "url": "https://blog.darkwood.com/fr/article/evaluation-comparative-de-petits-modeles-de-langage-dans-le-monde-reel"
+        }
+      ],
+      "links": [
+        {
+          "label": "Hermes et Paperclip",
+          "url": "https://blog.darkwood.com/article/hermes-x-paperclip-building-a-governed-multi-agent-architecture-with-symfony-ai-flow-and-navi"
+        }
+      ]
+    },
+    {
+      "month": "Mai",
+      "title": "La voix et la veille",
+      "points": [
+        "La première veille repérée paraît le 6 mai, à partir de sources collectées puis synthétisées.",
+        "Flowvox passe de la dictée dans le terminal à une transcription qui arrive en temps réel."
+      ],
+      "images": [
+        {
+          "file": "mai.webp",
+          "alt": "Couverture de la présentation de Flowvox en temps réel",
+          "url": "https://blog.darkwood.com/fr/article/flowvox-update-symfony-devient-une-plateforme-d-agents-vocaux-temps-reel"
+        }
+      ],
+      "links": [
+        {
+          "label": "Édition du 6 mai",
+          "url": "https://blog.darkwood.com/article/darkwood-monitoring-2026-05-06"
+        }
+      ]
+    },
+    {
+      "month": "Juin",
+      "title": "Installer un rythme quotidien",
+      "points": [
+        "J’ai compté 30 éditions de la veille publiées en juin. Les billets Créateurs donnent une place à des sources précises.",
+        "HeroClip expérimente la création de clips par conversation. Flow me sert à comparer des téléchargements en parallèle."
+      ],
+      "images": [
+        {
+          "file": "juin.webp",
+          "alt": "Couverture de la démonstration de traitement parallèle avec Flow",
+          "url": "https://blog.darkwood.com/fr/article/this-person-does-not-exist-php-synchrone-a-l-orchestration-asynchrone-avec-flow"
+        }
+      ],
+      "links": [
+        {
+          "label": "Archives de la veille",
+          "url": "https://blog.darkwood.com/watch"
+        }
+      ]
+    },
+    {
+      "month": "Juillet",
+      "title": "Mesurer ce qui s’exécute",
+      "points": [
+        "Je profile les workers et j’observe si les opérations réseau se chevauchent vraiment.",
+        "176 articles paraissent en juillet, dont 140 dans la rubrique Créateurs."
+      ],
+      "images": [
+        {
+          "file": "juillet.webp",
+          "alt": "Couverture de l’article sur les Fibers PHP et RxJS",
+          "url": "https://blog.darkwood.com/fr/article/l-illusion-de-la-fibre-ce-que-rxjs-nous-a-appris-sur-les-pipelines-asynchrones-reels-en-php"
+        }
+      ],
+      "links": [
+        {
+          "label": "Rubrique Créateurs",
+          "url": "https://blog.darkwood.com/creator"
+        }
+      ]
+    },
+    {
+      "month": "Août",
+      "title": "Choisir la preuve",
+      "points": [
+        "Je pars du comportement attendu pour décider quoi tester avec les agents.",
+        "Un compilateur C écrit en PHP fait tourner SQLite sur macOS ARM64. Le compte rendu relève 46 cas de régression réussis."
+      ],
+      "images": [
+        {
+          "file": "aout.webp",
+          "alt": "Couverture de l’article sur le compilateur C en PHP pour SQLite",
+          "url": "https://blog.darkwood.com/fr/article/j-ai-cree-un-compilateur-c-en-php-capable-de-compiler-du-sqlite"
+        }
+      ],
+      "links": []
+    },
+    {
+      "month": "Septembre",
+      "title": "Faire essayer la règle",
+      "points": [
+        "Signal propose de décider avec des informations partielles sur un plateau jouable dans le navigateur.",
+        "Un prototype distinct me fait traiter les clés API des utilisateurs comme des données applicatives."
+      ],
+      "images": [
+        {
+          "file": "septembre.webp",
+          "alt": "Couverture de l’article sur les clés API comme données applicatives",
+          "url": "https://blog.darkwood.com/fr/article/les-cles-secretes-deviennent-des-donnees-d-application"
+        }
+      ],
+      "links": [
+        {
+          "label": "Jouer à Signal",
+          "url": "https://darkwoodcom.itch.io/signal"
+        }
+      ]
+    },
+    {
+      "month": "Octobre",
+      "title": "Rejouer les décisions",
+      "points": [
+        "Dans Darkwaar20, je rends reproductibles les choix sur une grille de 63 cases.",
+        "Je remplace le premier SSO du Portail par OpenID Connect. Un même compte peut servir aux produits qui l’intègrent."
+      ],
+      "images": [
+        {
+          "file": "octobre.webp",
+          "alt": "Couverture du prototype Darkwaar20, du bruit au monde jouable",
+          "url": "https://blog.darkwood.com/fr/article/du-bruit-a-un-monde-jouable"
+        }
+      ],
+      "links": [
+        {
+          "label": "OpenID Connect dans le Portail",
+          "url": "https://github.com/darkwood-com/darkwood/commit/f70e8cde3"
+        }
+      ]
+    },
+    {
+      "month": "Novembre",
+      "title": "Darkwood 2.0 et Hellcats",
+      "points": [
+        "Darkwood 2.0 réunit six domaines et deux dépôts de référence, public et privé.",
+        "Une démo MCP au hackathon Symfony et huit scènes dans le storyboard de HeroClip.",
+        "Le 24 novembre, Hellcats devient jouable dans le navigateur."
+      ],
+      "images": [
+        {
+          "file": "novembre.jpg",
+          "alt": "Capture de la version Web de Hellcats dans Godot",
+          "url": "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-reconstruire-un-jeu-de-1991-avec-l-ia-sans-ecrire-une-ligne-de-code"
+        }
+      ],
+      "links": [
+        {
+          "label": "Darkwood 2.0",
+          "url": "https://blog.darkwood.com/article/darkwood-2-0-six-domains-connecting-ideas-with-concrete-results"
+        }
+      ]
+    },
+    {
+      "month": "Décembre",
+      "title": "Knotwild arrive dans le blog",
+      "points": [
+        "Au FOST, mon équipe compare des stratégies de sumo robotique.",
+        "Le 8 décembre, je publie une aventure originale de 88 salles, jouable depuis son article.",
+        "Navi relie Joplin, le blog et les réseaux. Je vérifie la lecture et les publications."
+      ],
+      "images": [
+        {
+          "file": "decembre-fost.jpg",
+          "alt": "Conférence d’ouverture de FOST Paris au CNIT",
+          "url": "https://blog.darkwood.com/fr/article/fost-paris-2026-une-journee-au-physical-ai-builders-day"
+        },
+        {
+          "file": "decembre-knotwild.png",
+          "alt": "Capture de Knotwild dans la casse",
+          "url": "https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia"
+        }
+      ],
+      "links": [
+        {
+          "label": "Jouer à Knotwild",
+          "url": "https://darkwoodcom.itch.io/knotwild-the-next-adventure"
+        }
+      ]
+    }
+  ]
+}

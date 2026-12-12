@@ -328,5 +328,10 @@
         "id": "6fa22c06-781b-4192-90f2-8aba369d435a",
         "source_slug": "advent-12-doorway-graphs",
         "title": "From Rooms to Doorway Graphs"
+    },
+    {
+        "id": "b1e214dc-a458-44f1-84e6-a2764f281561",
+        "source_slug": "darkwood-retrospective-2026",
+        "title": "Darkwood en 2026, des premières expérimentations aux projets jouables"
     }
 ]
