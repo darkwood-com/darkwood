@@ -76,9 +76,9 @@ final readonly class NaviMemoryAudience
 
     public function allowsResource(mixed $resource): bool
     {
-        return is_string($resource) && null !== $this->resource
-            && 1 === preg_match('~^(https://[a-z0-9.-]+/mcp)(?:/memory)?$~D', $this->resource, $matches)
-            && in_array($resource, [$matches[1], $matches[1] . '/memory'], true);
+        return null !== $this->resource
+            && 1 === preg_match('~^https://[a-z0-9.-]+/mcp$~D', $this->resource)
+            && $resource === $this->resource;
     }
 
     public function allows(string $client, ?string $subject, array $scopes): bool
