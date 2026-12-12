@@ -1,96 +1,41 @@
-{% extends "podcasts/base.html.twig" %}
+{% extends 'podcasts/base.html.twig' %}
 
 {% block podcast_content %}
-    <h1 class="text-center mb-4">{{ podcast.title ?? 'Darkwood Podcast' }}</h1>
-
-    <div class="card mb-4">
-    {% if podcast is null %}
-        <div class="card-body d-flex flex-column justify-content-center">
-            <img src="{{ podcastCover }}" width="240" height="240" class="img-fluid mx-auto mb-3" alt="Darkwood Podcast">
-            {{ page.content|markdown_to_html }}
-        </div>
-    {% else %}
-        <img src="{{ podcast.cover }}" class="card-img-top w-md-50" alt="{{ podcast.title }}" style="max-height: 300px; object-fit: cover;">
-        <div class="card-body d-flex flex-column justify-content-center">
-            <p class="card-text">{{ podcast.description }}</p>
-            <audio controls preload="metadata" class="w-100">
-                <source src="{{ podcast.audio_file }}" type="audio/mpeg">
-                Your browser does not support the audio element.
-            </audio>
-        </div>
-    {% endif %}
-		<div class="card-footer">
-			<a href="{{ path('podcasts_rss') }}" class="btn btn-outline-secondary mb-2">RSS</a>
-			<div class="row">
-				<div class="col-6 mb-2">
-					<div class="d-grid gap-2">
-						<a href="{{ podcastLinks.spotify }}" class="btn btn-spotify btn-block" style="background-color: #1DB954; color: white; transition: background-color 0.3s;">
-							<i class="fab fa-spotify"></i>
-							Listen on Spotify
-						</a>
-					</div>
-				</div>
-				<div class="col-6 mb-2">
-					<div class="d-grid gap-2">
-						<a href="{{ podcastLinks.deezer }}" class="btn btn-deezer btn-block" style="background-color: #FF0000; color: white; transition: background-color 0.3s;">
-							<i class="fab fa-heart-pulse-fill"></i>
-							Listen on Deezer
-						</a>
-					</div>
-				</div>
-				<div class="col-6 mb-2">
-					<div class="d-grid gap-2">
-						<a href="{{ podcastLinks.amazon_music }}" class="btn btn-amazon-music btn-block" style="background-color: #FF9900; color: white; transition: background-color 0.3s;">
-							<i class="fab fa-amazon"></i>
-							Listen on Amazon Music
-						</a>
-					</div>
-				</div>
-				<div class="col-6 mb-2">
-					<div class="d-grid gap-2">
-						<a href="{{ podcastLinks.apple_podcasts }}" class="btn btn-apple-podcasts btn-block" style="background-color: #A2AAAD; color: white; transition: background-color 0.3s;">
-							<i class="fab fa-apple"></i>
-							Listen on Apple Podcasts
-						</a>
-					</div>
-				</div>
-			</div>
-		</div>
-		<style>
-			.btn-spotify:hover {
-				background-color: #1ED760;
-			}
-			.btn-deezer:hover {
-				background-color: #FF3333;
-			}
-			.btn-amazon-music:hover {
-				background-color: #FFB84D;
-			}
-			.btn-apple-podcasts:hover {
-				background-color: #B0B0B0;
-			}
-		</style>
-	</div>
-
-    {% if podcast is null %}
-    <div class="text-center mb-4">
-        <a class="btn btn-primary" href="{{ path('podcasts_index') }}">{{ 'podcasts.all'|trans }}</a>
-    </div>
-    {% for episode in podcasts|slice(0, 1) %}
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-body">
-                    <h2 class="h5 card-title"><a href="{{ path('podcasts_home', {slug: episode.id}) }}">{{ episode.title }}</a></h2>
-                    <p class="card-text">{{ episode.description }}</p>
-                    <audio controls preload="none" class="w-100">
-                        <source src="{{ episode.audio_file }}" type="audio/mpeg">
-                        Your browser does not support the audio element.
-                    </audio>
-                </div>
+    <section class="section row align-items-center justify-content-center text-center py-5"
+             style="min-height: calc(100svh - var(--dw-header-height, 60px) - 3rem)" aria-labelledby="podcast-title">
+        <div class="col-lg-10">
+            <h1 id="podcast-title">Darkwood Podcast</h1>
+            <p>{{ 'podcasts.tagline'|trans }}</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                {% if featured %}
+                    <a class="btn btn-primary" href="{{ path('podcasts_home', {slug: (featured|first).id}) }}">{{ 'podcasts.listen'|trans }}</a>
+                {% endif %}
+                <a class="btn btn-secondary" href="{{ path('podcasts_index') }}">{{ 'podcasts.all'|trans }}</a>
+                <a class="btn btn-outline-primary" href="{{ path('podcasts_rss') }}">RSS</a>
             </div>
         </div>
-    </div>
-    {% endfor %}
-    {% endif %}
+    </section>
+
+    <section class="section" aria-labelledby="latest-episodes">
+        <h2 class="text-center py-5" id="latest-episodes">{{ 'podcasts.latest'|trans }}</h2>
+        <div class="row g-4 justify-content-center">
+            {% for episode in featured %}
+                <div class="col-md-6 col-lg-4">
+                    {{ include('podcasts/_episode_card.html.twig', {episode: episode, heading: 'h3'}, with_context: false) }}
+                </div>
+            {% else %}
+                <p class="text-center">{{ 'podcasts.empty'|trans }}</p>
+            {% endfor %}
+        </div>
+        <p class="text-center mt-4"><a href="{{ path('podcasts_index') }}">{{ 'podcasts.all'|trans }}</a></p>
+    </section>
+
+    <section class="section text-center py-5" aria-labelledby="listen-on">
+        <h2 id="listen-on">{{ 'podcasts.platforms'|trans }}</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+            {% for key, name in {spotify: 'Spotify', deezer: 'Deezer', amazon_music: 'Amazon Music', apple_podcasts: 'Apple Podcasts'} %}
+                <a class="btn btn-outline-primary" href="{{ podcastLinks[key] }}">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock %}

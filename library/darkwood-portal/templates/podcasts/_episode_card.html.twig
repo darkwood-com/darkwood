@@ -1,0 +1,19 @@
+{% embed '@Darkwood/components/catalog-card.html.twig' with {
+    title: episode.title,
+    description: episode.description,
+    heading: heading,
+    detail_url: path('podcasts_home', {slug: episode.id}),
+    cover: episode.cover,
+    episode: episode,
+} only %}
+    {% block media %}
+        <a class="dw-listing-media" style="aspect-ratio: 1" href="{{ detail_url }}" aria-label="{{ title }}">
+            <img src="{{ cover }}" alt="" loading="lazy" decoding="async">
+        </a>
+    {% endblock %}
+    {% block details %}
+        <audio class="w-100 mt-auto" controls preload="none" aria-label="{{ title }}">
+            <source src="{{ episode.audio_file }}" type="audio/mpeg">
+        </audio>
+    {% endblock %}
+{% endembed %}

@@ -79,12 +79,15 @@ class PodcastsController extends AbstractController
             'apple_podcasts' => 'https://podcasts.apple.com/fr/podcast/darkwood-podcast/id1796409010',
         ];
 
-        return $this->render('podcasts/pages/home.html.twig', [
+        if (null === $podcast && $episodes) {
+            usort($episodes, static fn (array $a, array $b): int => $b['published'] <=> $a['published']);
+        }
+
+        return $this->render(null === $podcast ? 'podcasts/pages/home.html.twig' : 'podcasts/pages/episode.html.twig', [
             'page' => $page,
             'podcast' => $podcast,
-            'podcasts' => $episodes ?? [],
+            'featured' => null === $podcast ? array_slice($episodes ?? [], 0, 3) : [],
             'podcastLinks' => $podcastLinks,
-            'podcastCover' => PublishedPodcasts::COVER_URL,
         ]);
     }
 }
