@@ -60,8 +60,8 @@ common:
     gallery: Photogallerie
     articles: Artikel
     site_darkwood: Darkwood
-    site_apps: Projekte
-    site_photos: Photos
+    site_apps: Darkwood App
+    site_photos: Darkwood Photo
     site_blog: Blog
   contact:
     intro: Wenn Sie Anregungen, Kritik oder Ideen auf dem Gelände zu machen, oder Sie wollen einfach, mir zu schreiben, füllen Sie bitte das folgende Formular aus.
@@ -88,8 +88,8 @@ common:
     hello: Hello
     author: Autor
     blog: Blog
-    apps: Apps
-    photos: Photos
+    apps: App
+    photos: Photo
     contact: Kontakt
     digest: Digest
     legal_mention: "Impressum"
@@ -262,7 +262,9 @@ darkwood:
     sort_by_victories: Ordnen nach Siegen
 
 photos:
+  brand: Darkwood Photo
   menu:
+    navigation: Navigation von Darkwood Photo
     gallery: Fotogalerie
     show: Anzeigen
     demo: Demonstration
@@ -281,8 +283,14 @@ photos:
       failed: Bad login or password or photo folder
 
 apps:
+  brand: Darkwood App
   menu:
-    apps: Meine Projekte
+    navigation: Navigation von Darkwood App
+    apps: Projekte
+  admin:
+    title: Alle Projekte
+    help: Ein Projekt erstellen, bearbeiten oder löschen.
+    list: Projektliste
   app:
     banner: Banner
     home: Startseite
@@ -393,9 +401,9 @@ email_login:
 
 darkwood.home.heading: "Willkommen bei Darkwood"
 
-apps.home.heading: "Willkommen bei Darkwood Apps"
+apps.home.heading: "Willkommen bei Darkwood App"
 
-photos.home.heading: "Willkommen in der Fotogalerie"
+photos.home.heading: "Willkommen bei Darkwood Photo"
 darkwood.menu.profile: "Profil"
 hello.a11y.primary_links: "Weiterführende Links"
 hello.about.cta_contact: "Kontakt aufnehmen"

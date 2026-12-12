@@ -59,8 +59,8 @@ common:
     gallery: Photo Gallery
     articles: Articles
     site_darkwood: Darkwood
-    site_apps: Projets
-    site_photos: Photos
+    site_apps: Darkwood App
+    site_photos: Darkwood Photo
     site_blog: Blog
   contact:
     intro: If you have any suggestions, criticisms or ideas to make on the site, or you simply want to write me, please fill out the form below.
@@ -87,8 +87,8 @@ common:
     hello: Hello
     author: Author
     blog: Blog
-    apps: Apps
-    photos: Photos
+    apps: App
+    photos: Photo
     contact: Contact
     digest: Digest
     legal_mention: "Legal mentions"
@@ -262,7 +262,9 @@ darkwood:
     sort_by_victories: Sort by victories
 
 photos:
+  brand: Darkwood Photo
   menu:
+    navigation: Darkwood Photo navigation
     gallery: Galerie Photo
     show: View
     demo: Demonstration
@@ -281,8 +283,14 @@ photos:
       failed: Bad login or password or photo folder
 
 apps:
+  brand: Darkwood App
   menu:
-    apps: My Projects
+    navigation: Darkwood App navigation
+    apps: Projects
+  admin:
+    title: All projects
+    help: Create, edit or delete a project.
+    list: Project list
   app:
     banner: banner
     home: Home
@@ -548,6 +556,6 @@ email_login:
 
 darkwood.home.heading: "Welcome to Darkwood"
 
-apps.home.heading: "Welcome to Darkwood Apps"
+apps.home.heading: "Welcome to Darkwood App"
 
-photos.home.heading: "Welcome to the photo gallery"
+photos.home.heading: "Welcome to Darkwood Photo"

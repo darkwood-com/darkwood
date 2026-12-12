@@ -3,7 +3,7 @@
 
 {% block content %}
 <h1 class="app-header app-header-2">
-    Toutes les apps <small>Créer, modifier, supprimer une app.</small>
+    {{ 'apps.admin.title'|trans }} <small>{{ 'apps.admin.help'|trans }}</small>
 </h1>
 <div class="row">
     <div class="col-md-9">
@@ -21,7 +21,7 @@
                             <h3 class="panel-title">
                                 <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#all">
                                     <i class="fa fa-list-ul" style="margin-right: 8px"></i>
-                                    {#{{ label }}#}Liste des apps
+                                    {{ 'apps.admin.list'|trans }}
                                 </a>
                             </h3>
                         </div>

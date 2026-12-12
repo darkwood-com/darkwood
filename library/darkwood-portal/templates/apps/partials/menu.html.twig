@@ -1,9 +1,9 @@
 {% set projectActive = appLinks|filter(appLink => appLink.pageId == currentPageId)|length > 0 %}
 
-<nav class="theme-nav dw-navbar dw-header-row row g-0 align-items-center" aria-label="Apps navigation">
+<nav class="theme-nav dw-navbar dw-header-row row g-0 align-items-center" aria-label="{{ 'apps.menu.navigation'|trans }}">
     <div class="theme-nav__primary col-md">
         <a class="theme-nav__brand" href="{{ path('apps_home') }}">
-            <img src="{{ asset('logo.svg') }}" alt="Darkwood Apps" class="theme-nav__brand-mark">
+            <img src="{{ asset('logo.svg') }}" alt="{{ 'apps.brand'|trans }}" class="theme-nav__brand-mark">
         </a>
 
         <ul class="theme-nav__links dw-nav-tabs">
@@ -34,7 +34,7 @@
 <ul class="theme-mobile-nav dw-navigation dw-nav-tabs">
     <li class="theme-mobile-nav__home">
         <a href="{{ path('apps_home') }}" class="{% if currentRoute == 'apps_home' %}active{% endif %}">
-            Apps
+            {{ 'common.footer.apps'|trans }}
         </a>
     </li>
     <li class="dropup">

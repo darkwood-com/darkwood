@@ -12,10 +12,10 @@
             </li>
 
             <li class="nav-header">
-                Apps
+                {{ 'apps.brand'|trans }}
             </li>
             <li class="{% if navbarActive == 'app' %}active{% endif %}">
-                <a href="{{ path("admin_app_list") }}"{% if navbarActive == 'app' %} aria-current="true"{% endif %}><i class="fa fa-cubes"></i> <span>Apps</span></a>
+                <a href="{{ path("admin_app_list") }}"{% if navbarActive == 'app' %} aria-current="true"{% endif %}><i class="fa fa-cubes"></i> <span>{{ 'apps.menu.apps'|trans }}</span></a>
             </li>
 
             <li class="nav-header">

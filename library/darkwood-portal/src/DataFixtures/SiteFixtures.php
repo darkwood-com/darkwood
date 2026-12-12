@@ -19,13 +19,15 @@ class SiteFixtures extends Fixture
         ], $manager);
 
         $this->createSite([
-            'name' => 'Apps',
+            'name' => 'Darkwood App',
+            'ref' => 'apps',
             'host' => 'apps.darkwood.localhost',
             'position' => 2,
         ], $manager);
 
         $this->createSite([
-            'name' => 'Photos',
+            'name' => 'Darkwood Photo',
+            'ref' => 'photos',
             'host' => 'photos.darkwood.localhost',
             'position' => 3,
         ], $manager);
@@ -55,6 +57,9 @@ class SiteFixtures extends Fixture
     {
         $site = new Site();
         $site->setName($params['name']);
+        if (isset($params['ref'])) {
+            $site->setRef($params['ref']);
+        }
         $site->setHost($params['host']);
         $site->setPosition($params['position']);
         $site->setActive(true);
