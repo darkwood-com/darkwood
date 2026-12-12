@@ -323,5 +323,10 @@
         "id": "dda9d2b3-0ccf-4efb-859b-4a2d30241212",
         "source_slug": "daily-field-mapping",
         "title": "Quand les champs changent de nom"
+    },
+    {
+        "id": "6fa22c06-781b-4192-90f2-8aba369d435a",
+        "source_slug": "advent-12-doorway-graphs",
+        "title": "From Rooms to Doorway Graphs"
     }
 ]

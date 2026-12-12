@@ -18176,6 +18176,74 @@
                     }
                 }
             ]
+        },
+        "advent-12-doorway-graphs": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-12-doorway-graphs-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "From Rooms to Doorway Graphs"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-12"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-12-doorway-graphs-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compare the full walk",
+                            "In a fictional museum, the north passage costs 3 + 1 + 12 steps. The south passage costs 6 + 1 + 2. The farther door gives the shorter trip."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-12-doorway-graphs-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "For each gallery, find the shortest walk between each reachable pair of doorways. Use these distances as the weights of edges in a smaller graph.",
+                            "Keep the distances between doors"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-12-doorway-graphs-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Connect and repeat",
+                            "Connect doors that actually meet. Find the new distances between boundary doors and use that summary wherever the same layout appears again."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
