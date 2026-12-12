@@ -1,5 +1,6 @@
 {% extends 'common/base.html.twig' %}
 
+{% set initial_palette = 'light' %}
 {% set catalogue = app.current_route == 'podcasts_index' %}
 {% set signingIn = app.current_route == 'podcasts_login' %}
 {% set routeParams = signingIn ? {destination: destination} : (podcast ? {slug: podcast.id} : {}) %}

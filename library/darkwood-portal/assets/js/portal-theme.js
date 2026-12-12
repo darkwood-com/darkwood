@@ -14,8 +14,11 @@ const copy = {
 };
 
 if (portal) {
-    const [label, ...options] = copy[document.documentElement.lang.split('-')[0]] ?? copy.en;
-    const themes = ['original', 'light', 'dark', 'sepia'];
+    const [label, ...labels] = copy[document.documentElement.lang.split('-')[0]] ?? copy.en;
+    const palettes = ['original', 'light', 'dark', 'sepia'];
+    const offset = root.dataset.portalPalette === 'light' ? 1 : 0;
+    const themes = palettes.slice(offset);
+    const options = labels.slice(offset);
     const preferenceKey = 'darkwood-portal-palette';
     const picker = document.createElement('div');
     picker.className = 'portal-theme-picker dropdown dw-header-actions';
@@ -88,7 +91,7 @@ if (portal) {
 
     let saved;
     try { saved = localStorage.getItem(preferenceKey); } catch {}
-    apply(themes.includes(saved) ? saved : 'original');
+    apply(themes.includes(saved) ? saved : themes[0]);
     for (const choice of choices) {
         choice.addEventListener('click', () => {
             const theme = choice.dataset.palette;
