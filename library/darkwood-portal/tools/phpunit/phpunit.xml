@@ -36,7 +36,7 @@
 	<env name="PODCASTS_HOST" value="podcasts.darkwood.localhost" />
 	<env name="ADMIN_HOST" value="admin.darkwood.localhost" />
 	<env name="API_HOST" value="api.darkwood.localhost" />
-	<env name="DATABASE_URL" value="postgresql://darkwood:darkwood@127.0.0.1:5433/darkwood?serverVersion=17.0.0" />
+	<env name="DATABASE_URL" value="postgresql://darkwood:darkwood@127.0.0.1:5433/darkwood_portal?serverVersion=17.0.0" />
 	<env name="DATABASE_SERVER_VERSION" value="17.0.0" />
 	<env name="DATABASE_CHARSET" value="utf8" />
 	<env name="COOKIE_DOMAIN" value=".darkwood.localhost" />

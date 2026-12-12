@@ -159,9 +159,9 @@ final class DarkwoodMcpForwarderTest extends TestCase
     public function testDailyQuotaStopsAtTheLimitWithARealSqliteConnection(): void
     {
         $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $connection->executeStatement('CREATE TABLE darkwood_api_key_usage (id INTEGER PRIMARY KEY AUTOINCREMENT, api_key_id INTEGER NOT NULL, usage_date DATE NOT NULL, usage_count INTEGER NOT NULL, UNIQUE(api_key_id, usage_date))');
+        $connection->executeStatement('CREATE TABLE darkwood_portal_api_key_usage (id INTEGER PRIMARY KEY AUTOINCREMENT, api_key_id INTEGER NOT NULL, usage_date DATE NOT NULL, usage_count INTEGER NOT NULL, UNIQUE(api_key_id, usage_date))');
         $metadata = new ClassMetadata(ApiKeyUsage::class);
-        $metadata->setPrimaryTable(['name' => 'darkwood_api_key_usage']);
+        $metadata->setPrimaryTable(['name' => 'darkwood_portal_api_key_usage']);
         $manager = self::createStub(EntityManagerInterface::class);
         $manager->method('getConnection')->willReturn($connection);
         $manager->method('getClassMetadata')->willReturn($metadata);
@@ -174,8 +174,8 @@ final class DarkwoodMcpForwarderTest extends TestCase
         self::assertTrue($repository->incrementIfBelowLimit($key, $date, 2));
         self::assertTrue($repository->incrementIfBelowLimit($key, $date, 2));
         self::assertFalse($repository->incrementIfBelowLimit($key, $date, 2));
-        self::assertSame(2, (int) $connection->fetchOne('SELECT usage_count FROM darkwood_api_key_usage'));
-        self::assertSame(1, (int) $connection->fetchOne('SELECT COUNT(*) FROM darkwood_api_key_usage'));
+        self::assertSame(2, (int) $connection->fetchOne('SELECT usage_count FROM darkwood_portal_api_key_usage'));
+        self::assertSame(1, (int) $connection->fetchOne('SELECT COUNT(*) FROM darkwood_portal_api_key_usage'));
         $connection->close();
     }
 

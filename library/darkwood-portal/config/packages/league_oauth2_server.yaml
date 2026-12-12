@@ -18,7 +18,7 @@ league_oauth2_server:
         default: ['openid', 'profile', 'email']
     persistence:
         doctrine:
-            table_prefix: darkwood_oauth2_
+            table_prefix: darkwood_portal_oauth2_
 
 when@test:
     league_oauth2_server:

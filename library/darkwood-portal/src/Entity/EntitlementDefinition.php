@@ -7,7 +7,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'darkwood_entitlement_definition')]
+#[ORM\Table(name: 'darkwood_portal_entitlement_definition')]
 class EntitlementDefinition
 {
     #[ORM\Id]

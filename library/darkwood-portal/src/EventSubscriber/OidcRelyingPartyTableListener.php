@@ -16,7 +16,7 @@ final class OidcRelyingPartyTableListener
     {
         $metadata = $event->getClassMetadata();
         if (RelyingParty::class === $metadata->getName()) {
-            $metadata->setPrimaryTable(['name' => 'darkwood_openid_connect_relying_party']);
+            $metadata->setPrimaryTable(['name' => 'darkwood_portal_openid_connect_relying_party']);
         }
     }
 }

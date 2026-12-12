@@ -1,5 +1,5 @@
 parameters:
-    env(DARKWOOD_PORTAL_MIGRATIONS_TABLE): 'darkwood_doctrine_migration_versions'
+    env(DARKWOOD_PORTAL_MIGRATIONS_TABLE): 'darkwood_portal_doctrine_migration_versions'
 
 doctrine_migrations:
     storage:

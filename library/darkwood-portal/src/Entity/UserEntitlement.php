@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'darkwood_user_entitlement')]
+#[ORM\Table(name: 'darkwood_portal_user_entitlement')]
 #[ORM\UniqueConstraint(name: 'uniq_user_entitlement_source', columns: ['user_uid', 'entitlement_id', 'source_purchase_id'])]
 class UserEntitlement
 {

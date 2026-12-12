@@ -18,7 +18,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: ArmorRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'darkwood_game_armor')]
+#[ORM\Table(name: 'darkwood_portal_game_armor')]
 class Armor
 {
     use TimestampTrait;

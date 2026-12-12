@@ -11,7 +11,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EntitlementRepository::class)]
-#[ORM\Table(name: 'darkwood_entitlement')]
+#[ORM\Table(name: 'darkwood_portal_entitlement')]
 class Entitlement
 {
     use TimestampTrait;

@@ -21,7 +21,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: SiteRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'darkwood_site')]
+#[ORM\Table(name: 'darkwood_portal_site')]
 class Site implements Stringable
 {
     use TimestampTrait;

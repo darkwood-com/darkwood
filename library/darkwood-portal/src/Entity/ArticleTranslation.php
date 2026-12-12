@@ -35,7 +35,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 ], normalizationContext: ['groups' => ['article_translation:read']], denormalizationContext: ['groups' => ['article_translation:write']], security: "is_granted('ROLE_USER')")]
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: ArticleTranslationRepository::class)]
-#[ORM\Table(name: 'darkwood_article_translation')]
+#[ORM\Table(name: 'darkwood_portal_article_translation')]
 #[ORM\Index(name: 'idx_darkwood_article_translation_search', columns: ['active'])]
 #[ORM\UniqueConstraint(name: 'article_unique_locale', columns: ['article_id', 'locale'])]
 #[ORM\UniqueConstraint(name: 'locale_unique_slug', columns: ['locale', 'slug'])]

@@ -35,7 +35,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\DiscriminatorColumn(name: 'type', type: 'string')]
 #[ORM\DiscriminatorMap(['page' => Page::class, 'app' => App::class])]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'darkwood_page')]
+#[ORM\Table(name: 'darkwood_portal_page')]
 #[ORM\UniqueConstraint(name: 'ref_site_unique', columns: ['ref', 'site_id'])]
 class Page implements Stringable
 {
