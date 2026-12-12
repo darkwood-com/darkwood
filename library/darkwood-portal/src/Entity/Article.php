@@ -14,6 +14,7 @@ use ApiPlatform\Metadata\McpToolCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\State\SerializerContextBuilderInterface;
 use App\Dto\ArticleIdInput;
 use App\Dto\ListArticlesInput;
 use App\Enum\ArticleType;
@@ -33,7 +34,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
     new GetCollection(),
     new Post(security: "is_granted('ROLE_ADMIN')"),
     new Patch(security: "is_granted('ROLE_ADMIN')"),
-    new Put(security: "is_granted('ROLE_ADMIN')"),
+    // Update the stored article instead of replacing it: read-only fields such as created stay set (DARKWOOD-COM-PH).
+    new Put(security: "is_granted('ROLE_ADMIN')", denormalizationContext: ['groups' => ['article:write'], SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => true], extraProperties: ['standard_put' => false]),
     new Delete(security: "is_granted('ROLE_ADMIN')"),
 ], normalizationContext: ['groups' => ['article:read']], denormalizationContext: ['groups' => ['article:write']], security: "is_granted('ROLE_USER')", mcp: [
     'list_articles' => new McpToolCollection(
