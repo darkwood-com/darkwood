@@ -16,6 +16,7 @@ use League\FlysystemBundle\FlysystemBundle;
 use Lexik\Bundle\JWTAuthenticationBundle\LexikJWTAuthenticationBundle;
 use Liip\ImagineBundle\LiipImagineBundle;
 use Payum\Bundle\PayumBundle\PayumBundle;
+use Sentry\SentryBundle\SentryBundle;
 use Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle;
 use Sylius\Abstraction\StateMachine\SyliusStateMachineAbstractionBundle;
 use Sylius\Behat\Application\SyliusTestPlugin\SyliusTestPlugin;
@@ -67,6 +68,7 @@ use Symfony\UX\TwigComponent\TwigComponentBundle;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
 
 return [
+    SentryBundle::class => ['prod' => true],
     DarkwoodBundle::class => ['all' => true],
     FrameworkBundle::class => ['all' => true],
     MonologBundle::class => ['all' => true],

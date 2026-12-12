@@ -1,0 +1,17 @@
+when@prod:
+    sentry:
+        dsn: '%env(default::SENTRY_DSN)%'
+        tracing:
+            enabled: false
+        options:
+            send_default_pii: false
+            max_request_body_size: none
+            enable_logs: false
+            enable_metrics: false
+            ignore_exceptions:
+                - Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+                - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+                - Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException
+                - Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException
+                - Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException
+                - Symfony\Component\Security\Core\Exception\AccessDeniedException

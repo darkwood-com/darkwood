@@ -28,6 +28,7 @@
         "darkwood/darkwood-bundle": "dev-main",
         "friendsofsymfony/rest-bundle": "^3.0",
         "league/commonmark": "^2.7",
+        "sentry/sentry-symfony": "^5.17",
         "sylius/mollie-plugin": "^3.5",
         "sylius/paypal-plugin": "^2.1",
         "sylius/sylius": "^2.3.2",
