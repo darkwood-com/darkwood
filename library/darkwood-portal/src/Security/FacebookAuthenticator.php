@@ -86,8 +86,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
             }
         }
 
-        $this->em->persist($user);
-        $this->em->flush();
+        $this->users->save($user);
 
         return $user;
     }

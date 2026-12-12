@@ -13,6 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Authentication\AuthenticationMethod;
 
 final class EmailVerificationTest extends WebTestCase
@@ -64,7 +65,7 @@ final class EmailVerificationTest extends WebTestCase
         self::assertEmailSubjectContains($email, 'Confirm your email address');
         $text = $email->getTextBody() ?? '';
         self::assertSame(1, preg_match('~https://[^\s]+#([^\s]+)~', $text, $parts));
-        $user = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(User::class)->findOneBy(['email' => $address]);
+        $user = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(User::class)->findOneByEmail($address);
         self::assertInstanceOf(User::class, $user);
         self::assertTrue($user->isEmailVerificationPending());
         self::assertNull($client->getContainer()->get(EntityManagerInterface::class)->getConnection()->fetchOne(
@@ -72,6 +73,16 @@ final class EmailVerificationTest extends WebTestCase
             [$user->getId()],
         ));
         $accountUid = $user->getUuid();
+
+        $crawler = $client->request('GET', '/register');
+        $client->submit($crawler->filter('#register_form')->form([
+            'registration[username]' => 'duplicate-' . $suffix,
+            'registration[email]' => strtoupper($address),
+            'registration[plainPassword][first]' => $password,
+            'registration[plainPassword][second]' => $password,
+        ]));
+        self::assertSelectorTextContains('#register_form', 'is already used.');
+        self::assertEmailCount(1);
 
         foreach ([$address, 'absent-' . $suffix . '@example.com'] as $requestedAddress) {
             $crawler = $client->request('GET', '/register/resend-email');
@@ -125,7 +136,7 @@ final class EmailVerificationTest extends WebTestCase
         self::assertNotNull($token);
         self::assertArrayHasKey(AuthenticationMethod::PASSWORD, $token->getAuthenticationProofs());
         $entityManager = $client->getContainer()->get(EntityManagerInterface::class);
-        $user = $entityManager->getRepository(User::class)->findOneBy(['email' => $address]);
+        $user = $entityManager->getRepository(User::class)->findOneByEmail($address);
         self::assertSame($accountUid, $user->getUuid());
         self::assertSame($customerId, (int) $entityManager->getConnection()->fetchOne(
             'SELECT customer_id FROM "darkwood_user" WHERE id = ?',
@@ -158,8 +169,7 @@ final class EmailVerificationTest extends WebTestCase
             $user->setUsername($username);
             $user->setEmail($email);
             $user->setIsVerified(true);
-            $entityManager->persist($user);
-            $entityManager->flush();
+            $entityManager->getRepository(User::class)->save($user);
 
             $crawler = $client->request('GET', '/login');
             $client->submit($crawler->filter('#email_login_request')->form(['email' => $email]));
@@ -187,7 +197,7 @@ final class EmailVerificationTest extends WebTestCase
             self::assertNotNull($token);
             self::assertArrayHasKey('email', $token->getAuthenticationProofs());
             $entityManager = $client->getContainer()->get(EntityManagerInterface::class);
-            $stored = $entityManager->getRepository(User::class)->findOneBy(['email' => $email]);
+            $stored = $entityManager->getRepository(User::class)->findOneByEmail($email);
             self::assertInstanceOf(User::class, $stored);
             self::assertSame(1, $stored->getEmailLoginVersion());
 
@@ -214,8 +224,7 @@ final class EmailVerificationTest extends WebTestCase
         $user->setUsername($username);
         $user->setEmail($address);
         $user->setUniflowActivationRequired(true);
-        $entityManager->persist($user);
-        $entityManager->flush();
+        $entityManager->getRepository(User::class)->save($user);
 
         $client->request('POST', '/resetting/send-email', ['email' => $address]);
         self::assertResponseRedirects();
@@ -231,7 +240,7 @@ final class EmailVerificationTest extends WebTestCase
         ]));
         self::assertResponseRedirects('/login');
 
-        $user = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(User::class)->findOneBy(['email' => $address]);
+        $user = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(User::class)->findOneByEmail($address);
         self::assertInstanceOf(User::class, $user);
         self::assertSame($username, $user->getUsername());
         self::assertTrue($user->isVerified());
@@ -246,6 +255,50 @@ final class EmailVerificationTest extends WebTestCase
         self::assertResponseRedirects();
         $client->request('GET', '/login');
         self::assertNotNull($client->getContainer()->get('security.token_storage')->getToken());
+    }
+
+    public function testVerifiedAccountResetsPasswordUsingItsCustomerAddress(): void
+    {
+        $client = self::createClient([], ['HTTPS' => 'on', 'HTTP_HOST' => 'darkwood.localhost']);
+        $container = $client->getContainer();
+        $entityManager = $container->get(EntityManagerInterface::class);
+        $this->seedPages($entityManager);
+        $username = 'reset-' . bin2hex(random_bytes(5));
+        $email = $username . '@example.com';
+        $oldPassword = 'QA-Old-Password-1!';
+        $newPassword = 'QA-New-Password-2!';
+        $user = (new User())->setUsername($username)->setIsVerified(true);
+        $user->setEmail($email);
+        $hasher = $container->get(UserPasswordHasherInterface::class);
+        $user->setPassword($hasher->hashPassword($user, $oldPassword));
+        $users = $entityManager->getRepository(User::class);
+        $users->save($user);
+
+        $client->request('POST', '/resetting/send-email', ['email' => strtoupper($email)]);
+        self::assertResponseRedirects();
+        self::assertEmailCount(1);
+        $message = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $message);
+        self::assertEmailAddressContains($message, 'To', $email);
+        self::assertSame(1, preg_match('~/resetting/reset/[a-f0-9]{64}~', $message->getHtmlBody() ?? '', $match));
+
+        $crawler = $client->request('GET', $match[0]);
+        $client->submit($crawler->filter('#resetting_form')->form([
+            'resetting[plainPassword][first]' => $newPassword,
+            'resetting[plainPassword][second]' => $newPassword,
+        ]));
+        self::assertResponseRedirects('/login');
+
+        $crawler = $client->request('GET', $match[0]);
+        self::assertCount(0, $crawler->filter('#resetting_form'));
+
+        $crawler = $client->request('GET', '/login');
+        $client->submit($crawler->filter('#login_form')->form(['username' => $email, 'password' => $newPassword]));
+        self::assertResponseRedirects();
+        $client->request('GET', '/login');
+        $token = $client->getContainer()->get('security.token_storage')->getToken();
+        self::assertNotNull($token);
+        self::assertArrayHasKey(AuthenticationMethod::PASSWORD, $token->getAuthenticationProofs());
     }
 
     private function seedPages(EntityManagerInterface $entityManager): void

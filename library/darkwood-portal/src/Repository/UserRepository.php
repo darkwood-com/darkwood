@@ -55,25 +55,23 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         return $this->createQueryBuilder('u')
             ->leftJoin('u.customer', 'customer')
-            ->where('customer.email = :email OR (u.customer IS NULL AND u.email = :email)')
+            ->leftJoin('u.pendingCustomer', 'pendingCustomer')
+            ->where('customer.email = :email OR pendingCustomer.email = :email')
             ->setParameter('email', Customer::normalizeEmail($email))
             ->getQuery()
             ->getOneOrNullResult()
         ;
     }
 
-    /** @param array{email: string} $criteria */
-    public function findForUniqueEmail(array $criteria): array
+    public function save(User $user): void
     {
-        $user = $this->findOneByEmail($criteria['email']);
-
-        return null === $user ? [] : [$user];
-    }
-
-    public function attachVerifiedCustomer(User $user): void
-    {
-        $customer = $this->customers->findOrCreate($user->getAccountEmail());
-        $user->setCustomer($this->getEntityManager()->getReference(Customer::class, $customer['id']));
+        $this->getEntityManager()->wrapInTransaction(function () use ($user): void {
+            if (null !== $email = $user->getSubmittedEmail()) {
+                $customer = $this->customers->findOrCreate($email);
+                $user->assignEmailCustomer($this->getEntityManager()->getReference(Customer::class, $customer['id']));
+            }
+            $this->getEntityManager()->persist($user);
+        });
     }
 
     public function findOneByUuid(string $uuid): ?User
@@ -89,11 +87,16 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function queryForSearch($filters = []): mixed
     {
         $qb = $this->createQueryBuilder('u')->select('u')->orderBy('u.lastname', 'asc');
-        if ($filters !== []) {
-            foreach ($filters as $key => $filter) {
+        foreach ($filters as $key => $filter) {
+            if ('email' === $key) {
+                $qb->leftJoin('u.customer', 'customer')
+                    ->leftJoin('u.pendingCustomer', 'pendingCustomer')
+                    ->andWhere('COALESCE(customer.email, pendingCustomer.email) LIKE :email')
+                ;
+            } else {
                 $qb->andWhere('u.' . $key . ' LIKE :' . $key);
-                $qb->setParameter($key, '%' . $filter . '%');
             }
+            $qb->setParameter($key, '%' . $filter . '%');
         }
 
         return $qb->getQuery();

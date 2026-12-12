@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -12,7 +13,8 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 class UserFixtures extends Fixture
 {
     public function __construct(
-        private readonly UserPasswordHasherInterface $passwordEncoder
+        private readonly UserPasswordHasherInterface $passwordEncoder,
+        private readonly UserRepository $users,
     ) {}
 
     public function load(ObjectManager $manager): void
@@ -25,7 +27,6 @@ class UserFixtures extends Fixture
         $user->setEmail('mathieu@darkwood.fr');
         $user->setRoles(['ROLE_SUPER_ADMIN']);
 
-        $manager->persist($user);
-        $manager->flush();
+        $this->users->save($user);
     }
 }

@@ -9,7 +9,6 @@ use App\Entity\User;
 use App\Form\RegistrationType;
 use App\Repository\UserRepository;
 use App\Security\EmailVerifier;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +27,6 @@ class RegistrationController extends AbstractController
         private readonly EmailVerifier $emailVerifier,
         private readonly CommonController $commonController,
         private readonly UserPasswordHasherInterface $passwordHasher,
-        private readonly EntityManagerInterface $entityManager,
         private readonly UserRepository $users,
         #[Target('email_verification_ip')]
         private readonly RateLimiterFactoryInterface $ipLimiter,
@@ -48,8 +46,7 @@ class RegistrationController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $user->setPassword($this->passwordHasher->hashPassword($user, $form->get('plainPassword')->getData()));
-            $this->entityManager->persist($user);
-            $this->entityManager->flush();
+            $this->users->save($user);
 
             $this->addressLimiter->create(hash('sha256', mb_strtolower($user->getEmail())))->consume();
             $this->emailVerifier->sendEmailConfirmation($user, $request->getLocale());

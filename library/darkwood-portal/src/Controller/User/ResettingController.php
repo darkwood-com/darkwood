@@ -147,7 +147,7 @@ class ResettingController extends AbstractController
                 }
                 if (str_contains($token, '.') && $this->isImportedAccountAwaitingActivation($user)) {
                     $user->setIsVerified(true);
-                    $this->userRepository->attachVerifiedCustomer($user);
+                    $user->confirmEmailCustomer();
                     $user->setUniflowActivationRequired(false);
                 }
                 $user->setPassword($this->passwordHasher->hashPassword($user, $form->get('plainPassword')->getData()));
@@ -181,7 +181,7 @@ class ResettingController extends AbstractController
 
     private function mailboxSignature(User $user, string $nonce): string
     {
-        return hash_hmac('sha256', "uniflow-activation\0" . $user->getUuid() . "\0" . $user->getAccountEmail() . "\0" . $nonce, $this->secret);
+        return hash_hmac('sha256', "uniflow-activation\0" . $user->getUuid() . "\0" . $user->getEmail() . "\0" . $nonce, $this->secret);
     }
 
     private function isResetTokenValid(User $user, string $token): bool

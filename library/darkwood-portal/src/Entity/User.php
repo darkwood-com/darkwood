@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Game\Player;
 use App\Repository\UserRepository;
+use App\Validator\Constraints\UniqueAccountEmail;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use DateTime;
@@ -29,7 +30,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[Vich\Uploadable]
-#[UniqueEntity('email', repositoryMethod: 'findForUniqueEmail', message: "The email '{{ value }}' is already used.")]
 #[UniqueEntity('username', message: "The username '{{ value }}' is already taken.")]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -50,11 +50,6 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
      * Key used for the private $password property when this object is cast to array (PHP internal format).
      */
     private const string PASSWORD_ARRAY_KEY = "\0" . self::class . "\0password";
-
-    #[Assert\NotBlank(message: 'form.general.required')]
-    #[Assert\Email(message: "The email '{{ value }}' is not a valid email.", mode: 'strict')]
-    #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: false)]
-    protected string $email;
 
     #[ORM\Column(length: 255, nullable: true)]
     protected $civility = 'm';
@@ -107,9 +102,15 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     #[ORM\OneToMany(targetEntity: Contact::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
     protected Collection $contacts;
 
+    private ?string $submittedEmail = null;
+
     #[ORM\OneToOne]
     #[ORM\JoinColumn(name: 'customer_id', nullable: true)]
     private ?Customer $customer = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'pending_customer_id', nullable: true)]
+    private ?Customer $pendingCustomer = null;
 
     /**
      * Id.
@@ -202,26 +203,22 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     }
 
     /**
-     * Serialize the user for the session. We remove the password completely so it is never stored.
-     * After unserialization getPassword() returns null; Symfony refreshes the user from the provider
-     * without checking the password (see "Remove the password completely" in the Security doc).
-     *
-     * @see https://symfony.com/doc/current/security.html#user_session_refresh
+     * Preserve the session payload used when Symfony compares the refreshed account.
      */
     public function __serialize(): array
     {
-        return [$this->id, $this->username, $this->email, $this->password];
+        return [$this->id, $this->username, $this->getEmail(), $this->password];
     }
 
     /**
-     * Restore the user from the session. Password is set to null (never restored from session).
-     * Uses reflection because PHP 8+ forbids assigning to properties whose name starts with "\0".
+     * Restore the existing session payload without serializing Customer entities.
      *
      * @see https://symfony.com/doc/current/security.html#user_session_refresh
      */
     public function __unserialize(array $data): void
     {
-        [$this->id, $this->username, $this->email, $this->password] = $data;
+        [$this->id, $this->username, $email, $this->password] = $data;
+        $this->submittedEmail = null === $email ? null : Customer::normalizeEmail($email);
     }
 
     #[ORM\PrePersist]
@@ -270,31 +267,44 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
         return $this;
     }
 
-    public function getEmail(): mixed
+    #[Assert\NotBlank(message: 'form.general.required')]
+    #[Assert\Email(message: "The email '{{ value }}' is not a valid email.", mode: 'strict')]
+    #[Assert\Length(max: 255)]
+    #[UniqueAccountEmail]
+    public function getEmail(): ?string
     {
-        return $this->customer?->getEmail() ?? $this->email;
+        return $this->submittedEmail ?? $this->customer?->getEmail() ?? $this->pendingCustomer?->getEmail();
     }
 
-    // Existing signed account links use the address as originally stored.
-    public function getAccountEmail(): string
+    public function getSubmittedEmail(): ?string
     {
-        return $this->email;
+        return $this->submittedEmail;
     }
 
-    public function setCustomer(Customer $customer): void
+    public function assignEmailCustomer(Customer $customer): void
     {
-        $this->customer = $customer;
+        $this->customer = $this->isVerified ? $customer : null;
+        $this->pendingCustomer = $this->isVerified ? null : $customer;
+        $this->submittedEmail = null;
+    }
+
+    public function confirmEmailCustomer(): void
+    {
+        if (null !== $this->pendingCustomer) {
+            $this->customer = $this->pendingCustomer;
+            $this->pendingCustomer = null;
+        }
     }
 
     public function setEmail(mixed $email): void
     {
         $email = Customer::normalizeEmail((string) $email);
-        if (isset($this->email)) {
-            if (Customer::normalizeEmail($this->email) === $email) {
-                return;
-            }
+        $currentEmail = $this->getEmail();
+        if ($currentEmail === $email) {
+            return;
+        }
 
-            $this->customer = null;
+        if (null !== $currentEmail) {
             $this->setIsVerified(false);
             $this->emailVerificationRequired = true;
             $this->emailVerificationVersion++;
@@ -302,7 +312,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
             $this->resetRequestedAt = null;
         }
 
-        $this->email = $email;
+        $this->submittedEmail = $email;
     }
 
     /**
@@ -326,7 +336,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function getUserIdentifier(): string
     {
-        return (string) ($this->email ?? $this->username);
+        return (string) ($this->getEmail() ?? $this->username);
     }
 
     public function isTotpAuthenticationEnabled(): bool
@@ -336,7 +346,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function getTotpAuthenticationUsername(): ?string
     {
-        return $this->email ?? $this->username;
+        return $this->getEmail() ?? $this->username;
     }
 
     public function getTotpAuthenticationConfiguration(): ?TotpConfigurationInterface
