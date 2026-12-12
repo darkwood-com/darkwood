@@ -68,7 +68,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->wrapInTransaction(function () use ($user): void {
             if (null !== $email = $user->getSubmittedEmail()) {
                 $customer = $this->customers->findOrCreate($email);
-                $user->assignEmailCustomer($this->getEntityManager()->getReference(Customer::class, $customer['id']));
+                $user->assignEmailCustomer($this->getEntityManager()->getReference(Customer::class, $customer['uid']));
             }
             $this->getEntityManager()->persist($user);
         });

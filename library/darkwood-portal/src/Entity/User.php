@@ -105,11 +105,11 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     private ?string $submittedEmail = null;
 
     #[ORM\OneToOne]
-    #[ORM\JoinColumn(name: 'customer_id', nullable: true)]
+    #[ORM\JoinColumn(name: 'customer_uid', referencedColumnName: 'uid', nullable: true)]
     private ?Customer $customer = null;
 
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(name: 'pending_customer_id', nullable: true)]
+    #[ORM\JoinColumn(name: 'pending_customer_uid', referencedColumnName: 'uid', nullable: true)]
     private ?Customer $pendingCustomer = null;
 
     /**
