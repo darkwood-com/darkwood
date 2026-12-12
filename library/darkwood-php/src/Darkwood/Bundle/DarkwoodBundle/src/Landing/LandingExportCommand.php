@@ -33,7 +33,7 @@ final class LandingExportCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $landing = $this->entities->find(LandingPage::class, $input->getArgument('slug'));
+        $landing = $this->entities->getRepository(LandingPage::class)->findOneBy(['slug' => $input->getArgument('slug')]);
         if (!$landing instanceof LandingPage) {
             if ($output instanceof ConsoleOutputInterface) {
                 $output->getErrorOutput()->writeln('Unknown landing list.');

@@ -53,7 +53,7 @@ final readonly class LandingController
     #[Route('', name: 'darkwood_landing_show', methods: ['GET', 'POST'])]
     public function show(string $slug, Request $request): Response
     {
-        $landing = $this->entities->find(LandingPage::class, $slug);
+        $landing = $this->entities->getRepository(LandingPage::class)->findOneBy(['slug' => $slug]);
         if (!$landing?->enabled) {
             throw new NotFoundHttpException();
         }
@@ -105,7 +105,7 @@ final readonly class LandingController
     #[Route('/unsubscribe/{token}', name: 'darkwood_landing_unsubscribe', requirements: ['token' => '[a-f0-9]{64}\.[a-f0-9]{64}'], methods: ['GET', 'POST'])]
     public function emailAction(string $slug, string $token, Request $request): Response
     {
-        $landing = $this->entities->find(LandingPage::class, $slug) ?? throw new NotFoundHttpException();
+        $landing = $this->entities->getRepository(LandingPage::class)->findOneBy(['slug' => $slug]) ?? throw new NotFoundHttpException();
         $action = $request->attributes->get('_route') === 'darkwood_landing_confirm' ? 'confirm' : 'unsubscribe';
         if ($action === 'confirm' && !$landing->enabled) {
             throw new NotFoundHttpException();
