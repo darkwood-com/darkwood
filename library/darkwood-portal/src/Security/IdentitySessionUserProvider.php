@@ -28,7 +28,13 @@ final readonly class IdentitySessionUserProvider implements AttributesBasedUserP
 
     public function refreshUser(UserInterface $user): UserInterface
     {
-        $refreshed = $this->inner->refreshUser($user);
+        try {
+            $refreshed = $this->inner->refreshUser($user);
+        } catch (\InvalidArgumentException $exception) {
+            // Sessions serialized before the account identifier changed carry no usable identifier: sign them out.
+            throw new UserNotFoundException('The session user can no longer be identified.', 0, $exception);
+        }
+
         if (!$refreshed->canAuthenticate()) {
             throw new UserNotFoundException();
         }
