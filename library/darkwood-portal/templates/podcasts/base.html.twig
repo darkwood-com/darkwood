@@ -1,7 +1,8 @@
 {% extends 'common/base.html.twig' %}
 
 {% set catalogue = app.current_route == 'podcasts_index' %}
-{% set routeParams = podcast ? {slug: podcast.id} : {} %}
+{% set signingIn = app.current_route == 'podcasts_login' %}
+{% set routeParams = signingIn ? {destination: destination} : (podcast ? {slug: podcast.id} : {}) %}
 {% set languages = {} %}
 {% for locale in ['fr', 'en', 'de'] %}
     {% set languages = languages|merge({(locale): url(app.current_route, routeParams|merge({_locale: locale}))}) %}
@@ -22,7 +23,10 @@
     {% set product = darkwood_identity.products.podcast %}
     {% set home = path('podcasts_home') %}
     {% set portal = url('darkwood_home', {_locale: 'en'})|trim('/', 'right') %}
-    {% set accountUrl = portal ~ path(app.user ? 'common_profile' : 'security_login') %}
+    {% set signedIn = is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+    {% set accountUrl = signedIn ? portal ~ path('common_profile') : path('podcasts_login', {
+        destination: signingIn ? destination : (catalogue ? 'podcasts' : podcast.id|default(null))
+    }) %}
     {% set navigation %}
         <li class="nav-item">
             <a class="nav-link{{ catalogue or podcast ? ' active' : '' }}" href="{{ path('podcasts_index') }}"{% if catalogue or podcast %} aria-current="{{ catalogue ? 'page' : 'true' }}"{% endif %}>Podcasts</a>
@@ -39,10 +43,10 @@
         <div class="dw-header-actions ms-auto">
             {{ include('@Darkwood/components/language-selector.html.twig', {urls: languages}) }}
             <div class="d-none d-md-flex align-items-stretch">
-                {% if app.user %}
+                {% if signedIn %}
                     {{ include('@Darkwood/components/account-menu.html.twig', {display_name: app.user.username, account_url: accountUrl}, with_context: false) }}
                 {% else %}
-                    {{ include('@Darkwood/components/sign-in.html.twig', {href: accountUrl}, with_context: false) }}
+                    {{ include('@Darkwood/components/sign-in.html.twig', {href: accountUrl, active: signingIn}, with_context: false) }}
                 {% endif %}
             </div>
         </div>
@@ -51,10 +55,10 @@
     <nav class="d-md-none">
         <ul class="nav nav-bar-bottom fixed-bottom justify-content-center">
             <li class="nav-item">
-                <a class="nav-link{{ not catalogue and not podcast ? ' active' : '' }}" href="{{ home }}"{% if not catalogue and not podcast %} aria-current="page"{% endif %}>{{ 'home'|trans({}, 'darkwood_ui') }}</a>
+                <a class="nav-link{{ app.current_route == 'podcasts_home' and not podcast ? ' active' : '' }}" href="{{ home }}"{% if app.current_route == 'podcasts_home' and not podcast %} aria-current="page"{% endif %}>{{ 'home'|trans({}, 'darkwood_ui') }}</a>
             </li>
             {{ navigation }}
-            <li class="nav-item"><a class="nav-link" href="{{ accountUrl }}">{{ (app.user ? 'account' : 'sign_in')|trans({}, 'darkwood_identity') }}</a></li>
+            <li class="nav-item"><a class="nav-link{{ signingIn ? ' active' : '' }}" href="{{ accountUrl }}"{% if signingIn %} aria-current="page"{% endif %}>{{ (signedIn ? 'account' : 'sign_in')|trans({}, 'darkwood_identity') }}</a></li>
         </ul>
     </nav>
 

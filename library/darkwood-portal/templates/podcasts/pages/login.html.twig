@@ -1,0 +1,24 @@
+{% extends 'podcasts/base.html.twig' %}
+
+{% block seo %}
+    <title>{{ 'sign_in'|trans({}, 'darkwood_identity') }} — Darkwood Podcast</title>
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block podcast_content %}
+    <div class="row justify-content-center py-4">
+        <section class="col-md-7 col-lg-5">
+            <div class="card text-center">
+                <div class="card-body p-4">
+                    <img src="{{ asset('darkwood/images/products/podcast.svg') }}" width="56" height="56" alt="Darkwood Podcast">
+                    <h1 class="h3 my-3">{{ 'sign_in'|trans({}, 'darkwood_identity') }}</h1>
+                    <p class="mb-4">{{ 'podcasts.identity'|trans }}</p>
+                    {{ include('@Darkwood/components/sign-in.html.twig', {
+                        href: url('podcasts_identity', {destination: destination}),
+                        primary: true
+                    }, with_context: false) }}
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}
