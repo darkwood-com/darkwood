@@ -1,4 +1,10 @@
+parameters:
+    env(DARKWOOD_PORTAL_MIGRATIONS_TABLE): 'darkwood_doctrine_migration_versions'
+
 doctrine_migrations:
+    storage:
+        table_storage:
+            table_name: '%env(DARKWOOD_PORTAL_MIGRATIONS_TABLE)%'
     migrations_paths:
         # namespace is arbitrary but should be different from App\Migrations
         # as migrations classes should NOT be autoloaded

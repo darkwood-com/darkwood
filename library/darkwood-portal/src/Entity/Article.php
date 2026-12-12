@@ -51,7 +51,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
 ])]
 #[ORM\Entity(repositoryClass: ArticleRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'article')]
+#[ORM\Table(name: 'darkwood_article')]
 class Article implements Stringable
 {
     use TimestampTrait;
@@ -70,7 +70,7 @@ class Article implements Stringable
      */
     #[Groups(['article:read', 'article:write'])]
     #[ORM\ManyToMany(targetEntity: Tag::class, inversedBy: 'articles', cascade: ['persist'])]
-    #[ORM\JoinTable(name: 'article_tag')]
+    #[ORM\JoinTable(name: 'darkwood_article_tag')]
     protected Collection $tags;
 
     #[ApiProperty(identifier: true)]

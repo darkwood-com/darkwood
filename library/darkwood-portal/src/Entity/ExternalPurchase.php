@@ -12,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 use LogicException;
 
 #[ORM\Entity]
-#[ORM\Table(name: 'external_purchase')]
+#[ORM\Table(name: 'darkwood_external_purchase')]
 #[ORM\UniqueConstraint(name: 'uniq_external_purchase_provider_id', columns: ['provider', 'provider_purchase_id'])]
 class ExternalPurchase
 {

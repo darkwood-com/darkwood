@@ -17,7 +17,8 @@ league_oauth2_server:
         available: ['openid', 'profile', 'email', 'roles', 'entitlements', 'navi.memory.read', 'navi.memory.write']
         default: ['openid', 'profile', 'email']
     persistence:
-        doctrine: null
+        doctrine:
+            table_prefix: darkwood_oauth2_
 
 when@test:
     league_oauth2_server:

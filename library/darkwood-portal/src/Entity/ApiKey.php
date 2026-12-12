@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ApiKeyRepository::class)]
-#[ORM\Table(name: 'api_key')]
+#[ORM\Table(name: 'darkwood_api_key')]
 class ApiKey
 {
     use TimestampTrait;

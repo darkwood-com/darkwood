@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Stringable;
 
 #[ORM\Entity(repositoryClass: TagTranslationRepository::class)]
-#[ORM\Table(name: 'tag_translation')]
+#[ORM\Table(name: 'darkwood_tag_translation')]
 #[ORM\Index(name: 'idx_darkwood_tag_translation_search', columns: ['title'])]
 #[ORM\UniqueConstraint(name: 'locale_tag_unique', columns: ['locale', 'tag_id'])]
 class TagTranslation implements Stringable

@@ -18,7 +18,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: PotionRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'game_potion')]
+#[ORM\Table(name: 'darkwood_game_potion')]
 class Potion
 {
     use TimestampTrait;

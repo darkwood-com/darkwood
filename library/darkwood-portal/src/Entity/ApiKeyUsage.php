@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ApiKeyUsageRepository::class)]
-#[ORM\Table(name: 'api_key_usage')]
+#[ORM\Table(name: 'darkwood_api_key_usage')]
 #[ORM\UniqueConstraint(name: 'uniq_api_key_usage_day', columns: ['api_key_id', 'usage_date'])]
 class ApiKeyUsage
 {

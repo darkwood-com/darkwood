@@ -32,7 +32,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 ], normalizationContext: ['groups' => ['page_translation:read']], denormalizationContext: ['groups' => ['page_translation:write']], security: "is_granted('ROLE_USER')")]
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: PageTranslationRepository::class)]
-#[ORM\Table(name: 'page_translation')]
+#[ORM\Table(name: 'darkwood_page_translation')]
 #[ORM\Index(name: 'idx_darkwood_page_translation_search', columns: ['active'])]
 #[ORM\UniqueConstraint(name: 'locale_page_unique', columns: ['locale', 'page_id'])]
 class PageTranslation implements Stringable

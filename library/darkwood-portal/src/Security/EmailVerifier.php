@@ -69,7 +69,7 @@ final readonly class EmailVerifier
             // Doctrine refresh can include nullable joins, which PostgreSQL cannot lock.
             $connection = $this->entityManager->getConnection();
             $id = $connection->fetchOne(
-                'SELECT id FROM ' . $connection->quoteIdentifier('user') . ' WHERE id = ? FOR UPDATE',
+                'SELECT id FROM ' . $connection->quoteIdentifier('darkwood_user') . ' WHERE id = ? FOR UPDATE',
                 [$user->getId()],
             );
             if (false === $id) {

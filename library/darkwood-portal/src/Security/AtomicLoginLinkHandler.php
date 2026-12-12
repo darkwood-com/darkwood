@@ -67,7 +67,7 @@ final readonly class AtomicLoginLinkHandler implements LoginLinkHandlerInterface
         $consumed = $this->entityManager->wrapInTransaction(function () use ($request, $user): bool {
             $connection = $this->entityManager->getConnection();
             $id = $connection->fetchOne(
-                'SELECT id FROM ' . $connection->quoteIdentifier('user') . ' WHERE id = ? FOR UPDATE',
+                'SELECT id FROM ' . $connection->quoteIdentifier('darkwood_user') . ' WHERE id = ? FOR UPDATE',
                 [$user->getId()],
             );
             if ($id === false) {

@@ -26,7 +26,7 @@ use Doctrine\ORM\Mapping as ORM;
 )]
 #[ORM\Entity(repositoryClass: ArticleReactionRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'article_reaction')]
+#[ORM\Table(name: 'darkwood_article_reaction')]
 #[ORM\UniqueConstraint(name: 'article_reaction_unique', columns: ['article_id', 'user_id', 'emoji'])]
 class ArticleReaction
 {

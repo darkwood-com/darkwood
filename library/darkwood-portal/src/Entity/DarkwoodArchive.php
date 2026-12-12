@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DarkwoodArchiveRepository::class)]
-#[ORM\Table(name: 'game_archive')]
+#[ORM\Table(name: 'darkwood_game_archive')]
 #[ORM\UniqueConstraint(name: 'uniq_darkwood_archive_date', columns: ['archive_date'])]
 class DarkwoodArchive
 {

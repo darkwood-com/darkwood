@@ -68,7 +68,7 @@ final class EmailVerificationTest extends WebTestCase
         self::assertInstanceOf(User::class, $user);
         self::assertTrue($user->isEmailVerificationPending());
         self::assertNull($client->getContainer()->get(EntityManagerInterface::class)->getConnection()->fetchOne(
-            'SELECT customer_id FROM "user" WHERE id = ?',
+            'SELECT customer_id FROM "darkwood_user" WHERE id = ?',
             [$user->getId()],
         ));
         $accountUid = $user->getUuid();
@@ -128,7 +128,7 @@ final class EmailVerificationTest extends WebTestCase
         $user = $entityManager->getRepository(User::class)->findOneBy(['email' => $address]);
         self::assertSame($accountUid, $user->getUuid());
         self::assertSame($customerId, (int) $entityManager->getConnection()->fetchOne(
-            'SELECT customer_id FROM "user" WHERE id = ?',
+            'SELECT customer_id FROM "darkwood_user" WHERE id = ?',
             [$user->getId()],
         ));
         $user->setEnabled(false);

@@ -12,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ContactRepository::class)]
-#[ORM\Table(name: 'contact')]
+#[ORM\Table(name: 'darkwood_contact')]
 class Contact
 {
     use TimestampTrait;

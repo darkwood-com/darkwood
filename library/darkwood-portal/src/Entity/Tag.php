@@ -13,7 +13,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Stringable;
 
 #[ORM\Entity(repositoryClass: TagRepository::class)]
-#[ORM\Table(name: 'tag')]
+#[ORM\Table(name: 'darkwood_tag')]
 class Tag implements Stringable
 {
     use TimestampTrait;

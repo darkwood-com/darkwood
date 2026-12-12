@@ -17,7 +17,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Entity(repositoryClass: AppRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(name: 'app')]
+#[ORM\Table(name: 'darkwood_app')]
 class App extends Page
 {
     /**

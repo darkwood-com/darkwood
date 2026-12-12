@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'type', type: 'string')]
 #[ORM\DiscriminatorMap(['page' => CommentPage::class, 'article' => CommentArticle::class])]
-#[ORM\Table(name: 'comment')]
+#[ORM\Table(name: 'darkwood_comment')]
 abstract class Comment
 {
     use TimestampTrait;

@@ -12,7 +12,7 @@ use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: AppContentRepository::class)]
-#[ORM\Table(name: 'app_content')]
+#[ORM\Table(name: 'darkwood_app_content')]
 #[ORM\UniqueConstraint(name: 'locale_app_slug_unique', columns: ['locale', 'app_id', 'slug'])]
 class AppContent
 {
