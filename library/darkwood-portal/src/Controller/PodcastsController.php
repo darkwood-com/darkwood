@@ -45,7 +45,7 @@ class PodcastsController extends AbstractController
         ], $response);
     }
 
-    #[Route(path: ['fr' => '/fr/{slug}', 'en' => '/{slug}', 'de' => '/de/{slug}'], name: 'podcasts_home', defaults: ['ref' => 'home', 'slug' => null])]
+    #[Route(path: ['fr' => '/fr/{slug}', 'de' => '/de/{slug}', 'en' => '/{slug}'], name: 'podcasts_home', defaults: ['ref' => 'home', 'slug' => null])]
     public function home(Request $request, $ref, ?string $slug = null): Response
     {
         $page = $this->commonController->getPage($request, $ref);
