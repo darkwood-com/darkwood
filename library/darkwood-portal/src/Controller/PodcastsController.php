@@ -32,7 +32,7 @@ class PodcastsController extends AbstractController
         return $this->commonController->sitemapXml($request);
     }
 
-    #[Route('//feed.rss', name: 'podcasts_rss')]
+    #[Route('/feed.rss', name: 'podcasts_rss')]
     public function generateRssFeed(): Response
     {
         $podcasts = $this->fetchAndCachePodcasts();

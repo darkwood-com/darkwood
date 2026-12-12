@@ -2,15 +2,15 @@
 	<channel>
 		<title><![CDATA[Darkwood Podcast]]></title>
 		<description><![CDATA[Darkwood Podcast]]></description>
-		<link>https://podcasts.darkwood.com</link>
+		<link>{{ url('podcasts_home.en') }}</link>
 		<image>
 			<url>https://darkwood.com/common/images/site/cover.png</url>
 			<title>Darkwood Podcast</title>
-			<link>https://podcasts.darkwood.com</link>
+			<link>{{ url('podcasts_home.en') }}</link>
 		</image>
 		<generator>darkwood.com</generator>
 		<lastBuildDate>{{ "now"|date("D, d M Y H:i:s T") }}</lastBuildDate>
-		<atom:link href="https://podcasts.darkwood.com/feed.rss" rel="self" type="application/rss+xml"/>
+		<atom:link href="{{ url('podcasts_rss') }}" rel="self" type="application/rss+xml"/>
 		<author><![CDATA[Darkwood]]></author>
 		<copyright><![CDATA[Darkwood]]></copyright>
 		<language><![CDATA[fr]]></language>
