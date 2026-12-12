@@ -15,6 +15,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Unique;
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 /**
@@ -36,7 +37,7 @@ class PageType extends AbstractType
             if ($data instanceof App) {
                 $form->add('banner', VichImageType::class, ['required' => false]);
                 $form->add('theme', TextType::class, ['required' => false]);
-                $form->add('contents', CollectionType::class, ['entry_type' => AppContentType::class, 'allow_add' => true, 'by_reference' => false, 'allow_delete' => false, 'error_bubbling' => false]);
+                $form->add('contents', CollectionType::class, ['entry_type' => AppContentType::class, 'allow_add' => true, 'by_reference' => false, 'allow_delete' => false, 'error_bubbling' => false, 'constraints' => [new Unique(fields: ['slug'])]]);
             }
         });
     }

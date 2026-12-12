@@ -12,6 +12,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Validator\Constraints\Unique;
 
 final class AdminAppContentFormTest extends TestCase
 {
@@ -41,6 +42,7 @@ final class AdminAppContentFormTest extends TestCase
                 if ('contents' === $name) {
                     self::assertSame(CollectionType::class, $type);
                     self::assertFalse($options['allow_delete']);
+                    self::assertEquals([new Unique(fields: ['slug'])], $options['constraints']);
                 }
 
                 return $form;
