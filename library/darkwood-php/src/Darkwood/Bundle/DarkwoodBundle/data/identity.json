@@ -7,6 +7,7 @@
         "darkwaar",
         "heroclip",
         "djmatyo91",
+        "podcast",
         "geo",
         "job"
     ],
@@ -45,6 +46,11 @@
             "name": "DJ Matyo",
             "url": "https://djmatyo91.darkwood.com",
             "icon": "djmatyo.svg"
+        },
+        "podcast": {
+            "name": "Darkwood Podcast",
+            "url": "https://podcast.darkwood.com",
+            "icon": "podcast.svg"
         },
         "geo": {
             "name": "Geo",
