@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\EventSubscriber\ImageFilterMemorySubscriber;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 
+// The full suite can already exceed the 128M limit used by this fixture.
+#[RunTestsInSeparateProcesses]
 final class ImageFilterMemorySubscriberTest extends TestCase
 {
     private string|false $memoryLimit;

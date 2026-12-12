@@ -18244,6 +18244,455 @@
                     }
                 }
             ]
+        },
+        "daily-field-mapping": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "daily-field-mapping-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Quand les champs changent de nom"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "12 décembre 2026",
+                            "Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-field-mapping-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Documentation Symfony Object Mapper",
+                            "Un champ change de nom",
+                            "Une source envoie raw_label. Le modèle public expose label. Une règle de correspondance nomme chaque champ."
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://symfony.com/doc/current/object_mapper.html"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-field-mapping-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Décidez séparément quel champ le modèle doit lire et quel champ il doit exposer. Un renommage de sortie peut masquer une règle d’entrée.",
+                            "Le sens inverse a sa propre règle",
+                            "Proposition de correctif Symfony"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://github.com/symfony/symfony/pull/69308"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "daily-field-mapping-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Exécuter l’exemple Flow",
+                            "Un champ peut être absent ou nul",
+                            "Une clé absente indique que l’entrée ne contient pas le champ. Une clé présente avec une valeur nulle peut représenter un choix explicite."
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://flow.darkwood.com/docs/getting-started/field-mapping/"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "darkwood-retrospective-2026": {
+            "count": 16,
+            "slides": [
+                {
+                    "id": "darkwood-retrospective-2026-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwood en 2026",
+                            "Des premières expérimentations aux projets jouables"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/couverture.png",
+                            "https://darkwoodcom.itch.io/knotwild-the-next-adventure"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Bilan au 12 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "88",
+                            "101",
+                            "944",
+                            "Bilan arrêté au 12 décembre",
+                            "Trois chiffres pour l’année",
+                            "articles distincts depuis le 1er janvier, toutes langues confondues",
+                            "jeux et prototypes publics sur Darkwaar, hors collection et Knotwild",
+                            "salles dans la bêta Web de Knotwild, dont 18 secrètes"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://blog.darkwood.com/sitemap.xml",
+                            "https://darkwaar.com/games",
+                            "https://darkwoodcom.itch.io/knotwild-the-next-adventure"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "02 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Décider et donner le rythme",
+                            "En musique, le set UK Hardcore pose la question de la progression. Ce travail se retrouvera dans la timeline du Studio.",
+                            "Janvier",
+                            "Je veux savoir qui peut trancher et à quel moment une décision peut encore changer le résultat."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/janvier.webp",
+                            "https://blog.darkwood.com/fr/article/dj-matyo-live-uk-hardcore-happy-hardcore-janvier-2026"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "03 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Au FOSDEM, je découvre de près les pratiques de l’open source, dont celles de Joplin.",
+                            "Février",
+                            "Isoler pour mieux vérifier",
+                            "Je teste les worktrees Git avec deux agents et transcris une première dictée en local avec Whisper.cpp.",
+                            "Worktrees et agents"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/fevrier.webp",
+                            "https://blog.darkwood.com/article/parallel-ai-development-with-cursor-and-git-worktrees",
+                            "https://blog.darkwood.com/fr/article/fosdem-2026-signaux-structurels-de-l-ecosysteme-open-source-1"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "04 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Avec MCP Apps, j’expérimente la rédaction et la revue d’un brouillon dans la conversation.",
+                            "Le 30 mars, j’ouvre les archives du Macintosh de Hellcats.",
+                            "Mars",
+                            "Prototype PHP MCP Apps",
+                            "Un prototype tactique se joue déjà par API. Je peux tester la boucle observer, agir, vérifier.",
+                            "Une règle, puis une interface"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/mars.webp",
+                            "https://blog.darkwood.com/article/building-a-php-mcp-app-to-publish-darkwood-articles",
+                            "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-ouverture-des-archives-1"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "05 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Au hackathon AI Tinkerers Paris, le code produit par les petits modèles doit s’exécuter.",
+                            "Avec Hermes et Paperclip, le workflow attend une approbation humaine avant de passer à l’étape suivante.",
+                            "Avril",
+                            "Hermes et Paperclip",
+                            "Savoir où l’agent doit s’arrêter"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/avril.webp",
+                            "https://blog.darkwood.com/article/hermes-x-paperclip-building-a-governed-multi-agent-architecture-with-symfony-ai-flow-and-navi",
+                            "https://blog.darkwood.com/fr/article/evaluation-comparative-de-petits-modeles-de-langage-dans-le-monde-reel"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "06 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Flowvox passe de la dictée dans le terminal à une transcription qui arrive en temps réel.",
+                            "La première veille repérée paraît le 6 mai, à partir de sources collectées puis synthétisées.",
+                            "La voix et la veille",
+                            "Mai",
+                            "Édition du 6 mai"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/mai.webp",
+                            "https://blog.darkwood.com/article/darkwood-monitoring-2026-05-06",
+                            "https://blog.darkwood.com/fr/article/flowvox-update-symfony-devient-une-plateforme-d-agents-vocaux-temps-reel"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "07 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-7",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Archives de la veille",
+                            "HeroClip expérimente la création de clips par conversation. Flow me sert à comparer des téléchargements en parallèle.",
+                            "Installer un rythme quotidien",
+                            "Juin",
+                            "J’ai compté 30 éditions de la veille publiées en juin. Les billets Créateurs donnent une place à des sources précises."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/juin.webp",
+                            "https://blog.darkwood.com/fr/article/this-person-does-not-exist-php-synchrone-a-l-orchestration-asynchrone-avec-flow",
+                            "https://blog.darkwood.com/watch"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "08 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-8",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "176 articles paraissent en juillet, dont 140 dans la rubrique Créateurs.",
+                            "Je profile les workers et j’observe si les opérations réseau se chevauchent vraiment.",
+                            "Juillet",
+                            "Mesurer ce qui s’exécute",
+                            "Rubrique Créateurs"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/juillet.webp",
+                            "https://blog.darkwood.com/creator",
+                            "https://blog.darkwood.com/fr/article/l-illusion-de-la-fibre-ce-que-rxjs-nous-a-appris-sur-les-pipelines-asynchrones-reels-en-php"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "09 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-9",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Août",
+                            "Choisir la preuve",
+                            "Je pars du comportement attendu pour décider quoi tester avec les agents.",
+                            "Un compilateur C écrit en PHP fait tourner SQLite sur macOS ARM64. Le compte rendu relève 46 cas de régression réussis."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/aout.webp",
+                            "https://blog.darkwood.com/fr/article/j-ai-cree-un-compilateur-c-en-php-capable-de-compiler-du-sqlite"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "10 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-10",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Faire essayer la règle",
+                            "Jouer à Signal",
+                            "Septembre",
+                            "Signal propose de décider avec des informations partielles sur un plateau jouable dans le navigateur.",
+                            "Un prototype distinct me fait traiter les clés API des utilisateurs comme des données applicatives."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/septembre.webp",
+                            "https://blog.darkwood.com/fr/article/les-cles-secretes-deviennent-des-donnees-d-application",
+                            "https://darkwoodcom.itch.io/signal"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "11 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-11",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Dans Darkwaar20, je rends reproductibles les choix sur une grille de 63 cases.",
+                            "Je remplace le premier SSO du Portail par OpenID Connect. Un même compte peut servir aux produits qui l’intègrent.",
+                            "Octobre",
+                            "OpenID Connect dans le Portail",
+                            "Rejouer les décisions"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/octobre.webp",
+                            "https://blog.darkwood.com/fr/article/du-bruit-a-un-monde-jouable",
+                            "https://github.com/darkwood-com/darkwood/commit/f70e8cde3"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "12 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-12",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwood 2.0",
+                            "Darkwood 2.0 et Hellcats",
+                            "Darkwood 2.0 réunit six domaines et deux dépôts de référence, public et privé.",
+                            "Le 24 novembre, Hellcats devient jouable dans le navigateur.",
+                            "Novembre",
+                            "Une démo MCP au hackathon Symfony et huit scènes dans le storyboard de HeroClip."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/novembre.jpg",
+                            "https://blog.darkwood.com/article/darkwood-2-0-six-domains-connecting-ideas-with-concrete-results",
+                            "https://blog.darkwood.com/fr/article/hellcats-over-the-pacific-reconstruire-un-jeu-de-1991-avec-l-ia-sans-ecrire-une-ligne-de-code"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "13 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-13",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Au FOST, mon équipe compare des stratégies de sumo robotique.",
+                            "Décembre",
+                            "Jouer à Knotwild",
+                            "Knotwild arrive dans le blog",
+                            "Le 8 décembre, je publie une aventure originale de 88 salles, jouable depuis son article.",
+                            "Navi relie Joplin, le blog et les réseaux. Je vérifie la lecture et les publications."
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-retrospective-2026/decembre-fost.jpg",
+                            "http://localhost/images/darkwood-retrospective-2026/decembre-knotwild.png",
+                            "https://blog.darkwood.com/fr/article/fost-paris-2026-une-journee-au-physical-ai-builders-day",
+                            "https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia",
+                            "https://darkwoodcom.itch.io/knotwild-the-next-adventure"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "14 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-14",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Ce que je veux éprouver en 2027",
+                            "Comparer une tâche récurrente de Navi exécutée localement et via API, sur les mêmes exemples.",
+                            "Continuer à fixer les critères de validation avant de déléguer, puis vérifier le résultat dans les conditions d’usage.",
+                            "Faire essayer un puzzle tactique court dans Darkwaar et observer ce que les joueurs comprennent avant de donner un ordre."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "15 | 16"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-retrospective-2026-15",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwood MCP Experience, la démo du hackathon",
+                            "Forest of Signals, les huit scènes du storyboard",
+                            "Hellcats, la démo Godot",
+                            "Knotwild, l’article avec le jeu intégré",
+                            "Les sources publiques de Darkwood",
+                            "À lire et à essayer"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://app.darkwood.com/media/apps/projects/hellcats-over-the-pacific/releases/7a689e4c9-native/index.html",
+                            "https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia",
+                            "https://github.com/darkwood-com/darkwood",
+                            "https://heroclip.darkwood.com/clips/forest-of-signals-long",
+                            "https://symfony.com/hackathon/projects/darkwood-mcp-experience"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "16 | 16"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

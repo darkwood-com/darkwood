@@ -86,6 +86,17 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'sentry' => [
+            'driver' => 'sentry',
+            'tap' => [RedactSensitiveData::class],
+        ],
+
+        'sentry_logs' => [
+            'driver' => 'sentry_logs',
+            'level' => env('SENTRY_LOG_LEVEL', env('SENTRY_LOGS_LEVEL', env('LOG_LEVEL', 'debug'))),
+            'tap' => [RedactSensitiveData::class],
+        ],
+
         'slack' => [
             'tap' => [RedactSensitiveData::class],
             'driver' => 'slack',
