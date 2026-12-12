@@ -23,7 +23,7 @@ final readonly class NaviMemoryAudience
     public function __construct(
         private RequestStack $requests,
         #[Autowire('%env(default::NAVI_MEMORY_MCP_RESOURCE)%')]
-        public ?string $resource,
+        private ?string $resource,
         #[Autowire('%env(default::NAVI_MEMORY_OWNER)%')]
         private ?string $owner,
         #[Autowire('%env(default::NAVI_MEMORY_MCP_CLIENTS)%')]
@@ -46,7 +46,7 @@ final readonly class NaviMemoryAudience
             && $this->allows($client, $user->getUuid(), $scopes)
             && $event->getGrantTypeId() === 'authorization_code'
             && $event->getCodeChallengeMethod() === 'S256'
-            && null !== $request && $request->query->getString('resource') === $this->resource,
+            && null !== $request && $this->allowsResource($request->query->getString('resource')),
         );
     }
 
@@ -62,15 +62,23 @@ final readonly class NaviMemoryAudience
         $request = $this->requests->getCurrentRequest();
         $grant = $request?->request->getString('grant_type');
         $resource = $request?->request->getString('resource');
-        $validTarget = $this->resource === $resource
-            || ('refresh_token' === $grant && '' === $resource);
+        if ('refresh_token' === $grant && '' === $resource) {
+            $resource = $this->resource;
+        }
         if (!$this->allows($client, $event->getUserIdentifier(), $scopes)
-            || !in_array($grant, ['authorization_code', 'refresh_token'], true) || !$validTarget) {
+            || !in_array($grant, ['authorization_code', 'refresh_token'], true) || !$this->allowsResource($resource)) {
             throw OAuthServerException::invalidGrant('The OAuth grant is not valid for Navi memory.');
         }
 
         // Keep League's client-id aud for its bearer firewall and add the signed RFC 8707 resource URI.
-        $event->setExtraClaims($event->getExtraClaims() + ['resource' => $this->resource]);
+        $event->setExtraClaims(array_replace($event->getExtraClaims(), ['resource' => $resource]));
+    }
+
+    public function allowsResource(mixed $resource): bool
+    {
+        return is_string($resource) && null !== $this->resource
+            && 1 === preg_match('~^(https://[a-z0-9.-]+/mcp)(?:/memory)?$~D', $this->resource, $matches)
+            && in_array($resource, [$matches[1], $matches[1] . '/memory'], true);
     }
 
     public function allows(string $client, ?string $subject, array $scopes): bool

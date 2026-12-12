@@ -35,14 +35,14 @@ final readonly class NaviMemoryIdentityController
         $jwt = (new Parser(new JoseEncoder()))->parse(trim($raw));
         if (!$jwt instanceof UnencryptedToken
             || $jwt->claims()->get('jti', null) !== $token->getCredentials()
-            || $jwt->claims()->get('resource', null) !== $audience->resource) {
+            || !$audience->allowsResource($jwt->claims()->get('resource', null))) {
             return new JsonResponse(['error' => 'invalid_token'], 401, $headers + ['WWW-Authenticate' => 'Bearer error="invalid_token"']);
         }
 
         return new JsonResponse([
             'sub' => $user->getUuid(),
             'client_id' => $token->getOAuthClientId(),
-            'resource' => $audience->resource,
+            'resource' => $jwt->claims()->get('resource'),
             'scopes' => $token->getScopes(),
         ], headers: $headers);
     }
