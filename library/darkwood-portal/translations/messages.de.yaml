@@ -386,6 +386,9 @@ hello:
             slide:
                 title: Slide
                 description: Interaktive Präsentationen von Darkwood ansehen.
+            podcast:
+                title: Darkwood Podcast
+                description: Hör dir französischsprachige Folgen über Softwareentwicklung und neue Technologien an.
 
 email_login:
     address: E-Mail-Adresse

@@ -398,6 +398,9 @@ hello:
         slide:
             title: Slide
             description: Consultez les présentations interactives de Darkwood.
+        podcast:
+            title: Darkwood Podcast
+            description: Écoutez les épisodes en français sur le développement et les nouvelles technologies.
         job:
             title: Job
             description: Recherche d’emploi et de missions freelance, candidatures et suivi de prospection.

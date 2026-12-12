@@ -427,17 +427,18 @@
                 </div>
             </div>
             <div class="row justify-content-center g-4">
-                {% set featuredProjects = ['job', 'bonzai', 'slide']|map(id => id == 'bonzai'
+                {% set featuredProjects = ['job', 'bonzai', 'slide', 'podcast']|map(id => id == 'bonzai'
                     ? hello.projects|filter(project => project.id == id)|first
                     : {
                         id: id,
+                        product_logo: true,
                         primary_url: darkwood_identity.products[id].url,
                         image_asset: 'darkwood/images/products/' ~ darkwood_identity.products[id].icon,
                     }
                 )|filter(project => project) %}
                 {% set otherProjects = hello.projects|filter(project => project.id != 'bonzai') %}
                 {% for project in otherProjects|merge(featuredProjects) %}
-                {% set productLogo = project.id in ['job', 'slide'] %}
+                {% set productLogo = project.product_logo|default(false) %}
                 {% set projectTitle = ('hello.projects.items.' ~ project.id ~ '.title')|trans %}
                 <div class="col-lg-4 col-md-8 col-sm-9">
                     {% if project.primary_url %}

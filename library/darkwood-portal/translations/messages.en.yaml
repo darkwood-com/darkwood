@@ -399,6 +399,9 @@ hello:
         slide:
             title: Slide
             description: Browse and play interactive Darkwood presentations.
+        podcast:
+            title: Darkwood Podcast
+            description: Listen to French-language episodes about software development and emerging technologies.
         job:
             title: Job
             description: Job and freelance opportunity search, applications and follow-up.
