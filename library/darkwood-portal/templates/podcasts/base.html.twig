@@ -2,22 +2,12 @@
 
 {% block layout %}layout layout-podcasts dw-product-page{% endblock %}
 
-{% block head_extra %}
-    <style>
-        .layout-podcasts .nav-bar-bottom {
-            background: var(--dw-background);
-            border-top: 1px solid var(--dw-border);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-        .layout-podcasts .nav-bar-bottom .nav-link {
-            color: var(--dw-muted);
-            padding: 1rem .75rem;
-            line-height: 1.5rem;
-        }
-        @media (max-width: 767.98px) {
-            .layout-podcasts { padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom)); }
-        }
-    </style>
+{% block darkwood_styles %}
+    <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood.css') }}">
+{% endblock %}
+
+{% block css %}
+    {{ encore_entry_link_tags('podcast') }}
 {% endblock %}
 
 {% block body %}

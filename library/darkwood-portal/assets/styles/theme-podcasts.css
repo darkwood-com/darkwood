@@ -1,0 +1,21 @@
+@import "../libs/fontawesome-free-5.11.2/css/brands.css";
+@import "./portal-palettes.css";
+
+.fab { font-style: normal; }
+.fa-spotify::before { content: "\f1bc"; }
+.fa-amazon::before { content: "\f270"; }
+.fa-apple::before { content: "\f179"; }
+
+.layout-podcasts .nav-bar-bottom {
+    background: var(--dw-background);
+    border-top: 1px solid var(--dw-border);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.layout-podcasts .nav-bar-bottom .nav-link {
+    color: var(--dw-muted);
+    padding: 1rem .5rem;
+    line-height: 1.5rem;
+}
+@media (max-width: 767.98px) {
+    .layout-podcasts { padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom)); }
+}

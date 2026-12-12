@@ -36,7 +36,9 @@
     {% set hreflang = page_hreflang|default(hreflang_data(page.page.ref, entity|default(null))) %}
     {{ include('common/partials/hreflangs.html.twig', hreflang) }}
 
-    <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood-shared.css') }}">
+    {% block darkwood_styles %}
+        <link rel="stylesheet" href="{{ asset('darkwood/styles/darkwood-shared.css') }}">
+    {% endblock %}
     {% set current_route = app.request.attributes.get('_route') %}
     {% if current_route != 'darkwood_home' %}
         <link rel="stylesheet" href="{{ asset('darkwood/styles/catalog.css') }}">

@@ -41,6 +41,7 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/js/app.js')
+    .addStyleEntry('podcast', './assets/styles/theme-podcasts.css')
     .addStyleEntry('article-index', './assets/styles/article-index.css')
     .addStyleEntry('darkwood-home', [
         './vendor/darkwood/darkwood-bundle/assets/styles/catalog.css',
