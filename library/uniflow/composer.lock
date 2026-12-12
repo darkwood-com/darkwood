@@ -1684,21 +1684,24 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53"
+                "reference": "89ba17ac1c03871cc17b72700f5a62efcd261f31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53",
-                "reference": "9ff58ab9f8a25a4af8431be5ebfcd8aed9200e53",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/89ba17ac1c03871cc17b72700f5a62efcd261f31",
+                "reference": "89ba17ac1c03871cc17b72700f5a62efcd261f31",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
                 "symfony/asset": "^7.4 || ^8.1",
                 "symfony/asset-mapper": "^7.4 || ^8.1",
+                "symfony/dotenv": "^7.4 || ^8.1",
                 "symfony/framework-bundle": "^7.4 || ^8.1",
+                "symfony/mailer": "^7.4 || ^8.1",
                 "symfony/translation": "^7.4 || ^8.1",
-                "symfony/twig-bundle": "^7.4 || ^8.1"
+                "symfony/twig-bundle": "^7.4 || ^8.1",
+                "symfony/uid": "^7.4 || ^8.1"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -1723,8 +1726,7 @@
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
                 "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-11T13:45:17+00:00",
-            "published-time": "2026-12-11T13:45:22+00:00"
+            "time": "2026-12-12T00:39:37+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
