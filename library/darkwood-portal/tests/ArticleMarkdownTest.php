@@ -79,6 +79,35 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringContainsString('allowfullscreen=""', $html);
     }
 
+    public function testEditorialYoutubePlayerPrecedesTheFreeAndSubscriberBodies(): void
+    {
+        $template = (string) file_get_contents(dirname(__DIR__) . '/templates/blog/pages/article.html.twig');
+        self::assertSame(1, preg_match('~<div class="show_links">.*?</div>~s', $template, $body));
+        $renderer = $this->renderer(new Translator('fr'));
+        $twig = new \Twig\Environment(new \Twig\Loader\ArrayLoader(['body' => $body[0]]));
+        $twig->addExtension(new \Twig\Extension\StringLoaderExtension());
+        $twig->addFilter(new \Twig\TwigFilter('article_markdown', $renderer->render(...), ['is_safe' => ['html']]));
+        $twig->addFilter(new \Twig\TwigFilter('markdown_to_html', $renderer->render(...), ['is_safe' => ['html']]));
+        $twig->addFilter(new \Twig\TwigFilter('limit_markdown_source', static fn (string $source): string => $source));
+        $twig->addFunction(new \Twig\TwigFunction('is_granted', static fn (): bool => false));
+
+        foreach ([false, true] as $premium) {
+            $html = $twig->render('body', [
+                'articleVideo' => self::block('youtube', 'https://www.youtube.com/watch?v=x-LXimv_jJA'),
+                'article' => ['isPremium' => true],
+                'isPremiumArticle' => true,
+                'isPremiumUser' => $premium,
+                'articleBody' => 'Free paragraph',
+                'premiumBody' => 'Premium paragraph',
+            ]);
+            $visible = $premium ? 'Premium paragraph' : 'Free paragraph';
+            $hidden = $premium ? 'Free paragraph' : 'Premium paragraph';
+            self::assertSame(1, substr_count($html, '<iframe'));
+            self::assertMatchesRegularExpression('~https://www.youtube.com/embed/x-LXimv_jJA.*<p>' . $visible . '</p>~s', $html);
+            self::assertStringNotContainsString($hidden, $html);
+        }
+    }
+
     public function testYouTubeEmbedsUseOnlyValidatedVideoIds(): void
     {
         $renderer = $this->renderer(new Translator('fr'));

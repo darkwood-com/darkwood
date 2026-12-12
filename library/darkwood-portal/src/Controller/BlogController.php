@@ -226,11 +226,22 @@ class BlogController extends AbstractController
         $translation = $article->getOneTranslation($request->getLocale());
         $safeMarkdown = DarkwoodEmbedExtension::usedIn((string) $translation->getContent())
             || DarkwoodEmbedExtension::usedIn((string) $translation->getPremiumContent());
+        $videoId = $article->getMetadata()['youtube_short_id'] ?? null;
+        $articleVideo = DarkwoodEmbedExtension::isYouTubeVideoId($videoId)
+            ? "```darkwood-embed
+" . json_encode([
+                'type' => 'youtube',
+                'url' => 'https://www.youtube.com/watch?v=' . $videoId,
+                'title' => mb_substr($translation->getTitle(), 0, 160),
+            ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "
+```"
+            : null;
         $response = $this->render('blog/pages/article.html.twig', [
             'page' => $page,
             'article' => $article,
             'entity' => $translation,
             'safeMarkdown' => $safeMarkdown,
+            'articleVideo' => $articleVideo,
             'showLinks' => true,
             'form' => $form,
             'comments' => $comments,
@@ -240,7 +251,7 @@ class BlogController extends AbstractController
             'relatedArticles' => $this->articleService->findRelatedArticles($article, $request->getLocale(), 4),
         ]);
 
-        if ($safeMarkdown) {
+        if ($safeMarkdown || null !== $articleVideo) {
             $response->headers->set('Content-Security-Policy', DarkwoodEmbedExtension::FRAME_POLICY);
         }
 

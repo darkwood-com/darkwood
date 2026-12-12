@@ -53,6 +53,12 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         return str_contains($markdown, 'darkwood-embed');
     }
 
+    /** @phpstan-assert-if-true string $videoId */
+    public static function isYouTubeVideoId(mixed $videoId): bool
+    {
+        return is_string($videoId) && preg_match('~\A[A-Za-z0-9_-]{11}\z~D', $videoId) === 1;
+    }
+
     public function register(EnvironmentBuilderInterface $environment): void
     {
         $environment->addRenderer(FencedCode::class, $this, 20);

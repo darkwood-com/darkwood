@@ -18,6 +18,37 @@ use function dirname;
 
 final class ArticleCoverTest extends WebTestCase
 {
+    public function testEditorialVideoUpdatesOnlyTheSharedMetadata(): void
+    {
+        $service = $this->getMockBuilder(BlogArticleService::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['save'])
+            ->getMock();
+        $service->expects(self::exactly(2))->method('save')->willReturnArgument(0);
+        foreach ([ArticleType::Watch, ArticleType::Creator] as $type) {
+            $article = new Article();
+            $article->setType($type);
+            $translation = new ArticleTranslation();
+            $translation->setLocale('fr');
+            $translation->setContent('Free content');
+            $translation->setPremiumContent('Premium content');
+            $article->addTranslation($translation);
+            $article->setMetadata(['generated_cover_files' => ['fr' => 'cover.webp']]);
+
+            self::assertSame('x-LXimv_jJA', $service->updateEditorialVideo($article, $type, 'x-LXimv_jJA')['youtube_short_id']);
+            $service->updateEditorialVideo($article, $type, 'x-LXimv_jJA');
+            $service->setEditorialMetadata($article, ['editorial_note' => 'revised', 'youtube_short_id' => 'ignored']);
+
+            self::assertSame('Free content', $translation->getContent());
+            self::assertSame('Premium content', $translation->getPremiumContent());
+            self::assertSame([
+                'generated_cover_files' => ['fr' => 'cover.webp'],
+                'youtube_short_id' => 'x-LXimv_jJA',
+                'editorial_note' => 'revised',
+            ], $article->getMetadata());
+        }
+    }
+
     public function testGeneratedCoverReplacesSourceCoversButKeepsValidGeneratedCovers(): void
     {
         self::bootKernel();

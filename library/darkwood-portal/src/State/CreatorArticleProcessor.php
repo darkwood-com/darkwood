@@ -50,6 +50,9 @@ final readonly class CreatorArticleProcessor implements ProcessorInterface
         }
 
         $existing = $this->articles->findOneByGenerationId((string) $payload['generation_id']);
+        if (array_key_exists('youtube_short_id', $payload)) {
+            return $this->articleService->updateEditorialVideo($existing, ArticleType::Creator, $payload['youtube_short_id']);
+        }
         if (true === ($payload['cover_only'] ?? false)) {
             return $this->articleService->updateEditorialCover($existing, ArticleType::Creator, $payload);
         }
@@ -69,12 +72,7 @@ final readonly class CreatorArticleProcessor implements ProcessorInterface
 
         $article->setIsPremium($isPremium);
         $article->setGenerationId((string) $payload['generation_id']);
-        $metadata = is_array($payload['metadata'] ?? null) ? $payload['metadata'] : [];
-        unset($metadata['generated_cover_files']);
-        if (isset($article->getMetadata()['generated_cover_files'])) {
-            $metadata['generated_cover_files'] = $article->getMetadata()['generated_cover_files'];
-        }
-        $article->setMetadata($metadata);
+        $this->articleService->setEditorialMetadata($article, $payload['metadata'] ?? null);
 
         foreach ($translationsPayload as $index => $translationData) {
             if (!is_array($translationData)) {

@@ -63,6 +63,9 @@
 {% set premiumBody = articleTranslation.premiumContent|default('') %}
 {% set bodyTooLarge = articleBody|length > 100000 or premiumBody|length > 100000 %}
 <div class="show_links">
+    {% if articleVideo|default(null) %}
+        {{ articleVideo|article_markdown }}
+    {% endif %}
     {% if is_granted('ROLE_SUPER_ADMIN') and isPremiumArticle %}
         {{ safeMarkdown|default(false) ? articleBody|limit_markdown_source|article_markdown : articleBody|limit_markdown_source|markdown_to_html }}
         {% if premiumBody %}

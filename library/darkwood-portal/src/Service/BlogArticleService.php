@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Entity\Article;
 use App\Entity\ArticleTranslation;
 use App\Enum\ArticleType;
+use App\Markdown\DarkwoodEmbedExtension;
 use App\Repository\ArticleRepository;
 use App\Repository\ArticleTranslationRepository;
 use DateTime;
@@ -16,6 +17,7 @@ use Doctrine\ORM\Tools\Pagination\Paginator;
 use finfo;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -125,6 +127,34 @@ class BlogArticleService
         $default = $this->parameterBagInterface->get('kernel.project_dir') . '/public/common/images/site/cover.png';
 
         return !is_file($default) || hash_file('sha256', $path) !== hash_file('sha256', $default);
+    }
+
+    public function setEditorialMetadata(Article $article, mixed $metadata): void
+    {
+        $metadata = is_array($metadata) ? $metadata : [];
+        $managed = array_intersect_key($article->getMetadata(), array_flip(['generated_cover_files', 'youtube_short_id']));
+        unset($metadata['generated_cover_files'], $metadata['youtube_short_id']);
+        $article->setMetadata($managed + $metadata);
+    }
+
+    /** @return array{id: ?int, youtube_short_id: string} */
+    public function updateEditorialVideo(?Article $article, ArticleType $type, mixed $videoId): array
+    {
+        if (null === $article || $type !== $article->getType()) {
+            throw new NotFoundHttpException('Published article not found.');
+        }
+        if (!DarkwoodEmbedExtension::isYouTubeVideoId($videoId)) {
+            throw new BadRequestHttpException('Field "youtube_short_id" must be a YouTube video ID.');
+        }
+
+        $metadata = $article->getMetadata();
+        if (($metadata['youtube_short_id'] ?? null) !== $videoId) {
+            $metadata['youtube_short_id'] = $videoId;
+            $article->setMetadata($metadata);
+            $this->save($article);
+        }
+
+        return ['id' => $article->getId(), 'youtube_short_id' => $videoId];
     }
 
     /** @param array<string, mixed> $payload */
