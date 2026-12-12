@@ -8,6 +8,9 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
+use function in_array;
+use function ini_get;
+
 /**
  * GD decodes the whole source image before LiipImagine resizes it: a 24-megapixel upload needs about 100 MB
  * for the bitmap alone, and an outbound crop holds a second copy. Raise the limit only for those requests
@@ -22,7 +25,7 @@ final readonly class ImageFilterMemorySubscriber
 
     public function __invoke(RequestEvent $event): void
     {
-        if (!$event->isMainRequest() || !\in_array($event->getRequest()->attributes->get('_route'), self::FILTER_ROUTES, true)) {
+        if (!$event->isMainRequest() || !in_array($event->getRequest()->attributes->get('_route'), self::FILTER_ROUTES, true)) {
             return;
         }
 

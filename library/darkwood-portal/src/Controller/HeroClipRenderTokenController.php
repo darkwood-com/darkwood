@@ -56,7 +56,8 @@ final class HeroClipRenderTokenController extends AbstractController
             ->canOnlyBeUsedAfter($issuedAt)
             ->expiresAt($issuedAt->modify('+5 minutes'))
             ->withClaim('scopes', ['openid', 'heroclip.social-render'])
-            ->getToken($jwt->signer(), $jwt->signingKey());
+            ->getToken($jwt->signer(), $jwt->signingKey())
+        ;
 
         return new JsonResponse([
             'access_token' => $accessToken->toString(),

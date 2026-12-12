@@ -10,6 +10,8 @@ use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
+use function count;
+
 final readonly class PublishedPodcasts
 {
     public const string FEED_URL = 'https://anchor.fm/s/1010b56b0/podcast/rss';
@@ -27,6 +29,7 @@ final readonly class PublishedPodcasts
     {
         return $this->cache->get('darkwood_podcast_published_episodes', function (ItemInterface $cacheItem): ?array {
             $cacheItem->expiresAfter(60);
+
             try {
                 $response = $this->httpClient->request('GET', self::FEED_URL, ['max_duration' => 6]);
                 $xml = $response->getContent();

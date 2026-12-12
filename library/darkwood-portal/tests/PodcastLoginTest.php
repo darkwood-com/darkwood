@@ -7,15 +7,15 @@ namespace App\Tests;
 use App\Controller\PodcastLoginController;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class PodcastLoginTest extends WebTestCase
 {
     public function testAnonymousListenerIsSentToIdentityWithReturnPath(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $target = 'https://' . self::getContainer()->getParameter('darkwood_host') . '/fr/auth/podcast/podcasts';
         $client->request('GET', $target);
 
@@ -40,7 +40,7 @@ final class PodcastLoginTest extends WebTestCase
             $request->getSession()->set('_security.main.target_path', $url);
             $response = $controller->identity($request, $destination);
 
-            self::assertSame('https://' . $container->getParameter('podcasts_host') . ('en' === $locale ? '/' : "/$locale/$destination"), $response->headers->get('Location'));
+            self::assertSame('https://' . $container->getParameter('podcasts_host') . ('en' === $locale ? '/' : "/{$locale}/{$destination}"), $response->headers->get('Location'));
             self::assertFalse($request->getSession()->has('_security.main.target_path'));
         }
     }

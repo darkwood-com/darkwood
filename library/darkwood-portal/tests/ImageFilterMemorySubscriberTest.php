@@ -10,12 +10,14 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 
+use function ini_get;
+
 final class ImageFilterMemorySubscriberTest extends TestCase
 {
     // Leave room for the booted Symfony kernel while staying below the image limit.
     private const string INITIAL_LIMIT = '256M';
 
-    private string|false $memoryLimit;
+    private false|string $memoryLimit;
 
     protected function setUp(): void
     {
@@ -47,6 +49,6 @@ final class ImageFilterMemorySubscriberTest extends TestCase
         $request = new Request();
         $request->attributes->set('_route', $route);
 
-        (new ImageFilterMemorySubscriber())(new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
+        (new ImageFilterMemorySubscriber())(new RequestEvent(self::createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST));
     }
 }

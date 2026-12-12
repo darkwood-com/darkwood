@@ -42,7 +42,9 @@ final class AdminAppContentFormTest extends TestCase
                 if ('contents' === $name) {
                     self::assertSame(CollectionType::class, $type);
                     self::assertFalse($options['allow_delete']);
-                    self::assertEquals([new Unique(fields: ['slug'])], $options['constraints']);
+                    self::assertCount(1, $options['constraints']);
+                    self::assertInstanceOf(Unique::class, $options['constraints'][0]);
+                    self::assertSame(['slug'], $options['constraints'][0]->fields);
                 }
 
                 return $form;

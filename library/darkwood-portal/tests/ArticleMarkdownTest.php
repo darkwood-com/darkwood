@@ -11,6 +11,12 @@ use Symfony\Component\AssetMapper\AssetMapperInterface;
 use Symfony\Component\AssetMapper\MappedAsset;
 use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Translator;
+use Twig\Environment;
+use Twig\Extension\StringLoaderExtension;
+use Twig\TwigFilter;
+use Twig\TwigFunction;
+
+use function dirname;
 
 final class ArticleMarkdownTest extends TestCase
 {
@@ -84,12 +90,12 @@ final class ArticleMarkdownTest extends TestCase
         $template = (string) file_get_contents(dirname(__DIR__) . '/templates/blog/pages/article.html.twig');
         self::assertSame(1, preg_match('~<div class="show_links">.*?</div>~s', $template, $body));
         $renderer = $this->renderer(new Translator('fr'));
-        $twig = new \Twig\Environment(new \Twig\Loader\ArrayLoader(['body' => $body[0]]));
-        $twig->addExtension(new \Twig\Extension\StringLoaderExtension());
-        $twig->addFilter(new \Twig\TwigFilter('article_markdown', $renderer->render(...), ['is_safe' => ['html']]));
-        $twig->addFilter(new \Twig\TwigFilter('markdown_to_html', $renderer->render(...), ['is_safe' => ['html']]));
-        $twig->addFilter(new \Twig\TwigFilter('limit_markdown_source', static fn (string $source): string => $source));
-        $twig->addFunction(new \Twig\TwigFunction('is_granted', static fn (): bool => false));
+        $twig = new Environment(new \Twig\Loader\ArrayLoader(['body' => $body[0]]));
+        $twig->addExtension(new StringLoaderExtension());
+        $twig->addFilter(new TwigFilter('article_markdown', $renderer->render(...), ['is_safe' => ['html']]));
+        $twig->addFilter(new TwigFilter('markdown_to_html', $renderer->render(...), ['is_safe' => ['html']]));
+        $twig->addFilter(new TwigFilter('limit_markdown_source', static fn (string $source): string => $source));
+        $twig->addFunction(new TwigFunction('is_granted', static fn (): bool => false));
 
         foreach ([false, true] as $premium) {
             $html = $twig->render('body', [

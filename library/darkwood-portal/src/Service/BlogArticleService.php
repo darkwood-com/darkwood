@@ -228,12 +228,6 @@ class BlogArticleService
         return $locales;
     }
 
-    private function matchesGeneratedCover(Article $article, ArticleTranslation $translation): bool
-    {
-        return null !== $translation->getImageName()
-            && $translation->getImageName() === ($article->getMetadata()['generated_cover_files'][$translation->getLocale()] ?? null);
-    }
-
     /** @param list<string> $coveredTranslations */
     public function saveEditorialPublication(Article $article, array $payload, array $coveredTranslations): void
     {
@@ -500,6 +494,12 @@ class BlogArticleService
     public function findLatestCreatorArticle(?string $locale): ?Article
     {
         return $this->articleRepository->findLatestCreatorArticle($locale);
+    }
+
+    private function matchesGeneratedCover(Article $article, ArticleTranslation $translation): bool
+    {
+        return null !== $translation->getImageName()
+            && $translation->getImageName() === ($article->getMetadata()['generated_cover_files'][$translation->getLocale()] ?? null);
     }
 
     /**

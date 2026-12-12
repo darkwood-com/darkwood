@@ -8,6 +8,7 @@ use App\Entity\Article;
 use App\Entity\ArticleTranslation;
 use App\Enum\ArticleType;
 use App\Service\BlogArticleService;
+use SplFileInfo;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Filesystem\Filesystem;
@@ -23,7 +24,8 @@ final class ArticleCoverTest extends WebTestCase
         $service = $this->getMockBuilder(BlogArticleService::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['save'])
-            ->getMock();
+            ->getMock()
+        ;
         $service->expects(self::exactly(2))->method('save')->willReturnArgument(0);
         foreach ([ArticleType::Watch, ArticleType::Creator] as $type) {
             $article = new Article();
@@ -90,7 +92,7 @@ final class ArticleCoverTest extends WebTestCase
             self::assertNull($translations['en']->getImage());
         } finally {
             $file = $translations['fr']->getImage();
-            $filesystem->remove($file instanceof \SplFileInfo ? [$original, $file->getPathname()] : $original);
+            $filesystem->remove($file instanceof SplFileInfo ? [$original, $file->getPathname()] : $original);
         }
     }
 

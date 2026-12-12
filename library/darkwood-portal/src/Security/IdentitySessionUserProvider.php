@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use InvalidArgumentException;
 use Symfony\Bridge\Doctrine\Security\User\EntityUserProvider;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
@@ -30,7 +31,7 @@ final readonly class IdentitySessionUserProvider implements AttributesBasedUserP
     {
         try {
             $refreshed = $this->inner->refreshUser($user);
-        } catch (\InvalidArgumentException $exception) {
+        } catch (InvalidArgumentException $exception) {
             // Sessions serialized before the account identifier changed carry no usable identifier: sign them out.
             throw new UserNotFoundException('The session user can no longer be identified.', 0, $exception);
         }

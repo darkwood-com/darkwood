@@ -228,13 +228,13 @@ class BlogController extends AbstractController
             || DarkwoodEmbedExtension::usedIn((string) $translation->getPremiumContent());
         $videoId = $article->getMetadata()['youtube_short_id'] ?? null;
         $articleVideo = DarkwoodEmbedExtension::isYouTubeVideoId($videoId)
-            ? "```darkwood-embed
-" . json_encode([
+            ? '```darkwood-embed
+' . json_encode([
                 'type' => 'youtube',
                 'url' => 'https://www.youtube.com/watch?v=' . $videoId,
                 'title' => mb_substr($translation->getTitle(), 0, 160),
-            ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . "
-```"
+            ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE) . '
+```'
             : null;
         $response = $this->render('blog/pages/article.html.twig', [
             'page' => $page,

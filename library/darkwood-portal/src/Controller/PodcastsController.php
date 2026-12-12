@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 
+use function array_slice;
+
 #[Route(host: '%podcasts_host%')]
 class PodcastsController extends AbstractController
 {
