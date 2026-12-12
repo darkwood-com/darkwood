@@ -45,7 +45,7 @@ final readonly class DarkwoodPortalMcp
                 'id' => (string) $app->getRef(),
                 'name' => $translation->getTitle(),
                 'category' => 'archive',
-                'url' => 'https://apps.darkwood.com/' . rawurlencode((string) $app->getRef()),
+                'url' => 'https://app.darkwood.com/' . rawurlencode((string) $app->getRef()),
                 'status' => 'public',
                 'function' => $translation->getDescription() ?? $this->excerpt((string) $translation->getContent(), 300),
                 'technologies' => [],
@@ -97,7 +97,7 @@ final readonly class DarkwoodPortalMcp
                 'description' => $translation->getDescription(),
                 'documentation' => $this->excerpt((string) $translation->getContent(), 4000),
                 'features' => array_slice($features, 0, 20),
-                'url' => 'https://apps.darkwood.com/' . rawurlencode((string) $app->getRef()),
+                'url' => 'https://app.darkwood.com/' . rawurlencode((string) $app->getRef()),
                 'status' => 'public',
                 'locale' => $translation->getLocale(),
             ], 'readOnly' => true];

@@ -74,7 +74,7 @@
         :page="$pageCount" :pages="$pageCount">
         <ul class="retrospective-points retrospective-sources">
             <li><a href="https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia">Knotwild, l’article avec le jeu intégré</a></li>
-            <li><a href="https://apps.darkwood.com/media/apps/projects/hellcats-over-the-pacific/releases/7a689e4c9-native/index.html">Hellcats, la démo Godot</a></li>
+            <li><a href="https://app.darkwood.com/media/apps/projects/hellcats-over-the-pacific/releases/7a689e4c9-native/index.html">Hellcats, la démo Godot</a></li>
             <li><a href="https://heroclip.darkwood.com/clips/forest-of-signals-long">Forest of Signals, les huit scènes du storyboard</a></li>
             <li><a href="https://symfony.com/hackathon/projects/darkwood-mcp-experience">Darkwood MCP Experience, la démo du hackathon</a></li>
             <li><a href="https://github.com/darkwood-com/darkwood">Les sources publiques de Darkwood</a></li>

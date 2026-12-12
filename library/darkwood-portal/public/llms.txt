@@ -9,7 +9,7 @@ Read and summarize public pages, follow internal links for context, and attribut
 - [Darkwood](https://darkwood.com/): Projects, news and the game community.
 - [Darkwood Blog](https://blog.darkwood.com/): Technical articles and tutorials.
 - [Hello](https://hello.darkwood.com/): Professional profile, projects and contact.
-- [Apps](https://apps.darkwood.com/): Applications and projects.
+- [Apps](https://app.darkwood.com/): Applications and projects.
 - [Photos](https://photos.darkwood.com/): Public photo galleries.
 
 ## Feeds and indexes

@@ -17,13 +17,13 @@ final class ResponseHeadersSubscriberTest extends TestCase
     {
         $response = $this->invokeSubscriber(
             'blog_article',
-            '<iframe data-cross-origin-isolated src="https://apps.darkwood.com/game"></iframe>',
+            '<iframe data-cross-origin-isolated src="https://app.darkwood.com/game"></iframe>',
         );
 
         self::assertSame('same-origin', $response->headers->get('Cross-Origin-Opener-Policy'));
         self::assertSame('credentialless', $response->headers->get('Cross-Origin-Embedder-Policy'));
         self::assertSame(
-            'cross-origin-isolated=(self "https://apps.darkwood.com")',
+            'cross-origin-isolated=(self "https://app.darkwood.com")',
             $response->headers->get('Permissions-Policy'),
         );
     }
@@ -41,7 +41,7 @@ final class ResponseHeadersSubscriberTest extends TestCase
     {
         $response = $this->invokeSubscriber(
             'darkwood_home',
-            '<iframe data-cross-origin-isolated src="https://apps.darkwood.com/game"></iframe>',
+            '<iframe data-cross-origin-isolated src="https://app.darkwood.com/game"></iframe>',
         );
 
         self::assertFalse($response->headers->has('Cross-Origin-Opener-Policy'));

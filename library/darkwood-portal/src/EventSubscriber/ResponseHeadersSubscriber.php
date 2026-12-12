@@ -38,6 +38,6 @@ final readonly class ResponseHeadersSubscriber
 
         $headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         $headers->set('Cross-Origin-Embedder-Policy', 'credentialless');
-        $headers->set('Permissions-Policy', 'cross-origin-isolated=(self "https://apps.darkwood.com")');
+        $headers->set('Permissions-Policy', 'cross-origin-isolated=(self "https://app.darkwood.com")');
     }
 }
