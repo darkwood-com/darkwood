@@ -35,9 +35,7 @@ class ContactService
     public function save(Contact $contact): Contact
     {
         $this->em->wrapInTransaction(function () use ($contact): void {
-            if ($contact->needsCustomer()) {
-                $contact->setCustomerUid($this->customers->findOrCreate($contact->getEmail())['uid']);
-            }
+            $contact->setCustomerUid($this->customers->findOrCreate($contact->getEmail())['uid']);
             $contact->setUpdated(new DateTime('now'));
             $this->em->persist($contact);
         });

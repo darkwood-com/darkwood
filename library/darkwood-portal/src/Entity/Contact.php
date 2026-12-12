@@ -26,12 +26,8 @@ class Contact
     #[ORM\GeneratedValue(strategy: 'AUTO')]
     private ?int $id = null;
 
-    #[ORM\Column(length: 36, nullable: true)]
+    #[ORM\Column(length: 36)]
     private ?string $customerUid = null;
-
-    // Retained for unresolved historical contacts.
-    #[ORM\Column(name: 'email', length: 255, nullable: true)]
-    private ?string $legacyEmail = null;
 
     #[Assert\NotBlank(message: 'common.comment.required_email')]
     #[Assert\Email(message: '{{ value }} is invalid.', mode: 'strict')]
@@ -74,12 +70,6 @@ class Contact
     public function setCustomerUid(string $uid): void
     {
         $this->customerUid = $uid;
-        $this->legacyEmail = null;
-    }
-
-    public function needsCustomer(): bool
-    {
-        return null === $this->legacyEmail || Customer::normalizeEmail($this->getEmail()) !== Customer::normalizeEmail($this->legacyEmail);
     }
 
     /**
@@ -87,7 +77,7 @@ class Contact
      */
     public function getEmail(): string
     {
-        return $this->email ?? $this->legacyEmail ?? '';
+        return $this->email ?? '';
     }
 
     /**
