@@ -2,25 +2,26 @@
 
 {% block body %}
 <div class="container mt-5">
-    <h1 class="text-center mb-4">Podcasts</h1>
+    <h1 class="text-center mb-4">{{ podcast.title ?? 'Darkwood Podcast' }}</h1>
 
     <div class="card mb-4">
     {% if podcast is null %}
         <div class="card-body d-flex flex-column justify-content-center">
-            <p class="card-text">{{ page.content|markdown_to_html }}</p>
+            <img src="{{ podcastCover }}" width="240" height="240" class="img-fluid mx-auto mb-3" alt="Darkwood Podcast">
+            {{ page.content|markdown_to_html }}
         </div>
     {% else %}
         <img src="{{ podcast.cover }}" class="card-img-top w-md-50" alt="{{ podcast.title }}" style="max-height: 300px; object-fit: cover;">
         <div class="card-body d-flex flex-column justify-content-center">
-            <h5 class="card-title">{{ podcast.title }}</h5>
             <p class="card-text">{{ podcast.description }}</p>
-            <audio controls class="w-100">
+            <audio controls preload="metadata" class="w-100">
                 <source src="{{ podcast.audio_file }}" type="audio/mpeg">
                 Your browser does not support the audio element.
             </audio>
         </div>
     {% endif %}
 		<div class="card-footer">
+			<a href="{{ path('podcasts_rss') }}" class="btn btn-outline-secondary mb-2">RSS</a>
 			<div class="row">
 				<div class="col-6 mb-2">
 					<div class="d-grid gap-2">
@@ -72,16 +73,16 @@
 		</style>
 	</div>
 
-    {% for podcast in podcasts %}
+    {% if podcast is null %}
+    {% for episode in podcasts %}
     <div class="row">
         <div class="col-md-12">
             <div class="card">
-                <img src="{{ podcast.cover }}" class="card-img-top" alt="{{ podcast.title }}">
                 <div class="card-body">
-                    <h5 class="card-title">{{ podcast.title }}</h5>
-                    <p class="card-text">{{ podcast.description }}</p>
-                    <audio controls class="w-100">
-                        <source src="{{ podcast.audio_file }}" type="audio/mpeg">
+                    <h2 class="h5 card-title"><a href="{{ path('podcasts_home', {slug: episode.id}) }}">{{ episode.title }}</a></h2>
+                    <p class="card-text">{{ episode.description }}</p>
+                    <audio controls preload="none" class="w-100">
+                        <source src="{{ episode.audio_file }}" type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
                 </div>
@@ -89,5 +90,6 @@
         </div>
     </div>
     {% endfor %}
+    {% endif %}
 </div>
 {% endblock %}

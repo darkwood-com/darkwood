@@ -20,5 +20,6 @@ final class PublicProductCatalogTest extends TestCase
         self::assertSame('https://flow.darkwood.com/', $catalog->find('Darkwood Flow')['url']);
         self::assertSame('https://uniflow.io/', $catalog->find('uniflow')['url']);
         self::assertSame('https://geo.darkwood.com/', $catalog->find('geo')['url']);
+        self::assertSame('https://podcast.darkwood.com/', $catalog->find('Darkwood Podcast')['url']);
     }
 }

@@ -4,7 +4,7 @@
 		<description><![CDATA[Darkwood Podcast]]></description>
 		<link>{{ url('podcasts_home.en') }}</link>
 		<image>
-			<url>https://darkwood.com/common/images/site/cover.png</url>
+			<url>{{ podcastCover }}</url>
 			<title>Darkwood Podcast</title>
 			<link>{{ url('podcasts_home.en') }}</link>
 		</image>
@@ -26,20 +26,20 @@
 		<itunes:category text="News">
 			<itunes:category text="Tech News"/>
 		</itunes:category>
-		<itunes:image href="https://darkwood.com/common/images/site/cover.png"/>
+		<itunes:image href="{{ podcastCover }}"/>
 		{% for podcast in podcasts %}
 		<item>
-			<title><![CDATA[{{ podcast.title }}]]></title>
-			<description><![CDATA[{{ podcast.description|raw }}]]></description>
-			<link>{{ podcast.audio_file }}</link>
+			<title>{{ podcast.title }}</title>
+			<description>{{ podcast.description }}</description>
+			<link>{{ url('podcasts_home.fr', {slug: podcast.id}) }}</link>
 			<guid isPermaLink="false">{{ podcast.id }}</guid>
 			<dc:creator><![CDATA[Darkwood]]></dc:creator>
-			<pubDate>{{ podcast.creation_date|date("D, d M Y H:i:s T") }}</pubDate>
-			<enclosure url="{{ podcast.audio_file }}" type="audio/mpeg"/>
-			<itunes:summary><![CDATA[{{ podcast.description|raw }}]]></itunes:summary>
+			<pubDate>{{ podcast.published|date("D, d M Y H:i:s T", "UTC") }}</pubDate>
+			<enclosure url="{{ podcast.audio_file }}" length="{{ podcast.audio_bytes }}" type="audio/mpeg"/>
+			<itunes:summary>{{ podcast.description }}</itunes:summary>
 			<itunes:explicit>false</itunes:explicit>
 			<itunes:duration>{{ podcast.duration }}</itunes:duration>
-			<itunes:image href="{{ podcast.image_url }}"/>
+			<itunes:image href="{{ podcast.cover }}"/>
 			<itunes:episodeType>full</itunes:episodeType>
 		</item>
 		{% endfor %}

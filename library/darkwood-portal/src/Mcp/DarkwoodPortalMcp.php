@@ -180,7 +180,7 @@ final readonly class DarkwoodPortalMcp
                 ['name' => 'Artificial intelligence and creative tools', 'products' => ['HeroClip']],
                 ['name' => 'Automation', 'products' => ['Darkwood Flow', 'Uniflow'], 'distinction' => 'Darkwood Flow is a PHP asynchronous orchestration engine; Uniflow is a workflow automation and creation platform.'],
                 ['name' => 'Games', 'products' => ['Darkwaar Games']],
-                ['name' => 'Media', 'products' => ['DJ Matyo', 'HeroClip']],
+                ['name' => 'Media', 'products' => ['DJ Matyo', 'HeroClip', 'Darkwood Podcast']],
                 ['name' => 'Geographic data', 'products' => ['Darkwood Geo']],
             ],
             'products' => $this->products->all(),

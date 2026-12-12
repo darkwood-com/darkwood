@@ -4,26 +4,19 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\Service\BaserowService;
+use App\Service\PublishedPodcasts;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Cache\CacheInterface;
-use Symfony\Contracts\Cache\ItemInterface;
-use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
-
-use function sprintf;
 
 #[Route(host: '%podcasts_host%')]
 class PodcastsController extends AbstractController
 {
     public function __construct(
         private readonly CommonController $commonController,
-        private readonly BaserowService $baserowService,
-        private readonly HttpClientInterface $httpClient,
-        private readonly CacheInterface $cache,
+        private readonly PublishedPodcasts $publishedPodcasts,
     ) {}
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'podcasts_sitemap_xml')]
@@ -35,13 +28,18 @@ class PodcastsController extends AbstractController
     #[Route('/feed.rss', name: 'podcasts_rss')]
     public function generateRssFeed(): Response
     {
-        $podcasts = $this->fetchAndCachePodcasts();
+        $episodes = $this->publishedPodcasts->episodes();
+
+        if ($episodes === null) {
+            throw new ServiceUnavailableHttpException(60, 'The podcast feed is temporarily unavailable.');
+        }
 
         $response = new Response();
         $response->headers->set('Content-Type', 'application/xml; charset=utf-8');
 
         return $this->render('podcasts/pages/feed_rss.html.twig', [
-            'podcasts' => $podcasts,
+            'podcasts' => $episodes,
+            'podcastCover' => PublishedPodcasts::COVER_URL,
         ], $response);
     }
 
@@ -49,87 +47,29 @@ class PodcastsController extends AbstractController
     public function home(Request $request, $ref, ?string $slug = null): Response
     {
         $page = $this->commonController->getPage($request, $ref);
-        $podcasts = $this->fetchAndCachePodcasts();
+        $episodes = $this->publishedPodcasts->episodes();
         $podcast = null;
-
         if ($slug !== null) {
-            $podcast = array_filter($podcasts, static fn ($podcast) => $podcast['slug'] === $slug);
-            if ($podcast === []) {
-                throw $this->createNotFoundException('Podcast not found');
+            if ($episodes === null) {
+                throw new ServiceUnavailableHttpException(60, 'The episode catalogue is temporarily unavailable.');
             }
+
+            $podcast = $episodes[$slug] ?? throw $this->createNotFoundException('Podcast not found.');
         }
 
         $podcastLinks = [
             'spotify' => 'https://open.spotify.com/show/0cUSC0ZhYFkDAXL7AvwJqD',
             'deezer' => 'https://www.deezer.com/fr/playlist/13537583503',
             'amazon_music' => 'https://music.amazon.fr/podcasts/f2a8b592-b204-4b6f-a8d0-0d38e67aaeaf/darkwood-podcast',
-            'apple_podcasts' => 'https://podcastsconnect.apple.com/my-podcasts',
+            'apple_podcasts' => 'https://podcasts.apple.com/fr/podcast/darkwood-podcast/id1796409010',
         ];
 
         return $this->render('podcasts/pages/home.html.twig', [
             'page' => $page,
             'podcast' => $podcast,
-            'podcasts' => $podcasts,
+            'podcasts' => $episodes ?? [],
             'podcastLinks' => $podcastLinks,
+            'podcastCover' => PublishedPodcasts::COVER_URL,
         ]);
-    }
-
-    private function fetchAndCachePodcasts(): array
-    {
-        if (!$this->baserowService->isConfigured()) {
-            return [];
-        }
-
-        return $this->cache->get('podcasts_items', function (ItemInterface $item) {
-            $item->expiresAfter(86400); // Cache for 1 day
-
-            try {
-                $token = $this->baserowService->getBaserowToken();
-            } catch (ExceptionInterface $exception) {
-                return [];
-            }
-
-            try {
-                $baserowApiUrl = $this->baserowService->getHost() . '/api/applications/';
-                $response = $this->httpClient->request('GET', $baserowApiUrl, [
-                    'headers' => [
-                        'Authorization' => 'JWT ' . $token,
-                    ],
-                ]);
-
-                $databases = $response->toArray();
-            } catch (ExceptionInterface $exception) {
-                return [];
-            }
-
-            $tableId = null;
-            foreach ($databases as $database) {
-                $table = array_filter($database['tables'], static fn ($table) => $table['name'] === 'Podcasts');
-                if ($table !== []) {
-                    $tableId = reset($table)['id'];
-                }
-            }
-
-            if ($tableId === null) {
-                return [];
-            }
-
-            try {
-                $baserowApiUrl = sprintf('%s/api/database/rows/table/%d/?%s', $this->baserowService->getHost(), $tableId, http_build_query([
-                    'filter__field_5982__contains' => 'published',
-                    'user_field_names' => 'true',
-                ]));
-
-                $response = $this->httpClient->request('GET', $baserowApiUrl, [
-                    'headers' => [
-                        'Authorization' => 'JWT ' . $token,
-                    ],
-                ]);
-
-                return $response->toArray()['results'];
-            } catch (ExceptionInterface) {
-                return [];
-            }
-        });
     }
 }
