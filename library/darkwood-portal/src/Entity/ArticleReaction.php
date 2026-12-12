@@ -27,7 +27,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: ArticleReactionRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[ORM\Table(name: 'darkwood_article_reaction')]
-#[ORM\UniqueConstraint(name: 'article_reaction_unique', columns: ['article_id', 'user_id', 'emoji'])]
+#[ORM\UniqueConstraint(name: 'article_reaction_unique', columns: ['article_id', 'user_uid', 'emoji'])]
 class ArticleReaction
 {
     use TimestampTrait;
@@ -42,7 +42,7 @@ class ArticleReaction
     private Article $article;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid', nullable: false, onDelete: 'CASCADE')]
     private User $user;
 
     #[ORM\Column(type: Types::STRING, length: 16, enumType: ArticleReactionEmoji::class)]

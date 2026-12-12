@@ -26,7 +26,7 @@ final class NewsletterUnsubscribeController extends AbstractController
     #[Route('/newsletter/unsubscribe/{userId}/{token}', name: 'newsletter_unsubscribe', methods: ['GET'])]
     public function unsubscribe(int $userId, string $token): Response
     {
-        $user = $this->users->find($userId);
+        $user = $this->users->findOneBy(['id' => $userId]);
         if (null === $user) {
             return $this->render('newsletter/unsubscribe.html.twig', [
                 'success' => false,

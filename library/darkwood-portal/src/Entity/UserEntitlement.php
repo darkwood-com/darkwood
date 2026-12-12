@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'darkwood_user_entitlement')]
-#[ORM\UniqueConstraint(name: 'uniq_user_entitlement_source', columns: ['user_id', 'entitlement_id', 'source_purchase_id'])]
+#[ORM\UniqueConstraint(name: 'uniq_user_entitlement_source', columns: ['user_uid', 'entitlement_id', 'source_purchase_id'])]
 class UserEntitlement
 {
     #[ORM\Id]
@@ -20,7 +20,7 @@ class UserEntitlement
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid', nullable: false, onDelete: 'CASCADE')]
     private User $user;
 
     #[ORM\ManyToOne(targetEntity: EntitlementDefinition::class)]

@@ -73,7 +73,7 @@ final readonly class ArticleKnowledgeSearchService
             return false;
         }
 
-        $user = $this->users->find($userId);
+        $user = $this->users->findOneBy(['id' => $userId]);
         if (null === $user) {
             return false;
         }

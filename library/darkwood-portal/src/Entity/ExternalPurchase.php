@@ -34,7 +34,7 @@ class ExternalPurchase
     private ?string $providerCustomerId = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid', nullable: true, onDelete: 'SET NULL')]
     private ?User $user = null;
 
     #[ORM\Column(enumType: CommercialState::class, length: 16)]

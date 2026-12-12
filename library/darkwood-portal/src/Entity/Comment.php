@@ -24,7 +24,7 @@ abstract class Comment
 
     #[Assert\NotNull(message: 'common.comment.required_user')]
     #[ORM\ManyToOne(targetEntity: User::class, cascade: ['persist'], inversedBy: 'comments')]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid')]
     protected ?User $user = null;
 
     #[Assert\NotNull(message: 'common.comment.required_page')]

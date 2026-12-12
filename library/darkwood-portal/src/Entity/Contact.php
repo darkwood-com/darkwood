@@ -18,7 +18,7 @@ class Contact
     use TimestampTrait;
 
     #[ORM\ManyToOne(targetEntity: User::class, cascade: ['persist'], inversedBy: 'contacts')]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid')]
     protected ?User $user = null;
 
     #[ORM\Column(name: 'id', type: Types::INTEGER)]

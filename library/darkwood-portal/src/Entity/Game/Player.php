@@ -50,7 +50,7 @@ class Player
     protected ?Classe $classe = null;
 
     #[ORM\OneToOne(targetEntity: User::class, inversedBy: 'player', cascade: ['persist'])]
-    #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'cascade')]
+    #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid', onDelete: 'cascade')]
     protected ?User $user = null;
 
     /**
