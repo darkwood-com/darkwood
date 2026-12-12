@@ -1,7 +1,6 @@
 {% extends "podcasts/base.html.twig" %}
 
-{% block body %}
-<div class="container mt-5">
+{% block podcast_content %}
     <h1 class="text-center mb-4">{{ podcast.title ?? 'Darkwood Podcast' }}</h1>
 
     <div class="card mb-4">
@@ -91,5 +90,4 @@
     </div>
     {% endfor %}
     {% endif %}
-</div>
 {% endblock %}

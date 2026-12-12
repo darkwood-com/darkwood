@@ -1,3 +1,71 @@
-{% extends "common/base.html.twig" %}
+{% extends 'common/base.html.twig' %}
 
-{% block layout %}layout layout-podcasts{% endblock %}
+{% block layout %}layout layout-podcasts dw-product-page{% endblock %}
+
+{% block head_extra %}
+    <style>
+        .layout-podcasts .nav-bar-bottom {
+            background: var(--dw-background);
+            border-top: 1px solid var(--dw-border);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .layout-podcasts .nav-bar-bottom .nav-link {
+            color: var(--dw-muted);
+            padding: 1rem .75rem;
+            line-height: 1.5rem;
+        }
+        @media (max-width: 767.98px) {
+            .layout-podcasts { padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom)); }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    {% set product = darkwood_identity.products.podcast %}
+    {% set home = path('podcasts_home') %}
+    {% set portal = url('darkwood_home', {_locale: 'en'})|trim('/', 'right') %}
+    {% set accountUrl = portal ~ path(app.user ? 'common_profile' : 'security_login') %}
+    {% set languages = {} %}
+    {% for locale in ['fr', 'en', 'de'] %}
+        {% set languages = languages|merge({(locale): path('podcasts_home', {_locale: locale, slug: podcast.id|default(null)})}) %}
+    {% endfor %}
+    {% set navigation %}
+        <li class="nav-item">
+            <a class="nav-link active" href="{{ home }}" aria-current="{{ podcast ? 'true' : 'page' }}">Podcast</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{{ path('blog_home') }}">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ path('podcasts_rss') }}">RSS</a></li>
+    {% endset %}
+
+    <header class="main-nav dw-navbar dw-navbar--sticky dw-navbar--tabs dw-header-row navbar navbar-expand flex-row">
+        <a class="navbar-brand me-2" href="{{ home }}">
+            <img class="d-block" src="{{ asset('darkwood/images/products/' ~ product.icon) }}" width="36" height="36" alt="{{ product.name }}">
+        </a>
+        <nav class="navbar-nav-scroll d-none d-md-flex">
+            <ul class="navbar-nav flex-row">{{ navigation }}</ul>
+        </nav>
+        <div class="dw-header-actions ms-auto">
+            <a class="nav-link dw-header-action dw-header-icon-button" href="https://x.com/darkwood_com" target="_blank" rel="noopener noreferrer" aria-label="X">
+                {{ include('@Darkwood/components/x-icon.html.twig') }}
+            </a>
+            {{ include('@Darkwood/components/language-selector.html.twig', {urls: languages}) }}
+            <div class="d-none d-md-flex align-items-stretch">
+                {% if app.user %}
+                    {{ include('@Darkwood/components/account-menu.html.twig', {display_name: app.user.username, account_url: accountUrl}, with_context: false) }}
+                {% else %}
+                    {{ include('@Darkwood/components/sign-in.html.twig', {href: accountUrl}, with_context: false) }}
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <nav class="d-md-none">
+        <ul class="nav nav-bar-bottom fixed-bottom justify-content-center">
+            {{ navigation }}
+            <li class="nav-item"><a class="nav-link" href="{{ accountUrl }}">{{ (app.user ? 'account' : 'sign_in')|trans({}, 'darkwood_identity') }}</a></li>
+        </ul>
+    </nav>
+
+    <main class="container my-4">{% block podcast_content %}{% endblock %}</main>
+    {{ include('@Darkwood/components/product-footer.html.twig', {}, with_context: false) }}
+{% endblock %}
