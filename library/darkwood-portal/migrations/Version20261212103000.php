@@ -8,6 +8,8 @@ use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
+use function sprintf;
+
 final class Version20261212103000 extends AbstractMigration
 {
     /** @var list<string> */
