@@ -18761,6 +18761,241 @@
                     }
                 }
             ]
+        },
+        "darkwood-weekly-2026-50": {
+            "count": 10,
+            "slides": [
+                {
+                    "id": "darkwood-weekly-2026-50-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwaar ouvre sa liste d’attente",
+                            "Darkwood Weekly #50"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/Darkwaar.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Édition hebdomadaire",
+                            "Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Choisiriez-vous la même route en connaissant déjà le choix de l’autre ?",
+                            "Darkwaar",
+                            "Darkwaar ouvre sa liste d’attente",
+                            "Rejoindre la liste d’attente",
+                            "Une île, plusieurs chemins"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/Darkwaar.png",
+                            "https://darkwaar.com/landing/darkwaar?lang=fr"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "02 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "70 niveaux principaux et 18 salles secrètes",
+                            "9 boss à retrouver dans le navigateur",
+                            "9 mondes, 8 personnages, 314 pièces",
+                            "Jouer dans l’article",
+                            "Knotwild — The Next Adventure",
+                            "Les 88 salles de Knotwild"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/k.png",
+                            "https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "03 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Du premier jardin au huitième, que remarquez-vous ?",
+                            "Honest AI Jam",
+                            "Huit jardins pour une idée",
+                            "Jouer sur itch.io",
+                            "Peacebloom Relay",
+                            "Une règle de propagation"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/p.png",
+                            "https://darkwoodcom.itch.io/peacebloom-relay"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "04 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "12 jours, 24 étoiles",
+                            "Advent of Code",
+                            "Fin du calendrier officiel",
+                            "Le lendemain de la dernière étoile",
+                            "Publier sans doublons",
+                            "Un défi indépendant pour prolonger le calendrier"
+                        ],
+                        "code": [],
+                        "links": [
+                            "https://blog.darkwood.com/fr/article/darkwood-adventofcode-13-publier-sans-doublons"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "05 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Darkwaar",
+                            "Flow",
+                            "Jouer avec Parcel Patrol",
+                            "Le colis est arrivé. Et le reçu ?",
+                            "Lire le PHP de Receipt Replay",
+                            "Suivre la demande dans Receipt Replay Lab",
+                            "Un problème, trois chemins",
+                            "Uniflow"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/flow.svg",
+                            "https://darkwaar.com/games/parcel-patrol",
+                            "https://flow.darkwood.com/docs/getting-started/receipt-replay/",
+                            "https://uniflow.io/feed/public/advent-13-receipt-replay"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "06 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "En cas d’échec, seul le canal concerné est relancé",
+                            "HeroClip assemble 4 images pour une minute",
+                            "Navi et HeroClip",
+                            "Navi prépare les images et la narration",
+                            "Six montages, 59 envois"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/navi.svg"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "07 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-7",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "La liste d’attente Darkwaar",
+                            "Rétrospective 2026",
+                            "Un formulaire réutilisable avec DarkwoodBundle",
+                            "Une adresse suffit",
+                            "Une confirmation par e-mail, sans compte",
+                            "À réécouter aussi sur Darkwood Podcast, l’IA dans la santé",
+                            "Écouter le podcast"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/darkwood-bundle.svg",
+                            "https://blog.darkwood.com/fr/article/darkwood-en-2026-des-premieres-experimentations-aux-projets-jouables",
+                            "https://podcast.darkwood.com/fr/9bbafd43-df37-44bf-9ab5-2a33e5b6b198"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "08 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-8",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "189 versions linguistiques pour 63 articles",
+                            "242 envois réussis, à distinguer des vues",
+                            "34",
+                            "63",
+                            "68",
+                            "7 éditions du calendrier et 6 Darkwood Daily",
+                            "Ce que je compte cette semaine",
+                            "Darkwood en chiffres",
+                            "articles",
+                            "créations",
+                            "vidéos distinctes"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "09 | 10 · Darkwood"
+                        ]
+                    }
+                },
+                {
+                    "id": "darkwood-weekly-2026-50-9",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "IGOUGO ou WEGO ?",
+                            "Mardi 15 décembre, à qui de jouer ?",
+                            "Me prévenir quand Darkwaar sera jouable",
+                            "Pour les premiers essais publics de Darkwaar",
+                            "Rendez-vous sur le blog",
+                            "Réagir à un déplacement ou anticiper le choix adverse ?"
+                        ],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/darkwood-weekly-2026-50/Darkwaar.png",
+                            "https://darkwaar.com/landing/darkwaar?lang=fr"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "10 | 10 · Darkwood"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

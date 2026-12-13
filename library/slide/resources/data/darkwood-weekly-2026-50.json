@@ -1,0 +1,165 @@
+[
+  null,
+  {
+    "section": "Darkwaar",
+    "title": "Darkwaar ouvre sa liste d’attente",
+    "points": [
+      "Une île, plusieurs chemins",
+      "Choisiriez-vous la même route en connaissant déjà le choix de l’autre ?"
+    ],
+    "image": "Darkwaar.png",
+    "alt": "Couverture de Darkwaar",
+    "links": [
+      [
+        "Rejoindre la liste d’attente",
+        "https://darkwaar.com/landing/darkwaar?lang=fr"
+      ]
+    ]
+  },
+  {
+    "section": "Knotwild — The Next Adventure",
+    "title": "Les 88 salles de Knotwild",
+    "points": [
+      "9 mondes, 8 personnages, 314 pièces",
+      "70 niveaux principaux et 18 salles secrètes",
+      "9 boss à retrouver dans le navigateur"
+    ],
+    "image": "k.png",
+    "alt": "Premier monde de Knotwild",
+    "links": [
+      [
+        "Jouer dans l’article",
+        "https://blog.darkwood.com/fr/article/knotwild-the-next-adventure-creer-une-aventure-independante-avec-godot-et-l-ia"
+      ]
+    ]
+  },
+  {
+    "section": "Honest AI Jam",
+    "title": "Huit jardins pour une idée",
+    "points": [
+      "Peacebloom Relay",
+      "Une règle de propagation",
+      "Du premier jardin au huitième, que remarquez-vous ?"
+    ],
+    "image": "p.png",
+    "alt": "Premier jardin de Peacebloom Relay",
+    "links": [
+      [
+        "Jouer sur itch.io",
+        "https://darkwoodcom.itch.io/peacebloom-relay"
+      ]
+    ]
+  },
+  {
+    "section": "Advent of Code",
+    "title": "Le lendemain de la dernière étoile",
+    "points": [
+      "Fin du calendrier officiel",
+      "12 jours, 24 étoiles",
+      "Un défi indépendant pour prolonger le calendrier"
+    ],
+    "links": [
+      [
+        "Publier sans doublons",
+        "https://blog.darkwood.com/fr/article/darkwood-adventofcode-13-publier-sans-doublons"
+      ]
+    ]
+  },
+  {
+    "section": "Un problème, trois chemins",
+    "title": "Le colis est arrivé. Et le reçu ?",
+    "points": [
+      "Jouer avec Parcel Patrol",
+      "Suivre la demande dans Receipt Replay Lab",
+      "Lire le PHP de Receipt Replay"
+    ],
+    "image": "flow.svg",
+    "alt": "Flow",
+    "links": [
+      [
+        "Darkwaar",
+        "https://darkwaar.com/games/parcel-patrol"
+      ],
+      [
+        "Uniflow",
+        "https://uniflow.io/feed/public/advent-13-receipt-replay"
+      ],
+      [
+        "Flow",
+        "https://flow.darkwood.com/docs/getting-started/receipt-replay/"
+      ]
+    ]
+  },
+  {
+    "section": "Navi et HeroClip",
+    "title": "Six montages, 59 envois",
+    "points": [
+      "Navi prépare les images et la narration",
+      "HeroClip assemble 4 images pour une minute",
+      "En cas d’échec, seul le canal concerné est relancé"
+    ],
+    "image": "navi.svg",
+    "alt": "Darkwood Navi"
+  },
+  {
+    "section": "La liste d’attente Darkwaar",
+    "title": "Une adresse suffit",
+    "points": [
+      "Une confirmation par e-mail, sans compte",
+      "Un formulaire réutilisable avec DarkwoodBundle",
+      "À réécouter aussi sur Darkwood Podcast, l’IA dans la santé"
+    ],
+    "image": "darkwood-bundle.svg",
+    "alt": "DarkwoodBundle",
+    "links": [
+      [
+        "Écouter le podcast",
+        "https://podcast.darkwood.com/fr/9bbafd43-df37-44bf-9ab5-2a33e5b6b198"
+      ],
+      [
+        "Rétrospective 2026",
+        "https://blog.darkwood.com/fr/article/darkwood-en-2026-des-premieres-experimentations-aux-projets-jouables"
+      ]
+    ]
+  },
+  {
+    "section": "Darkwood en chiffres",
+    "title": "Ce que je compte cette semaine",
+    "points": [
+      "189 versions linguistiques pour 63 articles",
+      "7 éditions du calendrier et 6 Darkwood Daily",
+      "242 envois réussis, à distinguer des vues"
+    ],
+    "stats": [
+      [
+        "63",
+        "articles"
+      ],
+      [
+        "68",
+        "créations"
+      ],
+      [
+        "34",
+        "vidéos distinctes"
+      ]
+    ]
+  },
+  {
+    "section": "Rendez-vous sur le blog",
+    "title": "Mardi 15 décembre, à qui de jouer ?",
+    "points": [
+      "IGOUGO ou WEGO ?",
+      "Réagir à un déplacement ou anticiper le choix adverse ?",
+      "Pour les premiers essais publics de Darkwaar"
+    ],
+    "image": "Darkwaar.png",
+    "alt": "Couverture de Darkwaar",
+    "links": [
+      [
+        "Me prévenir quand Darkwaar sera jouable",
+        "https://darkwaar.com/landing/darkwaar?lang=fr"
+      ]
+    ]
+  }
+]
