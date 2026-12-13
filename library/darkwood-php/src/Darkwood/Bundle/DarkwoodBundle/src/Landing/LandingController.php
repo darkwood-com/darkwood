@@ -98,24 +98,24 @@ final readonly class LandingController
 
         $request->getSession()->getFlashBag()->add('darkwood_landing:'.$slug, 'check_email');
 
-        return $this->returnToLanding($slug);
+        return $this->returnToLanding($slug, $request);
     }
 
-    #[Route('/confirm/{token}', name: 'darkwood_landing_confirm', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET', 'POST'])]
-    #[Route('/unsubscribe/{token}', name: 'darkwood_landing_unsubscribe', requirements: ['token' => '[a-f0-9]{64}\.[a-f0-9]{64}'], methods: ['GET', 'POST'])]
+    #[Route('/confirm/{token}', name: 'darkwood_landing_confirm', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET'])]
+    #[Route('/unsubscribe/{token}', name: 'darkwood_landing_unsubscribe', requirements: ['token' => '[a-f0-9]{64}\.[a-f0-9]{64}'], methods: ['GET'])]
     public function emailAction(string $slug, string $token, Request $request): Response
     {
+        // Symfony also matches HEAD on GET routes. Probes must not consume a link.
+        if ($request->isMethod('HEAD') || str_contains(strtolower($request->headers->get('Sec-Purpose', '').' '.$request->headers->get('Purpose', '')), 'prefetch')) {
+            return new Response(null, Response::HTTP_NO_CONTENT, self::PRIVATE_HEADERS);
+        }
+
         $landing = $this->entities->getRepository(LandingPage::class)->findOneBy(['slug' => $slug]) ?? throw new NotFoundHttpException();
         $action = $request->attributes->get('_route') === 'darkwood_landing_confirm' ? 'confirm' : 'unsubscribe';
         if ($action === 'confirm' && !$landing->enabled) {
             throw new NotFoundHttpException();
         }
 
-        if (!$request->isMethod('POST')) {
-            return $this->page($landing, $request, $action);
-        }
-
-        $this->checkCsrf($request, $action.':'.$slug.':'.$token);
         $success = match ($action) {
             'confirm' => $this->subscriptions->confirm($landing, $token),
             'unsubscribe' => $this->subscriptions->unsubscribe($landing, $token),
@@ -127,7 +127,7 @@ final readonly class LandingController
 
         $request->getSession()->getFlashBag()->add('darkwood_landing:'.$slug, $success ? ($action === 'confirm' ? 'confirmed' : 'unsubscribed') : 'invalid_link');
 
-        return $this->returnToLanding($slug);
+        return $this->returnToLanding($slug, $request);
     }
 
     private function checkCsrf(Request $request, string $id): void
@@ -137,24 +137,20 @@ final readonly class LandingController
         }
     }
 
-    private function returnToLanding(string $slug): RedirectResponse
+    private function returnToLanding(string $slug, Request $request): RedirectResponse
     {
-        return new RedirectResponse($this->urls->generate('darkwood_landing_show', ['slug' => $slug]), Response::HTTP_SEE_OTHER, self::PRIVATE_HEADERS);
+        return new RedirectResponse($this->urls->generate('darkwood_landing_show', ['slug' => $slug, 'lang' => $request->query->get('lang')]), Response::HTTP_SEE_OTHER, self::PRIVATE_HEADERS);
     }
 
     private function page(LandingPage $landing, Request $request, string $action, ?string $notice = null, int $status = Response::HTTP_OK): Response
     {
         $copy = $landing->copy($request->getLocale());
         $slug = $landing->slug;
-        $token = $request->attributes->getString('token');
-        $csrfId = 'darkwood_landing:'.$action.':'.$slug.($token === '' ? '' : ':'.$token);
-
         $html = $this->twig->render('@Darkwood/landing/page.html.twig', [
             'layout' => $this->layout,
             'landing' => $landing,
             'copy' => $copy,
             'action' => $action,
-            'csrf_id' => $csrfId,
             'notice' => $notice,
             'page' => [
                 'title' => $copy['title'],

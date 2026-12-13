@@ -46,7 +46,6 @@ final class LandingExportCommand extends Command
             $output->writeln(json_encode([
                 'email' => $this->customers->email($subscription->customerUid),
                 'confirmed_at' => $subscription->confirmedAt()?->format(DATE_ATOM),
-                'consent_version' => $subscription->consentVersion(),
                 'unsubscribe_url' => $this->origin.$this->subscriptions->unsubscribePath($subscription),
             ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), OutputInterface::OUTPUT_RAW);
         }

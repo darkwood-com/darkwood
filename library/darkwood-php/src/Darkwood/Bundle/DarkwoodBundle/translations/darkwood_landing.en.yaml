@@ -8,10 +8,6 @@ email:
         Use this link to cancel your request or unsubscribe from this list.
         %unsubscribe%
 
-action:
-    confirm: Confirm my subscription
-    unsubscribe: Unsubscribe from this list
-
 notice:
     signup_closed: Signups will open soon.
     check_email: If confirmation is needed, you will receive an email. Please check your junk folder too.

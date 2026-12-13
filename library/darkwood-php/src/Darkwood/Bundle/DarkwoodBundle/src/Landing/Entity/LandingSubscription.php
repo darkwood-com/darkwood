@@ -34,9 +34,6 @@ final class LandingSubscription
     #[ORM\Column]
     private DateTimeImmutable $requestedAt;
 
-    #[ORM\Column(length: 80)]
-    private string $consentVersion;
-
     public function __construct(
         #[ORM\ManyToOne]
         #[ORM\JoinColumn(name: 'landing_uid', referencedColumnName: 'uid', nullable: false)]
@@ -54,7 +51,6 @@ final class LandingSubscription
         $this->requestedAt = $now;
         $this->confirmationHash = hash('sha256', $token);
         $this->unsubscribeNonce = bin2hex(random_bytes(32));
-        $this->consentVersion = $this->landingPage->consentVersion;
 
         return true;
     }
@@ -91,10 +87,5 @@ final class LandingSubscription
     public function confirmedAt(): ?DateTimeImmutable
     {
         return $this->confirmedAt;
-    }
-
-    public function consentVersion(): string
-    {
-        return $this->consentVersion;
     }
 }
