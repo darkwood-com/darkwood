@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\Site;
+use App\Entity\User;
 use App\EventSubscriber\AuthenticationTargetPathSubscriber;
 use App\Repository\UserRepository;
+use App\Service\PortalLocale;
 use App\Service\SiteService;
 use Override;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -126,14 +128,16 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         }
 
         $redirectUrl = $request->headers->get('Referer');
-        if (str_contains((string) $redirectUrl, 'login')) {
-            $redirectUrl = $this->urlGenerator->generate('darkwood_home', [], UrlGeneratorInterface::ABSOLUTE_URL);
+        if (!$redirectUrl || str_contains($redirectUrl, 'login')) {
+            $user = $token->getUser();
+            $params = $user instanceof User ? ['_locale' => PortalLocale::forAccount($request, $user)] : [];
+            $redirectUrl = $this->urlGenerator->generate('darkwood_home', $params, UrlGeneratorInterface::ABSOLUTE_URL);
             $host = $request->getHost();
             $site = $this->siteService->findOneByHost($host);
             if ($host === $this->parameterBag->get('admin_host')) {
-                $redirectUrl = $this->urlGenerator->generate('admin_home', [], UrlGeneratorInterface::ABSOLUTE_URL);
+                $redirectUrl = $this->urlGenerator->generate('admin_home', $params, UrlGeneratorInterface::ABSOLUTE_URL);
             } elseif ($site instanceof Site) {
-                $redirectUrl = $this->urlGenerator->generate($site->getRef() . '_home', [], UrlGeneratorInterface::ABSOLUTE_URL);
+                $redirectUrl = $this->urlGenerator->generate($site->getRef() . '_home', $params, UrlGeneratorInterface::ABSOLUTE_URL);
             }
         }
 

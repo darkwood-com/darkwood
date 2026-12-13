@@ -28,6 +28,9 @@ common:
       lastname: Nom
       birthday: Date de naissance
       city: Ville
+      locale: Langue préférée
+      automatic: Automatique
+      locale_help: Cette langue sera utilisée par défaut pour votre expérience Darkwood.
       comment: Commentaire
       register_day: Inscrit le
       player: Joueur

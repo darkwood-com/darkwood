@@ -16,6 +16,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use InvalidArgumentException;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfiguration;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfigurationInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface as TotpTwoFactorInterface;
@@ -29,6 +30,8 @@ use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
+use function in_array;
+
 #[Vich\Uploadable]
 #[UniqueEntity('username', message: "The username '{{ value }}' is already taken.")]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -37,6 +40,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterface, TotpTwoFactorInterface
 {
     use TimestampTrait;
+
+    public const array SUPPORTED_LOCALES = ['en', 'fr', 'de'];
 
     public const string USERNAME_PATTERN = '[A-Za-z0-9\-]+';
 
@@ -101,6 +106,9 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
      */
     #[ORM\OneToMany(targetEntity: Contact::class, mappedBy: 'user', cascade: ['persist', 'remove'])]
     protected Collection $contacts;
+
+    #[ORM\Column(length: 5, nullable: true)]
+    private ?string $locale = null;
 
     private ?string $submittedEmail = null;
 
@@ -448,6 +456,22 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     public function setCity(mixed $city): void
     {
         $this->city = $city;
+    }
+
+    public function getLocale(): ?string
+    {
+        return $this->locale;
+    }
+
+    public function setLocale(?string $locale): static
+    {
+        if (null !== $locale && !in_array($locale, self::SUPPORTED_LOCALES, true)) {
+            throw new InvalidArgumentException('Unsupported account locale.');
+        }
+
+        $this->locale = $locale;
+
+        return $this;
     }
 
     public function getComment(): mixed

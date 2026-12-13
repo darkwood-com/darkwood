@@ -25,8 +25,8 @@ parameters:
     admin_host: '%env(ADMIN_HOST)%'
     api_host: '%env(API_HOST)%'
     google_recaptcha_site_key: '%env(GOOGLE_RECAPTCHA_SITE_KEY)%'
-    app.supported_locales: ['fr', 'en', 'de']
-    app_locales: ['en', 'fr', 'de']
+    app_locales: '%kernel.enabled_locales%'
+    app.supported_locales: '%app_locales%'
     newsletter.unsubscribe_secret_default: '%kernel.secret%'
     newsletter.unsubscribe_secret: '%env(default:newsletter.unsubscribe_secret_default:NEWSLETTER_UNSUBSCRIBE_SECRET)%'
     notifier.null_dsn: 'null://null'

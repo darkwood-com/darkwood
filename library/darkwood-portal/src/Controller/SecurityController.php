@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\User;
+use App\EventSubscriber\EmailLoginProofListener;
 use App\Security\OidcLoginThemeResolver;
 use App\Security\WebAuthenticationHostResolver;
+use App\Service\PortalLocale;
 use Darkwood\Bundle\DarkwoodBundle\Security\LocalReturnPath;
 use LogicException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -33,7 +37,7 @@ class SecurityController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr/login', 'en' => '/login', 'de' => '/de/login'], name: 'security_login', defaults: ['ref' => 'login'], priority: 10)]
-    public function login(Request $request, $ref): Response
+    public function login(Request $request, Security $security, $ref): Response
     {
         $returnTo = LocalReturnPath::normalize($request->query->getString('return_to'), [
             '/login', '/logout', '/fr/login', '/fr/logout', '/de/login', '/de/logout', '/authorize', '/2fa', '/2fa_check',
@@ -46,13 +50,20 @@ class SecurityController extends AbstractController
             }
         }
 
-        if ($this->getUser()) {
+        if ($user = $this->getUser()) {
             $session = $request->getSession();
             $targetPath = $session->get('_security.main.target_path');
             if (is_string($targetPath) && '' !== $targetPath) {
                 $session->remove('_security.main.target_path');
 
                 return new RedirectResponse($this->authenticationHostResolver->mirrorAuthenticationUri($targetPath));
+            }
+
+            // The email authenticator returns to /login, even without an OIDC target.
+            if ($user instanceof User && $request->getHost() === $this->parameterBag->get('darkwood_host')
+                && $this->isGranted('IS_AUTHENTICATED_FULLY')
+                && isset($security->getToken()?->getAuthenticationProofs()[EmailLoginProofListener::METHOD])) {
+                return $this->redirectToRoute('darkwood_home', ['_locale' => PortalLocale::forAccount($request, $user)]);
             }
         }
 

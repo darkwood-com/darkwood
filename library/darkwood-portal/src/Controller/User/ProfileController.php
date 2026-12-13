@@ -8,6 +8,7 @@ use App\Controller\CommonController;
 use App\Entity\User;
 use App\Form\ProfileType;
 use App\Service\DarkwoodGameService;
+use App\Service\PortalLocale;
 use App\Service\UserService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -48,6 +49,7 @@ class ProfileController extends AbstractController
             throw $this->createNotFoundException('User not found !');
         }
 
+        $previousLocale = $user->getLocale();
         $totpWasEnabled = $user->isTotpAuthenticationEnabled();
         $form = $this->createForm(ProfileType::class, $user, [
             'validation_groups' => ['Profile', 'Default'],
@@ -63,13 +65,14 @@ class ProfileController extends AbstractController
                 }
 
                 $this->userService->save($user);
-                $this->container->get('request_stack')->getSession()->getFlashBag()->add('success', $this->translator->trans('common.profile.submit_valid'));
+                $locale = $previousLocale === $user->getLocale() ? $request->getLocale() : PortalLocale::forAccount($request, $user);
+                $this->addFlash('success', $this->translator->trans('common.profile.submit_valid', locale: $locale));
 
                 if ($wantTotp && !$totpWasEnabled) {
                     return $this->redirectToRoute('app_2fa_setup');
                 }
 
-                return $this->redirectToRoute('common_profile');
+                return $this->redirectToRoute('common_profile', ['_locale' => $locale]);
             }
         }
 

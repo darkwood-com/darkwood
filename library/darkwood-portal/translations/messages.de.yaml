@@ -28,6 +28,9 @@ common:
       lastname: Nachname
       birthday: Geburtstag
       city: Stadt
+      locale: Bevorzugte Sprache
+      automatic: Automatisch
+      locale_help: Diese Sprache wird standardmäßig für Ihr Darkwood-Erlebnis verwendet.
       comment: Kommentar
       register_day: Registriert am
       player: Spieler

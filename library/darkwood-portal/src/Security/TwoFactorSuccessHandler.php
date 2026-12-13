@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\Site;
+use App\Entity\User;
+use App\Service\PortalLocale;
 use App\Service\SiteService;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -38,7 +40,8 @@ class TwoFactorSuccessHandler implements AuthenticationSuccessHandlerInterface
             return new RedirectResponse($targetPath);
         }
 
-        $locale = $request->getLocale() ?: 'en';
+        $user = $token->getUser();
+        $locale = $user instanceof User ? PortalLocale::forAccount($request, $user) : $request->getLocale();
         $host = $request->getHost();
 
         if ($host === $this->parameterBag->get('admin_host')) {

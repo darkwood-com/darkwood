@@ -55,10 +55,10 @@ final class HostRedirectController extends AbstractController
     }
 
     #[Route(path: '/', name: 'admin_entrypoint', host: '%admin_host%', priority: 1000)]
-    public function adminEntrypoint(): RedirectResponse
+    public function adminEntrypoint(Request $request): RedirectResponse
     {
         $route = null === $this->getUser() ? 'security_login' : 'admin_home';
 
-        return $this->redirectToRoute($route, ['_locale' => 'en'], Response::HTTP_FOUND);
+        return $this->redirectToRoute($route, ['_locale' => $request->getLocale()], Response::HTTP_FOUND);
     }
 }

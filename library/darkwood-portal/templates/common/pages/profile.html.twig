@@ -37,6 +37,14 @@
                 {{ form_label(form.city, 'common.profile.infos.city') }}
                 {{ form_widget(form.city) }}
             </li>
+            <li>
+                <div class="clearfix">
+                    {{ form_label(form.locale) }}
+                    {{ form_widget(form.locale, {attr: {class: 'form-select form-select-sm float-end w-50 my-1', 'aria-describedby': form.locale.vars.id ~ '_help'}}) }}
+                </div>
+                {{ form_help(form.locale, {help_attr: {class: 'small mb-2'}}) }}
+                {{ form_errors(form.locale) }}
+            </li>
             {% if form.comment.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.comment) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.comment, 'common.profile.infos.comment') }}

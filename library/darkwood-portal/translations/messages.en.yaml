@@ -28,6 +28,9 @@ common:
       lastname: Last name
       birthday: Birthday
       city: City
+      locale: Preferred language
+      automatic: Automatic
+      locale_help: This language will be used by default for your Darkwood experience.
       comment: Comment
       register_day: Register day
       player: Player
