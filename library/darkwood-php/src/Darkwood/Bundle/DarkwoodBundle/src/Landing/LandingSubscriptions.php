@@ -91,7 +91,7 @@ final readonly class LandingSubscriptions
     {
         return $this->entityManager->getRepository(LandingSubscription::class)->createQueryBuilder('subscription')
             ->where('subscription.landingPage = :landing')
-            ->andWhere('subscription.confirmedAt IS NOT NULL AND subscription.unsubscribedAt IS NULL')
+            ->andWhere('subscription.confirmedAt IS NOT NULL')
             ->setParameter('landing', $landing)
             ->orderBy('subscription.id', 'ASC')
             ->getQuery()
