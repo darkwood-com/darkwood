@@ -21,6 +21,10 @@ from 13–24 December; those are not official Advent of Code puzzles.
 See the [verified participation tracker](progress.json) for stars and product
 publications.
 
+## Original Darkwood challenges
+
+- [13 December · The missing receipt](darkwood/day13/README.md) — replay a publication queue safely in PHP. Both parts validated on 13 December 2026.
+
 ## Daily workflow
 
 1. Open the official puzzle with `php 2026/aoc.php open DAY`.
