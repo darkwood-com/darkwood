@@ -66,3 +66,9 @@ La sélection du compte, la vérification Speaker Deck/SlideShare, l'upload, la
 reprise et les procédures opérateur ne font pas partie de l'application
 publique. Après une publication contrôlée, l'interface `publications:associate`
 ou l’import d’un manifeste approuvé enregistre les liens publics dans le fichier à versionner.
+
+## Narration des Darkwood Weekly
+
+Depuis Slide, lancer `NAVI_ROOT=/chemin/vers/navi-core bin/weekly-narration darkwood-weekly-YYYY-WW` avec l’identifiant de l’édition. Le script français doit déjà être présent dans Navi. La commande appelle Mistral via Navi pour chaque diapositive et consomme le quota de synthèse vocale à chaque exécution. Les WAV restent dans `var/presentations/<identifiant>/audio/` côté Navi. Réutiliser ces fichiers pour le montage. En cas de quota épuisé, la commande échoue sans basculer sur OpenAI. Aucune publication n’est déclenchée.
+
+Pour vérifier le chargement du script sans synthèse payante, placer `--dry-run` avant l’identifiant. Navi écrit les scripts et le manifeste locaux. La commande utilise PHP CLI ou, à défaut, FrankenPHP.

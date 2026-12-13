@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Generate a private audio draft using the operator's Navi installation.
+set -euo pipefail
+options=()
+if [[ ${1:-} == --dry-run ]]; then
+    options+=(--skip-audio)
+    shift
+fi
+if [[ $# != 1 || ! "$1" =~ ^darkwood-weekly-[0-9]{4}-[0-9]{2}$ ]]; then
+    echo "Usage: NAVI_ROOT=/path/to/navi-core bin/weekly-narration [--dry-run] darkwood-weekly-YYYY-WW" >&2
+    exit 2
+fi
+cd "${NAVI_ROOT:?Set NAVI_ROOT to the local Navi project directory}"
+runtime=(php)
+if ! command -v php >/dev/null; then
+    runtime=(frankenphp php-cli)
+fi
+exec "${runtime[@]}" bin/console navi:slides:generate-video "$1" --voice-provider=mistral \
+    --narration-mode=segmented --response-format=wav --skip-capture --skip-render -n ${options[@]+"${options[@]}"}
