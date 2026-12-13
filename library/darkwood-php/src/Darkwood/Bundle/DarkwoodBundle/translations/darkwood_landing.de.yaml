@@ -8,6 +8,10 @@ email:
         Über diesen Link kannst du deine Anfrage zurückziehen oder dich von dieser Liste abmelden.
         %unsubscribe%
 
+action:
+    confirm: Meine Anmeldung bestätigen
+    unsubscribe: Von dieser Liste abmelden
+
 notice:
     signup_closed: Die Anmeldung öffnet in Kürze.
     check_email: Falls eine Bestätigung erforderlich ist, erhältst du eine E-Mail. Prüfe bitte auch den Spam-Ordner.

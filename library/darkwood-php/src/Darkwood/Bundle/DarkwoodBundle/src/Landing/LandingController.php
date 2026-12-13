@@ -101,8 +101,8 @@ final readonly class LandingController
         return $this->returnToLanding($slug, $request);
     }
 
-    #[Route('/confirm/{token}', name: 'darkwood_landing_confirm', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET'])]
-    #[Route('/unsubscribe/{token}', name: 'darkwood_landing_unsubscribe', requirements: ['token' => '[a-f0-9]{64}\.[a-f0-9]{64}'], methods: ['GET'])]
+    #[Route('/confirm/{token}', name: 'darkwood_landing_confirm', requirements: ['token' => '[a-f0-9]{64}'], methods: ['GET', 'POST'])]
+    #[Route('/unsubscribe/{token}', name: 'darkwood_landing_unsubscribe', requirements: ['token' => '[a-f0-9]{64}\.[a-f0-9]{64}'], methods: ['GET', 'POST'])]
     public function emailAction(string $slug, string $token, Request $request): Response
     {
         // Symfony also matches HEAD on GET routes. Probes must not consume a link.
@@ -116,6 +116,11 @@ final readonly class LandingController
             throw new NotFoundHttpException();
         }
 
+        if (!$request->isMethod('POST')) {
+            return $this->page($landing, $request, $action);
+        }
+
+        $this->checkCsrf($request, $action.':'.$slug.':'.$token);
         $success = match ($action) {
             'confirm' => $this->subscriptions->confirm($landing, $token),
             'unsubscribe' => $this->subscriptions->unsubscribe($landing, $token),
@@ -146,11 +151,17 @@ final readonly class LandingController
     {
         $copy = $landing->copy($request->getLocale());
         $slug = $landing->slug;
+        $csrfId = 'darkwood_landing:'.$action.':'.$slug;
+        if ('confirm' === $action || 'unsubscribe' === $action) {
+            $csrfId .= ':'.$request->attributes->getString('token');
+        }
+
         $html = $this->twig->render('@Darkwood/landing/page.html.twig', [
             'layout' => $this->layout,
             'landing' => $landing,
             'copy' => $copy,
             'action' => $action,
+            'csrf_id' => $csrfId,
             'notice' => $notice,
             'page' => [
                 'title' => $copy['title'],

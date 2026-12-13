@@ -8,6 +8,10 @@ email:
         Vous pouvez annuler cette demande ou vous désinscrire de cette liste ici.
         %unsubscribe%
 
+action:
+    confirm: Confirmer mon inscription
+    unsubscribe: Me désinscrire de cette liste
+
 notice:
     signup_closed: Les inscriptions ouvriront prochainement.
     check_email: Si une confirmation est nécessaire, vous recevrez un e-mail. Vérifiez aussi vos courriers indésirables.
