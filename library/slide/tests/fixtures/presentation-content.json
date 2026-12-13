@@ -18245,6 +18245,74 @@
                 }
             ]
         },
+        "advent-13-receipts": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-13-receipts-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One Post, Two Attempts"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-13"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-13-receipts-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "12:00 Send the French edition. 12:01 The publisher saves post 42. 12:02 The client times out. Sending again could create post 43.",
+                            "The missing reply"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-13-receipts-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Name the delivery",
+                            "Use edition + account + channel + language. Reserve the key before sending. Two workers must agree on who owns the attempt."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-13-receipts-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Found post 42? Record its ID and stop. Definitive rejection? Retry safely. Inconclusive lookup? Keep the key on hold.",
+                            "Look up the receipt"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-field-mapping": {
             "count": 4,
             "slides": [
