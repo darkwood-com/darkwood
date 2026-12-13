@@ -94,7 +94,11 @@ own in `user://native/saves.cfg`, imported once from those).
 The edition is chosen on the command line, Original by default:
 `godot --path godot -- --edition=original`. `native` runs its first slices around Original
 ([godot/native/README.md](godot/native/README.md)); `enhanced` is not implemented yet and says so. `--version=1.0.4` runs Hellcats 1.0.4, rebuilt from its original
-updater, instead of 1.0.3.
+updater, instead of 1.0.3. `--title=leyte-gulf` runs the Leyte Gulf expansion instead, in the
+Original edition only: `godot --path godot res://launcher/Main.tscn -- --title=leyte-gulf` (the
+project's own main scene is the Native edition, so the launcher scene is named). Its port is in
+progress ([LEYTE_GULF.md](docs/topics/LEYTE_GULF.md)): a routine not yet ported prints a SCRIPT ERROR
+and returns 0, so play past it is not the original's.
 
 ## How Hellcats was ported to Godot
 

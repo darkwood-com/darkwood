@@ -5,9 +5,13 @@ extends Node
 ## slices around Original (godot/native/README.md); Enhanced is Native with the on-screen touch
 ## controller (godot/enhanced/README.md).
 ## `--version=1.0.4` runs Hellcats 1.0.4 instead of 1.0.3 (resource_files.gd's VERSIONS).
+## `--title=leyte-gulf` runs Leyte Gulf 1.0 instead (resource_files.gd's TITLES), in the Original edition
+## only, on the profile the Leyte tests use (original/leyte/machine/leyte_profile.gd), with Hellcats
+## installed beside it: its saves in user://leyte-gulf, Hellcats' read from user://resources.
 
 const EDITIONS := ["original", "native", "enhanced"]
 const Files := preload("res://assets/ui/resource_files.gd")
+const LeyteProfile := preload("res://original/leyte/machine/leyte_profile.gd")
 const NOT_YET := {}
 
 ## The Original edition's scene (original/Game.tscn), the Native edition's (native/Game.tscn) and the
@@ -33,18 +37,36 @@ static func version_from(args: PackedStringArray) -> String:
 			return v if v in Files.VERSIONS else ""
 	return "1.0.3"
 
+## The title the arguments ask for: "hellcats" without --title, "" for an unknown one.
+static func title_from(args: PackedStringArray) -> String:
+	for arg in args:
+		if arg.begins_with("--title="):
+			var t := arg.trim_prefix("--title=")
+			return t if t in Files.TITLES else ""
+	return "hellcats"
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var edition := edition_from(args)
 	var version := version_from(args)
+	var title := title_from(args)
 	if edition in EDITIONS and version == "":
 		edition = "unknown version"
+	elif edition in EDITIONS and title == "":
+		edition = "unknown title"
+	elif edition in EDITIONS and title == "leyte-gulf" and edition != "original":
+		edition = "leyte edition"
 	if edition in EDITIONS:
 		Files.version = version
+		if title == "leyte-gulf":
+			LeyteProfile.apply(true)
 		add_child({"original": original, "native": native, "enhanced": enhanced}[edition].instantiate())
 		return
-	var message: String = NOT_YET.get(edition, "Unknown version; choose one of: %s." % ", ".join(Files.VERSIONS)
-			if edition == "unknown version" else "Unknown edition; choose one of: %s." % ", ".join(EDITIONS))
+	var message: String = {
+		"unknown version": "Unknown version; choose one of: %s." % ", ".join(Files.VERSIONS),
+		"unknown title": "Unknown title; choose one of: %s." % ", ".join(Files.TITLES),
+		"leyte edition": "Leyte Gulf runs in the Original edition only.",
+	}.get(edition, NOT_YET.get(edition, "Unknown edition; choose one of: %s." % ", ".join(EDITIONS)))
 	push_warning(message)
 	var label := Label.new()
 	label.text = message
