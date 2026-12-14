@@ -1,16 +1,11 @@
 // Headless Chrome smoke test of a Web export: node tools/smoke.js <export dir> <out prefix>
 // Serves the folder, checks non-blank render + no console errors, plays a few taps and saves screenshots.
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const { serveExport } = require('./serve-export');
 const dir = process.argv[2], out = process.argv[3];
-const types = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.pck': 'application/octet-stream' };
-const server = http.createServer((req, res) => {
-  const p = path.join(dir, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
-  if (!fs.existsSync(p)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' });
-  fs.createReadStream(p).pipe(res);
-}).listen(0);
+const server = serveExport(dir);
 (async () => {
+  await require('node:events').once(server, 'listening');
   const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const W = 1280, H = 800;
@@ -18,7 +13,7 @@ const server = http.createServer((req, res) => {
   const errors = [], logs = [];
   page.on('console', m => { logs.push(m.type() + ': ' + m.text()); if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-  await page.goto(`http://localhost:${port}/index.html${process.argv[4] || ''}`);
+  await page.goto(`http://127.0.0.1:${port}/index.html${process.argv[4] || ''}`);
   await page.waitForTimeout(15000);
   // design 960x640, stretch canvas_items + expand: scale by min ratio, centered
   const s = Math.min(W / 960, H / 640), ox = (W / s - 960) / 2, oy = (H / s - 640) / 2;

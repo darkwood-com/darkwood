@@ -1,15 +1,9 @@
 // Store screenshots from the Web export with a mid-game save injected in localStorage.
 // node tools/screens.js <export dir> <out dir>
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const { serveExport } = require('./serve-export');
 const dir = process.argv[2], outDir = process.argv[3];
-const types = { '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm', '.png': 'image/png' };
-const server = http.createServer((req, res) => {
-  const p = path.join(dir, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
-  if (!fs.existsSync(p)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' });
-  fs.createReadStream(p).pipe(res);
-}).listen(0);
+const server = serveExport(dir);
 
 // Mid-game position: solved board scrambled with reverse moves (seeded), so every row is partly sorted.
 function scramble(seed, steps) {
@@ -32,6 +26,7 @@ function scramble(seed, steps) {
 }
 
 (async () => {
+  await require('node:events').once(server, 'listening');
   const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const W = 1440, H = 960, s = 1.5;
@@ -44,7 +39,7 @@ function scramble(seed, steps) {
     const errors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     await page.addInitScript(v => localStorage.setItem('chinesepuzzle.data', v), save);
-    await page.goto(`http://localhost:${port}/index.html`);
+    await page.goto(`http://127.0.0.1:${port}/index.html`);
     await page.waitForTimeout(16000);
     return { page, move, errors };
   }

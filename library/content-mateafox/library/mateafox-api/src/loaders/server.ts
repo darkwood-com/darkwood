@@ -7,7 +7,8 @@ import routes from '../api/routes';
 import config from '../config';
 
 export default (app: express.Application, staticMiddleware: any) => {
-  app.enable('trust proxy');
+  // Only accept forwarded client addresses from known reverse proxies.
+  app.set('trust proxy', process.env.TRUSTED_PROXIES || 'loopback');
   app.use(cors({
     "origin": config.get('corsAllowOrigin')
   }));

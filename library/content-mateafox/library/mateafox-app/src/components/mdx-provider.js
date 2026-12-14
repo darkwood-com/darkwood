@@ -13,9 +13,12 @@ const components = {
   h3: props => <h5 {...props}>{props.children}</h5>,
   h4: props => <h5 {...props}>{props.children}</h5>,
   a: props => {
-    if (props.href.indexOf('https://mateafox.com') === 0) {
-      const to = props.href.slice(18)
-      return <Link to={to.length === 0 ? '/' : to}>{props.children}</Link>
+    const href = props.href
+    if (!href || !URL.canParse(href, 'https://mateafox.com/')) return props.children
+    const url = new URL(href, 'https://mateafox.com/')
+    if (!['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) return props.children
+    if (url.origin === 'https://mateafox.com' && URL.canParse(href) && !url.pathname.startsWith('//')) {
+      return <Link to={url.pathname + url.search + url.hash}>{props.children}</Link>
     }
 
     return <a href={props.href} target="_blank" rel="noopener noreferrer">

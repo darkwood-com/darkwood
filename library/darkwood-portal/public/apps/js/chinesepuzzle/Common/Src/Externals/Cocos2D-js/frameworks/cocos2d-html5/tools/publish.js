@@ -1,4 +1,4 @@
-var exec = require("child_process").exec;
+var execFile = require("child_process").execFile;
 var fs = require("fs");
 var path = require("path");
 var core4cc = require("./core4cc");
@@ -26,7 +26,7 @@ require("./genBuildXml")(projectDir, projectJson, buildOpt);
 var outputJsPath = path.join(realPublishDir, buildOpt.outputFileName);
 if(fs.existsSync(outputJsPath)) fs.unlinkSync(outputJsPath);
 
-exec("cd " + realPublishDir + " && ant", function(err, data, info){
+execFile("ant", [], {cwd: realPublishDir}, function(err, data, info){
     console.log(info);
     console.log(data);
     if(err) {
@@ -52,7 +52,10 @@ exec("cd " + realPublishDir + " && ant", function(err, data, info){
     core4cc.copyFiles(path.join(projectDir, "res"), publishResDir);
 
     var indexContent = fs.readFileSync(path.join(projectDir, "index.html")).toString();
-    indexContent = indexContent.replace(/<script\s+src\s*=\s*("|')[^"']*CCBoot\.js("|')\s*><\/script>/g, "");
+    // Remove only standalone loader lines from the trusted project template.
+    indexContent = indexContent.split("\n").filter(function(line) {
+        return !/^\s*<script\s+src\s*=\s*(["'])[^"'<>]*CCBoot\.js\1\s*><\/script>\s*$/i.test(line);
+    }).join("\n");
     indexContent = indexContent.replace(/"main\.js"\s*/, '"' + buildOpt.outputFileName + '"');
     fs.writeFileSync(path.join(realPublishDir, "index.html"), indexContent);
     console.log("Finished!")

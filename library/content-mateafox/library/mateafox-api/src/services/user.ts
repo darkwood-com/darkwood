@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { Service } from 'typedi';
 import { Repository } from 'typeorm';
 import { getRepository } from '../loaders/database';
@@ -34,7 +35,7 @@ export default class UserService {
 
     const user = await this.userRepository.findOneBy({ username })
     if(user) {
-      const suffix = Math.floor(Math.random() * 1000) + 1 // returns a random integer from 1 to 1000
+      const suffix = randomInt(1, 1001);
       return await this.generateUniqueUsername(`${username}-${suffix}` )
     }
 

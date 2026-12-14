@@ -109,7 +109,7 @@ export default class AuthService {
       user = new User();
       user.facebookId = facebookId;
       user.email = facebookEmail;
-      user.password = Math.random().toString(36).slice(-8)
+      user.password = randomBytes(32).toString('hex');
       
       return this.register(user)
     } else if (!user.facebookId) {
@@ -167,7 +167,7 @@ export default class AuthService {
       user = new User();
       user.githubId = githubId;
       user.email = githubEmail;
-      user.password = Math.random().toString(36).slice(-8)
+      user.password = randomBytes(32).toString('hex');
 
       return this.register(user)
     } else if (!user.facebookId) {

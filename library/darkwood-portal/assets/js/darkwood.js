@@ -112,7 +112,7 @@ const Darkwood = {
 
 					downloadSpans.forEach(el => {
 						const count = downloads.get(el.title) || 0;
-						el.innerHTML = txt.replace('*', count);
+						el.textContent = txt.replaceAll('*', () => count);
 					});
 				});
 		}

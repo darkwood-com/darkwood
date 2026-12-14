@@ -1,3 +1,4 @@
+import { rateLimit } from 'express-rate-limit';
 import { celebrate, Joi } from 'celebrate';
 import { NextFunction, Request, Response, Router } from 'express';
 import { Container } from 'typedi';
@@ -5,12 +6,20 @@ import { User } from '../../models';
 import { AuthService } from '../../services';
 import { withToken, withUser } from "../middlewares";
 const route = Router();
+const authLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+});
 
 export default (app: Router) => {
   app.use('/auth', route);
 
   route.post(
     '/register',
+    authLimit,
     celebrate({
       body: Joi.object({
         email: Joi.string().required(),
@@ -31,6 +40,7 @@ export default (app: Router) => {
 
   route.post(
     '/login',
+    authLimit,
     celebrate({
       body: Joi.object({
         username: Joi.string().required(),
@@ -52,6 +62,7 @@ export default (app: Router) => {
 
   route.post(
     '/login_facebook',
+    authLimit,
     celebrate({
       body: Joi.object({
         access_token: Joi.string().required(),
@@ -74,6 +85,7 @@ export default (app: Router) => {
 
   route.post(
     '/login_github',
+    authLimit,
     celebrate({
       body: Joi.object({
         code: Joi.string().required(),

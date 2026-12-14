@@ -72,7 +72,6 @@
 </head>
 <body>
 <div id="chat"></div>
-<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
 <script src="https://github.com/tmijs/tmi.js/releases/download/v1.7.3/tmi.js"></script>
 <script>
     const chatEle = document.getElementById('chat');
@@ -148,10 +147,7 @@
     }
 
     function getParameterByName(name) {
-        name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
-        var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
-            results = regex.exec(location.search);
-        return results == null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        return new URLSearchParams(location.search).get(name) || "";
     }
     function addListeners() {
         client.on('connecting', () => {

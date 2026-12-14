@@ -22,10 +22,10 @@ for (const url of expectedUrls) {
   const html = await readFile(resolve(output, `.${path}`, "index.html"), "utf8");
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `Canonical: ${url}`);
   assert.ok(html.includes(`<meta property="og:url" content="${url}">`), `Open Graph: ${url}`);
-  assert.ok(!html.includes("https://darkwood-com.github.io/darkwood/"), `Old base: ${url}`);
   for (const [, raw] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (raw.startsWith("#")) continue;
     const link = new URL(raw.replaceAll("&amp;", "&"), url);
+    assert.ok(!(link.hostname === "darkwood-com.github.io" && /^\/darkwood(?:\/|$)/.test(link.pathname)), `Old base: ${raw}`);
     assert.notEqual(link.protocol, "http:", `Insecure link: ${raw}`);
     if (link.origin !== new URL(base).origin) continue;
     assert.ok(!link.pathname.startsWith("/darkwood/"), `Old prefix: ${raw}`);
