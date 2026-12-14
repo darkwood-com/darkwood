@@ -4,7 +4,7 @@
     "type": "project",
     "license": "LicenseRef-Sustainable-Use-1.0",
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "ext-ffi": "*"
     },
     "autoload": {

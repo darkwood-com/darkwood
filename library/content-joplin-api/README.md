@@ -13,7 +13,7 @@ A Symfony-based PHP application that provides seamless integration with Joplin's
 
 ## Prerequisites
 
-- PHP 8.2 or higher
+- PHP 8.6 or higher
 - Composer
 - Joplin desktop application with Web Clipper enabled
 - Symfony CLI (optional, for development)

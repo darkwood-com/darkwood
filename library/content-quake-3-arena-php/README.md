@@ -4,7 +4,7 @@ Progressive PHP port of [id Software Quake III Arena](https://github.com/id-Soft
 
 ```text
 STATUS:   Q3DM0_PLAYABLE_COHERENT (solo deathmatch slice)
-PLATFORM: PHP 8.5+ · ext-ffi · ext-zip · SDL2 · OpenGL
+PLATFORM: PHP 8.6+ · ext-ffi · ext-zip · SDL2 · OpenGL
 PRIMARY:  native window via `play` (not the browser viewer)
 ```
 
@@ -14,7 +14,7 @@ PRIMARY:  native window via `play` (not the browser viewer)
 
 ## Requirements
 
-- PHP 8.5+ with `ext-zip` and `ext-ffi`
+- PHP 8.6+ with `ext-zip` and `ext-ffi`
 - SDL2 (e.g. `brew install sdl2`); optional `SDL2_LIB` / `OPENGL_LIB` if libraries are non-standard
 - A local Quake III `baseq3` (or install root containing it) with PK3 data you are allowed to use
 

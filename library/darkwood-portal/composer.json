@@ -2,7 +2,7 @@
 	"type": "project",
 	"license": "MIT",
  	"require": {
-		"php": ">=8.5",
+		"php": "^8.6",
 		"ext-ctype": "*",
 		"ext-iconv": "*",
 		"ajgarlag/openid-connect-provider-bundle": "^0.3",

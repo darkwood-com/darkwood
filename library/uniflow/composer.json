@@ -24,19 +24,21 @@
         }
     ],
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "darkwood/darkwood-bundle": "dev-main",
         "friendsofsymfony/rest-bundle": "^3.0",
         "league/commonmark": "^2.7",
+        "psr/http-factory": "^1.1",
         "sentry/sentry-symfony": "^5.17",
-        "sylius/mollie-plugin": "^3.5",
-        "sylius/paypal-plugin": "^2.1",
-        "sylius/sylius": "^2.3.2",
+        "sylius/mollie-plugin": "^3.6",
+        "sylius/paypal-plugin": "^2.2",
+        "sylius/sylius": "^2.3.4",
         "symfony/asset-mapper": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2.11",
         "symfony/http-client": "8.2.*",
         "symfony/runtime": "8.2.*",
+        "symfony/string": "8.2.*",
         "twig/extra-bundle": "^3.21",
         "twig/markdown-extra": "^3.21",
         "web-token/jwt-library": "^4.1"
@@ -85,6 +87,7 @@
         }
     },
     "autoload": {
+        "classmap": ["compat/"],
         "psr-4": {
             "App\\": "src/"
         }
@@ -99,6 +102,7 @@
     },
     "prefer-stable": true,
     "scripts": {
+        "post-autoload-dump": ["@php bin/patch-payum.php"],
         "post-install-cmd": [
             "@auto-scripts"
         ],
@@ -117,6 +121,9 @@
         }
     },
     "replace": {
+        "behat/transliterator": "1.5.0",
+        "doctrine/common": "3.5.0",
+        "php-http/message-factory": "1.1.0",
         "symfony/polyfill-apcu": "*",
         "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",

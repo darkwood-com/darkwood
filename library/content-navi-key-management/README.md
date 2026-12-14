@@ -14,7 +14,7 @@ This repository answers one question:
 
 ## Requirements
 
-- PHP 8.5+
+- PHP 8.6+
 - `ext-sodium` (local backend)
 - Composer
 - SQLite

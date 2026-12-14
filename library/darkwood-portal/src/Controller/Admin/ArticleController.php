@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\Article;
 use App\Entity\ArticleTranslation;
 use App\Form\Admin\ArticleTranslationType;
+use App\Http\PageNumber;
 use App\Service\BlogArticleService;
 use App\Service\TagService;
 use DateTime;
@@ -32,7 +33,7 @@ class ArticleController extends AbstractController
         $form->handleRequest($request);
 
         $query = $this->articleService->getQueryForSearch($form->getData(), $request->getLocale());
-        $entities = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 20);
+        $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/article/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);
     }

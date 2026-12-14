@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\Comment;
 use App\Entity\CommentPage;
 use App\Form\Admin\CommentType;
+use App\Http\PageNumber;
 use App\Service\CommentService;
 use DateTime;
 use Knp\Component\Pager\PaginatorInterface;
@@ -31,7 +32,7 @@ class CommentController extends AbstractController
         $form->handleRequest($request);
 
         $query = $this->commentService->getQueryForSearch($form->getData());
-        $entities = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 20);
+        $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/comment/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);
     }

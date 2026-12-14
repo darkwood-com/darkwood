@@ -10,6 +10,7 @@ use App\Entity\User;
 use App\Enum\ArticleReactionEmoji;
 use App\Enum\ArticleType;
 use App\Form\CommentType;
+use App\Http\PageNumber;
 use App\Markdown\DarkwoodEmbedExtension;
 use App\Repository\ArticleRepository;
 use App\Repository\TagRepository;
@@ -219,7 +220,7 @@ class BlogController extends AbstractController
         }
 
         $query = $this->commentService->findActiveCommentByArticleQuery($article);
-        $comments = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 10);
+        $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
         $isPremiumUser = $this->entitlementService->isPremium($this->getUser());
 

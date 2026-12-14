@@ -14,7 +14,7 @@
         }
     ],
     "require": {
-        "php": ">=8.0",
+        "php": "^8.6",
         "monolog/monolog": "^3.13.0"
     },
     "require-dev": {

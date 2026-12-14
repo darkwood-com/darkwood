@@ -6,13 +6,14 @@ namespace Flow\Tools;
 
 use Castor\Attribute\AsTask;
 
+use function Castor\context;
 use function Castor\run;
 
 #[AsTask(description: 'Fixes text files based on given .editorconfig declarations', aliases: ['editorconfig-fixer'])]
 function editorconfigFixer(): int
 {
     return run(
-        [__DIR__ . '/vendor/bin/editorconfig-fixer fix --suffix php ' . __DIR__ . '/../..'],
-        allowFailure: true,
+        [PHP_BINARY, __DIR__ . '/vendor/bin/ec', '--fix', '--dir=' . dirname(__DIR__, 2), '*.php'],
+        context()->withAllowFailure(),
     )->getExitCode();
 }

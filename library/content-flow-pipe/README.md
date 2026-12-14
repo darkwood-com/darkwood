@@ -20,7 +20,7 @@ Each step is a registered operation — not a hardcoded branch in one giant pars
 
 ## Install
 
-Requires **PHP 8.5+** (required by `darkwood/flow` v8.1 and the native pipe operator).
+Requires **PHP 8.6+**.
 
 ```bash
 composer install

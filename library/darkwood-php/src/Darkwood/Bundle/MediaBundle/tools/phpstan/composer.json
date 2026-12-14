@@ -1,20 +1,20 @@
 {
     "require": {
-        "php": ">=8.5",
+        "php": "^8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "darkwood/flow": "^8.1",
         "spatie/fork": "^1.2",
-        "symfony/console": "^8.1",
-        "symfony/dotenv": "^8.1",
-        "symfony/framework-bundle": "^8.1",
-        "symfony/http-client": "^8.1",
-        "symfony/runtime": "^8.1",
-        "symfony/yaml": "^8.1"
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/yaml": "8.2.*"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.2",
-        "symfony/phpunit-bridge": "^8.1"
+        "symfony/phpunit-bridge": "8.2.*"
     },
     "autoload": {
         "psr-4": {

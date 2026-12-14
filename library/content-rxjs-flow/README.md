@@ -11,7 +11,7 @@ This repo keeps fixtures, Jobs for the image pipeline, CLI, and documentation.
 
 ## Requirements
 
-- PHP >= 8.5
+- PHP >= 8.6
 - Composer
 
 ## Installation

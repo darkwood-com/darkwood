@@ -12,7 +12,7 @@
         }
     ],
     "require-dev": {
-        "php": ">=8.2",
+        "php": "^8.6",
         "deptrac/deptrac": "^4.5",
         "php-cs-fixer/shim": "^3.91.2",
         "symfony/console": "^5.4|^6.4|^7.4|^8.0",

@@ -6,7 +6,8 @@ namespace App\Job\SymfonyCertification;
 
 use App\EnumType\SymfonyCertification\CertificationEnumType;
 use Flow\JobInterface;
-use LLPhant\Embeddings\Document;
+use Symfony\AI\Store\Document\Metadata;
+use Symfony\AI\Store\Document\TextDocument;
 use PharData;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
@@ -18,7 +19,7 @@ use ValueError;
 use function sprintf;
 
 /**
- * @implements JobInterface<CertificationEnumType, array<Document>>
+ * @implements JobInterface<CertificationEnumType, array<TextDocument>>
  */
 class DocumentsJobs implements JobInterface
 {
@@ -56,7 +57,7 @@ class DocumentsJobs implements JobInterface
      *
      * @see https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
      *
-     * @return array<Document>
+     * @return array<TextDocument>
      */
     private function retrieveGithubDocuments(string $owner, string $repo, string $path = '', string $ref = 'main'): array
     {
@@ -80,12 +81,12 @@ class DocumentsJobs implements JobInterface
                     return $fileResponse->toArray();
                 });
 
-                $document = new Document();
-                $document->content = base64_decode($fileData['content'], true);
-                $document->sourceType = 'file';
-                $document->sourceName = $item['url'];
-                $document->hash = hash('sha256', $document->content);
-                $documents[] = $document;
+                $content = base64_decode($fileData['content'], true);
+                if (false === $content) {
+                    throw new ValueError('Invalid GitHub document encoding.');
+                }
+                $source = $item['url'];
+                $documents[] = new TextDocument($source, $content, new Metadata([Metadata::KEY_SOURCE => $source]));
             }
             if ($item['type'] === 'dir') {
                 $documents = array_merge(
@@ -99,7 +100,7 @@ class DocumentsJobs implements JobInterface
     }
 
     /**
-     * @return array<Document>
+     * @return array<TextDocument>
      */
     private function retrieveGzDocuments(string $url): array
     {
@@ -130,12 +131,8 @@ class DocumentsJobs implements JobInterface
         foreach ($finder as $file) {
             $content = $filesystem->readFile($file->getPathname());
 
-            $document = new Document();
-            $document->content = $content;
-            $document->sourceType = 'gz_archive';
-            $document->sourceName = $url . '#' . $file->getFilename();
-            $document->hash = hash('sha256', $content);
-            $documents[] = $document;
+            $source = $url . '#' . $file->getFilename();
+            $documents[] = new TextDocument($source, $content, new Metadata([Metadata::KEY_SOURCE => $source]));
         }
 
         // Cleanup

@@ -16,7 +16,7 @@ This project is a Symfony-based web application that utilizes various components
 
 ## Requirements
 
-- PHP 8.2 or higher
+- PHP 8.6 or higher
 - Composer
 
 ## Installation

@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\Article;
 use App\Entity\CommentPage;
 use App\Form\CommentType;
+use App\Http\PageNumber;
 use App\Service\ArticleReactionService;
 use App\Service\BlogArticleService;
 use App\Service\CommentService;
@@ -150,7 +151,7 @@ class DarkwoodController extends AbstractController
         }
 
         $query = $this->commentService->findActiveCommentByPageQuery($page->getPage());
-        $comments = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 10);
+        $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
         return $this->render('darkwood/pages/chat.html.twig', ['form' => $form, 'page' => $page, 'comments' => $comments]);
     }
@@ -162,9 +163,10 @@ class DarkwoodController extends AbstractController
             throw $this->createNotFoundException('Sort query is not allowed');
         }
 
+        $pageNumber = PageNumber::fromRequest($request, 56);
         $page = $this->commonController->getPage($request, $ref);
         $query = $this->userService->findActiveQuery();
-        $users = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 56);
+        $users = $this->paginator->paginate($query, $pageNumber, 56);
 
         return $this->render('darkwood/pages/users.html.twig', ['page' => $page, 'users' => $users]);
     }
@@ -201,7 +203,7 @@ class DarkwoodController extends AbstractController
         }
 
         $query = $this->commentService->findActiveCommentByPageQuery($page->getPage());
-        $comments = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 10);
+        $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
         return $this->render('darkwood/pages/guestbook.html.twig', ['form' => $form, 'page' => $page, 'comments' => $comments]);
     }

@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Site;
 use App\Form\Admin\SiteType;
+use App\Http\PageNumber;
 use App\Service\SiteService;
 use DateTime;
 use Knp\Component\Pager\PaginatorInterface;
@@ -30,7 +31,7 @@ class SiteController extends AbstractController
         $form->handleRequest($request);
 
         $query = $this->siteService->searchQuery($form->getData())->addOrderBy('s.position', 'asc');
-        $entities = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 20);
+        $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/site/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);
     }

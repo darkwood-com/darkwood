@@ -6,6 +6,8 @@ when@prod:
             # see https://docs.sentry.io/platforms/php/data-management/data-collected/ for more info
             # send_default_pii: true
             ignore_exceptions:
+                # DARKWOOD-PORTAL-FE: malformed pagination requests return HTTP 400.
+                - 'App\Http\InvalidPageException'
                 - 'Symfony\Component\ErrorHandler\Error\FatalError'
                 - 'Symfony\Component\Debug\Exception\FatalErrorException'
                 - 'Symfony\Component\Security\Core\Exception\AccessDeniedException'

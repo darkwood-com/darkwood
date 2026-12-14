@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use App\Form\Admin\UserType;
+use App\Http\PageNumber;
 use App\Service\UserService;
 use DateTime;
 use Knp\Component\Pager\PaginatorInterface;
@@ -30,7 +31,7 @@ class UserController extends AbstractController
         $form->handleRequest($request);
 
         $query = $this->userService->searchQuery($form->getData());
-        $entities = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 20);
+        $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/user/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);
     }

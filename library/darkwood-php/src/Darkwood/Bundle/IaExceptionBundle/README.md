@@ -6,7 +6,7 @@ Augments HTTP 500 errors with AI-based exception analysis using [Symfony AI](htt
 
 ## Requirements
 
-- PHP 8.5+
+- PHP 8.6+
 - Symfony 8.x
 - [symfony/ai-bundle](https://packagist.org/packages/symfony/ai-bundle) (with a configured platform and agent)
 

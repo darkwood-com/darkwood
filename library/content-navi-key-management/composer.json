@@ -4,7 +4,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.5",
+        "php": "^8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "darkwood/navi": "^8.2.0@stable",
@@ -20,7 +20,7 @@
         "symfony/form": "8.2.*",
         "symfony/framework-bundle": "8.2.*",
         "symfony/http-client": "8.2.*",
-        "symfony/key-management": "^8.2@dev",
+        "symfony/key-management": "^8.2.1@dev",
         "symfony/runtime": "8.2.*",
         "symfony/security-csrf": "8.2.*",
         "symfony/twig-bundle": "8.2.*",

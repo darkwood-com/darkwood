@@ -20,7 +20,7 @@ jobs:
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: '8.2'
+                    php-version: '8.6'
                     coverage: none
                     tools: composer
 
@@ -39,7 +39,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php-version: ['8.2', '8.5']
+                php-version: ['8.6']
         steps:
             -   name: Checkout
                 uses: actions/checkout@v7
@@ -72,7 +72,7 @@ jobs:
             -   name: Install workspace
                 uses: ./.github/actions/workspace
                 with:
-                    php-version: '8.5'
+                    php-version: '8.6'
 
             -   name: Run PHPStan
                 run: |
@@ -97,7 +97,7 @@ jobs:
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: '8.5'
+                    php-version: '8.6'
 
             -   name: Install root dependencies
                 uses: ramsey/composer-install@v4
@@ -120,7 +120,7 @@ jobs:
             -   name: Install workspace
                 uses: ./.github/actions/workspace
                 with:
-                    php-version: '8.5'
+                    php-version: '8.6'
 
             -   name: Install example dependencies
                 uses: ramsey/composer-install@v4

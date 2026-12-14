@@ -8,6 +8,7 @@ use App\Entity\App;
 use App\Entity\AppContent;
 use App\Entity\CommentPage;
 use App\Form\CommentType;
+use App\Http\PageNumber;
 use App\Service\CommentService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -108,7 +109,7 @@ class AppsController extends AbstractController
         }
 
         $query = $this->commentService->findActiveCommentByPageQuery($page->getPage());
-        $comments = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 10);
+        $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
         return $this->render('apps/pages/app.html.twig', ['page' => $page, 'slug' => $slug, 'contents' => $contents, 'content' => $content, 'showLinks' => true, 'form' => $form, 'comments' => $comments]);
     }

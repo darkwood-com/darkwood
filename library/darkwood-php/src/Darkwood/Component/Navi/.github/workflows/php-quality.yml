@@ -7,7 +7,7 @@ on:
         default: .
       php-version:
         type: string
-        default: '8.5'
+        default: '8.6'
       extensions:
         type: string
         default: ''

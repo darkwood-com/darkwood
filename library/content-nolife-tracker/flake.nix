@@ -1,7 +1,7 @@
 {
   description = "Nolife Tracker development environment";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/4ae25df2c68d889251c436d487553bc8f4e12030";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c";
 
   outputs = { nixpkgs, ... }:
     let

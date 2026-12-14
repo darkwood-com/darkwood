@@ -12,7 +12,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.5",
+        "php": "^8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-openswoole": "*",
@@ -65,7 +65,10 @@
         "symfony/web-link": "8.2.*",
         "symfony/yaml": "8.2.*",
         "symfonycasts/sass-bundle": "^0.9",
-        "theodo-group/llphant": "^1.10.12",
+        "symfony/ai-ollama-platform": "^0.15.0",
+        "symfony/ai-open-ai-platform": "^0.15.0",
+        "symfony/ai-platform": "^0.15.0",
+        "symfony/ai-store": "^0.15.0",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },
@@ -113,6 +116,7 @@
         "docs-serve": "cd tools && castor flow:tools:docs-serve",
         "infection": "cd tools && castor flow:tools:infection",
         "phan": "cd tools && castor flow:tools:phan",
+        "editorconfig-fixer": "cd tools && castor flow:tools:editorconfig-fixer",
         "php-cs-fixer": "cd tools && castor flow:tools:php-cs-fixer",
         "phpcbf": "cd tools && castor flow:tools:phpcbf",
         "phpcs": "cd tools && castor flow:tools:phpcs",

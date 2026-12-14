@@ -7,7 +7,7 @@ A small Symfony Console demonstration comparing:
 
 ## Requirements
 
-- PHP >= 8.5
+- PHP >= 8.6
 - Composer
 
 ## Installation

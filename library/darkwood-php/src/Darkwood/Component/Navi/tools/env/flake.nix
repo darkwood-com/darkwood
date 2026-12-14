@@ -2,9 +2,8 @@
   description = "Darkwood Navi — shared PHP development shells and optional examples";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/4ae25df2c68d889251c436d487553bc8f4e12030";
+    nixpkgs.url = "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c";
     flake-parts.url = "github:hercules-ci/flake-parts/c9afaba3dfa4085dbd2ccb38dfade5141e33d9d4";
-    nix-shell.url = "github:loophp/nix-shell";
     systems.url = "github:nix-systems/default";
   };
 
@@ -20,14 +19,12 @@
       {
         _module.args.pkgs = import self.inputs.nixpkgs {
           inherit system;
-          overlays = [
-            inputs.nix-shell.overlays.default
-          ];
           config.allowUnfree = true;
         };
 
         devShells = {
           default = mkPhpShell { inherit pkgs; };
+          php85 = mkPhpShell { inherit pkgs; php = pkgs.php85; };
           quality = mkPhpShell {
             inherit pkgs;
             withQualityTools = true;
@@ -40,6 +37,7 @@
 
         packages = {
           php86 = pkgs.php86;
+          php85 = pkgs.php85;
           composer = php.packages.composer;
           satis = php.buildComposerProject {
             pname = "satis";
@@ -57,7 +55,7 @@
             meta.mainProgram = "satis";
           };
 
-          drupal = php.buildComposerProject {
+          drupal = (php.buildComposerProject {
             pname = "drupal";
             version = "11.0.0-dev";
 
@@ -69,7 +67,22 @@
             };
 
             vendorHash = "sha256-39cCLG4x8/C9XZG2sOCpxO1HUsqt3DduCMMIxPCursw=";
-          };
+          }).overrideAttrs (previous: {
+            # Drupal's path repositories refer to its own sources. Materialize
+            # those three packages before the offline repository is sealed.
+            composerRepository = previous.composerRepository.overrideAttrs {
+              preFixup = ''
+                copyLocal() {
+                  test -L "$out/drupal/$1/11.x-dev"
+                  unlink "$out/drupal/$1/11.x-dev"
+                  cp -R "$src/$2" "$out/drupal/$1/11.x-dev"
+                }
+                copyLocal core core
+                copyLocal core-project-message composer/Plugin/ProjectMessage
+                copyLocal core-vendor-hardening composer/Plugin/VendorHardening
+              '';
+            };
+          });
 
           symfony-demo-image = pkgs.dockerTools.buildLayeredImage {
             name = self'.packages.symfony-demo.pname;
@@ -141,7 +154,8 @@
               hash = "sha256-ZG0O8O4X5t/GkAVKhcedd3P7WXYiZ0asMddX1XfUVR4=";
             };
 
-            composerNoDev = false;
+            # Build the runnable demo without the development-only PHPStan installer.
+            composerNoDev = true;
             composerNoPlugins = false;
 
             preInstall = ''

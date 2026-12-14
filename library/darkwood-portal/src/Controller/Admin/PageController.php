@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\Page;
 use App\Entity\PageTranslation;
 use App\Form\Admin\PageTranslationType;
+use App\Http\PageNumber;
 use App\Service\PageService;
 use DateTime;
 use Knp\Component\Pager\PaginatorInterface;
@@ -36,7 +37,7 @@ class PageController extends AbstractController
         $form->handleRequest($request);
 
         $query = $this->pageService->getQueryForSearch($form->getData(), 'page', null, $request->getLocale());
-        $entities = $this->paginator->paginate($query, max(1, $request->query->getInt('page', 1)), 20);
+        $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/page/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);
     }

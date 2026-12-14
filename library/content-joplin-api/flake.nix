@@ -2,8 +2,8 @@
   description = "Example flake for PHP development";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/4ae25df2c68d889251c436d487553bc8f4e12030";
-    nix-shell.url = "github:loophp/nix-shell";
+    nixpkgs.url = "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c";
+    flake-parts.url = "github:hercules-ci/flake-parts/c9afaba3dfa4085dbd2ccb38dfade5141e33d9d4";
     systems.url = "github:nix-systems/default";
   };
 
@@ -17,9 +17,6 @@
       {
         _module.args.pkgs = import self.inputs.nixpkgs {
           inherit system;
-          overlays = [
-            inputs.nix-shell.overlays.default
-          ];
           config.allowUnfree = true;
         };
 
@@ -143,146 +140,131 @@
 
             vendorHash = "sha256-Nv9pRQJ2Iij1IxPNcCk732Q79FWB/ARJRvjPVVyLMEc=";
           };
+        };
 
-          apps = {
-            mezzio-skeleton = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "mezzio-skeleton-demo";
+        apps = {
+          symfony-demo = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "php-symfony-demo";
 
-                runtimeInputs = [
-                  php
-                ];
+              runtimeInputs = [
+                php
+              ];
 
-                text = ''
-                  ${lib.getExe php} -S 0.0.0.0:8080 -t ${self'.packages.mezzio}/share/php/${self'.packages.mezzio.pname}/public/
-                '';
-              });
-            };
+              text = ''
+                APP_CACHE_DIR=$(mktemp -u)/cache
+                APP_LOG_DIR=$APP_CACHE_DIR/log
+                DATABASE_URL=sqlite:///$APP_CACHE_DIR/database.sqlite
 
-            symfony-demo = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "php-symfony-demo";
+                export APP_CACHE_DIR
+                export APP_LOG_DIR
+                export DATABASE_URL
 
-                runtimeInputs = [
-                  php
-                ];
+                mkdir -p "$APP_CACHE_DIR"
+                mkdir -p "$APP_LOG_DIR"
 
-                text = ''
-                  APP_CACHE_DIR=$(mktemp -u)/cache
-                  APP_LOG_DIR=$APP_CACHE_DIR/log
-                  DATABASE_URL=sqlite:///$APP_CACHE_DIR/database.sqlite
+                cp -f ${self'.packages.symfony-demo}/share/php/symfony-demo/data/database.sqlite "$APP_CACHE_DIR"/database.sqlite
+                chmod +w "$APP_CACHE_DIR"/database.sqlite
 
-                  export APP_CACHE_DIR
-                  export APP_LOG_DIR
-                  export DATABASE_URL
+                ${lib.getExe pkgs.symfony-cli} serve --document-root ${self'.packages.symfony-demo}/share/php/symfony-demo/public --allow-http
+              '';
+            });
+          };
 
-                  mkdir -p "$APP_CACHE_DIR"
-                  mkdir -p "$APP_LOG_DIR"
+          # nix run .#satis -- --version
+          satis = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "satis";
 
-                  cp -f ${self'.packages.symfony-demo}/share/php/symfony-demo/data/database.sqlite "$APP_CACHE_DIR"/database.sqlite
-                  chmod +w "$APP_CACHE_DIR"/database.sqlite
+              text = ''
+                ${lib.getExe self'.packages.satis} "$@"
+              '';
+            });
+          };
 
-                  ${lib.getExe pkgs.symfony-cli} serve --document-root ${self'.packages.symfony-demo}/share/php/symfony-demo/public --allow-http
-                '';
-              });
-            };
+          # nix run .#composer -- --version
+          composer = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "composer";
 
-            # nix run .#satis -- --version
-            satis = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "satis";
+              runtimeInputs = [
+                php
+                php.packages.composer
+              ];
 
-                text = ''
-                  ${lib.getExe self'.packages.satis} "$@"
-                '';
-              });
-            };
+              text = ''
+                ${lib.getExe php.packages.composer} "$@"
+              '';
+            });
+          };
 
-            # nix run .#composer -- --version
-            composer = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "composer";
+          # nix run .#grumphp -- --version
+          grumphp = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "grumphp";
 
-                runtimeInputs = [
-                  php
-                  php.packages.composer
-                ];
+              runtimeInputs = [
+                php
+              ];
 
-                text = ''
-                  ${lib.getExe php.packages.composer} "$@"
-                '';
-              });
-            };
+              text = ''
+                ${lib.getExe php.packages.grumphp} "$@"
+              '';
+            });
+          };
 
-            # nix run .#grumphp -- --version
-            grumphp = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "grumphp";
+          # nix run .#phpunit -- --version
+          phpunit = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "phpunit";
 
-                runtimeInputs = [
-                  php
-                ];
+              runtimeInputs = [
+                php
+              ];
 
-                text = ''
-                  ${lib.getExe php.packages.grumphp} "$@"
-                '';
-              });
-            };
+              text = ''
+                ${lib.getExe pkgs.phpunit} "$@"
+              '';
+            });
+          };
 
-            # nix run .#phpunit -- --version
-            phpunit = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "phpunit";
+          # nix run .#phpstan -- --version
+          phpstan = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "phpstan";
 
-                runtimeInputs = [
-                  php
-                ];
+              runtimeInputs = [
+                php
+                pkgs.phpstan
+              ];
 
-                text = ''
-                  ${lib.getExe pkgs.phpunit} "$@"
-                '';
-              });
-            };
+              text = ''
+                ${lib.getExe pkgs.phpstan} "$@"
+              '';
+            });
+          };
 
-            # nix run .#phpstan -- --version
-            phpstan = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "phpstan";
+          # nix run .#psalm -- --version
+          psalm = {
+            type = "app";
+            program = lib.getExe (pkgs.writeShellApplication {
+              name = "psalm";
 
-                runtimeInputs = [
-                  php
-                  php.packages.phpstan
-                ];
+              runtimeInputs = [
+                php
+                php.packages.psalm
+              ];
 
-                text = ''
-                  ${lib.getExe php.packages.phpstan} "$@"
-                '';
-              });
-            };
-
-            # nix run .#psalm -- --version
-            psalm = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "psalm";
-
-                runtimeInputs = [
-                  php
-                  php.packages.psalm
-                ];
-
-                text = ''
-                  ${lib.getExe php.packages.psalm} "$@"
-                '';
-              });
-            };
+              text = ''
+                ${lib.getExe php.packages.psalm} "$@"
+              '';
+            });
           };
         };
       };

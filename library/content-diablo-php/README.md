@@ -10,7 +10,7 @@ PHP runtime that loads a **user-supplied** original Diablo 1 data file (`DIABDAT
 
 ## Requirements
 
-- PHP 8.5+ with `ext-ffi`
+- PHP 8.6+ with `ext-ffi`
 - SDL2 library
 - Legally obtained `DIABDAT.MPQ` (not distributed here)
 

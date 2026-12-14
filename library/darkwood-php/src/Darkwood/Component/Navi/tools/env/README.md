@@ -55,10 +55,8 @@ Les fichiers Compose existants décrivent un PostgreSQL local optionnel historiq
 
 ## Politique de versions
 
-PHP 8.6.0 est l’unique runtime de développement du socle. Les consommateurs
-alignent leur révision Nixpkgs sur celle de Navi. Les projets incompatibles
-conservent temporairement leur environnement propre, documenté dans le bilan
-S47. Le retour au verrou et au shell précédents reste possible par Git.
+PHP 8.6 reste le choix par défaut. Le profil de compatibilité PHP 8.5 se lance depuis ce répertoire avec `nix develop path:.#php85`. La sélection native accepte aussi `php = pkgs.php85;` avec le même jeu de paquets. Les consommateurs
+alignent leur révision Nixpkgs sur celle de Navi. Pour changer de révision, mettre à jour le pin dans flake.nix, exécuter `nix flake lock path:.`, puis comparer les empreintes des consommateurs autonomes. Vérifier les deux profils avec `php -m` et `composer diagnose`. Composer provient directement de Nixpkgs. Le retour au verrou et au shell précédents reste possible par Git.
 
 Les projets PHP, Node et Godot utilisent la même révision de `nixpkgs`.
 Un shell natif lit le verrou de Navi. Un flake autonome peut conserver son

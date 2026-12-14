@@ -1,5 +1,6 @@
 # Shared PHP shell only: no application source, services or tool downloads.
 { pkgs ? null
+, php ? null
 , lockFile ? null
 , system ? builtins.currentSystem
 , extraExtensions ? (_: [])
@@ -14,8 +15,8 @@ let
   lockedSource = import ./nixpkgs-source.nix (if lockFile == null then ./flake.lock else lockFile);
   packageSet = if pkgs != null then pkgs else
     import lockedSource.outPath { inherit system; config = {}; overlays = []; };
-  basePhp = packageSet.php86;
-  runtime = assert basePhp.version == "8.6.0"; basePhp.buildEnv {
+  basePhp = if php == null then packageSet.php86 else php;
+  runtime = assert builtins.elem (packageSet.lib.versions.majorMinor basePhp.version) [ "8.5" "8.6" ]; basePhp.buildEnv {
     extensions = available: packageSet.lib.unique (available.enabled ++ extraExtensions available);
     inherit extraConfig;
   };

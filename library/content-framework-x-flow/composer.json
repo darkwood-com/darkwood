@@ -4,7 +4,7 @@
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": ">=8.5",
+        "php": "^8.6",
         "clue/framework-x": "^0.17",
         "darkwood/flow": "^8.1",
         "react/async": "^4.3"

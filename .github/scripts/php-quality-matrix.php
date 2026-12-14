@@ -30,13 +30,13 @@ foreach (array_filter($paths) as $path) {
     $card = explode('/', $dir)[1];
     $mirror = $mirrors[$dir]['git'] ?? [];
     $requirements = ($composer['require'] ?? []) + ($composer['require-dev'] ?? []);
-    $constraint = $requirements['php'] ?? '>=8.5';
+    $constraint = $requirements['php'] ?? '>=8.6';
     if (!isset($mirror['phpVersion']) && !preg_match('/^(?:\^|>=|~)?(\d+\.\d+)(?:\.\d+)?$/D', $constraint, $minimum)) {
         throw new RuntimeException("$path: select a CI PHP version for constraint $constraint.");
     }
     $php = $mirror['phpVersion'] ?? $minimum[1];
-    if (preg_match('/^(?:>=|\^8\.)/', $constraint) && version_compare($php, '8.5', '<')) {
-        $php = '8.5';
+    if (preg_match('/^(?:>=|\^8\.)/', $constraint) && version_compare($php, '8.6', '<')) {
+        $php = '8.6';
     }
 
     $hasCastor = isset($files["$dir/castor.php"]) || isset($files["$dir/tools/castor.php"]);

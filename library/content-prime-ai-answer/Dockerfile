@@ -1,6 +1,6 @@
 FROM composer:2 AS composer
 
-FROM php:8.5-cli-trixie
+FROM php:8.6-cli-trixie
 
 WORKDIR /app
 

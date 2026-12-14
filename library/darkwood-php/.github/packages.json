@@ -4,7 +4,7 @@
             "id": "navi",
             "directory": "src/Darkwood/Component/Navi",
             "composer_name": "darkwood/navi",
-            "php": "8.5",
+            "php": "8.6",
             "php_extensions": "xsl, openswoole",
             "mysql": true,
             "checks": {
@@ -19,7 +19,7 @@
             "id": "flow",
             "directory": "src/Darkwood/Component/Flow",
             "composer_name": "darkwood/flow",
-            "php": "8.5",
+            "php": "8.6",
             "php_extensions": "xsl, openswoole",
             "mysql": false,
             "checks": {
@@ -33,7 +33,7 @@
             "id": "media-bundle",
             "directory": "src/Darkwood/Bundle/MediaBundle",
             "composer_name": "darkwood/media-bundle",
-            "php": "8.5",
+            "php": "8.6",
             "php_extensions": "ctype, iconv",
             "mysql": false,
             "checks": {
@@ -48,7 +48,7 @@
             "id": "ia-exception-bundle",
             "directory": "src/Darkwood/Bundle/IaExceptionBundle",
             "composer_name": "darkwood/ia-exception-bundle",
-            "php": "8.5",
+            "php": "8.6",
             "php_extensions": "ctype, iconv",
             "mysql": false,
             "checks": {
