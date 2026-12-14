@@ -8,6 +8,11 @@ if (!is_file(dirname(__DIR__).'/vendor/autoload_runtime.php')) {
     throw new LogicException('Symfony Runtime is missing. Try running "composer require symfony/runtime".');
 }
 
+// Large Sylius containers exceed the default CLI limit during compilation and inspection.
+if ('128M' === ini_get('memory_limit') && array_intersect(['cache:clear', 'cache:warmup', 'debug:container', 'lint:container'], $_SERVER['argv'] ?? [])) {
+    ini_set('memory_limit', '512M');
+}
+
 require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 
 return function (array $context) {

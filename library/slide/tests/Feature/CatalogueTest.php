@@ -9,6 +9,17 @@ use WendellAdriel\SlideWire\Support\PresentationCompiler;
 
 class CatalogueTest extends TestCase
 {
+    public function test_new_registry_entries_wait_for_their_routes(): void
+    {
+        $rows = app(PresentationCatalog::class)->entries();
+        $new = array_replace($rows[0], ['source_slug' => 'not-yet-routed', 'title' => 'Unregistered deck']);
+        $catalog = $this->createStub(PresentationCatalog::class);
+        $catalog->method('entries')->willReturn([$new, ...$rows]);
+        $this->app->instance(PresentationCatalog::class, $catalog);
+        $this->get('/')->assertOk()->assertDontSee('Unregistered deck')->assertSee($rows[0]['title']);
+        $this->get('/?presentation=not-yet-routed')->assertNotFound();
+    }
+
     public function test_home_lists_the_canonical_registry_once_and_keeps_all_direct_routes(): void
     {
         $registry = app(PresentationCatalog::class)->entries();

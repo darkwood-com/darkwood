@@ -93,6 +93,19 @@ class ApiController extends AbstractController
             return new JsonResponse(['error' => 'No image file provided'], Response::HTTP_BAD_REQUEST);
         }
 
+        if (!$uploadedFile instanceof UploadedFile) {
+            return new JsonResponse(['error' => 'Expected one image file'], Response::HTTP_BAD_REQUEST);
+        }
+
+        if (!$uploadedFile->isValid() || !$uploadedFile->isFile() || !$uploadedFile->isReadable()) {
+            $tooLarge = in_array($uploadedFile->getError(), [\UPLOAD_ERR_INI_SIZE, \UPLOAD_ERR_FORM_SIZE], true);
+
+            return new JsonResponse(
+                ['error' => $tooLarge ? 'Image exceeds the upload limit' : 'Image upload failed'],
+                $tooLarge ? Response::HTTP_REQUEST_ENTITY_TOO_LARGE : Response::HTTP_BAD_REQUEST,
+            );
+        }
+
         // Validate file type
         $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
         if (!in_array($uploadedFile->getMimeType(), $allowedMimeTypes, true)) {
