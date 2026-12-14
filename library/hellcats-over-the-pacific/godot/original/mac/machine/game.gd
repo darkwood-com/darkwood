@@ -12,6 +12,7 @@ const MacKeys := preload("res://original/mac/machine/mac_keys.gd")
 
 var machine
 var runner
+var _closing := false
 
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
@@ -23,7 +24,7 @@ func _ready() -> void:
 	runner.start()
 
 func _process(_delta: float) -> void:
-	if machine == null:
+	if machine == null or _closing:
 		return
 	if machine.exited:
 		_quit()
@@ -38,19 +39,25 @@ func _notification(what: int) -> void:
 func _exit_tree() -> void:
 	_halt()
 
-## The program's thread parked at its next trap (up to two seconds), then Godot quits.
+## Let the emulated program leave its event loop before joining the worker.
 func _quit() -> void:
+	if _closing:
+		return
+	_closing = true
+	var tree := get_tree()
+	speaker.set_process(false)
+	speaker.stop()
+	speaker.stream = null
+	for player in speaker.get_children():
+		if player is AudioStreamPlayer:
+			player.stop()
 	_halt()
-	get_tree().quit()
+	await tree.create_timer(0.15, true, false, true).timeout
+	tree.quit()
 
 func _halt() -> void:
-	if machine == null or machine.parked:
-		return
-	machine.halting = true
-	var waited: int = 0
-	while not machine.parked and runner.is_running() and waited < 2000:
-		OS.delay_msec(10)
-		waited += 10
+	if runner != null:
+		runner.stop()
 
 ## A point of the Godot window on the Mac's screen (the 640 x 480 image is fitted and centred).
 func to_screen(p: Vector2) -> Vector2i:

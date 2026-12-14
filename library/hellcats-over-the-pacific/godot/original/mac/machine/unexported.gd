@@ -348,7 +348,7 @@ func id04_0644() -> int:
 	while true:
 		_trap(0xa991, [a6 - 0xc, _g(0xc2)])
 		var hit: int = memory.read_u16(a6 - 0xc)
-		if hit == 3:
+		if machine.closing or hit == 3:
 			_trap(0xa983, [dlg])
 			return 0
 		if hit == 4:
@@ -431,7 +431,7 @@ func id04_0c02() -> int:
 	while true:
 		_trap(0xa991, [a6 - 6, _g(0x112)])
 		var hit: int = memory.read_u16(a6 - 6)
-		if hit == 3:
+		if machine.closing or hit == 3:
 			_trap(0xa983, [dlg])
 			return 0
 		if hit == 1:

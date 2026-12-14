@@ -1093,6 +1093,34 @@
       ]
     },
     {
+      "id": "content-darkwood-intent",
+      "path": "library/content-darkwood-intent",
+      "domain": "darkwood",
+      "description": "Interactive examples of how context shapes decisions and outcomes.",
+      "kind": "content",
+      "status": "done",
+      "dependencies": [],
+      "topics": [
+        "intent",
+        "php",
+        "symfony"
+      ]
+    },
+    {
+      "id": "content-physical-ai-paris-builders-day-2026",
+      "path": "library/content-physical-ai-paris-builders-day-2026",
+      "domain": "matyo91",
+      "description": "Preparation dashboard for Physical AI Builders Day Paris 2026.",
+      "kind": "content",
+      "status": "done",
+      "dependencies": [],
+      "topics": [
+        "ai",
+        "robotics",
+        "symfony"
+      ]
+    },
+    {
       "id": "page",
       "path": "library/page",
       "domain": "darkwood",

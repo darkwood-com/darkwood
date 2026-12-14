@@ -5,7 +5,12 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$ROOT/build/local.env" ] && source "$ROOT/build/local.env"
-GODOT="${GODOT:-$HOME/.local/bin/godot}"
+if [[ -z "${GODOT:-}" ]]; then
+  GODOT="$(command -v godot || true)"
+  [[ -n "$GODOT" ]] || GODOT="$HOME/.local/bin/godot"
+  [[ -x "$GODOT" ]] || GODOT=/Applications/Godot.app/Contents/MacOS/Godot
+fi
+[[ -x "$GODOT" && $("$GODOT" --version) == 4.8.stable.* ]] || { echo "Set GODOT to the 4.8 stable executable" >&2; exit 1; }
 export JAVA_HOME="${JAVA_HOME:-$HOME/opt/jdk17}"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/opt/android-sdk}"
 export PATH="$JAVA_HOME/bin:$PATH"

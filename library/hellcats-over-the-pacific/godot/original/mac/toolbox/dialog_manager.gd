@@ -639,6 +639,9 @@ func modal_dialog(filter: int, item_ptr: int) -> int:
 		return 0
 	var event: int = heap.new_ptr(16, true)
 	while true:
+		if machine.closing:
+			memory.write_u16(item_ptr, 2) # Cancel
+			return 0
 		events.write_event(event, events.next_event(0xffff, true))
 		memory.write_u16(item_ptr, 0)
 		if filter != 0:

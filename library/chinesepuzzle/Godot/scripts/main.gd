@@ -40,6 +40,8 @@ var won_shown := false
 var game_started := false
 
 func _ready() -> void:
+	get_tree().set_auto_accept_quit(false)
+	get_tree().root.close_requested.connect(request_quit)
 	rng.randomize()
 	_load_lang()
 	_load_conf()
@@ -639,3 +641,18 @@ func _toggle_card_layout() -> void:
 	save_conf()
 	_apply_skin()
 	open_menu("theme")
+
+var _closing := false
+
+func request_quit() -> void:
+	if _closing:
+		return
+	_closing = true
+	var tree := get_tree()
+	for player in self.get_children():
+		if player is AudioStreamPlayer:
+			player.stop()
+			player.stream = null
+	# Let the mixer retire stopped playbacks before the engine shuts down.
+	await tree.create_timer(0.15, true, false, true).timeout
+	tree.quit()

@@ -62,6 +62,8 @@ func _trace() -> Array:
 	while not machine.parked and runner.is_running() and waited < 120000:
 		OS.delay_msec(5)
 		waited += 5
+	machine.on_tick = null
+	runner.stop()
 	ResourceManager.saved_root = saved
 	_clear(SAVES)
 	return trace

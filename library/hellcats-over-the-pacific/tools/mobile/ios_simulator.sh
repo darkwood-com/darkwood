@@ -10,15 +10,22 @@
 #
 # Usage: tools/mobile/ios_simulator.sh <work dir>   (export, xcodebuild, install, launch)
 set -euo pipefail
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="${1:?usage: $0 <work dir>}"
+mkdir -p "$WORK"
+WORK="$(cd "$WORK" && pwd)"
 TEMPLATE="$HOME/Library/Caches/hellcats-ios-template/4.8/ios.zip"
 GODOT=/Applications/Godot.app/Contents/MacOS/Godot
 PRESETS="$ROOT/godot/export_presets.cfg"
 BUNDLE=com.darkwood.hellcats
 [ -f "$TEMPLATE" ] || { echo "missing $TEMPLATE (see the header)"; exit 1; }
-DEVICE=$(xcrun simctl list devices booted | grep -oE '\([0-9A-F-]{36}\)' | head -1 | tr -d '()')
-[ -n "$DEVICE" ] || { echo "no booted Simulator"; exit 1; }
+DESTINATION="generic/platform=iOS Simulator"
+if [[ "${BUILD_ONLY:-0}" != 1 ]]; then
+    DEVICE="${SIMULATOR_UDID:-$(xcrun simctl list devices booted | awk -F '[()]' '/Booted/{print $(NF-3); exit}')}"
+    [[ -n "$DEVICE" ]] || { echo "Boot a Simulator or use BUILD_ONLY=1"; exit 1; }
+    DESTINATION="platform=iOS Simulator,id=$DEVICE"
+fi
 
 cp "$PRESETS" "$WORK/export_presets.cfg.saved"
 restore() { cp "$WORK/export_presets.cfg.saved" "$PRESETS"; }
@@ -36,7 +43,8 @@ if ($contents === false || ($offset = strpos($contents, $section)) === false) {
     exit(1);
 }
 $optionsStart = $offset + strlen($section);
-$options = substr($contents, $optionsStart);
+$end = strpos($contents, "\n[preset.", $optionsStart) ?: strlen($contents);
+$options = substr($contents, $optionsStart, $end - $optionsStart);
 $key = 'custom_template/debug=';
 $assignment = $key.'"'.$template.'"';
 if (!str_contains($options, $key)) {
@@ -44,7 +52,7 @@ if (!str_contains($options, $key)) {
 } elseif (($empty = strpos($options, $key.'""')) !== false) {
     $options = substr_replace($options, $assignment, $empty, strlen($key) + 2);
 }
-$updated = substr($contents, 0, $optionsStart).$options;
+$updated = substr($contents, 0, $optionsStart).$options.substr($contents, $end);
 if (file_put_contents($path, $updated) !== strlen($updated)) {
     fwrite(STDERR, "Cannot write the iOS export preset.\n");
     exit(1);
@@ -55,9 +63,11 @@ mkdir -p "$WORK/ios"
 restore
 trap - EXIT
 xcodebuild -project "$WORK/ios/Hellcats.xcodeproj" -scheme Hellcats -configuration Debug -sdk iphonesimulator \
-  -destination "platform=iOS Simulator,id=$DEVICE" -derivedDataPath "$WORK/ios/dd" CODE_SIGNING_ALLOWED=NO build \
+  -destination "$DESTINATION" ARCHS=arm64 -derivedDataPath "$WORK/ios/dd" CODE_SIGNING_ALLOWED=NO build \
   > "$WORK/ios/build.log" 2>&1 || { grep -E "error:|BUILD FAILED" "$WORK/ios/build.log" | head -10; exit 1; }
 APP=$(find "$WORK/ios/dd/Build/Products" -name "*.app" -maxdepth 2 | head -1)
+[[ " $(lipo -archs "$APP/Hellcats") " == *" arm64 "* ]] || exit 1
+[[ "${BUILD_ONLY:-0}" != 1 ]] || exit 0
 xcrun simctl install "$DEVICE" "$APP"
 xcrun simctl launch "$DEVICE" "$BUNDLE"
 echo "launched $BUNDLE on $DEVICE from $APP"

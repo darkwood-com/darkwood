@@ -28,7 +28,7 @@ func run() -> bool:
 	var layout: Array = native.toolbox.menus._layout()
 	ok = Assertions.assert_equal(snap["bar"].map(func(t): return t["rect"].position.x), layout.map(func(t): return t[1]),
 		"the bar's titles where the Original lays them out") and ok
-	ok = Assertions.assert_equal(MenuOverlay.build_bar(snap["bar"]).size(), snap["bar"].filter(func(t): return not t["apple"]).size(),
+	ok = Assertions.assert_equal(_count_and_free(MenuOverlay.build_bar(snap["bar"])), snap["bar"].filter(func(t): return not t["apple"]).size(),
 		"a label per title but the Apple menu's") and ok
 	for i in layout.size():
 		for m in machines:
@@ -40,7 +40,7 @@ func run() -> bool:
 				var open: Dictionary = native.toolbox.menus.snapshot()["open"]
 				var rows: int = native.toolbox.menus._items(t[0]).size()
 				ok = Assertions.assert_equal([open["rect"], open["rows"].size()], [box, rows], "menu %d: its box and rows" % i) and ok
-				ok = Assertions.assert_equal(MenuOverlay.build_menu(open).size(), rows + 1, "menu %d: panel and rows" % i) and ok
+				ok = Assertions.assert_equal(_count_and_free(MenuOverlay.build_menu(open)), rows + 1, "menu %d: panel and rows" % i) and ok
 			m.toolbox.menus._restore(saved, box)
 	ok = Assertions.assert_equal(native.toolbox.menus.snapshot()["open"], {}, "no menu left open") and ok
 	ok = Assertions.assert_true(machines[1].memory._bytes == machines[0].memory._bytes, "the Mac memory is the same, byte for byte") and ok
@@ -52,3 +52,8 @@ func _machine(native: bool):
 	Toolbox.overrides = {}
 	m.toolbox.quickdraw.glyphs.prepare()
 	return m
+
+func _count_and_free(entries: Array) -> int:
+	for entry in entries:
+		entry[0].free()
+	return entries.size()

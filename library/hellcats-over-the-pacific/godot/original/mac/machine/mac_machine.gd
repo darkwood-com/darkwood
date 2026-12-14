@@ -75,9 +75,16 @@ var unexported
 var missing: Dictionary = {}
 ## Set once the program calls ExitToShell.
 var exited := false
-## Set by the scene when Godot quits: the program's thread stops at its next trap and stays parked
-## (`parked`), so no script runs on it while the engine shuts down.
+## Stepped recordings park at an exact trap. Interactive sessions unwind instead.
 var halting := false
+var closing := false
+
+func request_exit() -> void:
+	closing = true
+	segments.instances[2].event_loop_passes = 0
+	halting = true
+	_park.post()
+
 ## The addressing mode SwapMMUMode keeps (0: 24-bit, the only one this machine has).
 ## The addressing mode (MMU32Bit, $CB2): 1 for 32-bit, 0 for 24-bit; GetMMUMode reads it and
 ## SwapMMUMode changes it.
@@ -88,15 +95,17 @@ var parked := false
 var _park := Semaphore.new()
 var log_lines: Array = []
 
-## The program's thread waits here for good (nothing posts the semaphore).
+## Freeze until the recorder requests shutdown.
 func park() -> void:
+	if closing:
+		return
 	parked = true
 	_park.wait()
 
 ## The toolbox's waits (for an event, a mouse release): parked instead once the machine is halting.
 ## Stepped, a wait is one tick of the program's time and no host time.
 func idle(msec: int) -> void:
-	if halting:
+	if halting and not closing:
 		park()
 	if stepped_ticks >= 0:
 		step_tick()

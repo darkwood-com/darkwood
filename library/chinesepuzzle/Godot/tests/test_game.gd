@@ -171,5 +171,6 @@ func _test_scene() -> void:
 	ok(not paused and not AudioServer.is_bus_mute(0), "resume restores gameplay and permitted audio")
 	main._storage_set(original_save)
 	main.queue_free()
+	await create_timer(0.15, true, false, true).timeout
 	await process_frame
 	CpzSkin._ui_tex.clear()

@@ -25,3 +25,16 @@ func _run() -> void:
 
 func is_running() -> bool:
 	return thread != null and thread.is_alive()
+
+func stop() -> void:
+	if thread == null or not thread.is_started():
+		return
+	machine.request_exit()
+	var waited: int = 0
+	while is_running() and waited < 15000:
+		OS.delay_msec(10)
+		waited += 10
+	if not is_running():
+		thread.wait_to_finish()
+	else:
+		push_error("Game thread failed to stop within 15 seconds")

@@ -16,12 +16,13 @@ func play(sound: String, loop = false):
 func stopSound(sound: String):
 	var soundPath = root.data.getSound(sound)
 	if sounds.has(soundPath):
-		remove_child(sounds[soundPath])
+		sounds[soundPath].stop()
 		sounds[soundPath].queue_free()
 		sounds.erase(soundPath)
 
 func stopSounds():
-	for sound in sounds:
-		remove_child(sounds[sound])
-		sounds[sound].queue_free()
-		sounds.erase(sound)
+	for player in get_children():
+		if player is AudioStreamPlayer:
+			player.stop()
+			player.queue_free()
+	sounds.clear()

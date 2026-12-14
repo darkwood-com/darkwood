@@ -481,11 +481,8 @@ func _process(delta: float) -> bool:
 		f.store_string(JSON.stringify(keys, "  ") + "\n")
 		f.close()
 		print("  %d routines dispatched (strict port and runtime:), written to %s" % [keys.size(), coverage_path])
-	machine.halting = true
-	var waited: int = 0
-	while not machine.parked and runner.is_running() and waited < 2000:
-		OS.delay_msec(10)
-		waited += 10
+	machine.on_tick = null
+	runner.stop()
 	_clear(SAVES)
 	quit(0 if ok else 1)
 	return true

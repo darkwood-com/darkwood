@@ -199,7 +199,7 @@ func write_event(at: int, e: Dictionary) -> void:
 	memory.write_u16(at + 0xe, e["modifiers"] & 0xffff)
 
 func get_next_event(mask: int, at: int, take: bool) -> int:
-	while stopping:
+	while stopping and not machine.closing:
 		machine.idle(100)
 	var e: Dictionary = next_event(mask & 0xffff, take)
 	write_event(at, e)

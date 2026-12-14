@@ -70,7 +70,10 @@ func _init(owner) -> void:
 		machine.log_line("ExitToShell")
 		events.stopping = true
 		machine.exited = true
-		machine.park()
+		if machine.stepped_ticks >= 0:
+			machine.park()
+		else:
+			machine.request_exit()
 		return 0)
 	install(0xa9c8, func(_a: Array) -> int: return 0)    ## SysBeep
 	install(0xa05d, func(a: Array) -> int:              ## SwapMMUMode: D0's mode byte in, the old one out
@@ -128,7 +131,7 @@ func _missing(word: int) -> Callable:
 ## is halting).
 func install(word: int, routine: Callable) -> void:
 	traps[word] = func(args: Array) -> int:
-		if machine.halting:
+		if machine.halting and not machine.closing:
 			machine.park()
 		if sounds != null:
 			sounds.service()

@@ -90,7 +90,20 @@ Store Team ID even for that; the preset's `SIMULATOR0` is a placeholder for Simu
 are built unsigned (`xcodebuild ... -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO`). No paid
 enrollment, no signing identity.
 
-Godot 4.8 also ships an x86_64-only debug Simulator library. For Apple Silicon, repeat the procedure below at 6b1d9928d and use `~/Library/Caches/hellcats-ios-template/4.8/ios.zip`. The previous build is historical.
+Godot 4.8 ships an x86_64-only debug Simulator library. With Xcode, PHP,
+SCons 4.10.1 and the official templates installed, run from the card root:
+
+```bash
+tools/mobile/ios_template.sh /path/to/clean/godot-4.8-stable
+BUILD_ONLY=1 tools/mobile/ios_simulator.sh "$(mktemp -d)"
+```
+
+Set `SCONS` to an absolute executable path and `JOBS` to tune parallelism.
+The helper checks the upstream commit and keeps the combined Simulator
+library in `~/Library/Caches/hellcats-ios-template/4.8/ios.zip`.
+Omit `BUILD_ONLY` to install and launch on a booted simulator.
+
+### Historical 4.7.2 setup
 
 The official Godot 4.7.2 template's Simulator `libgodot.a` holds x86_64 code only (`lipo -archs`),
 which this Apple Silicon Mac's Simulator cannot link (no arm64 `_main`); MoltenVK's Simulator slice

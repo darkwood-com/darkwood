@@ -21,6 +21,8 @@ func _init():
 	soundManager.root = self
 
 func _ready():
+	get_tree().set_auto_accept_quit(false)
+	get_tree().root.close_requested.connect(request_quit)
 	viewport.connect("size_changed", size_changed)
 	
 	add_child(soundManager)
@@ -54,3 +56,18 @@ func size_changed():
 	position = (available - logical_size * factor) / 2.0
 	if current_scene != null:
 		current_scene.update_layout(available.x < 342)
+
+var _closing := false
+
+func request_quit() -> void:
+	if _closing:
+		return
+	_closing = true
+	var tree := get_tree()
+	for player in soundManager.get_children():
+		if player is AudioStreamPlayer:
+			player.stop()
+			player.stream = null
+	# Let the mixer retire stopped playbacks before the engine shuts down.
+	await tree.create_timer(0.15, true, false, true).timeout
+	tree.quit()

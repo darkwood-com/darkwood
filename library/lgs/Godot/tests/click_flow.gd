@@ -12,6 +12,7 @@ func click_at(point: Vector2):
 		root.push_input(event)
 		await process_frame
 func run_flow():
+	root.size = Vector2i(800, 450)
 	scene = load("res://scenes/root.tscn").instantiate()
 	root.add_child(scene)
 	await process_frame
@@ -40,4 +41,4 @@ func run_flow():
 	await click_at(Vector2(100, 240))
 	assert(not scene.current_scene.msgView.visible, "Message could not be dismissed")
 	print("INPUT FLOW: mouse menu, links, typed name, OK, travel and inventory passed at 800x450")
-	quit()
+	scene.request_quit()
