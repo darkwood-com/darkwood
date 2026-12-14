@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Require Symfony 8.2 or later in the 8.x series and drop support for Symfony 7.4 and 8.1
+
 ## 8.2.0
 
 - Ship the shared Bootstrap/Sass theme, its compiled CSS, and the Uniflow stylesheet. Consumers load the CSS through AssetMapper without a Node.js build.

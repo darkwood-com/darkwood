@@ -15,12 +15,12 @@
         "php": "^8.6",
         "deptrac/deptrac": "^4.5",
         "php-cs-fixer/shim": "^3.91.2",
-        "symfony/console": "^5.4|^6.4|^7.4|^8.0",
-        "symfony/filesystem": "^5.4|^6.4|^7.4|^8.0",
-        "symfony/finder": "^5.4|^6.4|^7.4|^8.0",
-        "symfony/process": "^5.4|^6.4|^7.4|^8.0"
+        "symfony/console": "^8.2",
+        "symfony/filesystem": "^8.2",
+        "symfony/finder": "^8.2",
+        "symfony/process": "^8.2"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
         "sort-packages": true

@@ -7,7 +7,7 @@
     "php": "^8.6",
     "react/http": "^1.11",
     "react/socket": "^1.17",
-    "darkwood/flow": "^8.1.6",
+    "darkwood/flow": "^8.2.1",
     "react/event-loop": "^1.6",
     "react/async": "^4.3"
   },

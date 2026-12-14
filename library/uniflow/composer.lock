@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a431da6309665f21a288b21fbceee6a",
+    "content-hash": "b5b970021639f2b84b31beda568cd3e0",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -1629,20 +1629,20 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "dev-main",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "d3d3f074556882be8c4130b6876e6e97c71dc390"
+                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/d3d3f074556882be8c4130b6876e6e97c71dc390",
-                "reference": "d3d3f074556882be8c4130b6876e6e97c71dc390",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
+                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4",
+                "php": "^8.6",
                 "symfony/asset": "^7.4 || ^8.1",
                 "symfony/asset-mapper": "^7.4 || ^8.1",
                 "symfony/dotenv": "^7.4 || ^8.1",
@@ -1652,7 +1652,6 @@
                 "symfony/twig-bundle": "^7.4 || ^8.1",
                 "symfony/uid": "^7.4 || ^8.1"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -1673,10 +1672,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.1"
             },
-            "time": "2026-12-13T20:11:29+00:00",
-            "published-time": "2026-12-13T20:11:34+00:00"
+            "time": "2026-12-14T16:55:59+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -18057,9 +18056,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "darkwood/darkwood-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

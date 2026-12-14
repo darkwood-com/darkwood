@@ -10,12 +10,12 @@ propres aux produits restent dans leurs applications.
 Symfony enregistre le namespace Twig `@Darkwood`. Le bundle déclare le chemin
 AssetMapper `darkwood` pour son dossier `assets/`. Les applications rendent
 les chemins comme `asset('darkwood/styles/identity.css')`, puis génèrent
-les fichiers versionnés sous `public/assets/darkwood/` en production. Les dépendances couvrent Symfony 7.4
-et 8.1, PHP 8.4 ou ultérieur et les composants Twig, Asset et Translation.
+les fichiers versionnés sous `public/assets/darkwood/` en production. La branche de développement
+requiert PHP ^8.6 et Symfony ^8.2, notamment pour Twig, Asset et Translation.
 Le catalogue `data/identity.json` définit les liens et l’ordre du footer.
 Le template reçoit ses options à l’inclusion.
-Les deux premiers consommateurs tournent sous Symfony 8.1. Composer a aussi
-résolu le tag avec Symfony 7.4 et une plateforme PHP 8.4 simulée.
+Ce nouveau minimum concerne la prochaine distribution. Les tags existants
+conservent leurs contraintes d’origine.
 
 | Application | Commit de première adoption | Version |
 |---|---|---|
@@ -34,7 +34,7 @@ L’ancien tag `v0.1.0` reste disponible. Il correspond au commit source
 
 ## Adoption et retour arrière
 
-Installer la version stable publiée ou `dev-main`, vérifier le diff du lockfile, puis enregistrer
+Installer la version stable publiée, vérifier le diff du lockfile, puis enregistrer
 le bundle, compiler les actifs et vérifier le rendu du footer sur desktop
 et mobile. Chaque produit garde son propre `composer.lock`.
 

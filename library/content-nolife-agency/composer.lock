@@ -4,29 +4,29 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "951587a1a46e5d127a1e4b0d93962f74",
+    "content-hash": "1f22eccc0089af315bdcec6c62b39bb1",
     "packages": [
         {
             "name": "darkwood/flow",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-component-flow.git",
-                "reference": "6ac47fa34c5e1d4428fb5b66d581758ddeecb555"
+                "reference": "f9bb694894a5d11b1bfa05e5080005ac3f2faf07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-flow/zipball/6ac47fa34c5e1d4428fb5b66d581758ddeecb555",
-                "reference": "6ac47fa34c5e1d4428fb5b66d581758ddeecb555",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-flow/zipball/f9bb694894a5d11b1bfa05e5080005ac3f2faf07",
+                "reference": "f9bb694894a5d11b1bfa05e5080005ac3f2faf07",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.5",
-                "symfony/config": "^8.1",
-                "symfony/dependency-injection": "^8.1",
-                "symfony/event-dispatcher": "^8.1",
-                "symfony/http-kernel": "^8.1",
-                "symfony/string": "^8.1"
+                "php": "^8.6",
+                "symfony/config": "8.2.*",
+                "symfony/dependency-injection": "8.2.*",
+                "symfony/event-dispatcher": "8.2.*",
+                "symfony/http-kernel": "8.2.*",
+                "symfony/string": "8.2.*"
             },
             "require-dev": {
                 "amphp/amp": "^3.1",
@@ -34,8 +34,8 @@
                 "openswoole/ide-helper": "^26.2.0",
                 "react/async": "^4.3",
                 "spatie/async": "^1.8",
-                "symfony/doctrine-messenger": "^8.1",
-                "symfony/http-client": "^8.1"
+                "symfony/doctrine-messenger": "8.2.*",
+                "symfony/http-client": "8.2.*"
             },
             "suggest": {
                 "amphp/amp": "Provide asynchronous with AMP",
@@ -68,36 +68,36 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-component-flow/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-component-flow/tree/v8.2.1"
             },
-            "time": "2026-11-26T14:08:57+00:00",
-            "published-time": "2026-11-29T09:20:05+00:00"
+            "time": "2026-12-14T16:55:56+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle.git",
-                "reference": "c872239d6efab1ca805091f52d58aa05d1e45cc8"
+                "reference": "8d8aae61635d670ee292bde6f9bb415a6d20759e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/zipball/c872239d6efab1ca805091f52d58aa05d1e45cc8",
-                "reference": "c872239d6efab1ca805091f52d58aa05d1e45cc8",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/zipball/8d8aae61635d670ee292bde6f9bb415a6d20759e",
+                "reference": "8d8aae61635d670ee292bde6f9bb415a6d20759e",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.5",
+                "php": "^8.6",
                 "symfony/ai-agent": "^0.12.0",
                 "symfony/ai-bundle": "^0.12.0",
                 "symfony/ai-platform": "^0.12.0",
-                "symfony/cache": "^8.1",
-                "symfony/config": "^8.1",
-                "symfony/dependency-injection": "^8.1",
-                "symfony/error-handler": "^8.1",
-                "symfony/http-kernel": "^8.1",
-                "symfony/twig-bundle": "^8.1"
+                "symfony/cache": "8.2.*",
+                "symfony/config": "8.2.*",
+                "symfony/dependency-injection": "8.2.*",
+                "symfony/error-handler": "8.2.*",
+                "symfony/http-kernel": "8.2.*",
+                "symfony/twig-bundle": "8.2.*"
             },
             "conflict": {
                 "symfony/symfony": "*"
@@ -120,38 +120,38 @@
             ],
             "description": "Augments HTTP 500 errors with AI-based exception analysis using Symfony AI",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/tree/v8.2.1"
             },
-            "time": "2026-11-29T08:42:01+00:00",
-            "published-time": "2026-11-29T08:42:46+00:00"
+            "time": "2026-12-14T16:55:58+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "darkwood/media-bundle",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-media-bundle.git",
-                "reference": "85f5153217f3fe8d3850bf6df048c6b9c07c4887"
+                "reference": "37b23fdd3be03823af72901733e4fe5cf0c7aeb2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-media-bundle/zipball/85f5153217f3fe8d3850bf6df048c6b9c07c4887",
-                "reference": "85f5153217f3fe8d3850bf6df048c6b9c07c4887",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-media-bundle/zipball/37b23fdd3be03823af72901733e4fe5cf0c7aeb2",
+                "reference": "37b23fdd3be03823af72901733e4fe5cf0c7aeb2",
                 "shasum": ""
             },
             "require": {
                 "darkwood/flow": "^8.1.6",
                 "ext-ctype": "*",
                 "ext-iconv": "*",
-                "php": ">=8.5",
+                "php": "^8.6",
                 "spatie/fork": "^1.4.0",
-                "symfony/console": "^8.1.11",
-                "symfony/dotenv": "^8.1.6",
+                "symfony/console": "8.2.*",
+                "symfony/dotenv": "8.2.*",
                 "symfony/flex": "^2.12",
-                "symfony/framework-bundle": "^8.1.11",
-                "symfony/http-client": "^8.1.11",
-                "symfony/runtime": "^8.1.11",
-                "symfony/yaml": "^8.1.11"
+                "symfony/framework-bundle": "8.2.*",
+                "symfony/http-client": "8.2.*",
+                "symfony/runtime": "8.2.*",
+                "symfony/yaml": "8.2.*"
             },
             "conflict": {
                 "symfony/symfony": "*"
@@ -174,35 +174,35 @@
             ],
             "description": "Symfony video generator that builds per-scene assets and render manifests from YAML.",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-media-bundle/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-media-bundle/tree/v8.2.1"
             },
-            "time": "2026-11-29T08:42:19+00:00",
-            "published-time": "2026-11-29T08:43:07+00:00"
+            "time": "2026-12-14T16:55:58+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "darkwood/navi",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-component-navi.git",
-                "reference": "d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce"
+                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce",
-                "reference": "d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/c82fbc6e0e5251a47078327f728e4e774c0c95c9",
+                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-iconv": "*",
-                "php": ">=8.5",
-                "symfony/console": "^8.1",
-                "symfony/dotenv": "^8.1",
+                "php": "^8.6",
+                "symfony/console": "8.2.*",
+                "symfony/dotenv": "8.2.*",
                 "symfony/flex": "^2.11",
-                "symfony/framework-bundle": "^8.1",
-                "symfony/runtime": "^8.1",
-                "symfony/yaml": "^8.1"
+                "symfony/framework-bundle": "8.2.*",
+                "symfony/runtime": "8.2.*",
+                "symfony/yaml": "8.2.*"
             },
             "conflict": {
                 "symfony/symfony": "*"
@@ -225,10 +225,10 @@
             ],
             "description": "Public architectural layer for structured workflow execution.",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/v8.2.1"
             },
-            "time": "2026-11-29T08:46:52+00:00",
-            "published-time": "2026-11-29T08:47:24+00:00"
+            "time": "2026-12-14T16:55:57+00:00",
+            "published-time": "2026-12-14T16:57:34+00:00"
         },
         {
             "name": "doctrine/deprecations",

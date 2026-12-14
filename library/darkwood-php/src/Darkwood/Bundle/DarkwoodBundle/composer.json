@@ -7,14 +7,14 @@
     "keywords": ["darkwood", "symfony", "twig", "design"],
     "require": {
         "php": "^8.6",
-        "symfony/asset": "^7.4 || ^8.1",
-        "symfony/asset-mapper": "^7.4 || ^8.1",
-        "symfony/dotenv": "^7.4 || ^8.1",
-        "symfony/framework-bundle": "^7.4 || ^8.1",
-        "symfony/mailer": "^7.4 || ^8.1",
-        "symfony/translation": "^7.4 || ^8.1",
-        "symfony/twig-bundle": "^7.4 || ^8.1",
-        "symfony/uid": "^7.4 || ^8.1"
+        "symfony/asset": "^8.2",
+        "symfony/asset-mapper": "^8.2",
+        "symfony/dotenv": "^8.2",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/mailer": "^8.2",
+        "symfony/translation": "^8.2",
+        "symfony/twig-bundle": "^8.2",
+        "symfony/uid": "^8.2"
     },
     "autoload": {
         "psr-4": {

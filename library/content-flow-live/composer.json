@@ -17,7 +17,7 @@
         "ext-iconv": "*",
         "ext-openswoole": "*",
         "amphp/amp": "^3.0",
-        "darkwood/flow": "^8.1.6",
+        "darkwood/flow": "^8.2.1",
         "doctrine/dbal": "^4",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
@@ -69,8 +69,8 @@
         "symfony/ai-open-ai-platform": "^0.15.0",
         "symfony/ai-platform": "^0.15.0",
         "symfony/ai-store": "^0.15.0",
-        "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.0"
+        "twig/extra-bundle": "^3.31",
+        "twig/twig": "^3.31"
     },
     "config": {
         "allow-plugins": {

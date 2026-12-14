@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8f4e18419551fea361027ae14ea926ba",
+    "content-hash": "e8a63273ae04a48fabb3f76f5703e671",
     "packages": [
         {
             "name": "composer/semver",
@@ -86,25 +86,25 @@
         },
         {
             "name": "darkwood/flow",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-component-flow.git",
-                "reference": "6ac47fa34c5e1d4428fb5b66d581758ddeecb555"
+                "reference": "f9bb694894a5d11b1bfa05e5080005ac3f2faf07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-flow/zipball/6ac47fa34c5e1d4428fb5b66d581758ddeecb555",
-                "reference": "6ac47fa34c5e1d4428fb5b66d581758ddeecb555",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-flow/zipball/f9bb694894a5d11b1bfa05e5080005ac3f2faf07",
+                "reference": "f9bb694894a5d11b1bfa05e5080005ac3f2faf07",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.5",
-                "symfony/config": "^8.1",
-                "symfony/dependency-injection": "^8.1",
-                "symfony/event-dispatcher": "^8.1",
-                "symfony/http-kernel": "^8.1",
-                "symfony/string": "^8.1"
+                "php": "^8.6",
+                "symfony/config": "8.2.*",
+                "symfony/dependency-injection": "8.2.*",
+                "symfony/event-dispatcher": "8.2.*",
+                "symfony/http-kernel": "8.2.*",
+                "symfony/string": "8.2.*"
             },
             "require-dev": {
                 "amphp/amp": "^3.1",
@@ -112,8 +112,8 @@
                 "openswoole/ide-helper": "^26.2.0",
                 "react/async": "^4.3",
                 "spatie/async": "^1.8",
-                "symfony/doctrine-messenger": "^8.1",
-                "symfony/http-client": "^8.1"
+                "symfony/doctrine-messenger": "8.2.*",
+                "symfony/http-client": "8.2.*"
             },
             "suggest": {
                 "amphp/amp": "Provide asynchronous with AMP",
@@ -146,10 +146,10 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-component-flow/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-component-flow/tree/v8.2.1"
             },
-            "time": "2026-11-26T14:08:57+00:00",
-            "published-time": "2026-11-29T09:20:05+00:00"
+            "time": "2026-12-14T16:55:56+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "doctrine/collections",

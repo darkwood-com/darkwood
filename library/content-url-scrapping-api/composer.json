@@ -9,7 +9,7 @@
         "ext-iconv": "*",
         "api-platform/doctrine-orm": "^4.4.12",
         "api-platform/symfony": "^4.4.12",
-        "darkwood/flow": "^8.2",
+        "darkwood/flow": "^8.2.1",
         "doctrine/dbal": "^4.6",
         "doctrine/doctrine-bundle": "^3.4.2",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",

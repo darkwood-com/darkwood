@@ -4,8 +4,8 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "darkwood/flow": "^8.2.0",
-        "darkwood/navi": "^8.2.0",
+        "darkwood/flow": "^8.2.1",
+        "darkwood/navi": "^8.2.1",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "php": "^8.6",

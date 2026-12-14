@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c15bbcaac10452f3e00350e1c8927c3a",
+    "content-hash": "e913ad5ffe5b2395c3b5ea70d32425fd",
     "packages": [
         {
             "name": "ajgarlag/openid-connect-provider-bundle",
@@ -496,20 +496,20 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "dev-main",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "d3d3f074556882be8c4130b6876e6e97c71dc390"
+                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/d3d3f074556882be8c4130b6876e6e97c71dc390",
-                "reference": "d3d3f074556882be8c4130b6876e6e97c71dc390",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
+                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4",
+                "php": "^8.6",
                 "symfony/asset": "^7.4 || ^8.1",
                 "symfony/asset-mapper": "^7.4 || ^8.1",
                 "symfony/dotenv": "^7.4 || ^8.1",
@@ -519,7 +519,6 @@
                 "symfony/twig-bundle": "^7.4 || ^8.1",
                 "symfony/uid": "^7.4 || ^8.1"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -540,41 +539,40 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.1"
             },
-            "time": "2026-12-13T20:11:29+00:00",
-            "published-time": "2026-12-13T20:11:34+00:00"
+            "time": "2026-12-14T16:55:59+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",
-            "version": "dev-main",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle.git",
-                "reference": "c872239d6efab1ca805091f52d58aa05d1e45cc8"
+                "reference": "8d8aae61635d670ee292bde6f9bb415a6d20759e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/zipball/c872239d6efab1ca805091f52d58aa05d1e45cc8",
-                "reference": "c872239d6efab1ca805091f52d58aa05d1e45cc8",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/zipball/8d8aae61635d670ee292bde6f9bb415a6d20759e",
+                "reference": "8d8aae61635d670ee292bde6f9bb415a6d20759e",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.5",
+                "php": "^8.6",
                 "symfony/ai-agent": "^0.12.0",
                 "symfony/ai-bundle": "^0.12.0",
                 "symfony/ai-platform": "^0.12.0",
-                "symfony/cache": "^8.1",
-                "symfony/config": "^8.1",
-                "symfony/dependency-injection": "^8.1",
-                "symfony/error-handler": "^8.1",
-                "symfony/http-kernel": "^8.1",
-                "symfony/twig-bundle": "^8.1"
+                "symfony/cache": "8.2.*",
+                "symfony/config": "8.2.*",
+                "symfony/dependency-injection": "8.2.*",
+                "symfony/error-handler": "8.2.*",
+                "symfony/http-kernel": "8.2.*",
+                "symfony/twig-bundle": "8.2.*"
             },
             "conflict": {
                 "symfony/symfony": "*"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "symfony": {
@@ -593,35 +591,35 @@
             ],
             "description": "Augments HTTP 500 errors with AI-based exception analysis using Symfony AI",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/tree/main"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-ia-exception-bundle/tree/v8.2.1"
             },
-            "time": "2026-11-29T08:42:01+00:00",
-            "published-time": "2026-11-29T08:42:06+00:00"
+            "time": "2026-12-14T16:55:58+00:00",
+            "published-time": "2026-12-14T16:57:35+00:00"
         },
         {
             "name": "darkwood/navi",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-component-navi.git",
-                "reference": "d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce"
+                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce",
-                "reference": "d72f9eaf9d2ec24a7e9f39f42fa0e4709df10dce",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/c82fbc6e0e5251a47078327f728e4e774c0c95c9",
+                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-iconv": "*",
-                "php": ">=8.5",
-                "symfony/console": "^8.1",
-                "symfony/dotenv": "^8.1",
+                "php": "^8.6",
+                "symfony/console": "8.2.*",
+                "symfony/dotenv": "8.2.*",
                 "symfony/flex": "^2.11",
-                "symfony/framework-bundle": "^8.1",
-                "symfony/runtime": "^8.1",
-                "symfony/yaml": "^8.1"
+                "symfony/framework-bundle": "8.2.*",
+                "symfony/runtime": "8.2.*",
+                "symfony/yaml": "8.2.*"
             },
             "conflict": {
                 "symfony/symfony": "*"
@@ -644,10 +642,10 @@
             ],
             "description": "Public architectural layer for structured workflow execution.",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/v8.2.0"
+                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/v8.2.1"
             },
-            "time": "2026-11-29T08:46:52+00:00",
-            "published-time": "2026-11-29T08:47:24+00:00"
+            "time": "2026-12-14T16:55:57+00:00",
+            "published-time": "2026-12-14T16:57:34+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -16745,10 +16743,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "darkwood/darkwood-bundle": 20,
-        "darkwood/ia-exception-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
