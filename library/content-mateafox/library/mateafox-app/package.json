@@ -139,7 +139,8 @@
       "@parcel/runtime-js": "2.16.4",
       "@parcel/transformer-js": "2.16.4",
       "@parcel/transformer-json": "2.16.4"
-    }
+    },
+    "css-what": "8.1.0"
   },
   "workspaces": [
     "tools/decode-uri-component",
