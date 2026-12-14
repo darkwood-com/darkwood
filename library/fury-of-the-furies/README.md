@@ -1,6 +1,6 @@
 # Fury of the Furries: evidence-backed Godot reconstruction
 
-Reverse engineering, decompilation and reconstruction in Godot 4.7 of *Fury of the Furries*
+Reverse engineering, decompilation and reconstruction in Godot 4.8 of *Fury of the Furries*
 (Atreid Concept / Kalisto, Mindscape, 1993–94), from the original program itself, following the
 process established by [Hellcats Over the Pacific](../hellcats-over-the-pacific/README.md):
 

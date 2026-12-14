@@ -40,12 +40,12 @@ func _paint_terrain(terrain: Array) -> void:
         push_warning("Terrain TileMapLayer has no TileSet configured.")
         return
 
-    var source_ids: Array[int] = tile_set.get_source_ids()
-    if source_ids.is_empty():
+    var source_count := tile_set.get_source_count()
+    if source_count == 0:
         push_warning("Terrain TileSet has no sources configured.")
         return
 
-    var source_id: int = int(source_ids[0])
+    var source_id: int = tile_set.get_source_id(0)
 
     for piece in terrain:
         var x: int = int(piece.get("x", 0))

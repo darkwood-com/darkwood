@@ -41,7 +41,7 @@ res://
 ## 🚀 Installation et lancement
 
 ### Prérequis
-- Godot 4.3 ou supérieur
+- Godot 4.8 ou supérieur
 - Android SDK (pour l'export mobile)
 
 ### Lancement dans l'éditeur

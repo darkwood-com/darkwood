@@ -1,6 +1,6 @@
 # Darkwaar2 - HearthStone-like Card Game
 
-A Godot 4.5 implementation of a HearthStone-like card game, transcribed from the original Phaser.js version.
+A Godot 4.8 implementation of a HearthStone-like card game, transcribed from the original Phaser.js version.
 
 ## Project Structure
 
@@ -71,7 +71,7 @@ A Godot 4.5 implementation of a HearthStone-like card game, transcribed from the
 
 ## Running the Game
 
-1. Open the project in Godot 4.5
+1. Open the project in Godot 4.8
 2. Set the main scene to `res://scenes/Main.tscn`
 3. Run the project (F5)
 

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Build and run the game on the booted iOS Simulator (Apple Silicon), unsigned, no Apple team.
 #
-# The official Godot 4.7.2 iOS template's Simulator libgodot.a holds x86_64 code only; this machine's
+# The official Godot 4.8 iOS template's Simulator libgodot.a holds x86_64 code only; this machine's
 # Simulator runs arm64. The template used here is the official one with that library made fat: its
-# x86_64 slice plus an arm64 one built from Godot's source at the same commit (4.7.2-stable, ed1daf0bf):
+# x86_64 slice plus an arm64 one built from Godot's source at the same commit (4.8-stable, 6b1d9928d):
 #   scons platform=ios target=template_debug simulator=yes arch=arm64 generate_bundle=no
 # kept outside the project at $TEMPLATE (godot/enhanced/README.md, iOS). The iOS preset points at it
 # only while this script exports (export_presets.cfg restored on exit).
@@ -12,7 +12,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="${1:?usage: $0 <work dir>}"
-TEMPLATE="$HOME/Library/Caches/hellcats-ios-template/4.7.2/ios.zip"
+TEMPLATE="$HOME/Library/Caches/hellcats-ios-template/4.8/ios.zip"
 GODOT=/Applications/Godot.app/Contents/MacOS/Godot
 PRESETS="$ROOT/godot/export_presets.cfg"
 BUNDLE=com.darkwood.hellcats

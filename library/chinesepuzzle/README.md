@@ -1,6 +1,6 @@
 # Chinese Puzzle
 
-Solitaire-style card puzzle by Darkwood, built with **Godot 4.7.2** (GDScript, GL Compatibility renderer, landscape 960x640).
+Solitaire-style card puzzle by Darkwood, built with **Godot 4.8** (GDScript, GL Compatibility renderer, landscape 960x640).
 The original Cocos2d-JS / CoffeeScript version has been removed; it lives in the git history.
 
 ## Layout
@@ -39,7 +39,7 @@ cd Godot && godot --headless -s res://tests/test_game.gd
 `build/build.sh all` runs the three native targets. Settings come from env vars or a gitignored `build/local.env`
 (see `build/local.env.example`): `GODOT`, `JAVA_HOME` (JDK 17), `ANDROID_HOME`, `GODOT_ANDROID_KEYSTORE_DEBUG_*`, `IOS_TEAM_ID`.
 
-Requirements: Godot 4.7.2 + matching export templates, and for Android a JDK 17 and the Android SDK
+Requirements: Godot 4.8 + matching export templates, and for Android a JDK 17 and the Android SDK
 (platform-tools, build-tools, platform 35). The Android export uses a Gradle build; the build template is installed
 into `Godot/android/` on first run (gitignored). A debug keystore is created at `~/.android/debug.keystore` if missing.
 The Web and iOS archive steps use `zip`. GamePix also uses PHP with GD to prepare its JPEG background.

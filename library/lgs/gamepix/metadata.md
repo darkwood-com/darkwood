@@ -1,7 +1,7 @@
 # Le Gardien du Savoir — GamePix submission
 
 - Studio: Darkwood
-- Engine: Godot 4.7.2 (GL Compatibility), GamePix Godot SDK 1.2r (`Godot/addons/gpx-godot-plugin`, autoload `GPX`)
+- Engine: Godot 4.8 (GL Compatibility), GamePix Godot SDK 1.2r (`Godot/addons/gpx-godot-plugin`, autoload `GPX`)
 - Build: `gamepix/build.sh` → `Exports/lgs-gamepix.zip` (index.html at root; only external URL is the official SDK)
 - Orientation: Landscape; fits resized iframes without cropping at 800×450
 - Default language: English

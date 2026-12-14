@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the itch.io HTML5 package: Godot 4.7.2 "Web" preset (no GamePix SDK, no threads), zip with index.html at root.
+# Build the itch.io HTML5 package: Godot 4.8 "Web" preset (no GamePix SDK, no threads), zip with index.html at root.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GODOT="${GODOT:-$HOME/.local/bin/godot}"

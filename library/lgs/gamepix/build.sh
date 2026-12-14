@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the GamePix package: Godot 4.7.2 "GamePix" Web preset + SDK shell, zip with index.html at root.
+# Build the GamePix package: Godot 4.8 "GamePix" Web preset + SDK shell, zip with index.html at root.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GODOT="${GODOT:-$HOME/.local/bin/godot}"

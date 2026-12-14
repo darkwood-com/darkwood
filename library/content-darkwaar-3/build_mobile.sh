@@ -5,7 +5,7 @@ echo "Building Sokoban Mobile Game..."
 
 # Check if Godot is available
 if ! command -v godot &> /dev/null; then
-    echo "Error: Godot not found. Please install Godot 4.3+ and add it to PATH"
+    echo "Error: Godot not found. Please install Godot 4.8+ and add it to PATH"
     exit 1
 fi
 

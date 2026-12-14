@@ -1,7 +1,7 @@
 # Chinese Puzzle — store listings (GamePix + itch.io)
 
 - Studio: Darkwood
-- Engine: Godot 4.7.2 (GL Compatibility, single-threaded Web export), project in `Godot/`
+- Engine: Godot 4.8 (GL Compatibility, single-threaded Web export), project in `Godot/`
 - GamePix: GamePix Godot SDK 1.2r (`Godot/addons/gpx-godot-plugin`, autoload `GPX`) with the v3 manual lifecycle
 - Builds: `gamepix/build.sh` → `Exports/chinesepuzzle-gamepix.zip`; `itch/build.sh` → `Exports/chinesepuzzle-itch-html5.zip` (index.html at the root of both)
 - Languages: English (default on every browser and GamePix locale)

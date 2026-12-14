@@ -1,7 +1,7 @@
 # Hellcats Over the Pacific — evidence-backed Godot port
 
 This repository ports *Hellcats Over the Pacific* (Graphic Simulations / Parsoft,
-1991, Macintosh) to Godot 4.7 from the original program itself. It preserves
+1991, Macintosh) to Godot 4.8 from the original program itself. It preserves
 the Macintosh evidence, a readable semantic reconstruction of the decompiled
 code, a faithful GDScript translation of every function, and a runtime that runs
 that translation as the original game from Godot's main scene: the **Original
@@ -84,7 +84,7 @@ remain valuable review evidence.
 
 ## Running the game
 
-Open `godot/project.godot` in Godot 4.7 and run `res://launcher/Main.tscn`:
+Open `godot/project.godot` in Godot 4.8 and run `res://launcher/Main.tscn`:
 it runs the Original edition: the original program, ported, on an emulated Macintosh
 (Toolbox, screen, sound, input), as [`docs/architecture/GAME_RUNTIME.md`](docs/architecture/GAME_RUNTIME.md)
 describes. The mouse is the joystick; the keys are the original's (V cockpit,

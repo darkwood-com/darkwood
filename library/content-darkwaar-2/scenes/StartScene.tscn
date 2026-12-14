@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c1x2qj3k4m5n6"]
 
 [ext_resource type="Script" path="res://scripts/StartScene.gd" id="1_1h8k9"]
-[ext_resource type="Texture2D" uid="uid://bkg123456789" path="res://assets/background.png" id="2_0h8k9"]
+[ext_resource type="Texture2D" path="res://assets/background.png" id="2_0h8k9"]
 
 [node name="StartScene" type="Control"]
 layout_mode = 3

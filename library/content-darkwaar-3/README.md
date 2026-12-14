@@ -1,6 +1,6 @@
 # Sokoban Mobile Game
 
-A mobile-first Sokoban puzzle game built with Godot 4.3.
+A mobile-first Sokoban puzzle game built with Godot 4.8.
 
 ## Features
 
@@ -50,7 +50,7 @@ sokoban/
 
 ## Running the Game
 
-1. Open the project in Godot 4.3+
+1. Open the project in Godot 4.8+
 2. Run the main scene (MainMenu.tscn)
 3. The game will start with the main menu
 4. Tap "Start Game" to begin playing

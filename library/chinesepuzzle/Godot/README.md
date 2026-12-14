@@ -1,4 +1,4 @@
-# Chinese Puzzle — Godot 4.7.2 port
+# Chinese Puzzle — Godot 4.8 port
 
 Port of the original Cocos2d-JS / CoffeeScript game (original Cocos2d sources removed from the repo, see git history before this commit).
 

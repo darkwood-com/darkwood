@@ -1,4 +1,4 @@
-# Godot project (4.7)
+# Godot project (4.8)
 
 First prepare the ignored runtime from the authorized private companion. From the public card:
 

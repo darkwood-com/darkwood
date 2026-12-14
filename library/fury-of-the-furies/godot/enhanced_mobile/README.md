@@ -33,7 +33,7 @@ godot --headless --path godot --script res://tests/test_mobile_controls.gd
 php tools/run.php --edition enhanced-mobile --web-output builds/enhanced-mobile-web
 ```
 
-The dedicated Godot 4.7 Web preset starts Enhanced Mobile on desktop as well as on mobile. The
+The dedicated Godot 4.8 Web preset starts Enhanced Mobile on desktop as well as on mobile. The
 existing Enhanced edition is still selectable explicitly. Serve the output with COOP
 `same-origin` and COEP `require-corp`. The threaded Web preset needs cross-origin isolation.
 Zip the contents of the output directory with `index.html` at the root.

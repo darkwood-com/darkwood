@@ -90,6 +90,8 @@ Store Team ID even for that; the preset's `SIMULATOR0` is a placeholder for Simu
 are built unsigned (`xcodebuild ... -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO`). No paid
 enrollment, no signing identity.
 
+Godot 4.8 also ships an x86_64-only debug Simulator library. For Apple Silicon, repeat the procedure below at 6b1d9928d and use `~/Library/Caches/hellcats-ios-template/4.8/ios.zip`. The previous build is historical.
+
 The official Godot 4.7.2 template's Simulator `libgodot.a` holds x86_64 code only (`lipo -archs`),
 which this Apple Silicon Mac's Simulator cannot link (no arm64 `_main`); MoltenVK's Simulator slice
 has arm64 and the camera plugin is unused. Fix (no Rosetta, no paid team): an arm64 Simulator

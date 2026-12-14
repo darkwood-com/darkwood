@@ -31,7 +31,7 @@ function furyGodot(?string $requested): string
         }
     }
 
-    throw new RuntimeException('Godot 4.7 not found; pass --godot /path/to/Godot or set GODOT');
+    throw new RuntimeException('Godot 4.8 not found; pass --godot /path/to/Godot or set GODOT');
 }
 
 function furyAbsolute(string $path): string
