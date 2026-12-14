@@ -24,6 +24,7 @@ publications.
 ## Original Darkwood challenges
 
 - [13 December · The missing receipt](darkwood/day13/README.md) — replay a publication queue safely in PHP. Both parts validated on 13 December 2026. [FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-13-publier-sans-doublons) · [EN](https://blog.darkwood.com/article/darkwood-adventofcode-13-publishing-without-duplicates) · [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-13-veroffentlichen-ohne-duplikate)
+- [14 December · The missing link](darkwood/day14/README.md) — find a shortest path and compare connected groups across 71 catalog cards in PHP. Both parts validated on 14 December 2026.
 
 ## Daily workflow
 

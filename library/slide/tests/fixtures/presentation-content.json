@@ -18313,6 +18313,74 @@
                 }
             ]
         },
+        "advent-14-topic-bridges": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-14-topic-bridges-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Three Bridges, One Topic"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-14"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-14-topic-bridges-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Build the graph",
+                            "Each of 71 cards is a vertex. Draw one undirected edge for any shared topic. A card with no neighbors stays on the board."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-14-topic-bridges-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Advent of Code → Portal → Slide. The first link uses php, the second uses web. A queue visits all direct neighbors before the next layer.",
+                            "Count hops with BFS"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-14-topic-bridges-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Count groups with DFS",
+                            "Ignore php. Start at an unseen card and follow links until the stack empties. Count each new start. Four groups become eight, including seven isolated cards."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-field-mapping": {
             "count": 4,
             "slides": [
