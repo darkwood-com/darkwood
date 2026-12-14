@@ -11,7 +11,7 @@ use Twig\Extension\RuntimeExtensionInterface;
 
 final readonly class ArticleMarkdown implements RuntimeExtensionInterface
 {
-    public function __construct(private DarkwoodEmbedExtension $embeds) {}
+    public function __construct(private DarkwoodEmbedExtension $embeds, private ?BlogArticleCards $cards = null) {}
 
     public function render(string $source): string
     {
@@ -24,6 +24,12 @@ final readonly class ArticleMarkdown implements RuntimeExtensionInterface
         $converter->getEnvironment()->addExtension(new TableExtension());
         $converter->getEnvironment()->addExtension(new MermaidExtension());
         $converter->getEnvironment()->addExtension($this->embeds);
+
+        if ($this->cards && str_contains($source, 'blog-article')) {
+            $env = $converter->getEnvironment();
+            $env->addEventListener(\League\CommonMark\Event\DocumentParsedEvent::class, $this->cards->resolve(...));
+            $env->addRenderer(\League\CommonMark\Extension\CommonMark\Node\Block\FencedCode::class, $this->cards, 30);
+        }
 
         return $converter->convert($source)->getContent();
     }
