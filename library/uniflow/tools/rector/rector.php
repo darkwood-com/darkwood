@@ -19,14 +19,14 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->sets([
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
-        LevelSetList::UP_TO_PHP_82,
+        LevelSetList::UP_TO_PHP_86,
         DoctrineSetList::DOCTRINE_CODE_QUALITY,
-        SymfonySetList::SYMFONY_71,
+        SymfonySetList::COMPOSER_BASED,
         SymfonySetList::SYMFONY_CODE_QUALITY,
         SymfonySetList::SYMFONY_CONSTRUCTOR_INJECTION,
         DoctrineSetList::ANNOTATIONS_TO_ATTRIBUTES,
         SymfonySetList::ANNOTATIONS_TO_ATTRIBUTES,
-        TwigSetList::TWIG_240,
+        TwigSetList::COMPOSER_BASED,
     ]);
 
     $rectorConfig->bootstrapFiles([__DIR__ . '/../../vendor/autoload.php']);

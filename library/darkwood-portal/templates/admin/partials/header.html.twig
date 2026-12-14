@@ -26,7 +26,7 @@
                 <a href="javascript:;" class="dropdown-toggle dw-header-action dw-header-chevron" data-toggle="dropdown" aria-expanded="false">
                     <span class="dw-account-avatar" aria-hidden="true">{{ app.user.username|slice(0, 1)|upper }}</span><span class="dw-account-menu__name">{{ app.user.username }}</span>
                 </a>
-                <ul class="dropdown-menu animated fadeInLeft">
+                <ul class="dropdown-menu animate__animated animate__fadeInLeft">
                     <li class="arrow"></li>
                     <li>{{ logout_button('common.menu.logout_btn'|trans, attr: {class: 'nav-link'}, form_attr: {class: 'm-0'}) }}</li>
                 </ul>

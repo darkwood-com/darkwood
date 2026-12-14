@@ -1,5 +1,5 @@
 import { Command, flags } from '@oclif/command';
-import * as open from 'open';
+import open from 'open';
 
 import config from '../config';
 import app from "../server";
@@ -97,7 +97,7 @@ export class Start extends Command {
           });
         }
       } catch (error) {
-        this.error(`There was an error: ${error.message}`);
+        this.error(`There was an error: ${error instanceof Error ? error.message : String(error)}`);
 
         processExistCode = 1;
         // @ts-ignore

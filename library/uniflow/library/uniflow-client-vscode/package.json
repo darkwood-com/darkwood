@@ -45,18 +45,16 @@
   "scripts": {
     "vscode:prepublish": "npm run build",
     "build": "tsc -p ./",
-    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext .ts,.tsx",
+    "lint": "oxlint src && tsc --noEmit",
     "dev": "tsc -watch -p ./"
   },
   "devDependencies": {
-    "@types/node": "^22.13.11",
+    "@types/node": "^24.0.0",
     "@types/vscode": "^1.98.0",
-    "@typescript-eslint/eslint-plugin": "^8.27.0",
-    "@typescript-eslint/parser": "^8.27.0",
-    "eslint": "^9.23.0",
-    "typescript": "^5.8.2"
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@wasmer/wasi": "^1.2.2"
+    "@assemblyscript/loader": "^0.28.21"
   }
 }

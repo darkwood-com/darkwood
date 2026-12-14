@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Link, Redirect } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import Form from './Form';
 import { retrieve, update, reset } from '../../actions/program/update';
@@ -17,7 +17,7 @@ class Update extends Component {
     deleteError: PropTypes.string,
     updated: PropTypes.object,
     deleted: PropTypes.object,
-    eventSource: PropTypes.instanceOf(EventSource),
+    eventSource: PropTypes.shape({ close: PropTypes.func }),
     retrieve: PropTypes.func.isRequired,
     update: PropTypes.func.isRequired,
     del: PropTypes.func.isRequired,
@@ -25,7 +25,7 @@ class Update extends Component {
   };
 
   componentDidMount() {
-    this.props.retrieve(decodeURIComponent(this.props.match.params.id));
+    this.props.retrieve(this.props.id);
   }
 
   componentWillUnmount() {
@@ -38,7 +38,7 @@ class Update extends Component {
   };
 
   render() {
-    if (this.props.deleted) return <Redirect to=".." />;
+    if (this.props.deleted) return <Navigate replace to="/programs" />;
 
     const item = this.props.updated ? this.props.updated : this.props.retrieved;
 
@@ -88,7 +88,7 @@ class Update extends Component {
             initialValues={item}
           />
         )}
-        <Link to=".." className="btn btn-primary">
+        <Link to="/programs" className="btn btn-primary">
           Back to list
         </Link>
         <button onClick={this.del} className="btn btn-danger">

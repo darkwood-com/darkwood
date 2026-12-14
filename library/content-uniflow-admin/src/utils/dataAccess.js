@@ -1,5 +1,5 @@
 import { ENTRYPOINT } from '../config/entrypoint';
-import { SubmissionError } from 'redux-form';
+
 import get from 'lodash/get';
 import has from 'lodash/has';
 import mapValues from 'lodash/mapValues';
@@ -33,7 +33,7 @@ export function fetch(id, options = {}) {
         json.violations.forEach(violation =>
           errors[violation.propertyPath]
             ? (errors[violation.propertyPath] +=
-                '\n' + errors[violation.propertyPath])
+                '\n' + violation.message)
             : (errors[violation.propertyPath] = violation.message)
         );
 
@@ -79,4 +79,11 @@ export function extractHubURL(response) {
   );
 
   return matches && matches[1] ? new URL(matches[1], ENTRYPOINT) : null;
+}
+
+export class SubmissionError extends Error {
+  constructor(errors) {
+    super(errors._error);
+    this.errors = errors;
+  }
 }

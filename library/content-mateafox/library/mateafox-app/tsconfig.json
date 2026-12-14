@@ -16,6 +16,7 @@
     "preserveConstEnums": true,
     "declaration": true,
     "outDir": "./dist",
+    "rootDir": "./src",
     "target": "es2017",
     "sourceMap": true,
     "emitDecoratorMetadata": true,

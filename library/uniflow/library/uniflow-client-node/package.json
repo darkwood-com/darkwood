@@ -25,21 +25,20 @@
     "access": "public"
   },
   "scripts": {
-    "build": "webpack --mode=production --node-env=production",
-    "build:dev": "webpack --mode=development",
+    "build": "tsc --noEmit && webpack --mode=production",
+    "build:dev": "tsc --noEmit && webpack --mode=development",
     "serve": "webpack serve",
     "watch": "webpack --watch"
   },
   "dependencies": {
     "fs-extra": "^11.3.0",
-    "merge": "^2.1.1",
-    "vm": "^0.1.0"
+    "merge": "^2.1.1"
   },
   "devDependencies": {
-    "ts-loader": "^9.5.2",
-    "typescript": "^5.8.3",
+    "typescript": "^7.0.2",
     "webpack": "^5.99.6",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^6.2.1"
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1",
+    "@types/node": "^24.0.0"
   }
 }

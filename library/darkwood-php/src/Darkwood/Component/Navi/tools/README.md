@@ -12,8 +12,7 @@ PHPStan, PHPUnit, PHP-CS-Fixer et Psalm utilisent des distributions
 officielles épinglées par SHA-256. Rector utilise son verrou Composer.
 
 Rector propose ses modifications en dry-run par défaut. Le jeu de règles
-PHP de Navi cible 8.5 tant que le contrat de ce composant le requiert.
+PHP de Navi cible 8.6.
 Les réglages Symfony suivent les dépendances Composer. Utiliser
 PHP-CS-Fixer en mode de vérification avant d’appliquer des règles.
-La version 3.95.32 refuse encore PHP 8.6. Ne pas forcer ce contrôle
-ni appliquer les corrections sous un runtime non pris en charge.
+Les versions des PHAR et leurs empreintes sont épinglées dans `env/shell.nix`.

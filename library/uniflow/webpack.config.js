@@ -1,16 +1,35 @@
 const path = require('path');
 const fs = require('fs');
 
-const Encore = require('@symfony/webpack-encore');
+const Encore = require('@symfony/webpack-encore').default;
 
-const SyliusAdmin = require('@sylius-ui/admin');
-const SyliusShop = require('@sylius-ui/shop');
+// Build the Sylius entries with the same Encore instance as the application.
+function syliusConfig(name) {
+    const dir = path.dirname(require.resolve(`@sylius/${name}-bundle/package.json`));
+    Encore
+        .setOutputPath(`public/build/${name}/`)
+        .setPublicPath(`/build/${name}`)
+        .addEntry(`${name}-entry`, path.join(dir, 'entrypoint.js'))
+        .disableSingleRuntimeChunk()
+        .cleanupOutputBeforeBuild()
+        .enableSourceMaps(!Encore.isProduction())
+        .enableVersioning(Encore.isProduction())
+        .enableSassLoader(options => {
+            options.additionalData = `$rootDir: '${__dirname}';`;
+            options.sassOptions = { ...options.sassOptions, charset: false };
+        });
+    if (name === 'admin') {
+        Encore.addEntry('admin-product-entry', path.join(dir, 'product-entrypoint.js'));
+    }
+    const config = Encore.getWebpackConfig();
+    config.name = name;
+    config.externals = { ...config.externals, window: 'window', document: 'document' };
+    Encore.reset();
+    return config;
+}
 
-// Admin config
-const adminConfig = SyliusAdmin.getBaseWebpackConfig(path.resolve(__dirname));
-
-// Shop config
-const shopConfig = SyliusShop.getBaseWebpackConfig(path.resolve(__dirname));
+const adminConfig = syliusConfig('admin');
+const shopConfig = syliusConfig('shop');
 
 // Shared controllers
 const common_controllers = path.resolve(__dirname, './assets/controllers.json');

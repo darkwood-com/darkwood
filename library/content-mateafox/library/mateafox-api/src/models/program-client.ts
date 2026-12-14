@@ -10,16 +10,16 @@ import {Program} from "./program";
 @Entity()
 export class ProgramClient {
   @PrimaryColumn()
-  programId: number
+  programId!: number
 
   @PrimaryColumn()
-  clientId: number
+  clientId!: number
 
   @ManyToOne(() => Program, program => program.clients)
   @JoinColumn({ name: 'programId' })
-  program: Program
+  program!: Program
 
   @ManyToOne(() => Client, client => client.programs)
   @JoinColumn({ name: 'clientId' })
-  client: Client
+  client!: Client
 }

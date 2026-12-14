@@ -1,7 +1,7 @@
 {
     "require-dev": {
-        "phpmd/phpmd": "^2.13.0",
-        "phpunit/phpunit": "^10.3"
+        "phpmd/phpmd": "^3.0.0",
+        "phpunit/phpunit": "^13.5.2"
     },
     "autoload": {
         "psr-4": {

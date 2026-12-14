@@ -2,7 +2,7 @@ import React, { useImperativeHandle } from 'react'
 import FlowHeader from '../../uniflow-client/src/components/flow/header'
 import FormInput, { FormInputType } from '../../uniflow-client/src/components/form-input'
 import { flow } from '../../uniflow-client/src/components/flow/flow'
-import PropertyAccessor from 'property-accessor'
+import { PropertyAccessor } from 'property-accessor'
 import { faTimes } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -51,8 +51,7 @@ const ObjectFlow = flow((props, ref) => {
         }
 
         try {
-          let accessor = new PropertyAccessor(object)
-          accessor.set(item.key, value)
+          PropertyAccessor.set(item.key, value, object)
         } catch (e) {}
       }
       return object

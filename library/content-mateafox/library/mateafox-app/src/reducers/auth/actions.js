@@ -1,6 +1,6 @@
 import request from 'axios'
 import server from '../../utils/server'
-import jwtDecode from 'jwt-decode'
+import { jwtDecode } from 'jwt-decode'
 import {
   COMMIT_LOGIN_USER_REQUEST,
   COMMIT_LOGIN_USER_SUCCESS,

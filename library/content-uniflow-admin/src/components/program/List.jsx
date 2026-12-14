@@ -9,25 +9,19 @@ class List extends Component {
     retrieved: PropTypes.object,
     loading: PropTypes.bool.isRequired,
     error: PropTypes.string,
-    eventSource: PropTypes.instanceOf(EventSource),
+    eventSource: PropTypes.shape({ close: PropTypes.func }),
     deletedItem: PropTypes.object,
     list: PropTypes.func.isRequired,
     reset: PropTypes.func.isRequired
   };
 
   componentDidMount() {
-    this.props.list(
-      this.props.match.params.page &&
-        decodeURIComponent(this.props.match.params.page)
-    );
+    this.props.list(this.props.page);
   }
 
   componentDidUpdate(prevProps) {
-    if (this.props.match.params.page !== prevProps.match.params.page)
-      this.props.list(
-          this.props.match.params.page &&
-          decodeURIComponent(this.props.match.params.page)
-      );
+    if (this.props.page !== prevProps.page)
+      this.props.list(this.props.page);
   }
 
   componentWillUnmount() {
@@ -52,7 +46,7 @@ class List extends Component {
         )}
 
         <p>
-          <Link to="create" className="btn btn-primary">
+          <Link to="/programs/create" className="btn btn-primary">
             Create
           </Link>
         </p>
@@ -72,7 +66,7 @@ class List extends Component {
               this.props.retrieved['hydra:member'].map(item => (
                 <tr key={item['@id']}>
                   <th scope="row">
-                    <Link to={`show/${encodeURIComponent(item['@id'])}`}>
+                    <Link to={`/programs/show/${encodeURIComponent(item['@id'])}`}>
                       {item['@id']}
                     </Link>
                   </th>
@@ -80,15 +74,15 @@ class List extends Component {
                   <td>{item['description']}</td>
                   <td>{item['public']}</td>
                   <td>
-                    <Link to={`show/${encodeURIComponent(item['@id'])}`}>
+                    <Link to={`/programs/show/${encodeURIComponent(item['@id'])}`}>
                       <span className="fa fa-search" aria-hidden="true" />
-                      <span className="sr-only">Show</span>
+                      <span className="visually-hidden">Show</span>
                     </Link>
                   </td>
                   <td>
-                    <Link to={`edit/${encodeURIComponent(item['@id'])}`}>
+                    <Link to={`/programs/edit/${encodeURIComponent(item['@id'])}`}>
                       <span className="fa fa-pencil" aria-hidden="true" />
-                      <span className="sr-only">Edit</span>
+                      <span className="visually-hidden">Edit</span>
                     </Link>
                   </td>
                 </tr>
@@ -115,27 +109,27 @@ class List extends Component {
     return (
       <nav aria-label="Page navigation">
         <Link
-          to="."
+          to="/programs"
           className={`btn btn-primary${previous ? '' : ' disabled'}`}
         >
           <span aria-hidden="true">&lArr;</span> First
         </Link>
         <Link
           to={
-            !previous || previous === first ? '.' : encodeURIComponent(previous)
+            !previous || previous === first ? '/programs' : '/programs/' + encodeURIComponent(previous)
           }
           className={`btn btn-primary${previous ? '' : ' disabled'}`}
         >
           <span aria-hidden="true">&larr;</span> Previous
         </Link>
         <Link
-          to={next ? encodeURIComponent(next) : '#'}
+          to={next ? '/programs/' + encodeURIComponent(next) : '#'}
           className={`btn btn-primary${next ? '' : ' disabled'}`}
         >
           Next <span aria-hidden="true">&rarr;</span>
         </Link>
         <Link
-          to={last ? encodeURIComponent(last) : '#'}
+          to={last ? '/programs/' + encodeURIComponent(last) : '#'}
           className={`btn btn-primary${next ? '' : ' disabled'}`}
         >
           Last <span aria-hidden="true">&rArr;</span>

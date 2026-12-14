@@ -7,11 +7,11 @@ import {
 @Entity()
 export class Config {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

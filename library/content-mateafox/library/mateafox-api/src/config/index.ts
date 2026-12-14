@@ -1,9 +1,10 @@
-import * as convict from 'convict';
+import convict from 'convict';
 import * as dotenv from 'dotenv';
 
 const activeEnv = process.env.NODE_ENV || 'development';
 
 const envFound = dotenv.config({
+  quiet: true,
   path: `.env.${activeEnv}`,
 });
 if (!envFound) {

@@ -14,14 +14,14 @@ import {ProgramTag} from "./program-tag";
 @Entity()
 export class Program {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
   
   @Column({
     type: "varchar",
     length: 255,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @Column({
     type: "varchar",
@@ -29,10 +29,10 @@ export class Program {
     unique: true,
     nullable: false,
   })
-  slug: string;
+  slug!: string;
 
   @ManyToOne(type => User, user => user.programs)
-  user: User
+  user!: User
 
   @ManyToOne(type => Folder, folder => folder.programs)
   folder: Folder | undefined
@@ -40,35 +40,35 @@ export class Program {
   @OneToMany(type => ProgramClient, programClient => programClient.program, {
     cascade: ['insert']
   })
-  clients: ProgramClient[]
+  clients!: ProgramClient[]
 
   @OneToMany(type => ProgramTag, programTag => programTag.program, {
     cascade: ['insert']
   })
-  tags: ProgramTag[]
+  tags!: ProgramTag[]
 
   @Column({
     type: "text",
     nullable: true,
   })
-  description: string;
+  description!: string;
 
   @Column({
     type: "boolean",
     nullable: false,
     default: false,
   })
-  public: string;
+  public!: string;
 
   @Column({
     type: "text",
     nullable: true,
   })
-  data: string;
+  data!: string;
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

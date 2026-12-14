@@ -8,24 +8,24 @@ import {
 @Entity()
 export class Contact {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: false,
   })
-  email: string;
+  email!: string;
 
   @Column({
     type: "text",
     nullable: false,
   })
-  message: string;
+  message!: string;
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

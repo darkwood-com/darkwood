@@ -63,14 +63,12 @@ export class BitgetWsClient extends EventEmitter {
     }
 
     private send(messageObject: any) {
-        const that = this;
         if (!this.socket) throw Error('socket is not open');
         const jsonStr = toJsonString(messageObject);
         if (jsonStr === null) throw Error('WebSocket request could not be serialized');
-        Console.info('sendInfo:'+jsonStr)
 
         setInterval(() => {
-            if (that.isOpen) {
+            if (this.isOpen) {
                 this.socket?.send(jsonStr);
             }
         }, 1000);

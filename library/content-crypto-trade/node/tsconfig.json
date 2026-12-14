@@ -1,11 +1,10 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
-    "baseUrl": "./",
+    "module": "NodeNext",
     "target": "es2018",
     "outDir": "build",
     "rootDir": "src",
-    "moduleResolution": "node",
+    "moduleResolution": "NodeNext", "types": ["node"],
     "inlineSourceMap": true,
     "strict": true,
     "pretty": true,

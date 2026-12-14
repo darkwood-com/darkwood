@@ -10,8 +10,7 @@ let compilePath = function compilePath(pattern, options) {
 
   if (cache[pattern]) return cache[pattern]
 
-  let keys = []
-  let re = pathToRegexp(pattern, keys, options)
+  const { regexp: re, keys } = pathToRegexp(pattern, { end: options.end, sensitive: options.sensitive, trailing: !options.strict })
   let compiledPattern = { re: re, keys: keys }
 
   if (cacheCount < cacheLimit) {

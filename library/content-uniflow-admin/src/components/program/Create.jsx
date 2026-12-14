@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Link, Redirect } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import Form from './Form';
 import { create, reset } from '../../actions/program/create';
@@ -21,8 +21,8 @@ class Create extends Component {
   render() {
     if (this.props.created)
       return (
-        <Redirect
-          to={`edit/${encodeURIComponent(this.props.created['@id'])}`}
+        <Navigate replace
+          to={`/programs/edit/${encodeURIComponent(this.props.created['@id'])}`}
         />
       );
 
@@ -42,8 +42,8 @@ class Create extends Component {
           </div>
         )}
 
-        <Form onSubmit={this.props.create} values={this.props.item} />
-        <Link to="." className="btn btn-primary">
+        <Form onSubmit={this.props.create} initialValues={this.props.item} />
+        <Link to="/programs" className="btn btn-primary">
           Back to list
         </Link>
       </div>

@@ -15,7 +15,7 @@ export default (app: Router) => {
     '/:username/list',
     withToken,
     withUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const userService = Container.get(UserService);
         const programService = Container.get(ProgramService);
@@ -57,7 +57,7 @@ export default (app: Router) => {
     }
   );
   
-  const treeRoute = async (req: Request, res: Response, next: NextFunction) => {
+  const treeRoute = async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
     try {
       const userService = Container.get(UserService);
       const programService = Container.get(ProgramService);
@@ -142,7 +142,7 @@ export default (app: Router) => {
 
   route.get(
     '/last-public',
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
         const folderService = Container.get(FolderService);
@@ -184,7 +184,7 @@ export default (app: Router) => {
     }),
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
         const programClientService = Container.get(ProgramClientService);
@@ -234,7 +234,7 @@ export default (app: Router) => {
     }),
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
         const programClientService = Container.get(ProgramClientService);
@@ -279,7 +279,7 @@ export default (app: Router) => {
     '/get-data/:id',
     withToken,
     withUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
 
@@ -306,7 +306,7 @@ export default (app: Router) => {
     '/set-data/:id',
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
 
@@ -337,7 +337,7 @@ export default (app: Router) => {
     '/delete/:id',
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const programService = Container.get(ProgramService);
 

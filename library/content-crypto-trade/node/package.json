@@ -7,35 +7,25 @@
   "scripts": {
     "test": "jest",
     "build": "tsc -p tsconfig.json",
-    "lint": "tslint --fix --project .",
+    "lint": "oxlint src && tsc --noEmit",
     "clean": "rm -rf build/",
-    "doc": "typedoc --out docs"
+    "doc": "npm exec --yes --package=typedoc@0.28.20 --package=typescript@6.0.3 -- typedoc --out docs src/index.ts"
   },
   "dependencies": {
     "axios": "^1.22.0",
     "crc-32": "^1.2.0",
-    "crypto": "^1.0.1",
-    "node-rsa": "^1.1.1",
-    "pako": "^1.0.8",
-    "querystring": "^0.2.0",
     "ws": "^8.23.1"
   },
   "devDependencies": {
-    "@types/node": "^22",
-    "@types/pako": "^1.0.1",
+    "@swc/core": "^1",
+    "@swc/jest": "^0.2.39",
+    "@types/node": "^24.0.0",
     "@types/ws": "^8",
-    "husky": "^4.2.5",
+    "husky": "^9.1.7",
     "jest": "^30",
-    "prettier": "^2.0.5",
-    "ts-jest": "^29",
-    "tslint": "^6.1.2",
-    "typedoc": "^0.28.20",
-    "typescript": "^5.9"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run lint"
-    }
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
   },
   "author": "bitget openapi",
   "license": "ISC",
@@ -43,12 +33,6 @@
     "glob@^13": "14.0.9",
     "test-exclude": {
       "glob": "14.0.9",
-      "minimatch": "11.0.12"
-    },
-    "tslint": {
-      "glob": "14.0.9"
-    },
-    "typedoc": {
       "minimatch": "11.0.12"
     }
   }

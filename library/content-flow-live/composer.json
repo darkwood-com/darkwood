@@ -64,7 +64,7 @@
         "symfony/validator": "8.2.*",
         "symfony/web-link": "8.2.*",
         "symfony/yaml": "8.2.*",
-        "symfonycasts/sass-bundle": "^0.9",
+        "symfonycasts/sass-bundle": "^0.10.0",
         "symfony/ai-ollama-platform": "^0.15.0",
         "symfony/ai-open-ai-platform": "^0.15.0",
         "symfony/ai-platform": "^0.15.0",

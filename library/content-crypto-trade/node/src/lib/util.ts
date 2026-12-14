@@ -1,6 +1,5 @@
 import {stringify} from 'querystring'
-import {createHmac} from 'crypto'
-import * as Console from 'console';
+import {createHmac, sign} from 'crypto'
 import {API_CONFIG} from './config';
 import {BIZ_CONSTANT} from './contant';
 
@@ -105,10 +104,7 @@ export function encryptRSA(httpMethod: string, url: string, qsOrBody: NodeJS.Dic
     httpMethod = httpMethod.toUpperCase()
     const qsOrBodyStr = qsOrBody ? httpMethod === 'GET' ? '?' + stringify(qsOrBody) : toJsonString(qsOrBody) : ''
     const preHash = String(timestamp) + httpMethod + url + qsOrBodyStr
-    const NodeRSA = require('node-rsa')
-    const priKey = new NodeRSA(secretKey)
-    const sign = priKey.sign(preHash, 'base64', 'UTF-8')
-    return sign
+    return sign('sha256', Buffer.from(preHash), secretKey).toString('base64')
 }
 
 export function sortByKey(dict:NodeJS.Dict<string | number>) {

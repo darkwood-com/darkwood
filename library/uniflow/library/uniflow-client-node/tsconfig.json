@@ -3,10 +3,15 @@
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
     "module": "es6",
-    "moduleResolution": "node",
-    "target": "es5",
+    "moduleResolution": "bundler",
+    "target": "es2024",
     "allowJs": true,
-    "typeRoots": ["./node_modules/@types"]
+    "types": [
+      "node"
+    ],
+    "rootDir": "src"
   },
-  "files": ["src/index.ts"]
+  "files": [
+    "src/index.ts"
+  ]
 }

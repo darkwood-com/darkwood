@@ -1,5 +1,4 @@
-import { SubmissionError } from 'redux-form';
-import { fetch } from '../../utils/dataAccess';
+import { SubmissionError, fetch } from '../../utils/dataAccess';
 
 export function error(error) {
   return { type: 'PROGRAM_CREATE_ERROR', error };

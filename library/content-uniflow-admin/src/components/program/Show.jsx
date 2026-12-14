@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Link, Redirect } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { retrieve, reset } from '../../actions/program/show';
 import { del } from '../../actions/program/delete';
@@ -10,7 +10,7 @@ class Show extends Component {
     retrieved: PropTypes.object,
     loading: PropTypes.bool.isRequired,
     error: PropTypes.string,
-    eventSource: PropTypes.instanceOf(EventSource),
+    eventSource: PropTypes.shape({ close: PropTypes.func }),
     retrieve: PropTypes.func.isRequired,
     reset: PropTypes.func.isRequired,
     deleteError: PropTypes.string,
@@ -20,7 +20,7 @@ class Show extends Component {
   };
 
   componentDidMount() {
-    this.props.retrieve(decodeURIComponent(this.props.match.params.id));
+    this.props.retrieve(this.props.id);
   }
 
   componentWillUnmount() {
@@ -33,7 +33,7 @@ class Show extends Component {
   };
 
   render() {
-    if (this.props.deleted) return <Redirect to=".." />;
+    if (this.props.deleted) return <Navigate replace to="/programs" />;
 
     const item = this.props.retrieved;
 
@@ -83,7 +83,7 @@ class Show extends Component {
             </tbody>
           </table>
         )}
-        <Link to=".." className="btn btn-primary">
+        <Link to="/programs" className="btn btn-primary">
           Back to list
         </Link>
         {item && (

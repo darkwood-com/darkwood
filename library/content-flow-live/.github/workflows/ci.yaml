@@ -156,7 +156,7 @@ jobs:
 #          composer install -d tools/phpmd
 #
 #      - name: Run PHP Mess Detector
-#        run: (cd tools && phpmd/vendor/bin/phpmd ../examples/,../src/,../tests/ text phpmd/phpmd.xml)
+#        run: (cd tools && phpmd/vendor/bin/phpmd analyze --ruleset phpmd/phpmd.yml ../src)
 
   phpstan:
     name: Execute PHPStan analysis

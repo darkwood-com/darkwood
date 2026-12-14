@@ -10,7 +10,7 @@ import {ProgramClient} from "./program-client";
 @Entity()
 export class Client {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({
     type: "varchar",
@@ -18,16 +18,16 @@ export class Client {
     unique: true,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @OneToMany(type => ProgramClient, programClient => programClient.client, {
     cascade: ['insert']
   })
-  programs: ProgramClient[];
+  programs!: ProgramClient[];
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

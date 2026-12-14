@@ -1,9 +1,8 @@
-import * as bodyParser from 'body-parser';
 import {NextFunction, Request, Response} from "express";
 import { isCelebrateError } from 'celebrate';
-import * as cors from 'cors';
-import * as express from 'express';
-import * as helmet from 'helmet';
+import cors from 'cors';
+import express from 'express';
+import helmet from 'helmet';
 import routes from '../api/routes';
 import config from '../config';
 
@@ -13,7 +12,7 @@ export default (app: express.Application, staticMiddleware: any) => {
     "origin": config.get('corsAllowOrigin')
   }));
   app.use(helmet());
-  app.use(bodyParser.json());
+  app.use(express.json());
 
   app.use('/api', routes);
   app.use('/', staticMiddleware);
@@ -26,7 +25,7 @@ export default (app: express.Application, staticMiddleware: any) => {
   });
 
   /// error handlers
-  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  app.use((err: any, req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
     /**
      * Handle 401 thrown by express-jwt library
      */
@@ -49,7 +48,7 @@ export default (app: express.Application, staticMiddleware: any) => {
     return next(err);
   });
 
-  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  app.use((err: any, req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
     res.status(err.status || 500);
     res.json({
       errors: {

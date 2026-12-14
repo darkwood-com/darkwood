@@ -12,7 +12,10 @@ use function Castor\run;
 function phpmd(): int
 {
     return run(
-        [__DIR__ . '/vendor/bin/phpmd', '../examples/,../src/,../tests/', 'text', __DIR__ . '/phpmd.xml'],
+        [
+            __DIR__ . '/vendor/bin/phpmd', 'analyze', '--ruleset', __DIR__ . '/phpmd.yml',
+            ...array_filter([__DIR__ . '/../../src', __DIR__ . '/../../tests', __DIR__ . '/../../examples'], 'is_dir'),
+        ],
         allowFailure: true,
     )->getExitCode();
 }

@@ -1,80 +1,45 @@
-import React, { Component } from 'react';
-import { Field, reduxForm } from 'redux-form';
-import PropTypes from 'prop-types';
+import React, { useState } from 'react';
+import { SubmissionError } from '../../utils/dataAccess';
 
-class Form extends Component {
-  static propTypes = {
-    handleSubmit: PropTypes.func.isRequired,
-    error: PropTypes.string
-  };
+export default function Form({ initialValues = {}, onSubmit }) {
+  const [changes, setChanges] = useState({});
+  const [errors, setErrors] = useState({});
+  const [pending, setPending] = useState(false);
+  const values = { title: '', description: '', public: false, ...initialValues, ...changes };
 
-  renderField = data => {
-    data.input.className = 'form-control';
-
-    const isInvalid = data.meta.touched && !!data.meta.error;
-    if (isInvalid) {
-      data.input.className += ' is-invalid';
-      data.input['aria-invalid'] = true;
+  async function submit(event) {
+    event.preventDefault();
+    setPending(true);
+    setErrors({});
+    try {
+      await onSubmit(values);
+    } catch (error) {
+      if (!(error instanceof SubmissionError)) throw error;
+      setErrors(error.errors);
+    } finally {
+      setPending(false);
     }
-
-    if (this.props.error && data.meta.touched && !data.meta.error) {
-      data.input.className += ' is-valid';
-    }
-
-    return (
-      <div className={`form-group`}>
-        <label
-          htmlFor={`program_${data.input.name}`}
-          className="form-control-label"
-        >
-          {data.input.name}
-        </label>
-        <input
-          {...data.input}
-          type={data.type}
-          step={data.step}
-          required={data.required}
-          placeholder={data.placeholder}
-          id={`program_${data.input.name}`}
-        />
-        {isInvalid && <div className="invalid-feedback">{data.meta.error}</div>}
-      </div>
-    );
-  };
-
-  render() {
-    return (
-      <form onSubmit={this.props.handleSubmit}>
-        <Field
-          component={this.renderField}
-          name="title"
-          type="text"
-          placeholder=""
-          required={true}
-        />
-        <Field
-          component={this.renderField}
-          name="description"
-          type="text"
-          placeholder=""
-        />
-        <Field
-          component={this.renderField}
-          name="public"
-          type="checkbox"
-          placeholder=""
-        />
-
-        <button type="submit" className="btn btn-success">
-          Submit
-        </button>
-      </form>
-    );
   }
-}
 
-export default reduxForm({
-  form: 'program',
-  enableReinitialize: true,
-  keepDirtyOnReinitialize: true
-})(Form);
+  return (
+    <form onSubmit={submit}>
+      {['title', 'description', 'public'].map(name => {
+        const checkbox = name === 'public';
+        return (
+          <div className="mb-3" key={name}>
+            <label htmlFor={'program_' + name}>{name}</label>
+            <input id={'program_' + name} name={name} required={name === 'title'}
+              type={checkbox ? 'checkbox' : 'text'}
+              className={(checkbox ? 'form-check-input' : 'form-control') + (errors[name] ? ' is-invalid' : '')}
+              aria-invalid={Boolean(errors[name])}
+              {...(checkbox ? { checked: Boolean(values[name]) } : { value: values[name] ?? '' })}
+              onChange={({ target }) => setChanges({ ...changes, [name]: checkbox ? target.checked : target.value })}
+            />
+            {errors[name] && <div className="invalid-feedback">{errors[name]}</div>}
+          </div>
+        );
+      })}
+      <button disabled={pending} type="submit" className="btn btn-success">Submit</button>
+    </form>
+  );
+}

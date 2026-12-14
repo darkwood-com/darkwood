@@ -1,5 +1,5 @@
-import { SubmissionError } from 'redux-form';
 import {
+  SubmissionError,
   fetch,
   extractHubURL,
   normalize,

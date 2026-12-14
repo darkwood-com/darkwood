@@ -19,7 +19,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->sets([
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
-        LevelSetList::UP_TO_PHP_85,
+        LevelSetList::UP_TO_PHP_86,
         DoctrineSetList::DOCTRINE_CODE_QUALITY,
         SymfonySetList::COMPOSER_BASED,
         SymfonySetList::SYMFONY_CODE_QUALITY,

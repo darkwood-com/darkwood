@@ -1,6 +1,6 @@
 import 'reflect-metadata';
-import { Command, flags } from '@oclif/command';
-import * as open from 'open';
+import { Command, Flags } from '@oclif/core';
+import open from 'open';
 
 import config from '../config';
 import app from "../app";
@@ -16,8 +16,7 @@ export class Start extends Command {
 	];
 
 	static flags = {
-		help: flags.help({ char: 'h' }),
-		open: flags.boolean({
+		open: Flags.boolean({
 			char: 'o',
 			description: 'opens the UI automatically in browser',
 		}),
@@ -55,7 +54,7 @@ export class Start extends Command {
 		process.on('SIGTERM', Start.stopProcess);
 		process.on('SIGINT', Start.stopProcess);
 
-		const { flags } = this.parse(Start);
+		const { flags } = await this.parse(Start);
 
 		// Wrap that the process does not close but we can still use async
 		(async () => {
@@ -98,7 +97,7 @@ export class Start extends Command {
 					});
 				}
 			} catch (error) {
-				this.error(`There was an error: ${error.message}`);
+				this.error(`There was an error: ${error instanceof Error ? error.message : String(error)}`);
 
 				processExistCode = 1;
 				// @ts-ignore

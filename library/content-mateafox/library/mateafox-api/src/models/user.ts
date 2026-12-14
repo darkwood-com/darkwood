@@ -11,7 +11,7 @@ import {Program} from "./program";
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
   
   @Column({
     type: "varchar",
@@ -19,7 +19,7 @@ export class User {
     unique: true,
     nullable: true,
   })
-  username: string;
+  username!: string;
 
   @Column({
     type: "varchar",
@@ -27,77 +27,77 @@ export class User {
     unique: true,
     nullable: false,
   })
-  email: string;
+  email!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  password: string;
+  password!: string;
 
   @Column({
     type: "varchar",
     length: 64,
     nullable: false,
   })
-  salt: string;
+  salt!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  firstname: string;
+  firstname!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  lastname: string;
+  lastname!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  facebookId: string;
+  facebookId!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  githubId: string;
+  githubId!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: true,
   })
-  apiKey: string;
+  apiKey!: string;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: false,
   })
-  role: string;
+  role!: string;
 
   @OneToMany(type => Program, program => program.user, {
     cascade: ['insert']
   })
-  programs: Program[];
+  programs!: Program[];
 
   @OneToMany(type => Folder, folder => folder.user, {
     cascade: ['insert']
   })
-  folders: Folder[];
+  folders!: Folder[];
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

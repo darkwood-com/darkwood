@@ -46,3 +46,9 @@ que réintroduire une bibliothèque dans `public/admin`.
 Les sélecteurs multiples utilisent Bootstrap Select. Le script admin prend en
 charge les champs existants portant la classe `.multiselect`, avec recherche et
 sélection globale.
+
+Les champs `.switch-button` et `.switch-button-site` utilisent désormais des
+cases à cocher natives avec le rôle switch. Le test vérifie la touche Espace
+et la valeur envoyée dans le formulaire. Les menus utilisent les classes
+préfixées d’Animate.css 4. Bootstrap Select, le calendrier, Tag-it et Trumbowyg
+restent à migrer avant de pouvoir retirer jQuery.

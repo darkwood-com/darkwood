@@ -1,11 +1,18 @@
 import React from 'react';
-import { Route } from 'react-router-dom';
-import { List, Create, Update, Show } from '../components/program/';
+import { Route, useParams } from 'react-router-dom';
+import { List, Create, Update, Show } from '../components/program';
 
-export default [
-  <Route path="/programs/create" component={Create} exact key="create" />,
-  <Route path="/programs/edit/:id" component={Update} exact key="update" />,
-  <Route path="/programs/show/:id" component={Show} exact key="show" />,
-  <Route path="/programs/" component={List} exact strict key="list" />,
-  <Route path="/programs/:page" component={List} exact strict key="page" />
-];
+function ProgramRoute({ view: View }) {
+  const { id, page } = useParams();
+  return <View key={id} id={id} page={page} />;
+}
+
+export default (
+  <Route path="programs">
+    <Route index element={<List />} />
+    <Route path="create" element={<Create />} />
+    <Route path="edit/:id" element={<ProgramRoute view={Update} />} />
+    <Route path="show/:id" element={<ProgramRoute view={Show} />} />
+    <Route path=":page" element={<ProgramRoute view={List} />} />
+  </Route>
+);

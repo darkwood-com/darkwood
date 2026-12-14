@@ -1,0 +1,2 @@
+cd library/content-crypto-trade/node || exit 1
+npm run lint

@@ -45,29 +45,11 @@ $(document).ready(function() {
         $(this).attr('rows', 10);
     });
 
-    $(".switch-button").bootstrapSwitch({
-        onColor: 'success',
-        offColor: 'danger',
-        onText: 'Oui',
-        offText: 'Non',
-        size: 'small'
+    document.querySelectorAll('input.switch-button, input.switch-button-site').forEach(input => {
+        input.classList.remove('form-control');
+        input.setAttribute('role', 'switch');
     });
 
-    $(".switch-button-active").bootstrapSwitch({
-        onColor: 'success',
-        offColor: 'danger',
-        onText: 'On',
-        offText: 'Off',
-        size: 'mini'
-    });
-
-    $(".switch-button-site").bootstrapSwitch({
-        onColor: 'success',
-        offColor: 'danger',
-        onText: 'Oui',
-        offText: 'Non',
-        size: 'mini'
-    });
     $('.selectpicker').selectpicker('render');
 
     $('.date-change-input').prop('type', 'text');
@@ -87,12 +69,6 @@ $(document).ready(function() {
         $(this).closest('.panel-body').addClass('overflowVisi');
     }).on('hidden.bs.select', function() {
         $(this).closest('.panel-body').removeClass('overflowVisi');
-    });
-
-    $('.bootstrap-switch-label').click(function(e){
-        if($(this).parent('.bootstrap-switch-container').find('input').hasClass('switch-button-active') == true){
-            e.stopPropagation();
-        }
     });
 
     $('.collection-list').on('click', '.collection-remove', function() {

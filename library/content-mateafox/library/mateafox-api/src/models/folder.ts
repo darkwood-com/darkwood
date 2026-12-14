@@ -12,14 +12,14 @@ import {Program} from "./program";
 @Entity()
 export class Folder {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({
     type: "varchar",
     length: 255,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @Column({
     type: "varchar",
@@ -27,10 +27,10 @@ export class Folder {
     nullable: false,
     unique: true,
   })
-  slug: string;
+  slug!: string;
 
   @ManyToOne(type => User, user => user.folders)
-  user: User;
+  user!: User;
   
   @ManyToOne(type => Folder, parent => parent.children)
   parent: Folder | undefined
@@ -38,16 +38,16 @@ export class Folder {
   @OneToMany(type => Folder, child => child.parent, {
     cascade: ['insert']
   })
-  children: Folder[]
+  children!: Folder[]
 
   @OneToMany(type => Program, program => program.folder, {
     cascade: ['insert']
   })
-  programs: Program[]
+  programs!: Program[]
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

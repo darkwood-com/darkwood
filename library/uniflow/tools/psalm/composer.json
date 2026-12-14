@@ -1,7 +1,7 @@
 {
     "require-dev": {
         "vimeo/psalm": "^7.1",
-        "phpunit/phpunit": "^10.3"
+        "phpunit/phpunit": "^13.5.2"
     },
     "autoload": {
         "psr-4": {

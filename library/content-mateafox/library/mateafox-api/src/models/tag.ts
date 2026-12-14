@@ -10,7 +10,7 @@ import {ProgramTag} from "./program-tag";
 @Entity()
 export class Tag {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column({
     type: "varchar",
@@ -18,16 +18,16 @@ export class Tag {
     unique: true,
     nullable: false,
   })
-  name: string;
+  name!: string;
 
   @OneToMany(type => ProgramTag, programTag => programTag.tag, {
     cascade: ['insert']
   })
-  programs: ProgramTag[];
+  programs!: ProgramTag[];
 
   @CreateDateColumn()
-  created: Date
+  created!: Date
 
   @CreateDateColumn()
-  updated: Date
+  updated!: Date
 }

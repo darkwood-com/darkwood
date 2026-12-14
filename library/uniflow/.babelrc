@@ -1,16 +1,6 @@
 {
   "presets": [
-    ["@babel/preset-env", {
-      "targets": {
-        "node": "6"
-      }
-    }],
-    "@babel/preset-react"
-  ],
-  "plugins": [
-    ["@babel/plugin-proposal-object-rest-spread", {
-      "useBuiltIns": true
-    }],
-    "@babel/plugin-syntax-jsx"
+    ["@babel/preset-env", {"targets": {"node": "24"}}],
+    ["@babel/preset-react", {"runtime": "automatic"}]
   ]
 }

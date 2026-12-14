@@ -8,7 +8,7 @@
                 {{ app.session.get('siteName') }}
             </span> <b class="caret"></b>
         </a>
-        <ul class="dropdown-menu animated fadeInLeft">
+        <ul class="dropdown-menu animate__animated animate__fadeInLeft">
             {% for site in sites %}
                 <li>
                     <a href="{{ path(route, params|merge(app.request.query.all)|merge({ 'changeSite': site.host })) }}">

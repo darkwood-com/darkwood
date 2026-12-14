@@ -16,7 +16,7 @@ export default (app: Router) => {
     '/:username/tree',
     withToken,
     withUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const folderService = Container.get(FolderService);
         const userService = Container.get(UserService);
@@ -59,7 +59,7 @@ export default (app: Router) => {
     }),
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const folderService = Container.get(FolderService);
         
@@ -96,7 +96,7 @@ export default (app: Router) => {
     }),
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const folderService = Container.get(FolderService);
 
@@ -132,7 +132,7 @@ export default (app: Router) => {
     '/delete/:id',
     withToken,
     requireUser,
-    async (req: Request, res: Response, next: NextFunction) => {
+    async (req: Request<Record<string, string>>, res: Response, next: NextFunction) => {
       try {
         const folderService = Container.get(FolderService);
 
