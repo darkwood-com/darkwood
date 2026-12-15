@@ -1,8 +1,8 @@
 {% extends "blog/base.html.twig" %}
 
 {% block head_extra %}
-{% if safeMarkdown|default(false) %}
-<link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=7">
+{% if safeMarkdown|default(false) or articleVideo|default(null) %}
+<link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=8">
 <script src="{{ asset('blog/darkwood-embed.js') }}?v=1" defer></script>
 {% endif %}
 {% set articleTranslation = article.getOneTranslation(app.request.locale) %}

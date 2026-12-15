@@ -44,7 +44,11 @@ final class BlogArticleCardsTest extends TestCase
             self::assertStringContainsString('<p>Summary</p>', $html);
             self::assertStringContainsString('<time datetime="2026-01-01">', $html);
             self::assertStringContainsString('hreflang="'.$lang.'"', $html);
-            self::assertStringNotContainsString('<iframe', $html);
+            self::assertStringContainsString('data-open-player', $html);
+            self::assertStringContainsString('post-'.$lang.'-1?reader=1"', $html);
+            self::assertStringContainsString('post-'.$lang.'-1" hreflang="'.$lang.'"', $html);
+            self::assertSame(1, substr_count($html, '<template><iframe'));
+            self::assertStringNotContainsString('<iframe></iframe>', $html);
             self::assertStringContainsString('loading="lazy"',$html);
             self::assertSame(1,substr_count($html,'dw-blog-card'));
             $html=$renderer->render(implode('',array_map($block,range(1,8))));
@@ -52,7 +56,7 @@ final class BlogArticleCardsTest extends TestCase
             self::assertSame(1,substr_count($html,'<img'));
             self::assertStringContainsString('https://blog.darkwood.com/article/post-en-2',$html);
             self::assertStringNotContainsString('self',$html);
-            self::assertStringNotContainsString('darkwood-embed',$html);
+            self::assertStringNotContainsString('language-darkwood-embed',$html);
         }
         $db->executeStatement('UPDATE darkwood_portal_article_translation SET active = 0 WHERE article_id=1');
         self::assertSame('',trim($renderer->render($block(1))));

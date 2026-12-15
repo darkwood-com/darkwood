@@ -23,7 +23,7 @@ use function is_string;
 
 final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeRendererInterface
 {
-    public const string FRAME_POLICY = 'frame-src https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
+    public const string FRAME_POLICY = 'frame-src https://blog.darkwood.com https://slide.darkwood.com https://page.darkwood.com/cards/ https://flow.darkwood.com/docs/ https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
     private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
 
     private const array PRODUCTS = [
@@ -83,10 +83,10 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             return $this->renderYouTube($data);
         }
         if ($type === 'game-runtime') {
-            return self::renderGameRuntime($data);
+            return $this->renderGameRuntime($data);
         }
         if (in_array($type, ['slide', 'page', 'flow'], true)) {
-            return $this->renderLinkCard($type, $data);
+            return $this->renderDocumentCard($type, $data);
         }
         if (!isset(self::PRODUCTS[$type])) {
             return null;
@@ -108,7 +108,6 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             ? self::cover($coverUrl)
             : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
-        $label = $this->translator->trans('blog.embed.' . $type);
         $ratio = match ($type) {
             'set', 'job' => 'audio',
             'map', 'workflow' => 'map',
@@ -132,16 +131,44 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             'referrerpolicy' => 'no-referrer',
         ]);
 
-        return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $ratio, 'data-darkwood-embed' => '', 'aria-label' => $title], [
+        return $this->playerCard(
+            $type, $product, $title, $description, $cover, $ratio, $iframe,
+            $origin . '/' . $path . '/' . $matches[1],
+        );
+    }
+
+    private function playerCard(
+        string $type,
+        string $product,
+        string $title,
+        string $description,
+        HtmlElement|string $cover,
+        string $ratio,
+        HtmlElement $iframe,
+        string $url,
+        ?HtmlElement $metadata = null,
+        ?string $lang = null,
+        ?string $label = null,
+    ): HtmlElement {
+        $intro = self::intro($cover, $title, $description);
+        $link = new HtmlElement('a', ['href' => $url], Xml::escape($this->translator->trans('blog.embed.original')));
+        if ($lang !== null) {
+            $intro->setAttribute('lang', $lang);
+            $link->setAttribute('hreflang', $lang);
+        }
+        $class = 'dw-embed dw-embed--' . $ratio . ($type === 'blog-article' ? ' dw-blog-card' : '');
+
+        return new HtmlElement('section', ['class' => $class, 'data-darkwood-embed' => '', 'aria-label' => $title], [
             $this->productHeader($type, $product),
-            self::intro($cover, $title, $description),
+            $intro,
+            $metadata ?? '',
             new HtmlElement('div', ['class' => 'dw-embed-actions'], [
                 new HtmlElement('button', [
                     'type' => 'button', 'hidden' => '', 'data-open-player' => '',
                     'data-close-label' => $this->translator->trans('blog.embed.close'),
                     'aria-expanded' => 'false',
-                ], Xml::escape($label)),
-                new HtmlElement('a', ['href' => $origin . '/' . $path . '/' . $matches[1]], Xml::escape($this->translator->trans('blog.embed.original'))),
+                ], Xml::escape($label ?? $this->translator->trans('blog.embed.' . $type))),
+                $link,
             ]),
             new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
             new HtmlElement('template', [], $iframe),
@@ -149,7 +176,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
     }
 
     /** The upload ID comes from itch.io's verified Embed game screen, not an arbitrary iframe URL. */
-    private static function renderGameRuntime(array $data): ?HtmlElement
+    private function renderGameRuntime(array $data): ?HtmlElement
     {
         $url = $data['url'] ?? null;
         $title = $data['title'] ?? null;
@@ -158,7 +185,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             return null;
         }
 
-        return new HtmlElement('div', ['class' => 'ratio ratio-16x9'], new HtmlElement('iframe', [
+        $iframe = new HtmlElement('iframe', [
             'src' => $url,
             'title' => $title,
             'sandbox' => 'allow-scripts allow-same-origin',
@@ -166,7 +193,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             'allowfullscreen' => '',
             'loading' => 'lazy',
             'referrerpolicy' => 'no-referrer',
-        ]));
+        ]);
+
+        return $this->playerCard('game', 'Darkwaar', $title, '', '', 'landscape', $iframe, $url);
     }
 
     private function renderItch(array $data): ?HtmlElement
@@ -190,23 +219,10 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             'referrerpolicy' => 'no-referrer',
         ]);
 
-        return new HtmlElement('section', ['class' => 'dw-embed dw-embed--landscape', 'data-darkwood-embed' => '', 'aria-label' => $title], [
-            $this->productHeader('itch', 'itch.io'),
-            self::intro('', $title, $description),
-            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
-                new HtmlElement('button', [
-                    'type' => 'button', 'hidden' => '', 'data-open-player' => '',
-                    'data-close-label' => $this->translator->trans('blog.embed.close'),
-                    'aria-expanded' => 'false',
-                ], Xml::escape($this->translator->trans('blog.embed.game'))),
-                new HtmlElement('a', ['href' => $url], Xml::escape($this->translator->trans('blog.embed.original'))),
-            ]),
-            new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
-            new HtmlElement('template', [], $iframe),
-        ]);
+        return $this->playerCard('itch', 'itch.io', $title, $description, '', 'landscape', $iframe, $url, label: $this->translator->trans('blog.embed.game'));
     }
 
-    private function renderLinkCard(string $type, array $data): ?HtmlElement
+    private function renderDocumentCard(string $type, array $data): ?HtmlElement
     {
         [$product, $urlPattern, $coverPattern] = match ($type) {
             'slide' => [
@@ -256,17 +272,16 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             }
         }
 
-        return new HtmlElement('section', ['class' => 'dw-embed dw-embed--' . $type, 'aria-label' => $title], [
-            $this->productHeader($type, $product),
-            self::intro($cover, $title, $description),
-            $details === [] ? '' : new HtmlElement('ul', ['class' => 'dw-embed-meta'], array_map(
-                static fn (string $detail): HtmlElement => new HtmlElement('li', [], Xml::escape($detail)),
-                $details,
-            )),
-            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
-                new HtmlElement('a', ['href' => $url], Xml::escape($this->translator->trans('blog.embed.' . $type))),
-            ]),
+        $metadata = $details === [] ? null : new HtmlElement('ul', ['class' => 'dw-embed-meta'], array_map(
+            static fn (string $detail): HtmlElement => new HtmlElement('li', [], Xml::escape($detail)),
+            $details,
+        ));
+        $iframe = new HtmlElement('iframe', [
+            'src' => $url, 'title' => $title, 'loading' => 'lazy',
+            'sandbox' => 'allow-scripts allow-same-origin', 'referrerpolicy' => 'no-referrer',
         ]);
+
+        return $this->playerCard($type, $product, $title, $description, $cover, $type, $iframe, $url, $metadata);
     }
 
     public function articleCard(
@@ -279,16 +294,18 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         string $url,
         string $cta,
     ): HtmlElement {
-        return new HtmlElement('section', ['class' => 'dw-embed dw-blog-card', 'aria-label' => $title], [
-            $this->productHeader('blog-article', 'Darkwood Blog'),
-            self::intro($image === null ? '' : self::cover($image), $title, $summary)->setAttribute('lang', $lang),
-            new HtmlElement('ul', ['class' => 'dw-embed-meta'], [
-                new HtmlElement('li', [], new HtmlElement('time', ['datetime' => $day], Xml::escape($date))),
-            ]),
-            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
-                new HtmlElement('a', ['href' => $url, 'hreflang' => $lang], Xml::escape($cta)),
-            ]),
+        $metadata = new HtmlElement('ul', ['class' => 'dw-embed-meta'], [
+            new HtmlElement('li', [], new HtmlElement('time', ['datetime' => $day], Xml::escape($date))),
         ]);
+        $iframe = new HtmlElement('iframe', [
+            'src' => $url . '?reader=1', 'title' => $title, 'lang' => $lang,
+            'sandbox' => 'allow-scripts', 'loading' => 'lazy', 'referrerpolicy' => 'no-referrer',
+        ]);
+
+        return $this->playerCard(
+            'blog-article', 'Darkwood Blog', $title, $summary, $image === null ? '' : self::cover($image),
+            'article', $iframe, $url, $metadata, $lang, $cta,
+        );
     }
 
     private function productHeader(string $type, string $product): HtmlElement
@@ -336,12 +353,14 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             return null;
         }
 
-        return new HtmlElement('div', ['class' => 'ratio ratio-16x9'], new HtmlElement('iframe', [
+        $iframe = new HtmlElement('iframe', [
             'src' => self::YOUTUBE_EMBED_URL . $matches[1],
             'title' => $title,
             'loading' => 'lazy',
             'referrerpolicy' => 'strict-origin-when-cross-origin',
             'allow' => 'encrypted-media; picture-in-picture; fullscreen',
-        ]));
+        ]);
+
+        return $this->playerCard('youtube', 'YouTube', $title, '', '', 'landscape', $iframe, $url, label: $this->translator->trans('blog.embed.clip'));
     }
 }

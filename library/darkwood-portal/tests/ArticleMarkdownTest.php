@@ -47,6 +47,8 @@ final class ArticleMarkdownTest extends TestCase
 
         $html = $renderer->render($body);
         self::assertSame(6, substr_count($html, '<template><iframe'));
+        self::assertSame(6, substr_count($html, 'data-open-player'));
+        self::assertSame(6, substr_count($html, 'blog.embed.original'));
         self::assertSame(6, substr_count($html, 'class="dw-embed-logo" aria-hidden="true"'));
         foreach (['darkwaar', 'heroclip', 'djmatyo', 'uniflow', 'job', 'geo'] as $icon) {
             self::assertStringContainsString('/assets/darkwood/images/products/' . $icon . '.svg', $html);
@@ -82,6 +84,8 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('onerror=', $html);
         self::assertSame(1, substr_count($html, '<iframe'));
         self::assertStringContainsString('src="' . $url . '"', $html);
+        self::assertStringContainsString('href="' . $url . '"', $html);
+        self::assertStringContainsString('data-open-player', $html);
         self::assertStringContainsString('allowfullscreen=""', $html);
     }
 
@@ -124,7 +128,9 @@ final class ArticleMarkdownTest extends TestCase
         );
 
         self::assertSame(1, substr_count($html, '<iframe'));
-        self::assertStringContainsString('<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/x-LXimv_jJA" title="&lt;em&gt;Titre&lt;/em&gt;"', $html);
+        self::assertStringContainsString('<template><iframe src="https://www.youtube.com/embed/x-LXimv_jJA" title="&lt;em&gt;Titre&lt;/em&gt;"', $html);
+        self::assertStringContainsString('href="https://www.youtube.com/watch?v=x-LXimv_jJA"', $html);
+        self::assertStringContainsString('data-open-player', $html);
         self::assertStringContainsString('https://www.youtube.com/embed/', DarkwoodEmbedExtension::FRAME_POLICY);
     }
 
@@ -152,7 +158,9 @@ final class ArticleMarkdownTest extends TestCase
 
         self::assertSame(2, substr_count($html, '<section class="dw-embed '));
         self::assertSame(4, substr_count($html, '<code class="language-darkwood-embed">'));
-        self::assertStringNotContainsString('<iframe', $html);
+        self::assertSame(2, substr_count($html, 'data-open-player'));
+        self::assertStringContainsString('<template><iframe src="' . $slide . '"', $html);
+        self::assertStringContainsString('<template><iframe src="' . $page . '"', $html);
         self::assertStringNotContainsString('src="https://example.org', $html);
         self::assertStringContainsString('https://page.darkwood.com/assets/mark.svg', $html);
         self::assertStringContainsString('src="https://slide.darkwood.com/images/flow/cover.webp"', $html);
@@ -194,7 +202,8 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringContainsString('/assets/darkwood/images/products/flow.svg', $html);
         self::assertStringContainsString('href="' . $url . '"', $html);
         self::assertStringContainsString('Aggregate stock by item.', $html);
-        self::assertStringNotContainsString('<iframe', $html);
+        self::assertStringContainsString('<template><iframe src="' . $url . '"', $html);
+        self::assertStringContainsString('data-open-player', $html);
     }
 
     private function renderer(Translator $translator, bool $assetsAvailable = true): ArticleMarkdown

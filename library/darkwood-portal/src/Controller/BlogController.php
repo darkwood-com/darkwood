@@ -203,6 +203,24 @@ class BlogController extends AbstractController
             throw $this->createNotFoundException('Article not found !');
         }
 
+        if ($request->query->get('reader') === '1') {
+            $translation = $article->getOneTranslation($request->getLocale());
+            $created = $article->getCreated();
+            if (!$request->isMethodSafe() || $article->isPremium() || !$translation->getActive()
+                || $translation->getLocale() !== $request->getLocale() || $translation->getSlug() !== $slug
+                || $created === null || $created > new \DateTimeImmutable()) {
+                throw $this->createNotFoundException();
+            }
+
+            $response = $this->render('blog/pages/reader.html.twig', ['translation' => $translation]);
+            $response->headers->set('Content-Security-Policy', DarkwoodEmbedExtension::FRAME_POLICY
+                . "; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; script-src 'self'");
+            $response->headers->set('X-Robots-Tag', 'noindex');
+            $response->headers->set('Cache-Control', 'private, no-store');
+
+            return $response;
+        }
+
         $comment = new CommentArticle();
         $comment->setUser($this->getUser());
         $comment->setPage($page->getPage());

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ translation.locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ translation.title }}</title>
+    <link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=8">
+    <script src="{{ asset('blog/darkwood-embed.js') }}?v=1" defer></script>
+</head>
+<body class="dw-article-reader">
+    <article>
+        <h1>{{ translation.title }}</h1>
+        {{ translation.content|default('')|limit_markdown_source|article_markdown }}
+    </article>
+</body>
+</html>
