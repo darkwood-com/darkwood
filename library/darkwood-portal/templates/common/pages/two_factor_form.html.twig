@@ -57,6 +57,30 @@
         {{ logout_button('Cancel', attr: {class: 'btn btn-outline-secondary'}, form_attr: {class: 'd-inline-block m-0'}) }}
     </div>
 
+    <script>
+        (() => {
+            const form = document.getElementById('two-factor-verification');
+            const verify = document.querySelector('button[form="two-factor-verification"]');
+
+            // A second POST can interrupt the OIDC redirect after the code was accepted.
+            form.addEventListener('submit', (event) => {
+                if (verify.disabled) {
+                    event.preventDefault();
+                    return;
+                }
+                verify.disabled = true;
+                form.setAttribute('aria-busy', 'true');
+            });
+
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    verify.disabled = false;
+                    form.removeAttribute('aria-busy');
+                }
+            });
+        })();
+    </script>
+
     {% if login_theme != 'default' %}
         <p class="login-footer">Authentication secured by Darkwood Identity.</p>
     {% endif %}
