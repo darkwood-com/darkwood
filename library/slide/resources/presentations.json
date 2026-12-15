@@ -348,5 +348,10 @@
         "id": "527b5d79-b13c-40b0-9caf-d946f72d8173",
         "source_slug": "advent-14-topic-bridges",
         "title": "Three Bridges, One Topic"
+    },
+    {
+        "id": "c4600ca8-ed70-477f-af27-b858c0384466",
+        "source_slug": "advent-15-two-slots",
+        "title": "Two Slots, Three Counters"
     }
 ]

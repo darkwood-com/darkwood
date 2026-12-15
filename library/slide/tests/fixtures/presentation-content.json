@@ -18381,6 +18381,74 @@
                 }
             ]
         },
+        "advent-15-two-slots": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-15-two-slots-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Two Slots, Three Counters"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-15"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-15-two-slots-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A costs 1 in the morning and 3 in the evening. B costs 2 and 9. Moving B to the morning saves 7 credits. Moving A to the evening costs only 2 more.",
+                            "Which job needs the morning?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-15-two-slots-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Each of three series must run in order. With two A editions, one B and one C completed, slot 5 is next. Only A3, B2 and C2 need a window and dependency check.",
+                            "Remember the next choice"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-15-two-slots-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "At most 9 × 9 × 9 states. Add the counts of feasible continuations. Keep the lowest total cost. The 24-slot example has 111,806,252 valid orders and a minimum of 42 credits.",
+                            "Count and minimize"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-field-mapping": {
             "count": 4,
             "slides": [
