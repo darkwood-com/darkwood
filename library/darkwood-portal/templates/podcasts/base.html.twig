@@ -63,6 +63,6 @@
         </ul>
     </nav>
 
-    <main class="container my-4">{% block podcast_content %}{% endblock %}</main>
+    <main class="container {% block podcast_spacing %}my-4{% endblock %}">{% block podcast_content %}{% endblock %}</main>
     {{ include('@Darkwood/components/product-footer.html.twig', {}, with_context: false) }}
 {% endblock %}

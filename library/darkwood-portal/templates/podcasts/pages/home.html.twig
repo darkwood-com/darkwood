@@ -1,8 +1,10 @@
 {% extends 'podcasts/base.html.twig' %}
 
+{% block podcast_spacing %}mb-4{% endblock %}
+
 {% block podcast_content %}
-    <section class="section row align-items-center justify-content-center text-center py-5"
-             style="min-height: calc(100svh - var(--dw-header-height, 60px) - 3rem)" aria-labelledby="podcast-title">
+    <section class="section row dw-home-screen align-items-center justify-content-center text-center pt-5 pb-md-5"
+             aria-labelledby="podcast-title">
         <div class="col-lg-10">
             <h1 id="podcast-title">Darkwood Podcast</h1>
             <p>{{ 'podcasts.tagline'|trans }}</p>

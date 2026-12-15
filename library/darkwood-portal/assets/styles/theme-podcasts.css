@@ -17,5 +17,5 @@
     line-height: 1.5rem;
 }
 @media (max-width: 767.98px) {
-    .layout-podcasts { padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom)); }
+    .layout-podcasts { --dw-hero-padding: 3rem; padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom)); }
 }
