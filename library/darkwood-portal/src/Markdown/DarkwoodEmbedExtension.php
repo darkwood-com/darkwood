@@ -269,12 +269,37 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
     }
 
+    public function articleCard(
+        string $title,
+        string $summary,
+        ?string $image,
+        string $lang,
+        string $day,
+        string $date,
+        string $url,
+        string $cta,
+    ): HtmlElement {
+        return new HtmlElement('section', ['class' => 'dw-embed dw-blog-card', 'aria-label' => $title], [
+            $this->productHeader('blog-article', 'Darkwood Blog'),
+            self::intro($image === null ? '' : self::cover($image), $title, $summary)->setAttribute('lang', $lang),
+            new HtmlElement('ul', ['class' => 'dw-embed-meta'], [
+                new HtmlElement('li', [], new HtmlElement('time', ['datetime' => $day], Xml::escape($date))),
+            ]),
+            new HtmlElement('div', ['class' => 'dw-embed-actions'], [
+                new HtmlElement('a', ['href' => $url, 'hreflang' => $lang], Xml::escape($cta)),
+            ]),
+        ]);
+    }
+
     private function productHeader(string $type, string $product): HtmlElement
     {
         $icon = self::PRODUCT_ICONS[$type] ?? null;
-        $logo = $type === 'itch' ? '/blog/itch-io.svg' : ($type === 'page' ? 'https://page.darkwood.com/assets/mark.svg' : (
-            $icon === null ? null : $this->assetMapper->getAsset('darkwood/images/products/' . $icon)?->publicPath
-        ));
+        $logo = match ($type) {
+            'blog-article' => '/logo.svg',
+            'itch' => '/blog/itch-io.svg',
+            'page' => 'https://page.darkwood.com/assets/mark.svg',
+            default => $icon === null ? null : $this->assetMapper->getAsset('darkwood/images/products/' . $icon)?->publicPath,
+        };
 
         return new HtmlElement('div', ['class' => 'dw-embed-product'], [
             $logo === null ? '' : new HtmlElement('span', [

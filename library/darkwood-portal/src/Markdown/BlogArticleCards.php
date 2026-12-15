@@ -19,7 +19,7 @@ final readonly class BlogArticleCards implements NodeRendererInterface
 {
     private const array CTA = ['fr' => 'Lire l’article', 'en' => 'Read article', 'de' => 'Artikel lesen'];
 
-    public function __construct(private Connection $db, private RequestStack $requests) {}
+    public function __construct(private Connection $db, private RequestStack $requests, private DarkwoodEmbedExtension $embeds) {}
 
     public function resolve(DocumentParsedEvent $event): void
     {
@@ -67,17 +67,16 @@ final readonly class BlogArticleCards implements NodeRendererInterface
             }
         }
         foreach ($selected as $id => $row) {
-            $card = self::card($row, $locale);
+            $card = $this->card($row, $locale);
             foreach ($targets[$id] as $node) {
                 $node->data->set('blogCard', $card);
             }
         }
     }
 
-    private static function card(array $row, string $locale): string
+    private function card(array $row, string $locale): string
     {
         $lang = $row['locale'];
-        $escape = static fn(string $text): string => htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $slug = $row['slug'];
         if (!preg_match('/^[a-zA-Z0-9_-]+$/D', $slug) || !trim($row['title'])) {
             return '';
@@ -86,18 +85,20 @@ final readonly class BlogArticleCards implements NodeRendererInterface
         $date = new \DateTimeImmutable($row['created'], new \DateTimeZone('UTC'));
         $day = $date->setTimezone(new \DateTimeZone('Europe/Paris'))->format('Y-m-d');
         $formatted = (new \IntlDateFormatter($locale, \IntlDateFormatter::LONG, \IntlDateFormatter::NONE, 'Europe/Paris'))->format($date);
-        $title = $escape($row['title']);
-        $summary = preg_split('/\R\s*\R|~~~|```/u', trim((string)$row['intro']), 2)[0];
-        $summary = preg_replace('/!?\[([^]]*)\]\([^)]*\)/u', '$1', strip_tags($summary));
-        $summary = $escape(mb_strimwidth(trim(str_replace(['*', chr(96), '#'], '', $summary)), 0, 175, '…'));
-        $image = '';
-        if (preg_match('/^[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|avif)$/iD', (string)$row['image_name'])) {
-            $image = '<img loading="lazy" decoding="async" width="144" height="144" alt="'.$title.'" src="/media/articles/'.$row['image_name'].'">';
+        // Older posts may start with a video before the first paragraph.
+        $intro = trim(strip_tags((string) $row['intro']));
+        $summary = preg_split('/\R\s*\R|~~~|```/u', $intro, 2)[0];
+        $summary = preg_replace('/!?\[([^]]*)\]\([^)]*\)/u', '$1', $summary);
+        $summary = mb_strimwidth(trim(str_replace(['*', chr(96), '#'], '', $summary)), 0, 175, '…');
+        $image = null;
+        if (preg_match('/^[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|avif)$/iD', (string) $row['image_name'])) {
+            $image = '/media/articles/'.$row['image_name'];
         }
-        $cta = self::CTA[$locale] . ($locale === $lang ? '' : ' (EN)');
-        return '<a class="dw-embed dw-blog-card" href="'.$url.'" hreflang="'.$lang.'">'.$image
-            .'<span><small>Darkwood Blog · <time datetime="'.$day.'">'.$formatted.'</time></small>'
-            .'<strong lang="'.$lang.'">'.$title.'</strong><span lang="'.$lang.'">'.$summary.'</span><b>'.$cta.' →</b></span></a>';
+
+        return (string) $this->embeds->articleCard(
+            $row['title'], $summary, $image, $lang, $day, $formatted ?: $day,
+            $url, self::CTA[$locale] . ($locale === $lang ? '' : ' (EN)'),
+        );
     }
 
     public function render(Node $node, ChildNodeRendererInterface $childRenderer): ?string
