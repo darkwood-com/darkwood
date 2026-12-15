@@ -25,7 +25,7 @@ publications.
 
 - [13 December · The missing receipt](darkwood/day13/README.md) — replay a publication queue safely in PHP. Both parts validated on 13 December 2026. [FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-13-publier-sans-doublons) · [EN](https://blog.darkwood.com/article/darkwood-adventofcode-13-publishing-without-duplicates) · [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-13-veroffentlichen-ohne-duplikate)
 - [14 December · The missing link](darkwood/day14/README.md) — find a shortest path and compare connected groups across 71 catalog cards in PHP. Both parts validated on 14 December 2026. [FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-14-trois-chemins-un-seul-point-faible) · [EN](https://blog.darkwood.com/article/darkwood-adventofcode-14-three-paths-one-weak-spot) · [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-14-drei-wege-eine-schwachstelle)
-- [15 December · Two slots a day](darkwood/day15/README.md) — count valid schedules and minimize costs for 24 editions. Both parts validated on 15 December 2026.
+- [15 December · Two slots a day](darkwood/day15/README.md) — count valid schedules and minimize costs for 24 editions. Both parts validated on 15 December 2026. [FR](https://blog.darkwood.com/fr/article/darkwood-adventofcode-15-a-qui-reserver-le-creneau-du-matin) · [EN](https://blog.darkwood.com/article/darkwood-adventofcode-15-who-gets-the-morning-slot) · [DE](https://blog.darkwood.com/de/article/darkwood-adventofcode-15-wer-bekommt-den-vormittag)
 
 ## Daily workflow
 
