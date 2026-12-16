@@ -18449,6 +18449,74 @@
                 }
             ]
         },
+        "advent-16-two-clocks": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-16-two-clocks-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One Gate, Two Memories"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-16"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-16-two-clocks-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Press 01 and Radio 01 are different runs. Record the source and ID together, even if the display later skips the message.",
+                            "Remember the run"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-16-two-clocks-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "At minute 0 the board shows OPEN. At 6 another run says Open. Ignore case and skip the echo. The board still remembers minute 0.",
+                            "Remember the display"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-16-two-clocks-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A fresh run at minute 10 can show OPEN. At minute 20 a replay is still blocked, leaving the slot available for the next fresh run.",
+                            "Test the boundary"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-field-mapping": {
             "count": 4,
             "slides": [
@@ -19171,8 +19239,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "The editor removed a streetlight from revision B. Zoom in on the left edge. If the lamp is visible, the print belongs to revision A.",
-                            "Find the streetlight"
+                            "Find the streetlight",
+                            "The editor removed a streetlight from revision B. Zoom in on the left edge. If the lamp is visible, the print belongs to revision A."
                         ],
                         "code": [],
                         "links": [],

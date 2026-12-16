@@ -358,5 +358,10 @@
         "id": "eab5d830-ccd2-4407-b8a6-51467bcae73e",
         "source_slug": "frame-042",
         "title": "The Streetlight Test"
+    },
+    {
+        "id": "70ce3a4f-909f-476a-bb0e-06de694ca676",
+        "source_slug": "advent-16-two-clocks",
+        "title": "One Gate, Two Memories"
     }
 ]

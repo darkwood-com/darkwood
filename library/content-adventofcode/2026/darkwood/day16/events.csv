@@ -1,0 +1,31 @@
+minute,source,run,channel,message
+0,press,01,board,North gate open
+1,radio,01,board,NORTH GATE OPEN
+2,press,01,board,North gate open
+3,press,02,board,Last tram delayed
+4,radio,02,screen,North gate open
+5,press,03,board,North gate open!
+6,radio,03,board," north  gate open "
+8,press,04,board,Last tram delayed
+9,radio,04,board,South gate open
+10,press,05,board,North gate open
+10,radio,05,board,Last tram delayed
+11,radio,05,board,Last tram delayed
+12,press,06,board,North gate open
+13,press,02,board,Last tram delayed
+14,press,07,screen,North gate open
+15,radio,06,board,North gate open!
+16,radio,07,board,South gate open
+18,press,08,board,Last tram delayed
+19,radio,08,board,South   gate open
+20,radio,01,board,NORTH GATE OPEN
+20,press,09,board,North gate open
+21,radio,09,board,Last tram delayed
+22,press,10,screen,NORTH GATE OPEN
+23,press,11,board,South gate open
+24,press,12,screen,North gate open
+25,radio,10,board,North gate open!
+26,press,13,board,North gate open
+30,radio,11,board,North gate open
+31,radio,12,board,Last tram delayed
+32,press,09,board,North gate open
