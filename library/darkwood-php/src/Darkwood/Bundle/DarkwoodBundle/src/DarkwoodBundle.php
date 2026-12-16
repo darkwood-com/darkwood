@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle;
 
+use Darkwood\Bundle\DarkwoodBundle\Api\PrivateResponseListener;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use Darkwood\Bundle\DarkwoodBundle\Landing\LandingController;
 use Darkwood\Bundle\DarkwoodBundle\Landing\LandingExportCommand;
@@ -22,6 +23,11 @@ final class DarkwoodBundle extends AbstractBundle
     {
         $definition->rootNode()
             ->children()
+                ->arrayNode('api')->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('private_routes')->scalarPrototype()->cannotBeEmpty()->end()->end()
+                    ->end()
+                ->end()
                 ->scalarNode('customer_connection')->defaultNull()->end()
                 ->arrayNode('landing')->canBeEnabled()
                     ->children()
@@ -38,6 +44,12 @@ final class DarkwoodBundle extends AbstractBundle
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
         $services = $container->services();
+        if ([] !== $config['api']['private_routes']) {
+            $services->set(PrivateResponseListener::class)
+                ->args([$config['api']['private_routes']])
+                ->tag('kernel.event_listener', ['event' => 'kernel.response', 'priority' => -512]);
+        }
+
         $landing = $config['landing'];
         if (null !== $config['customer_connection'] || $landing['enabled']) {
             $services->set(Customers::class)

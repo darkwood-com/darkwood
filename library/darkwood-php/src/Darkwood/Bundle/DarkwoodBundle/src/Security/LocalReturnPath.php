@@ -6,6 +6,21 @@ namespace Darkwood\Bundle\DarkwoodBundle\Security;
 
 final class LocalReturnPath
 {
+    /** Preserve each browser client's policy on encoded spaces in the query. */
+    public static function afterLogin(mixed $candidate, bool $allowEncodedSpaces = false): ?string
+    {
+        if (!is_string($candidate) || str_contains($candidate, ' ')) {
+            return null;
+        }
+        $decoded = rawurldecode($candidate);
+        if (str_contains($decoded, '\\') || preg_match('/[\x00-\x1f\x7f]/', $decoded)
+            || (!$allowEncodedSpaces && str_contains($decoded, ' '))) {
+            return null;
+        }
+
+        return self::normalize($candidate, ['/auth']);
+    }
+
     /** @param list<string> $excludedPaths Exact paths and path prefixes followed by a slash. */
     public static function normalize(string $candidate, array $excludedPaths): ?string
     {

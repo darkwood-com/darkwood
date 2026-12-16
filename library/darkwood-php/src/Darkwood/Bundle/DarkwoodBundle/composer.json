@@ -16,6 +16,10 @@
         "symfony/twig-bundle": "^8.2",
         "symfony/uid": "^8.2"
     },
+    "suggest": {
+        "symfony/http-client": "For applications calling remote APIs with the optional API client",
+        "api-platform/symfony": "For providers exposing resources via API Platform"
+    },
     "autoload": {
         "psr-4": {
             "Darkwood\\Bundle\\DarkwoodBundle\\": "src/"
