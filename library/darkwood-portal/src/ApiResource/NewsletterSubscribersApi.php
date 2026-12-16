@@ -13,6 +13,8 @@ use App\State\Provider\NewsletterSubscribersProvider;
         new GetCollection(
             uriTemplate: '/newsletter-subscribers',
             security: "is_granted('ROLE_ADMIN')",
+            cacheHeaders: ['public' => false, 'no_store' => true],
+            description: 'Full subscriber export for administrators. Contains personal data.',
             name: 'api_newsletter_subscribers',
             provider: NewsletterSubscribersProvider::class,
         ),

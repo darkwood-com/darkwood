@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -14,6 +15,7 @@ use ApiPlatform\Metadata\McpToolCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use App\Dto\ArticleIdInput;
 use App\Dto\ListArticlesInput;
@@ -31,7 +33,16 @@ use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ApiResource(operations: [
     new Get(),
-    new GetCollection(),
+    new GetCollection(
+        paginationItemsPerPage: 30,
+        parameters: [
+            'type' => new QueryParameter(
+                description: 'Exact editorial type.',
+                schema: ['type' => 'string', 'enum' => [ArticleType::Manual->value, ArticleType::Auto->value, ArticleType::Watch->value, ArticleType::Release->value, ArticleType::Creator->value]],
+                filter: new ExactFilter(),
+            ),
+        ],
+    ),
     new Post(security: "is_granted('ROLE_ADMIN')"),
     new Patch(security: "is_granted('ROLE_ADMIN')"),
     // Update the stored article instead of replacing it: read-only fields such as created stay set (DARKWOOD-COM-PH).

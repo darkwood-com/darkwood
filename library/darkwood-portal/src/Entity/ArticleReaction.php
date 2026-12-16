@@ -6,10 +6,14 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model\Operation;
+use ApiPlatform\OpenApi\Model\Response;
+use App\Dto\ArticleReactionInput;
 use App\Enum\ArticleReactionEmoji;
 use App\Repository\ArticleReactionRepository;
 use App\State\ArticleReactionProcessor;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
+use ArrayObject;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -18,7 +22,21 @@ use Doctrine\ORM\Mapping as ORM;
         new Post(
             uriTemplate: '/article_reactions',
             security: "is_granted('ROLE_USER')",
+            input: ArticleReactionInput::class,
             read: false,
+            openapi: new Operation(
+                summary: 'Add a reaction as the authenticated user. Repeating it keeps it active.',
+                responses: [
+                    '201' => new Response('Reaction summary', new ArrayObject([
+                        'application/json' => ['schema' => self::SUMMARY],
+                        'application/ld+json' => ['schema' => self::SUMMARY],
+                    ])),
+                    '400' => new Response('Invalid article or reaction key'),
+                    '401' => new Response('Authentication required'),
+                    '403' => new Response('User role required'),
+                    '404' => new Response('Unknown article'),
+                ],
+            ),
             name: 'api_article_reactions_create',
             processor: ArticleReactionProcessor::class,
         ),
@@ -31,6 +49,16 @@ use Doctrine\ORM\Mapping as ORM;
 class ArticleReaction
 {
     use TimestampTrait;
+
+    private const array SUMMARY = [
+        'type' => 'object',
+        'required' => ['counts', 'userReactions', 'active'],
+        'properties' => [
+            'counts' => ['type' => 'object', 'additionalProperties' => ['type' => 'integer']],
+            'userReactions' => ['type' => 'array', 'items' => ['type' => 'string']],
+            'active' => ['type' => 'boolean'],
+        ],
+    ];
 
     #[ORM\Column(name: 'id', type: Types::INTEGER)]
     #[ORM\Id]

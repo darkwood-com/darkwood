@@ -6,13 +6,11 @@ namespace App\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use App\Dto\ArticleReactionInput;
 use App\Entity\User;
 use App\Enum\ArticleReactionEmoji;
 use App\Repository\ArticleRepository;
 use App\Service\ArticleReactionService;
-use JsonException;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -29,7 +27,6 @@ final readonly class ArticleReactionProcessor implements ProcessorInterface
         private ArticleReactionService $articleReactionService,
         private ArticleRepository $articleRepository,
         private TokenStorageInterface $tokenStorage,
-        private RequestStack $requestStack,
     ) {}
 
     /**
@@ -37,21 +34,12 @@ final readonly class ArticleReactionProcessor implements ProcessorInterface
      */
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): array
     {
-        $request = $this->requestStack->getCurrentRequest();
-        if (!$request instanceof Request) {
-            throw new BadRequestHttpException('No current request.');
+        if (!$data instanceof ArticleReactionInput) {
+            throw new BadRequestHttpException('Invalid reaction.');
         }
 
-        try {
-            $payload = $request->toArray();
-        } catch (JsonException) {
-            throw new BadRequestHttpException('Request body must be valid JSON.');
-        }
-
-        $articleId = $this->resolveArticleId($payload['article'] ?? null);
-        $emoji = ArticleReactionEmoji::tryFromRequest(
-            is_string($payload['emoji'] ?? null) ? $payload['emoji'] : null,
-        );
+        $articleId = $this->resolveArticleId($data->article);
+        $emoji = ArticleReactionEmoji::tryFromRequest($data->emoji);
         if (!$emoji instanceof ArticleReactionEmoji) {
             throw new BadRequestHttpException('Field "emoji" is required and must be a valid reaction emoji.');
         }
