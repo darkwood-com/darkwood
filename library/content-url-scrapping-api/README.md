@@ -82,3 +82,11 @@ Contributions are welcome! Please fork the repository and submit a pull request 
 
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for more details.
 
+
+## HTTP contract
+
+POST /api/scrape-url accepts application/json and application/ld+json input. Send Accept application/json. API Platform validates the URL and sends it to the Flow processor. Success returns HTTP 200 with url, summary and a list of tags. Malformed JSON returns 400 and validation failures return 422. Upstream failures return 500 with a generic error. The endpoint does not store a resource.
+
+Only submit public pages approved for third-party summarization. The HTTP client rejects private destinations and redirects, limits response size to 2 MB and limits the fetch to 10 seconds. Enforce equivalent restrictions in any outbound proxy. Before public operation, restrict access and configure quotas for the external service.
+
+Run APP_ENV=test php tools/check-scrape.php with a synthetic test environment. The test substitutes the network and model service and performs no paid requests.
