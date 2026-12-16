@@ -185,8 +185,10 @@ class UserController extends AbstractController
         $perPage = (int) $request->query->get('perPage', 10);
         $path = $request->query->get('path');
 
-        $programs = $this->programService->getUserPrograms($uid, $page, $perPage, $path);
-        $total = $this->programService->countUserPrograms($uid, $path);
+        $user = $this->getUser();
+        $publicOnly = !$user instanceof User || $user->getUid() !== $uid;
+        $programs = $this->programService->getUserPrograms($uid, $page, $perPage, $path, $publicOnly);
+        $total = $this->programService->countUserPrograms($uid, $path, $publicOnly);
 
         return new JsonResponse([
             'data' => array_map(fn ($program) => $this->programService->getJsonProgram($program), $programs),

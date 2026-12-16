@@ -44,7 +44,7 @@ class ProgramService
         $this->em->flush();
     }
 
-    public function getUserPrograms(string $uid, int $page, int $perPage, ?string $path = null): array
+    public function getUserPrograms(string $uid, int $page, int $perPage, ?string $path = null, bool $publicOnly = true): array
     {
         $user = $this->em->getRepository(User::class)->findOneBy(['uid' => $uid]);
         if ($user === null) {
@@ -59,14 +59,14 @@ class ProgramService
         $offset = ($page - 1) * $perPage;
 
         return $this->programRepository->findBy(
-            ['user' => $user, 'folder' => $folder],
+            ['user' => $user, 'folder' => $folder] + ($publicOnly ? ['public' => true] : []),
             ['created' => 'DESC'],
             $perPage,
             $offset
         );
     }
 
-    public function countUserPrograms(string $uid, ?string $path = null): int
+    public function countUserPrograms(string $uid, ?string $path = null, bool $publicOnly = true): int
     {
         $user = $this->em->getRepository(User::class)->findOneBy(['uid' => $uid]);
         if ($user === null) {
@@ -78,7 +78,7 @@ class ProgramService
             $folder = $this->folderService->findOneByUserAndPath($user, explode('/', trim($path, '/')));
         }
 
-        return $this->programRepository->count(['user' => $user, 'folder' => $folder]);
+        return $this->programRepository->count(['user' => $user, 'folder' => $folder] + ($publicOnly ? ['public' => true] : []));
     }
 
     /**
