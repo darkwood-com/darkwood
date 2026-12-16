@@ -27,7 +27,7 @@ final readonly class PublishedPodcasts
     /** @return ?array<string, array{id: string, title: string, description: string, audio_file: string, audio_bytes: int, cover: string, published: int, duration: string}> */
     public function episodes(): ?array
     {
-        return $this->cache->get('darkwood_podcast_published_episodes', function (ItemInterface $cacheItem): ?array {
+        $external = $this->cache->get('darkwood_podcast_published_episodes', function (ItemInterface $cacheItem): ?array {
             $cacheItem->expiresAfter(60);
 
             try {
@@ -75,6 +75,38 @@ final readonly class PublishedPodcasts
 
             return $episodes;
         });
+
+        $directory = dirname(__DIR__, 2);
+        $catalogue = json_decode(file_get_contents($directory.'/config/daily-podcasts.json'), true, flags: JSON_THROW_ON_ERROR);
+        $local = [];
+        foreach ($catalogue as $id => $entry) {
+            $name = basename($entry['file']);
+            $path = $directory.'/public/daily-audio/'.$name;
+            $published = strtotime($entry['publishedAt']);
+            if (!$published || $published > time() || !is_file($path) || !filesize($path)) {
+                continue;
+            }
+
+            $local[$id] = [
+                'id' => $id,
+                'title' => $entry['title'],
+                'description' => $entry['description'],
+                'audio_file' => 'https://podcast.darkwood.com/daily-audio/'.rawurlencode($name),
+                'audio_bytes' => filesize($path),
+                'cover' => self::COVER_URL,
+                'published' => $published,
+                'duration' => $entry['duration'],
+            ];
+        }
+
+        if (null === $external && [] === $local) {
+            return null;
+        }
+
+        $episodes = ($external ?? []) + $local;
+        uasort($episodes, static fn (array $a, array $b): int => $b['published'] <=> $a['published']);
+
+        return $episodes;
     }
 
     private static function isHttpsUrl(string $url): bool
