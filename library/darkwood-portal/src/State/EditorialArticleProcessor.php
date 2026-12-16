@@ -6,12 +6,16 @@ namespace App\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
+use App\ApiResource\CreatorArticleApi;
+use App\ApiResource\WatchArticleApi;
 use App\Entity\Article;
 use App\Entity\ArticleTranslation;
 use App\Enum\ArticleType;
 use App\Repository\ArticleRepository;
 use App\Service\BlogArticleService;
-use JsonException;
+use LogicException;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Exception\JsonException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -23,16 +27,22 @@ use function is_string;
 use function sprintf;
 use function trim;
 
-final readonly class WatchArticleProcessor implements ProcessorInterface
+final readonly class EditorialArticleProcessor implements ProcessorInterface
 {
     public function __construct(
         private ArticleRepository $articles,
         private BlogArticleService $articleService,
         private RequestStack $requestStack,
+        private LoggerInterface $logger,
     ) {}
 
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): array
     {
+        $type = match ($operation->getClass()) {
+            CreatorArticleApi::class => ArticleType::Creator,
+            WatchArticleApi::class => ArticleType::Watch,
+            default => throw new LogicException('Unknown editorial resource.'),
+        };
         $request = $this->requestStack->getCurrentRequest();
         if (!$request instanceof Request) {
             throw new BadRequestHttpException('No current request.');
@@ -50,10 +60,10 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
 
         $existing = $this->articles->findOneByGenerationId((string) $payload['generation_id']);
         if (array_key_exists('youtube_short_id', $payload)) {
-            return $this->articleService->updateEditorialVideo($existing, ArticleType::Watch, $payload['youtube_short_id']);
+            return $this->articleService->updateEditorialVideo($existing, $type, $payload['youtube_short_id']);
         }
         if (true === ($payload['cover_only'] ?? false)) {
-            return $this->articleService->updateEditorialCover($existing, ArticleType::Watch, $payload);
+            return $this->articleService->updateEditorialCover($existing, $type, $payload);
         }
 
         $translationsPayload = $payload['translations'] ?? null;
@@ -62,7 +72,7 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
         }
 
         $article = $existing ?? new Article();
-        $article->setType(ArticleType::Watch);
+        $article->setType($type);
 
         $isPremium = $payload['is_premium'] ?? true;
         if (!is_bool($isPremium)) {
@@ -126,6 +136,27 @@ final readonly class WatchArticleProcessor implements ProcessorInterface
             }
             $translation->setContent($content);
             $translation->setPremiumContent($premiumContent);
+        }
+
+        $coverImageUrl = ArticleType::Creator === $type ? ($payload['cover_image_url'] ?? null) : null;
+        if (!isset($payload['editorial_cover']) && is_string($coverImageUrl) && '' !== trim($coverImageUrl)) {
+            $coverImageUrl = trim($coverImageUrl);
+            $applied = 0;
+            foreach ($article->getTranslations() as $translation) {
+                if (!$translation instanceof ArticleTranslation || $this->articleService->hasUsableCover($translation)) {
+                    continue;
+                }
+
+                if ($this->articleService->applyTranslationImageFromUrl($translation, $coverImageUrl)) {
+                    $applied++;
+                }
+            }
+
+            if (0 === $applied) {
+                $this->logger->warning('creator_article.cover_image_failed', [
+                    'generation_id' => $article->getGenerationId(),
+                ]);
+            }
         }
 
         $coveredTranslations = $this->articleService->applyEditorialCover($article, $payload);

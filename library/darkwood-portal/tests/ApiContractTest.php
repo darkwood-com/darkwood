@@ -113,6 +113,10 @@ final class ApiContractTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
         $client->request('GET', $base.'newsletter-subscribers');
         self::assertResponseStatusCodeSame(403);
+        foreach (['watch', 'creator'] as $type) {
+            $client->jsonRequest('POST', $base.$type.'-articles', ['generation_id' => 'sample']);
+            self::assertResponseStatusCodeSame(403);
+        }
         $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer '.$manager->create($admin));
         $client->request('GET', $base.'newsletter-subscribers');
         self::assertResponseIsSuccessful();
@@ -124,5 +128,23 @@ final class ApiContractTest extends WebTestCase
         self::assertResponseStatusCodeSame(201);
         $created = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
         self::assertStringContainsString('/api/articles/', $created['@id']);
+        foreach (['watch', 'creator'] as $type) {
+            $endpoint = $base.$type.'-articles';
+            $client->request('POST', $endpoint, server: ['CONTENT_TYPE' => 'application/json'], content: '{');
+            self::assertResponseStatusCodeSame(400);
+            $payload = [
+                'generation_id' => 'test-'.$type,
+                'translations' => [['locale' => 'fr', 'title' => 'Title', 'content' => 'Example', 'premium_content' => 'Example']],
+            ];
+            foreach (['created', 'updated'] as $status) {
+                $client->jsonRequest('POST', $endpoint, $payload);
+                self::assertResponseStatusCodeSame(201);
+                $result = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
+                self::assertSame($status, $result['status']);
+                $client->request('GET', $base.'articles/'.$result['id']);
+                self::assertResponseIsSuccessful();
+                self::assertSame($type, json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR)['type']);
+            }
+        }
     }
 }
