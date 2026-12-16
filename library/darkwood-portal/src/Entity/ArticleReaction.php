@@ -8,12 +8,12 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model\Operation;
 use ApiPlatform\OpenApi\Model\Response;
-use App\Dto\ArticleReactionInput;
 use App\Enum\ArticleReactionEmoji;
 use App\Repository\ArticleReactionRepository;
 use App\State\ArticleReactionProcessor;
-use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use ArrayObject;
+use Darkwood\Bundle\DarkwoodBundle\Api\ArticleReactionInput;
+use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 

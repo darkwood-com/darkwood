@@ -1,0 +1,3 @@
+darkwood:
+    api:
+        private_routes: [auth, api_newsletter_subscribers, api_article_reactions_create, hero_clip_render_token, api_article_reaction_counts_by_generation_id, api_article_reaction_counts_by_slug, api_creator_articles_create, api_watch_articles_create]

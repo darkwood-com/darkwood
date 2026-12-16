@@ -6,15 +6,16 @@ namespace App\State;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use App\Dto\ArticleReactionInput;
 use App\Entity\User;
 use App\Enum\ArticleReactionEmoji;
 use App\Repository\ArticleRepository;
 use App\Service\ArticleReactionService;
+use Darkwood\Bundle\DarkwoodBundle\Api\ArticleReactionInput;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 use function is_string;
 use function preg_match;
@@ -27,6 +28,7 @@ final readonly class ArticleReactionProcessor implements ProcessorInterface
         private ArticleReactionService $articleReactionService,
         private ArticleRepository $articleRepository,
         private TokenStorageInterface $tokenStorage,
+        private AuthorizationCheckerInterface $access,
     ) {}
 
     /**
@@ -44,7 +46,12 @@ final readonly class ArticleReactionProcessor implements ProcessorInterface
             throw new BadRequestHttpException('Field "emoji" is required and must be a valid reaction emoji.');
         }
 
-        $article = $this->articleRepository->find($articleId);
+        $query = $this->articleRepository->createQueryBuilder('a')
+            ->where('a.id = :id')->setParameter('id', $articleId);
+        if (!$this->access->isGranted('ROLE_ADMIN')) {
+            $query->innerJoin('a.translations', 't')->andWhere('t.active = true');
+        }
+        $article = $query->getQuery()->getOneOrNullResult();
         if ($article === null) {
             throw new NotFoundHttpException(sprintf('Article with id "%d" was not found.', $articleId));
         }

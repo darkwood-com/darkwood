@@ -10,6 +10,7 @@ use App\Entity\User;
 use App\Enum\ArticleReactionEmoji;
 use App\Repository\ArticleReactionRepository;
 use DateTime;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 
 class ArticleReactionService
@@ -69,22 +70,25 @@ class ArticleReactionService
      */
     public function addReaction(Article $article, ArticleReactionEmoji $emoji, User $user): array
     {
-        $existingReaction = $this->articleReactionRepository->findOneByArticleUserAndEmoji(
-            (int) $article->getId(),
-            $user,
-            $emoji,
-        );
+        // A replay arriving concurrently must observe the committed first add.
+        $this->em->wrapInTransaction(function () use ($article, $emoji, $user): void {
+            $this->em->lock($user, LockMode::PESSIMISTIC_WRITE);
+            $existingReaction = $this->articleReactionRepository->findOneByArticleUserAndEmoji(
+                (int) $article->getId(),
+                $user,
+                $emoji,
+            );
 
-        if (!$existingReaction instanceof ArticleReaction) {
-            $reaction = new ArticleReaction();
-            $reaction->setArticle($article);
-            $reaction->setUser($user);
-            $reaction->setEmoji($emoji);
-            $reaction->setCreated(new DateTime('now'));
-            $reaction->setUpdated(new DateTime('now'));
-            $this->em->persist($reaction);
-            $this->em->flush();
-        }
+            if (!$existingReaction instanceof ArticleReaction) {
+                $reaction = new ArticleReaction();
+                $reaction->setArticle($article);
+                $reaction->setUser($user);
+                $reaction->setEmoji($emoji);
+                $reaction->setCreated(new DateTime('now'));
+                $reaction->setUpdated(new DateTime('now'));
+                $this->em->persist($reaction);
+            }
+        });
 
         $summary = $this->getSummary($article, $user);
         $summary['active'] = true;

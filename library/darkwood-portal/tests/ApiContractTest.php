@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Entity\Article;
+use App\Entity\ArticleTranslation;
 use App\Entity\User;
 use App\Enum\ArticleType;
 use Doctrine\ORM\Tools\SchemaTool;
@@ -59,9 +60,27 @@ final class ApiContractTest extends WebTestCase
         $em->persist($user);
         $em->persist($admin);
         for ($i = 0; $i < 32; ++$i) {
-            $em->persist((new Article())->setType(0 === $i ? ArticleType::Auto : ArticleType::Manual));
+            $article = (new Article())->setType(0 === $i ? ArticleType::Auto : ArticleType::Manual);
+            $translation = new ArticleTranslation();
+            $translation->setTitle('Published '.$i);
+            $translation->setSlug('published-'.$i);
+            $translation->setLocale('fr');
+            $article->addTranslation($translation);
+            $em->persist($article);
+        }
+        foreach ([$article, new Article()] as $parent) {
+            $draft = new ArticleTranslation();
+            $draft->setTitle('Confidential draft');
+            $draft->setSlug('draft-'.spl_object_id($parent));
+            $draft->setActive(false);
+            $draft->setLocale('en');
+            $parent->addTranslation($draft);
+            $em->persist($parent);
         }
         $em->flush();
+        $draftId = $draft->getId();
+        $draftParent = $parent->getId();
+        $em->clear();
         $manager = $container->get('lexik_jwt_authentication.jwt_manager');
         $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer '.$manager->create($user));
         $client->setServerParameter('HTTP_ACCEPT', 'application/json');
@@ -70,8 +89,15 @@ final class ApiContractTest extends WebTestCase
             self::assertResponseIsSuccessful();
             $rows = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
             self::assertCount($count, $rows);
+            self::assertStringNotContainsString('Confidential draft', $client->getResponse()->getContent());
         }
         self::assertSame('auto', $rows[0]['type']);
+        foreach (['article_translations/'.$draftId, 'articles/'.$draftParent] as $privatePath) {
+            $client->request('GET', $base.$privatePath);
+            self::assertResponseStatusCodeSame(404);
+        }
+        $client->jsonRequest('POST', $base.'article_reactions', ['article' => (string) $draftParent, 'emoji' => 'heart']);
+        self::assertResponseStatusCodeSame(404);
         $client->request('GET', $base.'articles?type=invalid');
         self::assertResponseStatusCodeSame(422);
         $client->jsonRequest('POST', $base.'articles', ['type' => 'manual']);
@@ -91,6 +117,9 @@ final class ApiContractTest extends WebTestCase
         $client->request('GET', $base.'newsletter-subscribers');
         self::assertResponseIsSuccessful();
         self::assertTrue($client->getResponse()->headers->hasCacheControlDirective('no-store'));
+        $client->request('GET', $base.'article_translations/'.$draftId);
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Confidential draft', $client->getResponse()->getContent());
         $client->jsonRequest('POST', $base.'articles', ['type' => 'manual', 'tags' => [], 'comments' => []], ['HTTP_ACCEPT' => 'application/ld+json']);
         self::assertResponseStatusCodeSame(201);
         $created = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);

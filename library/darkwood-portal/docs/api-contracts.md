@@ -17,3 +17,9 @@ APP_ENV=test php bin/console api:openapi:export --output=contract.json
 ~~~
 
 Compare operations, input schemas, errors and security with the previous approved export. Check permissions with actual HTTP requests. Review the audience before sharing any export. Repeat concurrency and database-specific checks against an isolated PostgreSQL instance before rollout.
+
+## Bundle and deployment order
+
+Install a build of darkwood/darkwood-bundle containing Api/ArticleReactionInput and the optional private_routes setting before enabling these changes. The previous published bundle lacks both. Use an isolated Composer archive for local verification. Do not deploy the old lockfile with this source.
+
+For readers without ROLE_ADMIN, join active translations before pagination for pages and articles, including their embedded translations. Reject reactions on unpublished content. Serialize concurrent API additions for the same user in a database transaction. Keep the administrative newsletter export unpaginated and private. Test readers and administrators separately. A clean route diff cannot establish compatibility for consumers relying on ignored filters or unpublished data.

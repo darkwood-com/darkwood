@@ -105,3 +105,9 @@ services:
     App\Security\Oidc\RolesClaimSetConfigurator:
         arguments:
             $claimExtractor: '@ajgarlag.openid_connect_provider.openid_connect.claim_extractor'
+
+    App\State\Extension\PublishedTranslationExtension:
+        autoconfigure: false
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: -25 }
+            - { name: api_platform.doctrine.orm.query_extension.item, priority: -25 }
