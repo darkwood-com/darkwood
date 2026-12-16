@@ -20,7 +20,7 @@ final readonly class ArticleView
         $translations = $data['translations'] ?? [];
         if (!is_int($data['id'] ?? null) || !is_string($data['type'] ?? null)
             || !is_array($translations) || !array_is_list($translations)
-            || !array_all($translations, is_array(...))) {
+            || !array_all($translations, static fn (mixed $item): bool => is_array($item))) {
             throw new UnexpectedValueException('Unexpected article representation.');
         }
         $this->id = $data['id'];

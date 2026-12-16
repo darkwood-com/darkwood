@@ -20,6 +20,7 @@ final readonly class PrivateResponseListener
 
         $headers = $event->getResponse()->headers;
         $headers->set('Cache-Control', 'private, no-store');
-        $headers->set('X-Request-ID', bin2hex(random_bytes(16)));
+        $id = $event->getRequest()->headers->get('X-Request-ID', '');
+        $headers->set('X-Request-ID', preg_match('/^[a-f0-9]{32}$/D', $id) ? $id : bin2hex(random_bytes(16)));
     }
 }

@@ -150,3 +150,5 @@ to paths, required fields, status or authorization as contract revisions.
 For browser sign-in, LocalReturnPath::afterLogin returns null for an invalid return
 path. Choose the fallback in the application. This does not replace OIDC state,
 issuer, nonce, audience or PKCE checks.
+
+Run php tools/check-api.php /absolute/path/to/consumer/vendor/autoload.php against the installed package to exercise return paths and cache isolation. Symfony HttpClient also enables the offline transport checks.
