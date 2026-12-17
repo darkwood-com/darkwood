@@ -1,4 +1,5 @@
 framework:
+    secret: '%env(NATIVELLA_SECRET)%'
     default_locale: en
     translator: { fallbacks: [en] }
     assets: ~

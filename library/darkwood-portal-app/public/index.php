@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Kernel;
 
+// The native runtime supplies a per-installation key. Anonymous CLI and Web runs are stateless.
+$_SERVER['NATIVELLA_SECRET'] ??= bin2hex(random_bytes(32));
 $_SERVER['APP_ENV'] = 'prod';
 $_SERVER['APP_DEBUG'] = '0';
 
