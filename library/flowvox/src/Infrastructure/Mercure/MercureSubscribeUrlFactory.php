@@ -6,6 +6,7 @@ namespace App\Infrastructure\Mercure;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mercure\HubRegistry;
+use Symfony\Component\Mercure\Jwt\Grant;
 
 /**
  * Builds Mercure subscribe URLs with JWT in the query string (no cookie).
@@ -37,7 +38,7 @@ final readonly class MercureSubscribeUrlFactory
             $separator = '&';
         }
 
-        $token = $factory->create($topics, [], []);
+        $token = $factory->create([new Grant([Grant::ACTION_SUBSCRIBE], $topics)]);
 
         return $url.'&authorization='.rawurlencode($token);
     }
