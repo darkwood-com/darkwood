@@ -7,7 +7,7 @@
         "php": "^8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "neuron-core/neuron-ai": "^4.1.33",
+        "neuron-core/neuron-ai": "^4.1.39",
         "react/promise": "^3.3",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",

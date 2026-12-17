@@ -7921,16 +7921,16 @@
         },
         {
             "name": "sylius/grid-bundle",
-            "version": "v1.16.2",
+            "version": "v1.16.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/SyliusGridBundle.git",
-                "reference": "45ad9b7325031db3bd55586dc489cd2b4a9de2c4"
+                "reference": "2a3ace977b0342e6f0eff11c71eba49c9eb48166"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/SyliusGridBundle/zipball/45ad9b7325031db3bd55586dc489cd2b4a9de2c4",
-                "reference": "45ad9b7325031db3bd55586dc489cd2b4a9de2c4",
+                "url": "https://api.github.com/repos/Sylius/SyliusGridBundle/zipball/2a3ace977b0342e6f0eff11c71eba49c9eb48166",
+                "reference": "2a3ace977b0342e6f0eff11c71eba49c9eb48166",
                 "shasum": ""
             },
             "require": {
@@ -8048,7 +8048,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Sylius/SyliusGridBundle/issues",
-                "source": "https://github.com/Sylius/SyliusGridBundle/tree/v1.16.2"
+                "source": "https://github.com/Sylius/SyliusGridBundle/tree/v1.16.3"
             },
             "funding": [
                 {
@@ -8056,8 +8056,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T08:57:05+00:00",
-            "published-time": "2026-12-10T10:33:16+00:00"
+            "time": "2026-12-17T09:19:36+00:00",
+            "published-time": "2026-12-17T11:12:10+00:00"
         },
         {
             "name": "sylius/mailer-bundle",
@@ -8154,16 +8154,16 @@
         },
         {
             "name": "sylius/mollie-plugin",
-            "version": "v3.6.0",
+            "version": "v3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/MolliePlugin.git",
-                "reference": "6daf823e53641400b6ef5fde0c6c47444a0132a3"
+                "reference": "6a32f592b58d0c1dfdbbb6c6ad9c91238af492a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/MolliePlugin/zipball/6daf823e53641400b6ef5fde0c6c47444a0132a3",
-                "reference": "6daf823e53641400b6ef5fde0c6c47444a0132a3",
+                "url": "https://api.github.com/repos/Sylius/MolliePlugin/zipball/6a32f592b58d0c1dfdbbb6c6ad9c91238af492a6",
+                "reference": "6a32f592b58d0c1dfdbbb6c6ad9c91238af492a6",
                 "shasum": ""
             },
             "require": {
@@ -8235,7 +8235,7 @@
             "description": "Mollie payment plugin for Sylius applications.",
             "support": {
                 "issues": "https://github.com/Sylius/MolliePlugin/issues",
-                "source": "https://github.com/Sylius/MolliePlugin/tree/v3.6.0"
+                "source": "https://github.com/Sylius/MolliePlugin/tree/v3.6.1"
             },
             "funding": [
                 {
@@ -8243,8 +8243,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-03T08:08:37+00:00",
-            "published-time": "2026-12-03T14:07:49+00:00"
+            "time": "2026-12-17T08:07:25+00:00",
+            "published-time": "2026-12-17T11:21:21+00:00"
         },
         {
             "name": "sylius/paypal-plugin",
@@ -8551,16 +8551,16 @@
         },
         {
             "name": "sylius/sylius",
-            "version": "v2.3.4",
+            "version": "v2.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sylius/Sylius.git",
-                "reference": "5b2b8fd1c095b241d572733e803746bd07cc423b"
+                "reference": "e04fb5525376636f697a758f23fd6ab8db404c8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sylius/Sylius/zipball/5b2b8fd1c095b241d572733e803746bd07cc423b",
-                "reference": "5b2b8fd1c095b241d572733e803746bd07cc423b",
+                "url": "https://api.github.com/repos/Sylius/Sylius/zipball/e04fb5525376636f697a758f23fd6ab8db404c8a",
+                "reference": "e04fb5525376636f697a758f23fd6ab8db404c8a",
                 "shasum": ""
             },
             "require": {
@@ -8827,7 +8827,7 @@
             "homepage": "https://sylius.com",
             "support": {
                 "issues": "https://github.com/Sylius/Sylius/issues",
-                "source": "https://github.com/Sylius/Sylius/tree/v2.3.4"
+                "source": "https://github.com/Sylius/Sylius/tree/v2.3.5"
             },
             "funding": [
                 {
@@ -8835,8 +8835,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-08T11:47:46+00:00",
-            "published-time": "2026-12-08T11:53:04+00:00"
+            "time": "2026-12-17T11:01:41+00:00",
+            "published-time": "2026-12-17T11:05:50+00:00"
         },
         {
             "name": "sylius/telemetry",
