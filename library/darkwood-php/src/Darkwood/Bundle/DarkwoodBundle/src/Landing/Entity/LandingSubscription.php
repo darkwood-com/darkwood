@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Darkwood\Bundle\DarkwoodBundle\Landing\Entity;
 
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -48,8 +47,8 @@ final class LandingSubscription
             return false;
         }
 
-        $this->updated = DateTime::createFromImmutable($now);
-        $this->created ??= clone $this->updated;
+        $this->updated = $now;
+        $this->created ??= $now;
         $this->confirmationHash = hash('sha256', $token);
         $this->unsubscribeNonce = bin2hex(random_bytes(32));
 
@@ -64,7 +63,7 @@ final class LandingSubscription
 
         $this->confirmationHash = null;
         $this->confirmedAt = $now;
-        $this->updated = DateTime::createFromImmutable($now);
+        $this->updated = $now;
 
         return true;
     }
@@ -77,7 +76,7 @@ final class LandingSubscription
 
         $this->confirmationHash = null;
         $this->confirmedAt = null;
-        $this->updated = DateTime::createFromImmutable($now);
+        $this->updated = $now;
     }
 
     public function isActive(): bool

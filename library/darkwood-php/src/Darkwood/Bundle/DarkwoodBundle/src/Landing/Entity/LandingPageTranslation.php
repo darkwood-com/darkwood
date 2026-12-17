@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Darkwood\Bundle\DarkwoodBundle\Landing\Entity;
 
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
@@ -37,7 +37,7 @@ final class LandingPageTranslation
         #[ORM\Column(type: 'text')]
         private readonly string $button,
     ) {
-        $this->created = $this->updated = new DateTime('now', new DateTimeZone('UTC'));
+        $this->created = $this->updated = new DateTimeImmutable('now', new DateTimeZone('UTC'));
         $this->uid = Uuid::v7()->toRfc4122();
     }
 

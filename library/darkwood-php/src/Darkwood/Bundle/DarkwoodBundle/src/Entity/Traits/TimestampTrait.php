@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\Bundle\DarkwoodBundle\Entity\Traits;
 
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -15,11 +16,11 @@ use Gedmo\Mapping\Annotation as Gedmo;
 trait TimestampTrait
 {
     #[Gedmo\Timestampable(on: 'create')]
-    #[ORM\Column(name: 'created', type: Types::DATETIME_MUTABLE, nullable: false)]
+    #[ORM\Column(name: 'created', type: Types::DATETIME_IMMUTABLE, nullable: false)]
     protected ?DateTimeInterface $created = null;
 
     #[Gedmo\Timestampable(on: 'update')]
-    #[ORM\Column(name: 'updated', type: Types::DATETIME_MUTABLE, nullable: false)]
+    #[ORM\Column(name: 'updated', type: Types::DATETIME_IMMUTABLE, nullable: false)]
     protected ?DateTimeInterface $updated = null;
 
     /**
@@ -27,7 +28,7 @@ trait TimestampTrait
      */
     public function setCreated(DateTimeInterface $created): self
     {
-        $this->created = $created;
+        $this->created = DateTimeImmutable::createFromInterface($created);
 
         return $this;
     }
@@ -45,7 +46,7 @@ trait TimestampTrait
      */
     public function setUpdated(DateTimeInterface $updated): self
     {
-        $this->updated = $updated;
+        $this->updated = DateTimeImmutable::createFromInterface($updated);
 
         return $this;
     }

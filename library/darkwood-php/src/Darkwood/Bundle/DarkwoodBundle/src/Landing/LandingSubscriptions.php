@@ -93,7 +93,7 @@ final readonly class LandingSubscriptions
             ->where('subscription.landingPage = :landing')
             ->andWhere('subscription.confirmedAt IS NOT NULL')
             ->setParameter('landing', $landing)
-            ->orderBy('subscription.id', 'ASC')
+            ->orderBy('subscription.id')
             ->getQuery()
             ->toIterable();
     }
