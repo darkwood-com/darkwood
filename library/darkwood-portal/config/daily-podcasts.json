@@ -5,5 +5,12 @@
         "file": "la-photo-fantome.mp3",
         "publishedAt": "2026-12-16T09:15:00+01:00",
         "duration": "00:00:53"
+    },
+    "01a28410-1700-7711-a124-127abca17006": {
+        "title": "Le guichet des essais perdus",
+        "description": "Deux machines, dix voyageurs et un choix qui change après le contrôle. Fiction pédagogique Darkwood. Voix de synthèse française Piper SIWIS (corpus SIWIS, CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353).",
+        "file": "guichet-essais.mp3",
+        "publishedAt": "2026-12-17T05:10:00+01:00",
+        "duration": "00:00:49"
     }
 }

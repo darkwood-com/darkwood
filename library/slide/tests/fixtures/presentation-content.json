@@ -19267,6 +19267,74 @@
                     }
                 }
             ]
+        },
+        "ticket-test": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "ticket-test-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The Ticket Test"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-17"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket-test-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Two desks each attempt ten tickets. A spends six euros. B spends eight. Which desk would you fund?",
+                            "A choice at the station"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket-test-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Five tickets from A pass inspection. All ten from B pass. The rejects still cost money.",
+                            "Look inside the tray"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket-test-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A costs 1.20 euros per valid ticket. B costs 0.80. Before scaling up, measure the time spent fixing rejected orders.",
+                            "Price the accepted ticket"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
