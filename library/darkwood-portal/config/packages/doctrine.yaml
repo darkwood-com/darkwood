@@ -10,6 +10,7 @@ doctrine:
         profiling_collect_backtrace: '%kernel.debug%'
         charset: '%env(DATABASE_CHARSET)%'
     orm:
+        use_schema_editor_api: true
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
         identity_generation_preferences:
@@ -21,7 +22,6 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
-                alias: App
             DarkwoodCustomer:
                 type: attribute
                 is_bundle: false
