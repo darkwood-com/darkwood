@@ -6687,7 +6687,7 @@ void FUN_0000640c(void)
   int iVar4;
   int iVar5;
   short sVar7;
-  short sVar8;
+  int sVar8;
   short sVar9;
   short sVar10;
   short asStackY_10018 [32738];
