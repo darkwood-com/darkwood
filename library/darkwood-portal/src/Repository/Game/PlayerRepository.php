@@ -7,6 +7,7 @@ namespace App\Repository\Game;
 use App\Entity\Game\Player;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 use function in_array;
 
@@ -49,7 +50,7 @@ class PlayerRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('p')->select('p')->andWhere('p.user IS NOT NULL');
         if (in_array($mode, ['by_class_human', 'by_class_lucky_lucke', 'by_class_panoramix', 'by_class_popeye'], true)) {
-            $qb->addOrderBy('p.xp', 'desc');
+            $qb->addOrderBy('p.xp', SortDirection::Descending);
             $qb->leftJoin('p.classe', 'c');
             if ($mode === 'by_class_human') {
                 $qb->andWhere('c.title = :title')->setParameter('title', 'Humain');
@@ -62,12 +63,12 @@ class PlayerRepository extends ServiceEntityRepository
             }
         } elseif (in_array($mode, ['daily_fight_by_defeats', 'daily_fight_by_victories'], true)) {
             if ($mode === 'daily_fight_by_defeats') {
-                $qb->addOrderBy('p.dailyBattleDefeats', 'desc');
+                $qb->addOrderBy('p.dailyBattleDefeats', SortDirection::Descending);
             } elseif ($mode === 'daily_fight_by_victories') {
-                $qb->addOrderBy('p.dailyBattleVictories', 'desc');
+                $qb->addOrderBy('p.dailyBattleVictories', SortDirection::Descending);
             }
         } else {
-            $qb->addOrderBy('p.xp', 'desc');
+            $qb->addOrderBy('p.xp', SortDirection::Descending);
         }
 
         return $qb->getQuery();

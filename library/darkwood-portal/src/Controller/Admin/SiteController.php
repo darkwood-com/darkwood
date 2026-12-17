@@ -30,7 +30,7 @@ class SiteController extends AbstractController
         $form = $this->createSearchForm();
         $form->handleRequest($request);
 
-        $query = $this->siteService->searchQuery($form->getData())->addOrderBy('s.position', 'asc');
+        $query = $this->siteService->searchQuery($form->getData())->addOrderBy('s.position');
         $entities = $this->paginator->paginate($query, PageNumber::fromRequest($request, 20), 20);
 
         return $this->render('admin/site/index.html.twig', ['entities' => $entities, 'search_form' => $form->createView()]);

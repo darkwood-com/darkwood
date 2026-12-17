@@ -10,6 +10,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * Class PageRepository.
@@ -42,7 +43,7 @@ class PageRepository extends ServiceEntityRepository
         }
 
         if ($order === 'normal') {
-            $qb->addOrderBy('p.created', 'desc');
+            $qb->addOrderBy('p.created', SortDirection::Descending);
         }
 
         if ($filters !== []) {
@@ -88,7 +89,7 @@ class PageRepository extends ServiceEntityRepository
      */
     public function findOneToEdit($id): mixed
     {
-        $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->where('p.id = :id')->orderBy('p.id', 'asc')->setParameter('id', $id);
+        $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->where('p.id = :id')->orderBy('p.id')->setParameter('id', $id);
         // $qb->getQuery()->useResultCache(true, 120, 'PageRepository::findOneToEdit'.($id ? 'id' : ''));
         $query = $qb->getQuery();
 
@@ -194,7 +195,7 @@ class PageRepository extends ServiceEntityRepository
 
     public function findActives($locale = null, $type = null, $host = null)
     {
-        $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->addOrderBy('p.created', 'desc')->andWhere('pts.active = TRUE');
+        $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->addOrderBy('p.created', SortDirection::Descending)->andWhere('pts.active = TRUE');
         if (null !== $locale) {
             $qb->andWhere('pts.locale = :locale')->setParameter('locale', $locale);
         }

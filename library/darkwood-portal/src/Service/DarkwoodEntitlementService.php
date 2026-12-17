@@ -49,7 +49,7 @@ class DarkwoodEntitlementService
             ->setParameter('user', $user)
             ->setParameter('status', EntitlementStatus::Active)
             ->setParameter('now', $now)
-            ->orderBy('definition.code', 'ASC')
+            ->orderBy('definition.code')
             ->getQuery()
             ->getScalarResult()
         ;

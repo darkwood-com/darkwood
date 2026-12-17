@@ -11,6 +11,7 @@ use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 /**
  * Class AppRepository.
@@ -33,7 +34,7 @@ class AppRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')->select('a');
         if ($order === 'normal') {
-            $qb->addOrderBy('a.created', 'desc');
+            $qb->addOrderBy('a.created', SortDirection::Descending);
         }
 
         if ($filters !== []) {
@@ -68,7 +69,7 @@ class AppRepository extends ServiceEntityRepository
      */
     public function findOneToEdit($id, $locale): mixed
     {
-        $qb = $this->createQueryBuilder('a')->select('a', 'content')->where('a.id = :id')->addOrderBy('a.id', 'asc')->setParameter('id', $id)->leftJoin('a.contents', 'content', Join::WITH, 'content.locale = :locale')->setParameter('locale', $locale)->addOrderBy('content.position');
+        $qb = $this->createQueryBuilder('a')->select('a', 'content')->where('a.id = :id')->addOrderBy('a.id')->setParameter('id', $id)->leftJoin('a.contents', 'content', Join::WITH, 'content.locale = :locale')->setParameter('locale', $locale)->addOrderBy('content.position');
         // $qb->getQuery()->useResultCache(true, 120, 'AppRepository::findOneToEdit'.($id ? 'id' : ''));
         $query = $qb->getQuery();
 
@@ -92,7 +93,7 @@ class AppRepository extends ServiceEntityRepository
 
     public function findActives($limit = null): Paginator
     {
-        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.created', 'desc');
+        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.created', SortDirection::Descending);
         if ($limit) {
             $qb->setMaxResults($limit);
         }

@@ -9,7 +9,6 @@ use App\Repository\UserRepository;
 use App\Validator\Constraints\UniqueAccountEmail;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -62,7 +61,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     #[ORM\Column(length: 255, nullable: true)]
     protected $lastname;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     protected ?DateTimeInterface $birthday = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -186,7 +185,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $resetToken = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $resetRequestedAt = null;
 
     /**
@@ -433,7 +432,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function setBirthday(?DateTimeInterface $birthday): self
     {
-        $this->birthday = $birthday;
+        $this->birthday = $birthday === null ? null : DateTimeImmutable::createFromInterface($birthday);
 
         return $this;
     }
@@ -491,7 +490,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     {
         $this->image = $image;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getImageName(): ?string
@@ -754,7 +753,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function setResetRequestedAt(?DateTimeInterface $resetRequestedAt): self
     {
-        $this->resetRequestedAt = $resetRequestedAt;
+        $this->resetRequestedAt = $resetRequestedAt === null ? null : DateTimeImmutable::createFromInterface($resetRequestedAt);
 
         return $this;
     }

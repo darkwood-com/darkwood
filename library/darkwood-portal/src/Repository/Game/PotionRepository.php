@@ -7,6 +7,7 @@ namespace App\Repository\Game;
 use App\Entity\Game\Potion;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * Class PotionRepository.
@@ -22,21 +23,21 @@ class PotionRepository extends ServiceEntityRepository
 
     public function findDefault()
     {
-        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price', 'asc')->setMaxResults(1);
+        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
     public function findNext(Potion $potion)
     {
-        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price', 'asc')->andWhere('p.price > :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
+        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price')->andWhere('p.price > :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
     public function findPrevious(Potion $potion)
     {
-        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price', 'desc')->andWhere('p.price < :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
+        $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price', SortDirection::Descending)->andWhere('p.price < :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }

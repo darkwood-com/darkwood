@@ -22,14 +22,14 @@ class GemRepository extends ServiceEntityRepository
 
     public function findDefault()
     {
-        $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power', 'asc')->setMaxResults(1);
+        $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
     public function findOrdered()
     {
-        $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power', 'asc');
+        $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power');
         $default = $this->findDefault();
         if ($default) {
             $qb->andWhere('g.id != :id')->setParameter('id', $default->getId());

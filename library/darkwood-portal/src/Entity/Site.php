@@ -6,7 +6,7 @@ namespace App\Entity;
 
 use App\Repository\SiteRepository;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -204,7 +204,7 @@ class Site implements Stringable
     {
         $this->image = $image;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getImageName(): ?string

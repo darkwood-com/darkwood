@@ -14,7 +14,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use App\Repository\ArticleTranslationRepository;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -195,7 +195,7 @@ class ArticleTranslation implements Stringable
     {
         $this->image = $image;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getImageName(): ?string

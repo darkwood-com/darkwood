@@ -33,8 +33,8 @@ class TagRepository extends ServiceEntityRepository
             ->andWhere('localized.title IS NOT NULL OR fallback.title IS NOT NULL')
             ->setParameter('locale', $locale)
             ->groupBy('t.id', 'localized.title', 'fallback.title')
-            ->orderBy('title', 'ASC')
-            ->addOrderBy('id', 'ASC')
+            ->orderBy('title')
+            ->addOrderBy('id')
         ;
 
         if ($id !== null) {
@@ -63,7 +63,7 @@ class TagRepository extends ServiceEntityRepository
 
     public function findCachedById($id, $ttl)
     {
-        $qb = $this->createQueryBuilder('t')->select('t, ts')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id', 'asc')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
+        $qb = $this->createQueryBuilder('t')->select('t, ts')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
         // $qb->getQuery()->useResultCache(true, $ttl, 'TagRepository::findCachedById' . ($id ? 'id' : ''));
         $query = $qb->getQuery();
 
@@ -77,7 +77,7 @@ class TagRepository extends ServiceEntityRepository
      */
     public function findOneToEdit($id): mixed
     {
-        $qb = $this->createQueryBuilder('t')->select('t')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id', 'asc')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
+        $qb = $this->createQueryBuilder('t')->select('t')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
         // $qb->getQuery()->useResultCache(true, 120, 'TagRepository::findOneToEdit'.($id ? 'id' : ''));
         $query = $qb->getQuery();
 

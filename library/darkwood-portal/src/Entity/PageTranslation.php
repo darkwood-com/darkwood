@@ -13,7 +13,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use App\Repository\PageTranslationRepository;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Stringable;
@@ -256,7 +256,7 @@ class PageTranslation implements Stringable
     {
         $this->image = $image;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getImageName(): ?string
@@ -284,7 +284,7 @@ class PageTranslation implements Stringable
     {
         $this->thumbnailImage = $thumbnailImage;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getThumbnailImageName(): ?string
@@ -402,7 +402,7 @@ class PageTranslation implements Stringable
     {
         $this->twitterImage = $twitterImage;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getTwitterImageName(): ?string
@@ -460,7 +460,7 @@ class PageTranslation implements Stringable
     {
         $this->ogImage = $ogImage;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getOgImageName(): ?string

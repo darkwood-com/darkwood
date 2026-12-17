@@ -9,6 +9,7 @@ use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -86,7 +87,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
      */
     public function queryForSearch($filters = []): mixed
     {
-        $qb = $this->createQueryBuilder('u')->select('u')->orderBy('u.lastname', 'asc');
+        $qb = $this->createQueryBuilder('u')->select('u')->orderBy('u.lastname');
         foreach ($filters as $key => $filter) {
             if ('email' === $key) {
                 $qb->leftJoin('u.customer', 'customer')
@@ -117,7 +118,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
 
     public function findActiveQuery()
     {
-        $qb = $this->createQueryBuilder('u')->select('u')->addOrderBy('u.created', 'desc');
+        $qb = $this->createQueryBuilder('u')->select('u')->addOrderBy('u.created', SortDirection::Descending);
 
         return $qb->getQuery();
     }

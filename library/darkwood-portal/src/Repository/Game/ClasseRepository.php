@@ -22,7 +22,7 @@ class ClasseRepository extends ServiceEntityRepository
 
     public function findDefault()
     {
-        $qb = $this->createQueryBuilder('c')->select('c')->addOrderBy('c.strength', 'asc')->addOrderBy('c.dexterity', 'asc')->addOrderBy('c.vitality', 'asc')->setMaxResults(1);
+        $qb = $this->createQueryBuilder('c')->select('c')->addOrderBy('c.strength')->addOrderBy('c.dexterity')->addOrderBy('c.vitality')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }

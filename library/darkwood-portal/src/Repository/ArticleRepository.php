@@ -12,6 +12,7 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
+use SortDirection;
 
 /**
  * Class ArticleRepository.
@@ -34,7 +35,7 @@ class ArticleRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->andWhere('nts.locale = :locale')->setParameter('locale', $locale);
         if ($order === 'normal') {
-            $qb->addOrderBy('n.created', 'desc');
+            $qb->addOrderBy('n.created', SortDirection::Descending);
         }
 
         if ($filters !== []) {
@@ -69,7 +70,7 @@ class ArticleRepository extends ServiceEntityRepository
      */
     public function findOneToEdit($id): mixed
     {
-        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->where('n.id = :id')->orderBy('n.id', 'asc')->setParameter('id', $id);
+        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->where('n.id = :id')->orderBy('n.id')->setParameter('id', $id);
         // $qb->getQuery()->useResultCache(true, 120, 'ArticleRepository::findOneToEdit'.($id ? 'id' : ''));
         $query = $qb->getQuery();
 
@@ -93,7 +94,7 @@ class ArticleRepository extends ServiceEntityRepository
     #[Override]
     public function findAll($parameters = []): array
     {
-        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->addOrderBy('n.created', 'desc');
+        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->addOrderBy('n.created', SortDirection::Descending);
         // $qb->getQuery()->useResultCache(true, 120, 'ArticleRepository::findAll');
         $query = $qb->getQuery();
 
@@ -105,7 +106,7 @@ class ArticleRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('n')
             ->select('n', 'nts')
             ->leftJoin('n.translations', 'nts')
-            ->addOrderBy('n.created', 'desc')
+            ->addOrderBy('n.created', SortDirection::Descending)
             ->andWhere('nts.active = true')
             ->andWhere('n.type IN (:articleTypes)')
             ->setParameter('articleTypes', $type === null ? [ArticleType::Manual] : [$type])
@@ -130,8 +131,8 @@ class ArticleRepository extends ServiceEntityRepository
             ->andWhere('nts.active = true AND nts.locale = :locale AND t.id = :id')
             ->setParameter('locale', $locale)
             ->setParameter('id', $id)
-            ->orderBy('n.created', 'DESC')
-            ->addOrderBy('n.id', 'DESC')
+            ->orderBy('n.created', SortDirection::Descending)
+            ->addOrderBy('n.id', SortDirection::Descending)
         ;
     }
 
@@ -142,7 +143,7 @@ class ArticleRepository extends ServiceEntityRepository
             ->leftJoin('n.translations', 'nts')
             ->andWhere('n.type = :type')
             ->setParameter('type', ArticleType::Watch)
-            ->addOrderBy('n.created', 'desc')
+            ->addOrderBy('n.created', SortDirection::Descending)
         ;
 
         if ($locale) {
@@ -178,7 +179,7 @@ class ArticleRepository extends ServiceEntityRepository
 
     public function findActives($locale = null, $limit = null): Paginator
     {
-        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->addOrderBy('n.created', 'desc')->andWhere('nts.active = true');
+        $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->addOrderBy('n.created', SortDirection::Descending)->andWhere('nts.active = true');
         if ($locale) {
             $qb->andWhere('nts.locale = :locale')->setParameter('locale', $locale);
         }
@@ -218,7 +219,7 @@ class ArticleRepository extends ServiceEntityRepository
             ->leftJoin('n.translations', 'nts')
             ->andWhere('n.type = :type')
             ->setParameter('type', ArticleType::Release)
-            ->addOrderBy('n.created', 'desc')
+            ->addOrderBy('n.created', SortDirection::Descending)
         ;
 
         if ($locale) {
@@ -247,7 +248,7 @@ class ArticleRepository extends ServiceEntityRepository
             ->leftJoin('n.translations', 'nts')
             ->andWhere('n.type = :type')
             ->setParameter('type', ArticleType::Creator)
-            ->addOrderBy('n.created', 'desc')
+            ->addOrderBy('n.created', SortDirection::Descending)
         ;
 
         if ($locale) {
@@ -292,7 +293,7 @@ class ArticleRepository extends ServiceEntityRepository
             ->andWhere('nts.active = true')
             ->setParameter('tagIds', $tagIds)
             ->setParameter('articleId', $article->getId())
-            ->addOrderBy('n.created', 'desc')
+            ->addOrderBy('n.created', SortDirection::Descending)
             ->setMaxResults(max(1, $limit))
         ;
 

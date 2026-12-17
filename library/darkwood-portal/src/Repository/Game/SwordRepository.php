@@ -7,6 +7,7 @@ namespace App\Repository\Game;
 use App\Entity\Game\Sword;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * Class SwordRepository.
@@ -22,21 +23,21 @@ class SwordRepository extends ServiceEntityRepository
 
     public function findDefault()
     {
-        $qb = $this->createQueryBuilder('s')->select('s')->addOrderBy('s.price', 'asc')->setMaxResults(1);
+        $qb = $this->createQueryBuilder('s')->select('s')->addOrderBy('s.price')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
     public function findNext(Sword $sword)
     {
-        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price', 'asc')->andWhere('a.price > :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
+        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price')->andWhere('a.price > :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
     public function findPrevious(Sword $sword)
     {
-        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price', 'desc')->andWhere('a.price < :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
+        $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price', SortDirection::Descending)->andWhere('a.price < :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }

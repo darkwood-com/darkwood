@@ -22,7 +22,7 @@ class LevelUpRepository extends ServiceEntityRepository
 
     public function findByXp($xp)
     {
-        $qb = $this->createQueryBuilder('l')->select('l')->addOrderBy('l.xp', 'asc')->andWhere('l.xp > :xp')->setParameter('xp', $xp)->setMaxResults(1);
+        $qb = $this->createQueryBuilder('l')->select('l')->addOrderBy('l.xp')->andWhere('l.xp > :xp')->setParameter('xp', $xp)->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }

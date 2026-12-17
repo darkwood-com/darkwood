@@ -29,7 +29,7 @@ class SiteRepository extends ServiceEntityRepository
      */
     public function queryForSearch($filters = []): mixed
     {
-        $qb = $this->createQueryBuilder('s')->select('s')->orderBy('s.id', 'asc');
+        $qb = $this->createQueryBuilder('s')->select('s')->orderBy('s.id');
         if ($filters !== []) {
             foreach ($filters as $key => $filter) {
                 $qb->andWhere('s.' . $key . ' LIKE :' . $key);
@@ -84,14 +84,14 @@ class SiteRepository extends ServiceEntityRepository
     #[Override]
     public function findAll($parameters = []): array
     {
-        $qb = $this->createQueryBuilder('s')->select('s')->orderBy('s.position', 'asc');
+        $qb = $this->createQueryBuilder('s')->select('s')->orderBy('s.position');
 
         return $qb->getQuery()->getResult();
     }
 
     public function findActives()
     {
-        $qb = $this->createQueryBuilder('s')->select('s')->andWhere('s.active = true')->orderBy('s.position', 'asc');
+        $qb = $this->createQueryBuilder('s')->select('s')->andWhere('s.active = true')->orderBy('s.position');
 
         return $qb->getQuery()->getResult();
     }

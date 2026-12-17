@@ -9,6 +9,7 @@ use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * Class ContactRepository.
@@ -31,7 +32,7 @@ class ContactRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('c')->select('c');
         if ($order === 'normal') {
-            $qb->addOrderBy('c.created', 'desc');
+            $qb->addOrderBy('c.created', SortDirection::Descending);
         }
 
         // $qb->getQuery()->useResultCache(true, 120, 'PageRepository::queryForSearch');

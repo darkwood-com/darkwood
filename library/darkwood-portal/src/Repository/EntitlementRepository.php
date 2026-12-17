@@ -9,6 +9,7 @@ use App\Entity\User;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @method null|Entitlement find($id, $lockMode = null, $lockVersion = null)
@@ -38,7 +39,7 @@ class EntitlementRepository extends ServiceEntityRepository
             ->setParameter('plan', Entitlement::PLAN_PREMIUM)
             ->setParameter('active', true)
             ->setParameter('now', $now)
-            ->orderBy('e.validUntil', 'DESC')
+            ->orderBy('e.validUntil', SortDirection::Descending)
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult()

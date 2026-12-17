@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use SortDirection;
 
 /**
  * Class UserService.
@@ -47,7 +48,7 @@ class UserService
 
     public function searchQuery($filters = [])
     {
-        return $this->userRepository->createQueryBuilder('u')->addOrderBy('u.created', 'desc');
+        return $this->userRepository->createQueryBuilder('u')->addOrderBy('u.created', SortDirection::Descending);
     }
 
     /**

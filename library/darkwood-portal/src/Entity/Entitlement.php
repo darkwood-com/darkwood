@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\EntitlementRepository;
 use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -35,7 +36,7 @@ class Entitlement
     #[ORM\Column(type: Types::BOOLEAN)]
     private bool $active = true;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $validUntil = null;
 
     public function getId(): ?int
@@ -86,7 +87,7 @@ class Entitlement
 
     public function setValidUntil(?DateTimeInterface $validUntil): static
     {
-        $this->validUntil = $validUntil;
+        $this->validUntil = $validUntil === null ? null : DateTimeImmutable::createFromInterface($validUntil);
 
         return $this;
     }

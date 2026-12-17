@@ -8,6 +8,7 @@ use App\Entity\CommentPage;
 use App\Entity\Page;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * Class CommentPageRepository.
@@ -23,7 +24,7 @@ class CommentPageRepository extends ServiceEntityRepository
 
     public function findActiveCommentByPageQuery(Page $page)
     {
-        $qb = $this->createQueryBuilder('c')->select('c')->andWhere('c.active = true')->andWhere('c.page = :page')->setParameter('page', $page)->addOrderBy('c.created', 'desc');
+        $qb = $this->createQueryBuilder('c')->select('c')->andWhere('c.active = true')->andWhere('c.page = :page')->setParameter('page', $page)->addOrderBy('c.created', SortDirection::Descending);
 
         // $qb->getQuery()->useResultCache(true, 120, 'PageRepository::findOneToEdit'.($id ? 'id' : ''));
         return $qb->getQuery();

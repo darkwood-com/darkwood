@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\AppRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -89,7 +89,7 @@ class App extends Page
     {
         $this->banner = $banner;
         // doctrine listeners event
-        $this->updated = new DateTime('now');
+        $this->updated = new DateTimeImmutable('now');
     }
 
     public function getBannerName(): ?string
