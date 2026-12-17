@@ -97,6 +97,19 @@ foreach (array_filter($paths) as $path) {
         $entry['php-cs-fixer'] = false;
     }
 
+    // Nativella uses PHP 8.5. Navi supplies the quality binaries outside the shipped vendor tree.
+    if ($dir === 'library/darkwood-portal-app') {
+        foreach (['shell.nix', 'tools/castor.php', 'tools/.php-cs-fixer.php', 'phpstan.neon', 'phpunit.dist.xml'] as $required) {
+            if (!isset($files["$dir/$required"])) {
+                throw new RuntimeException("$dir: missing quality configuration $required.");
+            }
+        }
+        $entry['php'] = '8.5';
+        $entry['nix-file'] = 'shell.nix';
+        $entry['nix-args'] = json_encode(['--arg', 'withQualityTools', 'true'], JSON_THROW_ON_ERROR);
+        $entry['php-cs-fixer'] = $entry['phpstan'] = $entry['phpunit'] = true;
+    }
+
     $projects[$dir] = $entry;
 }
 

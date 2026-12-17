@@ -64,7 +64,7 @@ try {
     $sync->update('fr', 2);
     check(!isset($store->edition('fr')['articles'][12]), 'withdrawal outside current page');
     $store->clear();
-    check(!$store->edition('fr')['articles'] && $store->preference('theme','') === 'sepia' && $store->stars() === ['8'], 'settings and stars survive purge');
+    check(!$store->edition('fr')['articles'] && $store->preference('theme', '') === 'sepia' && $store->stars() === ['8'], 'settings and stars survive purge');
 } finally {
     $db->exec('DELETE FROM darkwood_portal_article_translation WHERE article_id=12; DELETE FROM darkwood_portal_article WHERE id=12');
 }

@@ -1,13 +1,12 @@
-{ pkgs ? import (let
-  input = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked;
-  source = builtins.fetchTree { inherit (input) type owner repo rev narHash; };
-in source.outPath) {} }:
-let
-  php = pkgs.php85.buildEnv {
-    extensions = { enabled, all }: pkgs.lib.unique (enabled ++ (with all; [
-      pdo_sqlite sqlite3 mbstring intl openssl simplexml iconv
-    ]));
-  };
-in pkgs.mkShell {
-  packages = [ php php.packages.composer pkgs.sqlite pkgs.curl pkgs.unzip ];
+{ pkgs ? import (import ../darkwood-php/src/Darkwood/Component/Navi/tools/env/nixpkgs-source.nix ./flake.lock).outPath {}
+, withQualityTools ? false
+}:
+import ../darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix {
+  inherit pkgs withQualityTools;
+  php = pkgs.php85;
+  name = "darkwood-portal-app";
+  extraExtensions = { all, ... }: with all; [
+    pdo_sqlite sqlite3 mbstring intl openssl simplexml iconv
+  ];
+  extraPackages = with pkgs; [ sqlite curl unzip ];
 }

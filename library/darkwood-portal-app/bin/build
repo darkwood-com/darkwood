@@ -56,9 +56,10 @@ case "$platform" in
     archive="$job/nativella.bundle";;
 esac
 mkdir "$job/check"
-tar -tf "$archive" >"$job/entries"
+# The Nativella bundle has a trailer that GNU tar in the Nix shell rejects.
+/usr/bin/tar -tf "$archive" >"$job/entries"
 test "$(wc -l <"$job/entries")" -eq "$(wc -l <"$job/manifest")"
-tar -xf "$archive" -C "$job/check"
+/usr/bin/tar -xf "$archive" -C "$job/check"
 php bin/audit "$job/check" >"$job/verified"
 cmp "$job/manifest" "$job/verified"
 shasum -a 256 "$archive"

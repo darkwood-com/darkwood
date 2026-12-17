@@ -66,3 +66,20 @@ nix develop -c env TARGET=production bin/build ios
 ```
 
 Launch with the same preview commands as above. Production content, preferences and favorites use a separate SQLite store. The local development builds retain their development application identifier.
+
+## PHP quality
+
+The monorepo matrix selects the [Navi workflow](../darkwood-php/docs/php-quality.md) and the PHP 8.5 shell for this reader. The default shell stays small. The quality profile adds Navi's pinned tools without adding development packages to the application or its native builds.
+
+Run these commands from this directory after installing the application dependencies.
+
+```sh
+nix develop .#quality
+castor --castor-file=tools/castor.php php-cs-fixer --dry-run
+castor --castor-file=tools/castor.php phpstan
+castor --castor-file=tools/castor.php phpunit
+```
+
+The fixer inherits Navi's rules with a reader-specific file list. PHPStan checks application sources at level 5. The PHPUnit task checks the Symfony container, Twig and YAML before running offline tests with temporary SQLite databases and mocked HTTP responses. The tasks prepare shared resources from the same checkout. No API server or Apple SDK is needed for these checks.
+
+To reproduce the CI shell directly, run `nix develop --file shell.nix --arg withQualityTools true`. The separate integration tests described above exercise the Portal server and require its PHP 8.6 environment.

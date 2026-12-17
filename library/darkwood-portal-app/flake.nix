@@ -18,6 +18,7 @@
     {
       devShells = forAllSystems (system: {
         default = import ./shell.nix { pkgs = import nixpkgs { inherit system; }; };
+        quality = import ./shell.nix { pkgs = import nixpkgs { inherit system; }; withQualityTools = true; };
       });
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-rfc-style);
