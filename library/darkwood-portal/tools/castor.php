@@ -52,4 +52,5 @@ function ciFixtures(): void
     $context = context()->withEnvironment($environment);
     run(['php', dirname(__DIR__) . '/bin/console', '--env=test', 'doctrine:database:create', '--if-not-exists'], $context);
     run(['php', dirname(__DIR__) . '/bin/console', '--env=test', 'doctrine:schema:update', '--force'], $context);
+    run(['php', dirname(__DIR__) . '/bin/console', '--env=test', 'doctrine:schema:validate', '--skip-sync'], $context);
 }

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# No platform binaries or signing keys required.
+set -euo pipefail
+work=$(mktemp -d)
+trap 'rm -r "$work"' EXIT
+for pass in 1 2; do
+    mkdir "$work/app-$pass"
+    SOURCE_DATE_EPOCH=1 bash tools/nativella/stage "$work/app-$pass" "$work/$pass.sha256"
+done
+diff -u "$work/1.sha256" "$work/2.sha256"

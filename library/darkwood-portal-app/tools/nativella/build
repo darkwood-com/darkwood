@@ -29,24 +29,8 @@ chmod 700 "$nv"
 "$nv" --version | grep '0.8.0'
 job=$(mktemp -d "$PWD/var/build/$platform.XXXXXXXX")
 stage="$job/app"
-mkdir -p "$stage"/{bin,config/packages,src,public,templates,translations}
-cp composer.json composer.lock symfony.lock LICENSE.md "$stage/"
-cp bin/console "$stage/bin/"
-cp config/{services,routes}.yaml config/bundles.php "$stage/config/"
-cp config/packages/framework.yaml "$stage/config/packages/"
-cp src/{Kernel,Controller,Library,Sync}.php "$stage/src/"
-cp public/index.php "$stage/public/"
-cp templates/portal.html.twig "$stage/templates/"
-cp translations/messages.{fr,en,de}.yaml "$stage/translations/"
-tools/nativella/resources "$stage"
-case "${TARGET:-development}" in
-  development) cp config/target.php "$stage/config/";;
-  production) echo "<?php return ['production','https://api.darkwood.com'];" > "$stage/config/target.php";;
-  staging) php -r '$u=getenv("STAGING_ORIGIN");if(!preg_match("~^https://[a-z0-9.-]+$~D",$u)) exit(2); echo "<?php return ".var_export(["staging",$u],true).";";' >"$stage/config/target.php";;
-  *) exit 2;;
-esac
-(cd "$stage" && composer install --prefer-dist --no-dev --no-scripts --no-progress --no-interaction --optimize-autoloader && composer check-platform-reqs --no-dev >/dev/null)
-php tools/nativella/audit "$stage" >"$job/manifest"
+mkdir -p "$stage"
+bash tools/nativella/stage "$stage" "$job/manifest"
 case "$platform" in
   macos) "$nv" build "$stage" --no-prepare -o "$job/Darkwood.app"
     archive="$job/Darkwood.app/Contents/Resources/nativella.bundle";;

@@ -2,9 +2,6 @@ name: Reusable PHP quality
 on:
   workflow_call:
     inputs:
-      navi-checks:
-        type: boolean
-        default: false
       working-directory:
         type: string
         default: .
@@ -96,26 +93,9 @@ jobs:
         with:
           version: v1.9.1
 
-      - name: Cache Composer downloads
-        if: inputs.navi-checks
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ~/.cache/composer/files
-          key: composer-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/composer.lock', inputs.working-directory)) }}
-          restore-keys: |
-            composer-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-
-      - name: Restore PHPStan results
-        if: inputs.navi-checks && inputs.phpstan
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: /tmp/phpstan
-          key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-
       - name: Install project and quality tools
         id: install
         env:
-          NAVI_CHECKS: ${{ inputs.navi-checks }}
           EXPECTED_PACKAGE: ${{ inputs.package }}
           COMPOSER_SCRIPTS: ${{ inputs.composer-scripts }}
           PREPARE_DOTENV: ${{ inputs.prepare-dotenv }}
@@ -180,12 +160,6 @@ jobs:
           if [[ "$PREPARE_DOTENV" == true && ! -e .env ]]; then
             printf 'APP_ENV=test\nAPP_DEBUG=0\n' > .env
           fi
-          if [[ "$NAVI_CHECKS" == true ]]; then
-            composer validate --strict --no-check-publish
-            if [[ $(jq -r '.type' composer.json) == project ]]; then
-              git ls-files --error-unmatch composer.lock >/dev/null
-            fi
-          fi
           composer_args=()
           if [[ "$COMPOSER_SCRIPTS" != true ]]; then
             composer_args+=(--no-scripts)
@@ -211,16 +185,6 @@ jobs:
       - name: PHPStan
         if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.phpstan }}
         run: '"$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" phpstan'
-      - name: Save PHPStan results
-        if: ${{ !cancelled() && inputs.navi-checks && inputs.phpstan && steps.install.outcome == 'success' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: /tmp/phpstan
-          key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Symfony application checks
-        if: ${{ !cancelled() && inputs.navi-checks && steps.install.outcome == 'success' }}
-        run: |
-          "$RUNNER_TEMP/navi-php" bash "$GITHUB_WORKSPACE/library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/check" auto
       - name: PHPUnit
         if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.phpunit }}
         env:

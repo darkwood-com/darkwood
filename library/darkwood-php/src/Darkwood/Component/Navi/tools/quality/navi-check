@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ -f castor.php ]]; then
+  exec castor --no-interaction "$@"
+elif [[ -f tools/castor.php ]]; then
+  exec castor --no-interaction --castor-file=tools/castor.php "$@"
+fi
+case "$1" in
+  php-cs-fixer) exec vendor/bin/php-cs-fixer fix --dry-run --diff ;;
+  phpstan)
+    if jq -e '.scripts.phpstan != null' composer.json >/dev/null; then
+      exec composer run-script phpstan
+    fi
+    exec vendor/bin/phpstan analyse
+    ;;
+  phpunit)
+    for script in phpunit test; do
+      if jq -e --arg script "$script" '.scripts[$script] != null' composer.json >/dev/null; then
+        exec composer run-script "$script"
+      fi
+    done
+    if [[ -x vendor/bin/phpunit ]]; then
+      exec vendor/bin/phpunit
+    fi
+    exec vendor/bin/simple-phpunit
+    ;;
+  *) echo "The requested setup task requires a Castor project." >&2; exit 1 ;;
+esac

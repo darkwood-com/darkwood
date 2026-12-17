@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Run from a card checkout. No production environment or credentials required.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+card=${PWD##*/}
+task=${1:-auto}
+export APP_ENV=prod APP_DEBUG=0 APP_SECRET=ci-only APP_RUNTIME_OPTIONS='{"disable_dotenv":true}'
+export LOCK_DSN=flock MAILER_DSN=null://null MESSENGER_TRANSPORT_DSN=in-memory:// SENTRY_DSN=''
+export ITCH_USER=ci DARKWAAR_GAME_REPO="$PWD" DEFAULT_URI=http://localhost MERCURE_PUBLIC_URL=http://localhost
+export DARKWOOD_API_HOST=http://localhost NEWSLETTER_UNSUBSCRIBE_BASE_URL=http://localhost
+export DATABASE_SERVER_VERSION=17 DATABASE_CHARSET=utf8
+export DATABASE_URL="postgresql://postgres:ci@127.0.0.1:5432/${card//-/_}?serverVersion=17"
+export DARKWOOD_CUSTOMER_DATABASE_URL="$DATABASE_URL"
+console() { php -d apc.enable_cli=1 bin/console "$@"; }
+if [[ "$task" == database ]]; then
+    [[ "${CI:-}" == true && "${NAVI_DISPOSABLE_DB:-}" == postgres17 ]] || exit 2
+    grep -Fxq -- "$card" "$here/schema/replay.txt" || exit 2
+    console doctrine:database:create
+    console doctrine:migrations:migrate --no-interaction
+    console doctrine:schema:validate --skip-sync
+    if ! console doctrine:schema:validate --skip-mapping; then
+        sql=$(mktemp)
+        trap 'rm "$sql"' EXIT
+        console doctrine:schema:update --dump-sql > "$sql"
+        cat "$sql"
+        [[ -s "$sql" && -f "$here/schema/$card.sql" ]] || exit 1
+        diff -u "$here/schema/$card.sql" "$sql"
+        echo "WARNING: known schema drift for $card. Review the SQL above."
+    fi
+    exit 0
+fi
+if [[ "$task" == auto ]]; then
+    [[ -f bin/console && -f config/bundles.php && -f vendor/symfony/framework-bundle/FrameworkBundle.php ]] || exit 0
+    task=all
+fi
+if [[ "$card" == darkwood-portal ]]; then
+    # Reuse only the tracked synthetic environment used by the fixture job.
+    while IFS= read -r line; do export "$line"; done < <(php -r '
+        foreach (simplexml_load_file("tools/phpunit/phpunit.xml")->php->env as $var) {
+            if (!in_array((string)$var["name"], ["DATABASE_URL","APP_ENV","APP_DEBUG","APP_SECRET"], true)) {
+                echo $var["name"], "=", $var["value"], PHP_EOL;
+            }
+        }')
+fi
+if [[ "$card" == darkwood-portal-app ]]; then tools/nativella/resources .; fi
+if [[ "$task" == all || "$task" == yaml ]]; then
+    console lint:yaml config --parse-tags
+    if [[ -d translations ]]; then console lint:yaml translations; fi
+fi
+if [[ "$task" == all || "$task" == container ]]; then console lint:container; fi
+if [[ "$task" == twig || ( "$task" == all && -d templates && -d vendor/symfony/twig-bundle ) ]]; then
+    console lint:twig templates
+fi
+if [[ "$task" == translations || ( "$task" == all && -d translations && -d vendor/symfony/translation ) ]]; then
+    locales=()
+    for path in translations/*.*.*; do
+        [[ -f "$path" ]] || continue
+        name=${path%.*}
+        locales+=("--locale=${name##*.}")
+    done
+    if (( ${#locales[@]} )); then
+        output=$(console lint:translations "${locales[@]}" --no-ansi)
+        echo "$output"
+        if grep -Fq 'No translation files' <<<"$output"; then exit 1; fi
+    elif [[ "$task" == translations ]]; then exit 1; fi
+fi
+if [[ "$card" == darkwood-portal-app && ( "$task" == all || "$task" == translations ) ]]; then
+    php -r '
+        require "vendor/autoload.php";
+        foreach (["fr","en","de"] as $locale) {
+            $data = Symfony\Component\Yaml\Yaml::parseFile("translations/messages.$locale.yaml");
+            $keys = array_keys($data);
+            sort($keys);
+            $reference ??= $keys;
+            if (!$keys || $reference !== $keys) throw new RuntimeException("Translation key mismatch: $locale");
+        }'
+fi
+if [[ "$task" == assets || ( "$task" == all && -f config/packages/asset_mapper.yaml && -d assets ) ]]; then
+    if [[ -f importmap.php ]]; then console importmap:install --no-interaction; fi
+    console asset-map:compile
+fi
+if [[ "$task" == all || "$task" == warmup ]]; then console cache:warmup; fi
+case "$task" in all|assets|container|twig|translations|warmup|yaml) ;; *) exit 2 ;; esac

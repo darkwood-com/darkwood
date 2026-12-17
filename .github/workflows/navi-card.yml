@@ -1,0 +1,172 @@
+name: Navi monorepo checks
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        type: string
+        default: .
+      php-version:
+        type: string
+        default: '8.6'
+      extensions:
+        type: string
+        default: ''
+      php-cs-fixer:
+        type: boolean
+        default: true
+      phpstan:
+        type: boolean
+        default: true
+      phpunit:
+        type: boolean
+        default: true
+      composer-scripts:
+        description: Run Composer scripts during project installation
+        type: boolean
+        default: true
+      prepare-dotenv:
+        description: Create a test-only .env when the project stores runtime configuration outside Git
+        type: boolean
+        default: false
+      mysql:
+        description: Start an isolated MySQL 5.7 service on port 3311
+        type: boolean
+        default: false
+      prepare-task:
+        description: Optional Castor task to prepare test fixtures
+        type: string
+        default: ''
+      symfony-lsp:
+        description: Run the project’s existing Symfony language-tools check
+        type: boolean
+        default: false
+      nix-file:
+        description: Optional path to a pinned Nix shell relative to the project
+        type: string
+        default: ''
+      nix-args:
+        description: JSON array of additional arguments to nix develop
+        type: string
+        default: '[]'
+      package:
+        description: Optional expected Composer package name
+        type: string
+        default: ''
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    services:
+      mysql:
+        image: ${{ inputs.phpunit && inputs.mysql && 'mysql:5.7' || '' }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3311:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      CI: 'true'
+      COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+      NAVI_NIX_FILE: ${{ inputs.nix-file }}
+      NAVI_NIX_ARGS: ${{ inputs.nix-args }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        if: inputs.nix-file == ''
+        with:
+          php-version: ${{ inputs.php-version }}
+          extensions: ${{ inputs.extensions }}
+          tools: ${{ inputs.symfony-lsp && 'composer, symfony-cli' || 'composer' }}
+          coverage: none
+      - uses: cachix/install-nix-action@d9186cbdca7adedf113a159fa91f725a27866771 # v31
+        if: inputs.nix-file != ''
+      - uses: castor-php/setup-castor@2a495b8c91f00be6768ad8a040ba8634c797d386 # v1.1.0
+        if: inputs.php-cs-fixer || inputs.phpstan || inputs.phpunit
+        with:
+          version: v1.9.1
+
+      - name: Cache Composer downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/composer/files
+          key: composer-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ hashFiles(format('{0}/composer.lock', inputs.working-directory)) }}
+          restore-keys: |
+            composer-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-
+      - name: Restore PHPStan results
+        if: inputs.phpstan
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: /tmp/phpstan
+          key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-
+      - name: Install project and quality tools
+        id: install
+        env:
+          EXPECTED_PACKAGE: ${{ inputs.package }}
+          COMPOSER_SCRIPTS: ${{ inputs.composer-scripts }}
+          PREPARE_DOTENV: ${{ inputs.prepare-dotenv }}
+          PHP_VERSION: ${{ inputs.php-version }}
+          PHP_CS_FIXER: ${{ inputs.php-cs-fixer }}
+          PHPSTAN: ${{ inputs.phpstan }}
+          PHPUNIT: ${{ inputs.phpunit }}
+        run: |
+          cp "$GITHUB_WORKSPACE/library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/"navi-{php,check,install} "$RUNNER_TEMP/"
+          chmod +x "$RUNNER_TEMP"/navi-{php,check,install}
+          "$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-install"
+
+      - name: PHP CS Fixer
+        if: inputs.php-cs-fixer
+        run: '"$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" php-cs-fixer --dry-run'
+      - name: PHPStan
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.phpstan }}
+        run: '"$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" phpstan'
+      - name: Save PHPStan results
+        if: ${{ !cancelled() && inputs.phpstan && steps.install.outcome == 'success' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: /tmp/phpstan
+          key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Symfony application checks
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          "$RUNNER_TEMP/navi-php" bash "$GITHUB_WORKSPACE/library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/check" auto
+      - name: PHPUnit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.phpunit }}
+        env:
+          PREPARE_TASK: ${{ inputs.prepare-task }}
+        run: |
+          if [[ -n "$PREPARE_TASK" ]]; then
+            "$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" "$PREPARE_TASK"
+          fi
+          "$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" phpunit
+
+      - name: Symfony LSP
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.symfony-lsp }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/navi-php" tools/symfony-lsp/check.sh github'
+
+      - name: Portal App diagnostics and reproducible packaging
+        if: inputs.working-directory == 'library/darkwood-portal-app'
+        run: |
+          "$RUNNER_TEMP/navi-php" symfony lsp:check --format=github
+          "$RUNNER_TEMP/navi-php" bash tools/nativella/verify
+
+      - name: Public reading API, OpenAPI and offline client
+        if: inputs.working-directory == 'library/darkwood-portal'
+        run: |
+          "$RUNNER_TEMP/navi-php" php ../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/tools/check-api.php "$PWD/vendor/autoload.php"
+          cd ../darkwood-portal-app
+          tools/nativella/resources .
+          nix --extra-experimental-features 'nix-command flakes' develop --file tools/env/shell.nix -c composer install --no-scripts --no-plugins -n --no-progress
+          "$RUNNER_TEMP/navi-php" bash tools/nativella/contracts

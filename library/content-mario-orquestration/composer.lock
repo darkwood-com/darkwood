@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2a0450d175efd62a740cc365ab6e48cc",
+    "content-hash": "941a1352b06554e1bed876205efffac2",
     "packages": [
         {
             "name": "darkwood/flow",

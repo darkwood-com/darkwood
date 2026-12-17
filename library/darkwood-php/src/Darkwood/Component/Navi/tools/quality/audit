@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run from the repository root. Scan tracked locks, including development tools.
+set -euo pipefail
+list=$(mktemp)
+trap 'rm "$list"' EXIT
+git ls-files -z -- composer.lock 'library/*/composer.lock' > "$list"
+[[ -s "$list" ]]
+failed=0
+count=0
+while IFS= read -r -d '' lock; do
+    case "/$lock" in */vendor/*|*/node_modules/*) continue ;; esac
+    echo "Auditing $lock"
+    count=$((count+1))
+    composer --no-plugins --no-scripts --working-dir="$(dirname "$lock")" audit --locked --abandoned=report --no-interaction || failed=1
+done < "$list"
+echo "Checked $count dependency locks"
+exit "$failed"

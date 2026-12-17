@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# From the card, in a disposable checkout with Portal installed under PHP 8.6.
+set -euo pipefail
+[[ ! -e var/fixture/api.sqlite ]] || { echo "Existing fixture, use a clean checkout" >&2; exit 1; }
+php tests/seed.php
+php tests/authorization.php
+php tests/openapi.php api:openapi:export --output="$PWD/var/openapi.json"
+jq -e '
+  .paths as $paths |
+  .components.schemas.PublicReading.properties as $fields |
+  (["available","content","cover","excerpt","id","illustrations","locale","modified","published","related","title","type","url"] - ($fields|keys) == []) and
+  all(["articles","articles/{id}","products","products/{id}"][];
+    . as $resource | $paths["/api/public/" + .].get as $op |
+    (if $resource=="articles" then ["offset","limit","type","tag","ids","locale"]
+     elif $resource=="products" then ["category","locale"] else ["id","locale"] end) as $required |
+    ($required - [$op.parameters[].name] == []) and
+    ($op.responses["200"].content["application/json"].schema |
+      (if ($resource|endswith("/{id}")) then . else .items end) |
+      .["$ref"] == "#/components/schemas/PublicReading"))
+' var/openapi.json
+php -S 127.0.0.1:18951 "$PWD/tests/api.php" >var/fixture/server.log 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+for i in {1..30}; do
+    kill -0 "$server"
+    if curl --silent --fail 'http://127.0.0.1:18951/api/public/articles?locale=fr' >/dev/null; then break; fi
+    sleep 1
+done
+kill -0 "$server"
+nix --extra-experimental-features 'nix-command flakes' develop --file tools/env/shell.nix -c php tests/contract.php

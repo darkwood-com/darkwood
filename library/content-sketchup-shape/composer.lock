@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b39bcdb1cc9cef44a9677655b756065c",
+    "content-hash": "e75833a0a7f90bea933546c2a41ec152",
     "packages": [
         {
             "name": "darkwood/navi",

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+actual_version=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
+test "$actual_version" = "$PHP_VERSION"
+if [[ -n "$EXPECTED_PACKAGE" ]]; then
+  test "$(jq -r .name composer.json)" = "$EXPECTED_PACKAGE"
+fi
+if [[ "$PREPARE_DOTENV" == true && ! -e .env ]]; then
+  printf 'APP_ENV=test\nAPP_DEBUG=0\n' > .env
+fi
+composer validate --strict --no-check-publish
+if [[ $(jq -r '.type' composer.json) == project ]]; then
+  git ls-files --error-unmatch composer.lock >/dev/null
+fi
+composer_args=()
+if [[ "$COMPOSER_SCRIPTS" != true ]]; then
+  composer_args+=(--no-scripts)
+fi
+composer install --no-interaction --no-progress "${composer_args[@]}"
+for tool in php-cs-fixer phpstan phpunit; do
+  case "$tool" in
+    php-cs-fixer) enabled=$PHP_CS_FIXER ;;
+    phpstan) enabled=$PHPSTAN ;;
+    phpunit) enabled=$PHPUNIT ;;
+  esac
+  if [[ "$enabled" == true && -f "tools/$tool/composer.json" ]]; then
+    composer --working-dir="tools/$tool" install --no-interaction --no-progress --prefer-dist
+  fi
+done

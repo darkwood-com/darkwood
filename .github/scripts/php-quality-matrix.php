@@ -106,6 +106,9 @@ foreach (array_filter($paths) as $path) {
         $env = str_repeat('../', substr_count($dir, '/')).'darkwood-php/src/Darkwood/Component/Navi/tools/env';
         $entry['nix-file'] = $env.'/shell.nix';
         $args = ['--arg', 'withQualityTools', 'true'];
+        if ($card === 'darkwood-portal') {
+            array_push($args, '--arg', 'extraExtensions', '{ all, ... }: [ all.apcu ]');
+        }
         if ($card === 'content-flow-live') {
             array_push($args, '--arg', 'extraExtensions', '{ all, ... }: [ all.openswoole ]');
         }
