@@ -65,8 +65,10 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/settings', name: 'api_user_get_settings', methods: ['GET'])]
     public function getSettings(string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException('This user does not have access to this section.');
+        }
 
         return new JsonResponse($this->userService->getJsonSettings($user));
     }
@@ -74,8 +76,10 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/settings', name: 'api_user_set_settings', methods: ['PUT'])]
     public function setSettings(Request $request, string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException('This user does not have access to this section.');
+        }
 
         $form = $this->createForm(SettingsType::class, $user, [
             'csrf_protection' => false,
@@ -103,9 +107,8 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/admin-config', name: 'api_user_get_admin_config', methods: ['GET'])]
     public function getAdminConfig(string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
-        if (!$this->isGranted('ROLE_ADMIN')) {
+        if (!$user instanceof User || !$this->isGranted('ROLE_ADMIN')) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
@@ -117,9 +120,8 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/admin-config', name: 'api_user_set_admin_config', methods: ['PUT'])]
     public function setAdminConfig(Request $request, string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
-        if (!$this->isGranted('ROLE_ADMIN')) {
+        if (!$user instanceof User || !$this->isGranted('ROLE_ADMIN')) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
@@ -152,8 +154,10 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/folders', name: 'api_user_create_folder', methods: ['POST'])]
     public function createFolder(Request $request, string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException('This user does not have access to this section.');
+        }
 
         $content = json_decode($request->getContent(), true);
         $folder = $this->folderService->createFolder($user, $content);
@@ -189,8 +193,10 @@ class UserController extends AbstractController
     #[Route(path: '/{uid}/programs', name: 'api_user_create_program', methods: ['POST'])]
     public function createProgram(Request $request, string $uid): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException('This user does not have access to this section.');
+        }
 
         $content = json_decode($request->getContent(), true);
         $program = $this->programService->createProgram($user, $content);

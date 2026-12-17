@@ -118,7 +118,7 @@ final class Grid
     }
 
     /**
-     * @param list<list<CellState>> $cells
+     * @param list<list<mixed>> $cells
      */
     private function assertCellShape(array $cells): void
     {
@@ -132,6 +132,9 @@ final class Grid
             }
 
             foreach ($row as $state) {
+                if (!$state instanceof CellState) {
+                    throw new InvalidArgumentException('Grid must contain only CellState values.');
+                }
             }
         }
     }
