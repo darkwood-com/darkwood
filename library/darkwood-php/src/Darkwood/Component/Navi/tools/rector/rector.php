@@ -9,7 +9,8 @@ $config = RectorConfig::configure()
     ->withCache(cacheDirectory: sys_get_temp_dir() . '/navi-rector-' . hash('sha256', getcwd()))
     ->withSkip(['*/vendor/*', '*/fixtures/*'])
     ->withComposerBased(symfony: true, doctrine: true, twig: true)
-    ->withoutParallel();
+    ->withoutParallel()
+;
 
 // Legacy tools without a declared minimum use the monorepo CI target.
 return isset($composer['require']['php']) ? $config->withPhpSets() : $config->withPhpSets(php86: true);

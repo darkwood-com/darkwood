@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
 
 // Run from the installed project, keeping the tool's Composer graph isolated.
 function analyse(array $command): array
@@ -71,7 +72,7 @@ $stan = analyse([__DIR__ . '/vendor/bin/phpstan', 'analyse', '-c', __DIR__ . '/d
 $blocking = $changes = $deprecated = [];
 foreach ($rector['file_diffs'] ?? [] as $diff) {
     $changes[$diff['file']] = $diff['applied_rectors'];
-    if (in_array(Rector\Removing\Rector\FuncCall\RemoveFuncCallRector::class, $diff['applied_rectors'], true)
+    if (in_array(RemoveFuncCallRector::class, $diff['applied_rectors'], true)
         && preg_match('/^-\s*(?:curl_close|imagedestroy)\(\$\w+\);/m', $diff['diff'])) {
         $blocking[$diff['file']] = true;
     }

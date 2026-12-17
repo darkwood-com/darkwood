@@ -21,18 +21,20 @@ if ($paths && '--list' !== $mode && !is_file(__DIR__ . '/vendor/bin/twig-cs-fixe
 foreach ($paths as $path) {
     if ('--list' === $mode) {
         echo $path, PHP_EOL;
+
         continue;
     }
     // Twig-CS-Fixer 4.2 reads past the end of files ending in ASCII spaces.
     $source = file_get_contents($path);
     if (str_ends_with($source, ' ')) {
         if (!$fix) {
-            fwrite(STDERR, "$path ends with trailing spaces\n");
+            fwrite(STDERR, "{$path} ends with trailing spaces\n");
             $status = 1;
+
             continue;
         }
         if (false === file_put_contents($path, rtrim($source, ' '))) {
-            throw new RuntimeException("Cannot update $path");
+            throw new RuntimeException("Cannot update {$path}");
         }
     }
     $files[] = './' . $path;

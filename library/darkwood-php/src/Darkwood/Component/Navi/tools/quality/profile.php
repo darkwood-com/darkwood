@@ -38,6 +38,7 @@ function naviHasTwig(string $directory): bool
             for ($dir = dirname($file); '.' !== $dir; $dir = dirname($dir)) {
                 if (is_file($dir . '/composer.json')) {
                     $owners[$dir] = true;
+
                     break;
                 }
             }
