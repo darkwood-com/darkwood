@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eaebc0cd7bf4a5fa0f1963079f5182fb",
+    "content-hash": "63c282ac76292e89f931c1f2fe0a2fc1",
     "packages": [
         {
             "name": "ajgarlag/openid-connect-provider-bundle",
@@ -497,29 +497,34 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "v8.2.1",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18"
+                "reference": "b447136164ed72c89f6a93cc4bd7a79815405684"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
-                "reference": "a92bf1d19c3182f5f5c5560ceb3f7376fb398d18",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/b447136164ed72c89f6a93cc4bd7a79815405684",
+                "reference": "b447136164ed72c89f6a93cc4bd7a79815405684",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.6",
-                "symfony/asset": "^7.4 || ^8.1",
-                "symfony/asset-mapper": "^7.4 || ^8.1",
-                "symfony/dotenv": "^7.4 || ^8.1",
-                "symfony/framework-bundle": "^7.4 || ^8.1",
-                "symfony/mailer": "^7.4 || ^8.1",
-                "symfony/translation": "^7.4 || ^8.1",
-                "symfony/twig-bundle": "^7.4 || ^8.1",
-                "symfony/uid": "^7.4 || ^8.1"
+                "symfony/asset": "^8.2",
+                "symfony/asset-mapper": "^8.2",
+                "symfony/dotenv": "^8.2",
+                "symfony/framework-bundle": "^8.2",
+                "symfony/mailer": "^8.2",
+                "symfony/translation": "^8.2",
+                "symfony/twig-bundle": "^8.2",
+                "symfony/uid": "^8.2"
             },
+            "suggest": {
+                "api-platform/symfony": "For providers exposing resources via API Platform",
+                "symfony/http-client": "For applications calling remote APIs with the optional API client"
+            },
+            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -540,10 +545,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.1"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-14T16:55:59+00:00",
-            "published-time": "2026-12-14T16:57:35+00:00"
+            "time": "2026-12-17T10:59:52+00:00",
+            "published-time": "2026-12-17T10:59:57+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",
@@ -16758,7 +16763,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "darkwood/darkwood-bundle": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

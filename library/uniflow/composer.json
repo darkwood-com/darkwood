@@ -25,7 +25,7 @@
     ],
     "require": {
         "php": "^8.6",
-        "darkwood/darkwood-bundle": "^8.2.1",
+        "darkwood/darkwood-bundle": "dev-main",
         "friendsofsymfony/rest-bundle": "^3.0",
         "league/commonmark": "^2.7",
         "psr/http-factory": "^1.1",
