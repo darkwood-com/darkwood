@@ -1,0 +1,56 @@
+# Darkwood Portal App
+
+An anonymous reader for Darkwood articles and products. Symfony runs inside Nativella on the device. The development build fetches synthetic content from a local instance of the Portal API. It does not contain articles, a database dump or a user account.
+
+## Start from a checkout
+
+Use the full Darkwood monorepo. The reader needs PHP 8.5 with SQLite and the extensions in composer.json. The Portal API needs its own PHP 8.6 shell. Enable Nix flakes. From the repository root, prepare the server and then the client.
+
+```sh
+cd library/darkwood-portal
+nix develop -c composer install --prefer-dist --no-scripts --no-interaction
+cd ../darkwood-portal-app
+nix develop -c bin/setup
+bin/dev api
+```
+
+In another terminal under library/darkwood-portal-app run the Web preview.
+
+```sh
+nix develop -c bin/dev web
+```
+
+Open [the reader](http://127.0.0.1:18952/). Both services bind to loopback. Port 18951 serves only public reader requests and one sample image. The API fixture uses the real Portal test kernel, CI settings and a separate SQLite database under var/fixture. It has no production database access. To replace the synthetic fixture data, stop the fixture server, run `nix develop -c php tests/seed.php` and restart the API.
+
+## Native development
+
+On an Apple Silicon Mac, install Xcode and an iOS simulator runtime. Select the full Xcode developer directory. Run these commands from the card directory with PHP 8.5 and Composer on PATH. The first build downloads the pinned Nativella 0.8.0 tool and the requested templates, then checks SHA-256. The iPad uses the iOS simulator build.
+
+```sh
+nix develop -c bin/build macos
+bin/preview macos
+nix develop -c bin/build ios
+bin/preview ios
+bin/preview ipad
+nix develop -c bin/build android
+bin/preview android
+```
+
+For Apple devices choose a specific simulator with the SIMULATOR_ID environment variable. The launcher prefers a running device of the requested family. The Android command requires adb and an ARM64 target with USB debugging enabled. It uses adb reverse for the development API and installs a debug APK. No store signing profiles are needed. Do not distribute these development builds.
+
+The default development identifier is com.darkwood.portalapp.dev17. The version is 0.1.0. Build directories and manifests live under var/build. Each platform has a file ending in .current pointing to its latest verified output. Use `bin/clean` to remove generated resources, framework cache and local builds, then run setup again. This leaves preferences, downloaded tools and fixture data intact.
+
+## API and tests
+
+Keep the development API running for the contract tests. From this card run the first command in the reader shell and the next two in the Portal shell.
+
+```sh
+nix develop -c php tests/contract.php
+cd ../darkwood-portal
+nix develop -c php ../darkwood-portal-app/tests/authorization.php
+nix develop -c php ../darkwood-portal-app/tests/openapi.php api:openapi:export --output=../darkwood-portal-app/var/openapi.json
+```
+
+The contract test creates a short-lived record in the local fixture. Avoid concurrent tests against the same fixture. It checks localized lists and details, visibility, filtering, image downloads, edits, removal outside the current page and preference retention. The authorization test checks anonymous denial on the original article routes.
+
+See [reading and distribution](docs/architecture.md) for the API, synchronization limits and build boundaries. This application does not require the API Platform server packages at runtime.
