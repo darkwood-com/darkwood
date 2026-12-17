@@ -46,29 +46,20 @@ final class CompilerAstCommand extends Command
         }
 
         $tokens = $this->compiler->preprocessFile($source, [$this->includeDir]);
-        if ($this->compiler->diagnostics()->hasErrors()) {
-            foreach ($this->compiler->diagnostics()->diagnostics as $diag) {
-                $output->writeln('<error>'.$this->formatDiagnostic($diag).'</error>');
-            }
+        if ($this->reportErrors($output)) {
 
             return Command::FAILURE;
         }
 
         $decls = $this->compiler->parseTokens($tokens);
-        if ($this->compiler->diagnostics()->hasErrors()) {
-            foreach ($this->compiler->diagnostics()->diagnostics as $diag) {
-                $output->writeln('<error>'.$this->formatDiagnostic($diag).'</error>');
-            }
+        if ($this->reportErrors($output)) {
 
             return Command::FAILURE;
         }
 
         if ($input->getOption('sema')) {
             $decls = $this->compiler->analyze($decls);
-            if ($this->compiler->diagnostics()->hasErrors()) {
-                foreach ($this->compiler->diagnostics()->diagnostics as $diag) {
-                    $output->writeln('<error>'.$this->formatDiagnostic($diag).'</error>');
-                }
+            if ($this->reportErrors($output)) {
 
                 return Command::FAILURE;
             }
@@ -143,5 +134,17 @@ final class CompilerAstCommand extends Command
                 .' cases='.count($decl->enumType->cases),
             default => $pad.$decl::class,
         };
+    }
+    /** @phpstan-impure */
+    private function reportErrors(OutputInterface $output): bool
+    {
+        $diagnostics = $this->compiler->diagnostics();
+        if (!$diagnostics->hasErrors()) {
+            return false;
+        }
+        foreach ($diagnostics->diagnostics as $diag) {
+            $output->writeln('<error>'.$this->formatDiagnostic($diag).'</error>');
+        }
+        return true;
     }
 }

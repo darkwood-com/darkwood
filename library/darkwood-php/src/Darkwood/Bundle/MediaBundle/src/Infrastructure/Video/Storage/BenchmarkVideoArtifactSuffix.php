@@ -52,7 +52,7 @@ final class BenchmarkVideoArtifactSuffix
             }
         }
 
-        if ($model === null || $model === '') {
+        if ($model === '') {
             return null;
         }
 

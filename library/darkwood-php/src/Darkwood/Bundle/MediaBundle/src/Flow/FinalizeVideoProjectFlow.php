@@ -14,7 +14,6 @@ use App\Infrastructure\Video\Rendering\ScenarioConcatFfmpegRenderer;
 use App\Infrastructure\Video\Rendering\SceneClipRenderReport;
 use App\Infrastructure\Video\Rendering\VideoBenchmarkReportWriter;
 use App\Infrastructure\Video\Rendering\VideoRenderingMetadata;
-use App\Infrastructure\Video\Storage\LocalArtifactStorage;
 use Flow\AsyncHandler\AsyncHandler;
 use Flow\Driver\FiberDriver;
 use Flow\DriverInterface;
@@ -35,7 +34,6 @@ final class FinalizeVideoProjectFlow extends Flow
         private readonly VideoBenchmarkReportWriter $benchmarkReportWriter,
         private readonly ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
         private readonly RenderingSummaryJsonWriter $renderingSummaryWriter,
-        private readonly LocalArtifactStorage $artifactStorage,
         private readonly VideoProjectSetupInterface $projectSetup,
         ?DriverInterface $driver = null,
     ) {

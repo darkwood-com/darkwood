@@ -46,7 +46,7 @@ final class McpLevelTool implements ToolFactoryInterface
                     new ExecutionReference(self::class),
                     $remote->name,
                     $remote->description ?? 'Generate one original level.',
-                    $remote->inputSchema,
+                    ToolParameters::fromSchema($remote->inputSchema),
                     effectHints: new ToolEffectHints(readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: true),
                 );
                 return;

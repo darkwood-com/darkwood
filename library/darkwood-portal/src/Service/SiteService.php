@@ -74,7 +74,7 @@ class SiteService
     /**
      * Find one to edit.
      *
-     * @param string $id
+     * @param int $id
      */
     public function findOneToEdit($id): mixed
     {
@@ -169,10 +169,8 @@ class SiteService
                         $page = $this->pageService->findOneActiveByRefAndHost($child['item']['ref'], $child['item']['host']);
                         if ($page instanceof Page) {
                             $pageTranslation = $page->getOneTranslation($locale);
-                            if ($pageTranslation) {
-                                $child['label'] = $pageTranslation->getTitle();
-                                $child['link'] = $this->pageService->getUrl($pageTranslation, UrlGeneratorInterface::ABSOLUTE_URL);
-                            }
+                            $child['label'] = $pageTranslation->getTitle();
+                            $child['link'] = $this->pageService->getUrl($pageTranslation, UrlGeneratorInterface::ABSOLUTE_URL);
                         }
                     } elseif (isset($child['item']['host'], $child['item']['page_translation'])) {
                         $child['label'] = $child['item']['page_translation']->getTitle();
@@ -205,9 +203,6 @@ class SiteService
 
         foreach ($this->articleService->findActives($locale) as $article) {
             $articleTranslation = $article->getOneTranslation($locale);
-            if (null === $articleTranslation) {
-                continue;
-            }
 
             $urls[] = [
                 'loc' => $this->pageService->getUrl($articleTranslation, UrlGeneratorInterface::ABSOLUTE_URL),

@@ -84,9 +84,6 @@ class ProgramRepository extends ServiceEntityRepository
 
         $paths = explode('/', $path);
         $level = count($paths);
-        if ($level === 0) {
-            return null;
-        }
 
         $slug = array_pop($paths);
 

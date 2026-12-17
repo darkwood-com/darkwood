@@ -28,11 +28,18 @@ Portal CI checks the public reading contract against the offline client.
 The client job checks two independent unsigned staging trees, not platform
 binaries. Workflows using sibling cards belong to the monorepo only.
 
+## PHPStan levels
+
+Applications use level 5. Reusable libraries and bundles use level 6.
+Dedicated configurations take precedence. Preserve stricter checks.
+For projects using defaults, tools/phpstan/check-api also requires level 8
+for src/Api, even if the full analysis has already reported errors.
+
 ## Card defaults
 
 The matrix calls profile.php for active Composer directories. Existing tool
 configurations take precedence. Review the TSV diff when adding or retiring a
-project. Standalone scripts, apps and libraries get a level 3 PHPStan check,
+project. The default profile includes PHPStan,
 a read-only style check and a PHPUnit suite. CardTest checks Composer loading,
 PSR-4 paths and the kernel type. Scripts without classes get a syntax check.
 These smoke tests do not establish business coverage. Add tests/*Test.php

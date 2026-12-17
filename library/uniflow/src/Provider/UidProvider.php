@@ -15,6 +15,7 @@ namespace App\Provider;
 
 use App\Entity\User\ShopUser;
 use App\Repository\User\ShopUserRepository;
+use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
@@ -29,7 +30,11 @@ class UidProvider implements UserProviderInterface
 
     public function refreshUser(UserInterface $user): UserInterface
     {
-        return null;
+        if (!$user instanceof ShopUser) {
+            throw new UnsupportedUserException();
+        }
+
+        return $this->loadUserByIdentifier($user->getUid());
     }
 
     public function supportsClass(string $class): bool

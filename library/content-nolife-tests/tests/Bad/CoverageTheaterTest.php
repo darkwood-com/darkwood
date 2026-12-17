@@ -30,9 +30,8 @@ final class CoverageTheaterTest extends TestCase
         $result = FlowCollector::run($flow, new Ip(new DocumentRequest('fixture://article')));
 
         $this->assertInstanceOf(ExcerptResult::class, $result);
-        $this->assertNotNull($result->title);
-        $this->assertNotNull($result->excerpt);
-        $this->assertIsString($result->excerpt);
+        $this->assertNotSame('', $result->title);
+        $this->assertNotSame('', $result->excerpt);
         // Never asked: is the excerpt faithful to the document?
     }
 }

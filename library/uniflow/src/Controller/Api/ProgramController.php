@@ -20,7 +20,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 use function count;
@@ -40,14 +39,13 @@ class ProgramController extends AbstractController
     #[Route(path: '/{username}/list', name: 'api_program_list', methods: ['GET'])]
     public function list(Request $request, $username = 'me'): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
-        if ($username === 'me' && !$user instanceof UserInterface) {
+        if ($username === 'me' && !$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
         $fetchUser = null;
-        if ($user instanceof UserInterface && ($username === 'me' || $username === $user->getUsername())) {
+        if ($username === 'me' || ($user instanceof User && $username === $user->getUsername())) {
             $fetchUser = $user;
         } else {
             $fetchUser = $this->shopUserRepository->findOneByUidOrUsername($username);
@@ -58,7 +56,7 @@ class ProgramController extends AbstractController
 
         $client = $request->query->get('client');
 
-        if ($user instanceof UserInterface && ($username === 'me' || $username === $user->getUsername())) {
+        if ($username === 'me' || ($user instanceof User && $username === $user->getUsername())) {
             $programs = $this->programRepository->findLastByUserAndClient($fetchUser, $client);
         } else {
             $programs = $this->programRepository->findLastPublicByUserAndClient($fetchUser, $client);
@@ -93,12 +91,12 @@ class ProgramController extends AbstractController
      * {
      * // @var User $user
      * $user = $this->getUser();
-     * if ($username === 'me' && !$user instanceof UserInterface) {
+     * if ($username === 'me' && !$user instanceof User) {
      * throw new AccessDeniedException('This user does not have access to this section.');
      * }.
      *
      * $fetchUser = null;
-     * if ($user instanceof UserInterface && ($username === 'me' || $username === $user->getUsername())) {
+     * if ($user instanceof User && ($username === 'me' || ($user instanceof User && $username === $user->getUsername()))) {
      * $fetchUser = $user;
      * } else {
      * $fetchUser = $this->shopUserRepository->findOneByUidOrUsername($username);
@@ -131,7 +129,7 @@ class ProgramController extends AbstractController
      * }
      *
      * $folders = [];
-     * if ($user instanceof UserInterface && ($username === 'me' || $username === $user->getUsername())) {
+     * if ($user instanceof User && ($username === 'me' || ($user instanceof User && $username === $user->getUsername()))) {
      * $programs = $this->programService->findLastByUserAndClientAndFolder($fetchUser, $client, $parentFolder);
      * $folders = $this->folderService->findByUserAndParent($fetchUser, $parentFolder);
      * } else {
@@ -182,8 +180,10 @@ class ProgramController extends AbstractController
     #[Route(path: '/create', name: 'api_program_create', methods: ['POST'])]
     public function create(Request $request): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
 
         $entity = new Program();
         $entity->setUid(Uuid::v7()->toString());
@@ -197,7 +197,7 @@ class ProgramController extends AbstractController
     public function update(Request $request, $uid): JsonResponse
     {
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             throw $this->createNotFoundException('Unable to find Program entity.');
         }
 
@@ -223,7 +223,7 @@ class ProgramController extends AbstractController
         if (!$entity->getPublic()) {
             /** @var User $user */
             $user = $this->getUser();
-            if (!$user instanceof UserInterface || $entity->getUser()->getId() !== $user->getId()) {
+            if ($entity->getUser()->getId() !== $user->getId()) {
                 throw $this->createAccessDeniedException('You are not allowed to view this section.');
             }
         }
@@ -235,7 +235,7 @@ class ProgramController extends AbstractController
     public function setFlows(Request $request, $uid): JsonResponse
     {
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
@@ -261,7 +261,7 @@ class ProgramController extends AbstractController
     public function delete($id): JsonResponse
     {
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 

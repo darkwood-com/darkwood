@@ -7,7 +7,6 @@ namespace App\Controller\Shop;
 use App\Entity\Program;
 use App\Repository\ProgramRepository;
 use DateTime;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -16,11 +15,6 @@ use Symfony\Component\Uid\Uuid;
 #[Route('/', name: 'app_shop_')]
 class ProgramController extends AbstractController
 {
-    public function __construct(
-        private readonly ProgramRepository $programRepository,
-        private readonly EntityManagerInterface $entityManager,
-    ) {}
-
     /*#[Route('/program/duplicate/{uid}', name: 'program_duplicate', methods: ['GET'])]
     public function programDuplicate(string $uid): Response
     {

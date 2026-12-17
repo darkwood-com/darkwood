@@ -8,7 +8,6 @@ use App\Application\Video\DTO\GeneratedAssetResult;
 use App\Application\Video\Port\VoiceGenerationProviderInterface;
 use DateTimeImmutable;
 use DateTimeInterface;
-use RuntimeException;
 
 use function dirname;
 use function is_string;
@@ -84,11 +83,6 @@ final class FakeVoiceGenerationProvider implements VoiceGenerationProviderInterf
     /** @return string Minimal decodable MP3 silence clip for pipeline and FFmpeg mux */
     private function minimalMp3(): string
     {
-        $decoded = base64_decode(self::FALLBACK_MP3_BASE64, true);
-        if ($decoded === false) {
-            throw new RuntimeException('Failed to decode bundled fake MP3 asset.');
-        }
-
-        return $decoded;
+        return base64_decode(self::FALLBACK_MP3_BASE64, true);
     }
 }

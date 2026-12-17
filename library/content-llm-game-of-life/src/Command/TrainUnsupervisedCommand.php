@@ -65,9 +65,9 @@ final class TrainUnsupervisedCommand extends Command
                 $output->writeln(json_encode($chunk, JSON_THROW_ON_ERROR));
                 $generationPayload = [
                     'mode' => 'unsupervised',
-                    'generation' => $chunk['generation'] ?? null,
-                    'best_fitness' => $chunk['best_fitness'] ?? null,
-                    'average_fitness' => $chunk['average_fitness'] ?? null,
+                    'generation' => $chunk['generation'],
+                    'best_fitness' => $chunk['best_fitness'],
+                    'average_fitness' => $chunk['average_fitness'],
                 ];
                 $this->runLogger->log($runId, 'generation_completed', $generationPayload);
                 $this->runLogger->logGeneration($runId, $generationPayload);

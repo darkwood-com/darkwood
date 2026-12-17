@@ -37,7 +37,6 @@ abstract class AbstractAgent implements JobInterface
 
     public function __invoke($data): mixed
     {
-        assert($data instanceof AgentPacket);
 
         if ($this->driver instanceof StreamSelectDriver) {
             return $this->runAsGenerator($data);

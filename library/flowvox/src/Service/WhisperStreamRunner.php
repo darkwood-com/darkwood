@@ -17,8 +17,6 @@ final class WhisperStreamRunner
 {
     private ?Process $process = null;
 
-    private string $sessionId = '';
-
     private WhisperStreamOutputParser $parser;
 
     private string $transcriptPath = '';
@@ -65,7 +63,6 @@ final class WhisperStreamRunner
             throw new RuntimeException(sprintf('Whisper model not found: %s', $this->modelPath));
         }
 
-        $this->sessionId = $sessionId;
         $this->startedAt = new \DateTimeImmutable();
         $this->transcriptFileOffset = 0;
         $this->parser->reset();

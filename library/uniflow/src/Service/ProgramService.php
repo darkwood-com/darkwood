@@ -10,6 +10,7 @@ use App\Repository\ProgramRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LogicException;
 use Symfony\Component\Cache\Adapter\TagAwareAdapter;
 use Symfony\Component\Uid\Uuid;
 
@@ -25,7 +26,11 @@ class ProgramService
         protected TagAwareAdapter $cache,
         protected FolderService $folderService
     ) {
-        $this->programRepository = $this->em->getRepository(Program::class);
+        $repository = $this->em->getRepository(Program::class);
+        if (!$repository instanceof ProgramRepository) {
+            throw new LogicException('Expected ProgramRepository.');
+        }
+        $this->programRepository = $repository;
     }
 
     public function save(Program $program): Program

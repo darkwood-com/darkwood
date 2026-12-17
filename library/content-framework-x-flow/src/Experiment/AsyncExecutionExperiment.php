@@ -91,6 +91,7 @@ final class AsyncExecutionExperiment
         int $items,
     ): array {
         $started = hrtime(true);
+        /** @var list<int> $completed */
         $completed = [];
 
         $job = static function (object $data) use ($driver, $delaySeconds, &$completed): object {
@@ -129,6 +130,7 @@ final class AsyncExecutionExperiment
         int $items,
     ): PromiseInterface {
         $started = hrtime(true);
+        /** @var list<int> $completed */
         $completed = [];
         $collector = (object) ['done' => 0, 'total' => $items];
 
@@ -150,13 +152,27 @@ final class AsyncExecutionExperiment
         }
         $flow->await();
 
-        return $done->then(function () use ($label, $strategy, &$completed, $started) {
+        /** @return array<string, mixed> */
+        $summarize = static function () use ($label, $strategy, &$completed, $started): array {
             return [
                 'label' => $label,
                 'strategy' => $strategy::class,
                 'completedIds' => $completed,
                 'elapsedMs' => round((hrtime(true) - $started) / 1e6, 3),
             ];
-        });
+        };
+
+        return self::afterCompletion($done, $summarize);
+    }
+
+    /**
+     * @template T
+     * @param PromiseInterface<T> $done
+     * @param callable(): array<string, mixed> $summarize
+     * @return PromiseInterface<array<string, mixed>>
+     */
+    private static function afterCompletion(PromiseInterface $done, callable $summarize): PromiseInterface
+    {
+        return $done->then(static fn () => $summarize());
     }
 }

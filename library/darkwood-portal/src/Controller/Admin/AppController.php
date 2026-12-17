@@ -10,7 +10,6 @@ use App\Form\Admin\PageTranslationType;
 use App\Http\PageNumber;
 use App\Service\AppService;
 use App\Service\PageService;
-use App\Service\SiteService;
 use DateTime;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -26,7 +25,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route(requirements: ['_locale' => 'en|fr|de'], host: '%admin_host%', priority : 10)]
 class AppController extends AbstractController
 {
-    public function __construct(private readonly TranslatorInterface $translator, private readonly PaginatorInterface $paginator, private readonly AppService $appService, private readonly PageService $pageService, private readonly SiteService $siteService) {}
+    public function __construct(private readonly TranslatorInterface $translator, private readonly PaginatorInterface $paginator, private readonly AppService $appService, private readonly PageService $pageService) {}
 
     #[Route('/{_locale}/apps/list', name: 'admin_app_list')]
     public function list(Request $request): Response
@@ -64,7 +63,7 @@ class AppController extends AbstractController
 
         $entity->setUpdated(new DateTime());
         $entityTranslation = $entity->getOneTranslation($request->getLocale());
-        if (!$entityTranslation instanceof PageTranslation || $entityTranslation->getLocale() !== $request->getLocale()) {
+        if ($entityTranslation->getLocale() !== $request->getLocale()) {
             $entityTranslation = new PageTranslation();
             $entityTranslation->setLocale($request->getLocale());
             $entity->addTranslation($entityTranslation);
@@ -78,7 +77,6 @@ class AppController extends AbstractController
     #[Route('/{_locale}/apps/delete/{id}', name: 'admin_app_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var App $app */
         $app = $this->appService->findOneToEdit($id, $request->getLocale());
         if (!$app) {
             throw $this->createNotFoundException('App not found');

@@ -17,7 +17,6 @@ final class ExcerptJob implements JobInterface
 
     public function __invoke($data): ExcerptDraft
     {
-        assert($data instanceof ParsedDocument);
 
         $text = $data->body;
         if (mb_strlen($text) <= $this->maxLength) {

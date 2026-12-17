@@ -6,11 +6,8 @@ namespace App\Controller;
 
 use App\Entity\ArticleTranslation;
 use App\Repository\ArticleTranslationRepository;
-use App\Service\PageService;
-use App\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -28,14 +25,10 @@ class ApiController extends AbstractController
 {
     public function __construct(
         private readonly CommonController $commonController,
-        private readonly PageService $pageService,
-        private readonly UserService $userService,
         private readonly SluggerInterface $slugger,
         private readonly ArticleTranslationRepository $articleTranslationRepository,
         private readonly StorageInterface $storage,
         private readonly EntityManagerInterface $entityManager,
-        #[Autowire('%kernel.project_dir%')]
-        private readonly string $projectDir
     ) {}
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'api_home', defaults: ['ref' => 'home'])]
@@ -86,15 +79,10 @@ class ApiController extends AbstractController
             return new JsonResponse(['error' => 'ArticleTranslation not found'], Response::HTTP_NOT_FOUND);
         }
 
-        /** @var UploadedFile $uploadedFile */
         $uploadedFile = $request->files->get('image');
 
-        if (!$uploadedFile) {
-            return new JsonResponse(['error' => 'No image file provided'], Response::HTTP_BAD_REQUEST);
-        }
-
         if (!$uploadedFile instanceof UploadedFile) {
-            return new JsonResponse(['error' => 'Expected one image file'], Response::HTTP_BAD_REQUEST);
+            return new JsonResponse(['error' => 'No image file provided'], Response::HTTP_BAD_REQUEST);
         }
 
         if (!$uploadedFile->isValid() || !$uploadedFile->isFile() || !$uploadedFile->isReadable()) {

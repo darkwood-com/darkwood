@@ -116,9 +116,9 @@ final class JsonVideoProjectMapper
             id: $this->string($data, 'id'),
             number: $this->int($data, 'number'),
             title: $this->string($data, 'title'),
-            description: $this->string($data, 'description') ?? '',
-            videoPrompt: $this->string($data, 'videoPrompt') ?? '',
-            narrationText: $this->string($data, 'narrationText') ?? '',
+            description: $this->string($data, 'description'),
+            videoPrompt: $this->string($data, 'videoPrompt'),
+            narrationText: $this->string($data, 'narrationText'),
             duration: $this->floatOrNull($data, 'duration'),
             status: $this->enum($data, 'status', SceneStatus::class, SceneStatus::Pending),
             lastError: $this->stringOrNull($data, 'lastError'),
@@ -150,7 +150,7 @@ final class JsonVideoProjectMapper
             return;
         }
         $scenes[$index] = $scene;
-        $this->setPrivateProperty($project, 'scenes', array_values($scenes));
+        $this->setPrivateProperty($project, 'scenes', $scenes);
     }
 
     /**
@@ -188,8 +188,14 @@ final class JsonVideoProjectMapper
     }
 
     /**
-     * @param array<string, mixed>     $data
-     * @param class-string<BackedEnum> $enumClass
+     * @param array<string, mixed> $data
+     *
+     * @template T of BackedEnum
+     *
+     * @param class-string<T> $enumClass
+     * @param T               $default
+     *
+     * @return T
      */
     private function enum(array $data, string $key, string $enumClass, BackedEnum $default): BackedEnum
     {

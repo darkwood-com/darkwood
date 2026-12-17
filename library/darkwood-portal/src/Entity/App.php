@@ -88,10 +88,8 @@ class App extends Page
     public function setBanner(File $banner): void
     {
         $this->banner = $banner;
-        if ($banner) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getBannerName(): ?string

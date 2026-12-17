@@ -187,6 +187,7 @@ final class Parser
 
     // MARK: - Token helpers
 
+    /** @phpstan-impure */
     private function peek(int $offset = 0): Token
     {
         $idx = $this->pos + $offset;
@@ -201,6 +202,7 @@ final class Parser
         return $this->tokens[$idx];
     }
 
+    /** @phpstan-impure */
     private function current(): Token
     {
         return $this->peek(0);
@@ -226,6 +228,7 @@ final class Parser
         return $t;
     }
 
+    /** @phpstan-impure */
     private function check(TokenKind $kind, ?string $spelling = null): bool
     {
         if ($this->current()->kind !== $kind) {
@@ -275,28 +278,19 @@ final class Parser
         };
     }
 
+    /** @phpstan-impure */
     private function isPunct(string $s): bool
     {
         return $this->current()->kind === TokenKind::Punct && $this->current()->spelling === $s;
     }
 
+    /** @phpstan-impure */
     private function isKeyword(string $s): bool
     {
         return $this->current()->kind === TokenKind::Keyword && $this->current()->spelling === $s;
     }
 
-    private function isIdentifier(?string $s = null): bool
-    {
-        if ($this->current()->kind !== TokenKind::Identifier) {
-            return false;
-        }
-        if ($s !== null) {
-            return $this->current()->spelling === $s;
-        }
-
-        return true;
-    }
-
+    /** @phpstan-impure */
     private function isTypedefName(): bool
     {
         return $this->current()->kind === TokenKind::Identifier

@@ -15,7 +15,6 @@ final class ParseJob implements JobInterface
 {
     public function __invoke($data): ParsedDocument
     {
-        assert($data instanceof RawDocument);
 
         $title = 'Untitled';
         if (preg_match('/<title>(.*?)<\/title>/is', $data->html, $matches) === 1) {

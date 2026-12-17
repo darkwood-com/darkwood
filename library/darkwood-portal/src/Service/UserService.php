@@ -63,7 +63,7 @@ class UserService
     /**
      * Find user by slug for edit profil.
      *
-     * @param string $id
+     * @param int $id
      */
     public function findOneToEdit($id): mixed
     {

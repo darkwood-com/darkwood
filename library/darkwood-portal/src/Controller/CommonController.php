@@ -35,6 +35,8 @@ use function hash;
 
 class CommonController extends AbstractController
 {
+    use PortalUser;
+
     public function __construct(
         private readonly Environment $twig,
         private readonly MailerInterface $mailer,
@@ -203,7 +205,7 @@ class CommonController extends AbstractController
         if ('POST' === $request->getMethod()) {
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->isValid()) {
-                $contact->setUser($this->getUser());
+                $contact->setUser($this->portalUser());
                 $this->contactService->save($contact);
                 $this->contactSubmissionNotifier->notify($contact, $siteRef);
                 $this->container->get('request_stack')->getSession()->getFlashBag()->add('success', $this->translator->trans('common.contact.submited'));

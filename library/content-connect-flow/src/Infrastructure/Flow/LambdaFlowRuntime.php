@@ -29,7 +29,7 @@ final readonly class LambdaFlowRuntime
             Context::fromArray([
                 'lambda_expression' => $expression,
                 'lambda_context' => $context,
-                'lambda_arguments' => array_values($arguments),
+                'lambda_arguments' => $arguments,
             ]),
             [$this->executeLambdaFlow],
         );

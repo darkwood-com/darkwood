@@ -9,11 +9,6 @@ namespace App\Service;
  */
 final class SystemAudioRecorder
 {
-    public function __construct(
-        private readonly VoiceRecorder $voiceRecorder,
-    ) {
-    }
-
     public function start(): string
     {
         throw new \BadMethodCallException('System audio recording is planned for phase 2. Use voice:worker with microphone for now.');

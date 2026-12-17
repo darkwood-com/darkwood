@@ -10,6 +10,7 @@ use App\Repository\User\ShopUserRepository;
 use App\Security\OidcShopUserProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 
@@ -63,7 +64,8 @@ final class OidcShopUserProviderTest extends TestCase
     private function createProvider(EntityRepository $repository, ?ShopUserRepository $shopUsers = null): OidcShopUserProvider
     {
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        $entityManager->method('getRepository')->with(UserOAuth::class)->willReturn($repository);
+        self::assertInstanceOf(MockObject::class, $entityManager);
+        $entityManager->expects(self::any())->method('getRepository')->with(UserOAuth::class)->willReturn($repository);
 
         return new OidcShopUserProvider(
             $entityManager,

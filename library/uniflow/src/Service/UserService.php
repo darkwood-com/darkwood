@@ -9,28 +9,18 @@ use App\Entity\User\ShopUser as User;
 use App\Repository\User\ShopUserRepository as UserRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\NonUniqueResultException;
-use Doctrine\ORM\OptimisticLockException;
-use Doctrine\ORM\ORMException;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Uid\Uuid;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class UserService
 {
-    /**
-     * @var UserRepository
-     */
-    // protected $userRepository;
-
     public function __construct(
         protected EntityManagerInterface $entityManager,
         private readonly UserRepository $userRepository,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly JWTTokenManagerInterface $jwtManager,
-        private readonly HttpClientInterface $httpClient,
         /*private readonly string $facebookAppId,
         private readonly string $githubAppId,
         private readonly string $githubAppSecret*/
@@ -38,10 +28,6 @@ class UserService
         // $this->userRepository = $this->entityManager->getRepository(User::class);
     }
 
-    /**
-     * @throws ORMException
-     * @throws OptimisticLockException
-     */
     public function save(User $user): void
     {
         $this->entityManager->persist($user);
@@ -54,17 +40,17 @@ class UserService
         $this->entityManager->flush();
     }
 
+    public function findOneByUsername(string $username): ?User
+    {
+        return $this->userRepository->findOneByUsername($username);
+    }
+
     public function findOneByEmailOrUsername(string $identifier): ?User
     {
         return $this->userRepository->findOneByUsername($identifier)
             ?? $this->userRepository->findOneByEmail($identifier);
     }
 
-    /**
-     * @throws NonUniqueResultException
-     * @throws ORMException
-     * @throws OptimisticLockException
-     */
     public function create(array $data): User
     {
         $user = new User();
@@ -96,9 +82,6 @@ class UserService
         return $user;
     }
 
-    /**
-     * @throws NonUniqueResultException
-     */
     public function login(string $username, string $password): array
     {
         $user = $this->userRepository->findOneByUsername($username) ?? $this->userRepository->findOneByEmail($username);

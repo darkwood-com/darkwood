@@ -9,6 +9,7 @@ use App\Repository\TagRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LogicException;
 
 class TagService
 {
@@ -20,7 +21,11 @@ class TagService
     public function __construct(
         protected EntityManagerInterface $em
     ) {
-        $this->tagRepository = $this->em->getRepository(Tag::class);
+        $repository = $this->em->getRepository(Tag::class);
+        if (!$repository instanceof TagRepository) {
+            throw new LogicException('Expected TagRepository.');
+        }
+        $this->tagRepository = $repository;
     }
 
     public function save(Tag $tag): Tag

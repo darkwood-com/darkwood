@@ -28,7 +28,6 @@ final class VoiceRecorder
     private ?Process $process = null;
     private bool $recording = false;
     private ?string $currentFilePath = null;
-    private ?\DateTimeImmutable $startedAt = null;
 
     /** Set when requestStop() has been called (SIGINT sent). */
     private bool $stopRequested = false;
@@ -89,7 +88,6 @@ final class VoiceRecorder
 
         $this->recording = true;
         $this->currentFilePath = $path;
-        $this->startedAt = new \DateTimeImmutable();
 
         return $path;
     }
@@ -129,7 +127,6 @@ final class VoiceRecorder
 
         $this->recording = true;
         $this->currentFilePath = $path;
-        $this->startedAt = new \DateTimeImmutable();
     }
 
     /**

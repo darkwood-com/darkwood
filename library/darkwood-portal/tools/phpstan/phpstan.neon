@@ -1,5 +1,8 @@
+includes:
+	- ../../../darkwood-php/src/Darkwood/Component/Navi/tools/quality/doctrine.php
+
 parameters:
-	level: 3
+	level: 5
 	bootstrapFiles:
 		- ../../vendor/autoload.php
 	paths:

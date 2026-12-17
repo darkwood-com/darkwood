@@ -165,6 +165,7 @@ final class ReplicateClient
     /**
      * @param 'other'|'prediction' $rateKind
      */
+    /** @param array<string, mixed> $options */
     private function requestWithRateLimitAnd429Retry(
         string $method,
         string $url,

@@ -250,7 +250,7 @@ class BlogController extends AbstractController
             $contributor['slug'] = $slug;
             $contributors[$slug] = $contributor;
 
-            if ($slug !== null && $nameOrSlug === $slug) {
+            if ($nameOrSlug === $slug) {
                 return $contributor;
             }
         }

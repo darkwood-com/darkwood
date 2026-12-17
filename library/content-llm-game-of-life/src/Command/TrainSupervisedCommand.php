@@ -70,9 +70,9 @@ final class TrainSupervisedCommand extends Command
                 $generationPayload = [
                     'mode' => 'supervised',
                     'dataset' => $datasetName,
-                    'generation' => $chunk['generation'] ?? null,
-                    'best_fitness' => $chunk['best_fitness'] ?? null,
-                    'average_fitness' => $chunk['average_fitness'] ?? null,
+                    'generation' => $chunk['generation'],
+                    'best_fitness' => $chunk['best_fitness'],
+                    'average_fitness' => $chunk['average_fitness'],
                 ];
                 $this->runLogger->log($runId, 'generation_completed', $generationPayload);
                 $this->runLogger->logGeneration($runId, $generationPayload);

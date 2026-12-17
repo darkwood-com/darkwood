@@ -54,9 +54,6 @@ final class BonzaiReconcileCommand extends Command
         );
         $counts = ['synchronized' => 0, 'pending_association' => 0, 'pending' => 0];
         foreach ($purchases as $purchase) {
-            if (!$purchase instanceof ExternalPurchase) {
-                continue;
-            }
             $result = $this->handler->handle($purchase->getProviderPurchaseId());
             $status = $result['status'];
             $counts[$status] = ($counts[$status] ?? 0) + 1;

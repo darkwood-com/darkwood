@@ -21,7 +21,7 @@ final readonly class DarkwoodArchiveProvider implements ProviderInterface
         private RequestStack $requestStack,
     ) {}
 
-    public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|JsonResponse|null
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): JsonResponse
     {
         $request = $this->requestStack->getCurrentRequest();
         $apiKey = $request?->attributes->get('api_key');

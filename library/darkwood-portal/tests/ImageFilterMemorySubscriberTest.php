@@ -17,7 +17,7 @@ final class ImageFilterMemorySubscriberTest extends TestCase
     // Leave room for the booted Symfony kernel while staying below the image limit.
     private const string INITIAL_LIMIT = '256M';
 
-    private false|string $memoryLimit;
+    private string $memoryLimit;
 
     protected function setUp(): void
     {
@@ -27,7 +27,7 @@ final class ImageFilterMemorySubscriberTest extends TestCase
 
     protected function tearDown(): void
     {
-        ini_set('memory_limit', false === $this->memoryLimit ? '-1' : $this->memoryLimit);
+        ini_set('memory_limit', $this->memoryLimit);
     }
 
     public function testImageFilterRequestsGetTheLargerLimit(): void

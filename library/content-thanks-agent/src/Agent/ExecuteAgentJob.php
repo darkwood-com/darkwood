@@ -27,7 +27,6 @@ final class ExecuteAgentJob implements JobInterface
 
     public function __invoke($data): mixed
     {
-        assert($data instanceof AgentPacket);
 
         $agent = $this->agents[$data->agentId->value] ?? null;
         if (!$agent instanceof AbstractAgent) {

@@ -6,7 +6,6 @@ namespace App\EventSubscriber;
 
 use Ajgarlag\Bundle\OpenIDConnectProviderBundle\Event\UserClaimsResolveEvent;
 use App\Repository\UserRepository;
-use App\Security\Oidc\RolesClaimSetConfigurator;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -21,8 +20,7 @@ final readonly class OidcUserClaimsSubscriber implements EventSubscriberInterfac
 {
     public function __construct(
         private UserRepository $users,
-        /** Ensures the custom "roles" claim set is registered on the ClaimExtractor. */
-        private RolesClaimSetConfigurator $rolesClaimSetConfigurator,
+        // Ensures the custom "roles" claim set is registered on the ClaimExtractor.
     ) {}
 
     public static function getSubscribedEvents(): array

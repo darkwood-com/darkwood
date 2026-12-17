@@ -17,7 +17,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 use function in_array;
@@ -34,7 +33,7 @@ class FolderController extends AbstractController
     public function tree($username = 'me'): JsonResponse
     {
         $user = $this->getUser();
-        if ($username === 'me' && !$user instanceof UserInterface) {
+        if ($username === 'me' && !$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
@@ -59,10 +58,9 @@ class FolderController extends AbstractController
     #[Route(path: '/create', name: 'api_folder_create', methods: ['POST'])]
     public function create(Request $request): JsonResponse
     {
-        /** @var User $user */
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
-            throw new AccessDeniedException('This user does not have access to this section.');
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
         }
 
         $entity = new Folder();
@@ -77,7 +75,7 @@ class FolderController extends AbstractController
     public function update(Request $request, $id): JsonResponse
     {
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 
@@ -94,7 +92,7 @@ class FolderController extends AbstractController
     public function delete($id): JsonResponse
     {
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
 

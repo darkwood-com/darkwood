@@ -28,6 +28,8 @@ use function in_array;
 #[Route(host: '%darkwood_host%')]
 class DarkwoodController extends AbstractController
 {
+    use PortalUser;
+
     public function __construct(
         private readonly CommonController $commonController,
         private readonly BlogArticleService $articleService,
@@ -114,7 +116,7 @@ class DarkwoodController extends AbstractController
     public function play(Request $request, $ref = 'play', $display = null)
     {
         $page = $this->commonController->getPage($request, $ref);
-        $parameters = $this->gameService->play($request, null, $this->getUser(), $display);
+        $parameters = $this->gameService->play($request, null, $this->portalUser(), $display);
         if ($parameters instanceof Response) {
             return $parameters;
         }
@@ -136,7 +138,7 @@ class DarkwoodController extends AbstractController
 
         $page = $this->commonController->getPage($request, $ref);
         $comment = new CommentPage();
-        $comment->setUser($this->getUser());
+        $comment->setUser($this->portalUser());
         $comment->setPage($page->getPage());
 
         $form = $this->createForm(CommentType::class, $comment);
@@ -188,7 +190,7 @@ class DarkwoodController extends AbstractController
 
         $page = $this->commonController->getPage($request, $ref);
         $comment = new CommentPage();
-        $comment->setUser($this->getUser());
+        $comment->setUser($this->portalUser());
         $comment->setPage($page->getPage());
 
         $form = $this->createForm(CommentType::class, $comment);
@@ -222,9 +224,9 @@ class DarkwoodController extends AbstractController
         $page = $this->commonController->getPage($request, $ref);
         $mode = $request->query->get('mode');
         $query = $this->gameService->findActiveQuery($mode);
-        $request->query->set('sort', $pagination?->sort ?? '');
+        $request->query->set('sort', $pagination->sort ?? '');
 
-        $players = $this->paginator->paginate($query, $pagination?->page ?? 1, 56);
+        $players = $this->paginator->paginate($query, $pagination->page ?? 1, 56);
 
         return $this->render('darkwood/pages/rank.html.twig', ['page' => $page, 'players' => $players, 'mode' => $mode]);
     }
@@ -236,7 +238,7 @@ class DarkwoodController extends AbstractController
      */
     private function buildReactionSummaries(array $articles): array
     {
-        return $this->articleReactionService->getSummariesForArticles($articles, $this->getUser());
+        return $this->articleReactionService->getSummariesForArticles($articles, $this->portalUser());
     }
 
     /**
@@ -249,7 +251,7 @@ class DarkwoodController extends AbstractController
         $hasPrivateContext = $request->headers->has('Authorization')
             || $request->cookies->has($sessionCookieName)
             || $request->cookies->has('REMEMBERME')
-            || $this->getUser();
+            || $this->portalUser();
 
         if ($hasPrivateContext) {
             $response->headers->set('Cache-Control', 'private, max-age=0, must-revalidate');

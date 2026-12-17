@@ -90,7 +90,7 @@ class Page implements Stringable
     {
         $pageTs = $this->getOneTranslation();
 
-        return $pageTs ? $pageTs->getTitle() : '';
+        return $pageTs->getTitle();
     }
 
     /**

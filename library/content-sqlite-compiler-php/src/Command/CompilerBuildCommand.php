@@ -20,7 +20,6 @@ final class CompilerBuildCommand extends Command
     public function __construct(
         private readonly CompileFlow $compileFlow,
         private readonly Toolchain $toolchain,
-        private readonly string $workDir,
         private readonly string $includeDir,
     ) {
         parent::__construct();

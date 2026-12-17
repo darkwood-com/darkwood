@@ -42,7 +42,7 @@ final class CompareController extends AbstractController
                 trim((string) $data['modelA']),
                 trim((string) $data['modelB']),
                 trim((string) $data['prompt']),
-                isset($data['system']) && $data['system'] !== null ? trim((string) $data['system']) : null,
+                isset($data['system']) ? trim((string) $data['system']) : null,
                 (float) $data['temperature'],
                 (float) $data['topP'],
             );

@@ -19,7 +19,7 @@ class ProgramEditVoter extends Voter
     }
 
     /**
-     * @var Program
+     * @param Program $subject
      */
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {

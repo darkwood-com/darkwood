@@ -15,12 +15,9 @@ final class GameOfLifeStepper
                 $aliveNeighbors = $grid->aliveNeighborCount($x, $y);
                 $isAlive = $grid->isAlive($x, $y);
 
-                $nextState = match (true) {
-                    $isAlive && ($aliveNeighbors < 2 || $aliveNeighbors > 3) => CellState::Dead,
-                    $isAlive && ($aliveNeighbors === 2 || $aliveNeighbors === 3) => CellState::Alive,
-                    !$isAlive && $aliveNeighbors === 3 => CellState::Alive,
-                    default => CellState::Dead,
-                };
+                $nextState = $aliveNeighbors === 3 || ($isAlive && $aliveNeighbors === 2)
+                    ? CellState::Alive
+                    : CellState::Dead;
 
                 $next = $next->withCellState($x, $y, $nextState);
             }

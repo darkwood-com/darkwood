@@ -86,7 +86,7 @@ final class VoiceRecordTestCommand extends Command
         }
 
         $wavPath = $stoppedPath ?? $path;
-        if ($wavPath !== null && is_file($wavPath)) {
+        if (is_file($wavPath)) {
             $this->printStreamInfo($io, $wavPath);
         }
 

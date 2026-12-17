@@ -43,7 +43,6 @@ services:
 
     App\Command\CompilerBuildCommand:
         arguments:
-            $workDir: '%compiler.work_dir%'
             $includeDir: '%compiler.include_dir%'
 
     App\Command\CompilerRunCommand:

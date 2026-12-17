@@ -68,7 +68,7 @@ class PageController extends AbstractController
 
         $entity->setUpdated(new DateTime());
         $entityTranslation = $entity->getOneTranslation($request->getLocale());
-        if (!$entityTranslation instanceof PageTranslation || $entityTranslation->getLocale() !== $request->getLocale()) {
+        if ($entityTranslation->getLocale() !== $request->getLocale()) {
             $entityTranslation = new PageTranslation();
             $entityTranslation->setLocale($request->getLocale());
             $entity->addTranslation($entityTranslation);
@@ -82,7 +82,6 @@ class PageController extends AbstractController
     #[Route('/{_locale}/pages/delete/{id}', name: 'admin_page_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var Page $page */
         $page = $this->pageService->findOneToEdit($id);
         if (!$page) {
             throw $this->createNotFoundException('Page not found');

@@ -21,7 +21,7 @@ final class LogMetricsJob implements JobInterface
     {
         $this->io->section('[metrics] request complete');
         $duration = microtime(true) - $data->startedAt;
-        $status = $data->response?->status ?? 0;
+        $status = $data->response->status ?? 0;
 
         $this->io->table(
             ['Metric', 'Value'],
@@ -32,7 +32,7 @@ final class LogMetricsJob implements JobInterface
                 ['Status', (string) $status],
                 ['Duration', sprintf('%.2f ms', $duration * 1000)],
                 ['Peak memory', $this->formatBytes(memory_get_peak_usage(true))],
-                ['Includes', (string) ($data->response?->includeCount ?? 0)],
+                ['Includes', (string) ($data->response->includeCount ?? 0)],
             ]
         );
 

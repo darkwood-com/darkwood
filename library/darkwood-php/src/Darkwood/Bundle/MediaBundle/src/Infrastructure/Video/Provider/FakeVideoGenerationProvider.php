@@ -10,7 +10,6 @@ use App\Infrastructure\Video\Provider\Replicate\ReplicateVideoModelPresets;
 use DateTimeImmutable;
 use DateTimeInterface;
 use InvalidArgumentException;
-use RuntimeException;
 
 use function dirname;
 use function is_string;
@@ -109,11 +108,6 @@ final class FakeVideoGenerationProvider implements VideoGenerationProviderInterf
     /** @return string Minimal decodable MP4 black clip for pipeline and FFmpeg concat */
     private function minimalMp4(): string
     {
-        $decoded = base64_decode(self::FALLBACK_MP4_BASE64, true);
-        if ($decoded === false) {
-            throw new RuntimeException('Failed to decode bundled fake MP4 asset.');
-        }
-
-        return $decoded;
+        return base64_decode(self::FALLBACK_MP4_BASE64, true);
     }
 }

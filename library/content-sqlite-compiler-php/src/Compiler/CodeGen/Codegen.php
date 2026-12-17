@@ -280,7 +280,7 @@ final class Codegen
             if ($vd->initializer === null && isset($definedGlobals[$vd->name])) {
                 continue;
             }
-            if ($vd->storageClass === StorageClass::Extern && isset($nonExternDefs[$vd->name])) {
+            if ($vd->storageClass === StorageClass::Extern) {
                 continue;
             }
             $emittedLabels[$vd->name] = true;
@@ -294,8 +294,7 @@ final class Codegen
                 $this->emitLine('.p2align 3');
                 $this->emitLine('_' . $vd->name . ':');
                 $this->emitInitializer($vd->initializer, $size, $vd->type);
-            } elseif ($vd->storageClass === StorageClass::Extern) {
-            } else {
+                        } else {
                 $this->emitLine('.section __DATA,__bss');
                 $this->emitLine('.globl _' . $vd->name);
                 $this->emitLine('.p2align 3');
@@ -1256,7 +1255,7 @@ final class Codegen
                                         // Small aggregate return lives in x0(/x1), not memory.
                                         $reg = $this->emitExpr($vd->initializer);
                                         $this->storeLocal($vd->name, $reg, $vd->type);
-                                    } elseif ($vd->initializer instanceof CallExpr && $aggSize > 16) {
+                                    } elseif ($vd->initializer instanceof CallExpr) {
                                         // Large aggregate: callee writes through x8 into our local.
                                         $this->forcedSretOffset = $this->localVarOffsets[$vd->name] ?? null;
                                         $this->emitExpr($vd->initializer);
@@ -1943,11 +1942,9 @@ final class Codegen
                     BinaryOp::Le => $unsigned ? 'ls' : 'le',
                     BinaryOp::Gt => $unsigned ? 'hi' : 'gt',
                     BinaryOp::Ge => $unsigned ? 'hs' : 'ge',
-                    default => 'eq',
                 };
                 $this->emitLine('cset ' . $leftReg->x() . ', ' . $cond);
             })(),
-            default => null,
         };
 
         $this->regAlloc->free($rightReg);
@@ -2035,7 +2032,6 @@ final class Codegen
                     $this->emitLine('mvn ' . $operandReg->w() . ', ' . $operandReg->w());
                 }
             })(),
-            default => null,
         };
         return $operandReg;
     }
@@ -2057,7 +2053,6 @@ final class Codegen
                 AssignOp::AndAssign => BinaryOp::BitAnd,
                 AssignOp::OrAssign => BinaryOp::BitOr,
                 AssignOp::XorAssign => BinaryOp::BitXor,
-                default => BinaryOp::Add,
             };
 
             $targetType = $this->exprType($a->target)->unqualified();
@@ -2132,7 +2127,6 @@ final class Codegen
                 BinaryOp::BitAnd => $this->emitLine('and ' . $currentReg->x() . ', ' . $currentReg->x() . ', ' . $rhsReg->x()),
                 BinaryOp::BitOr => $this->emitLine('orr ' . $currentReg->x() . ', ' . $currentReg->x() . ', ' . $rhsReg->x()),
                 BinaryOp::BitXor => $this->emitLine('eor ' . $currentReg->x() . ', ' . $currentReg->x() . ', ' . $rhsReg->x()),
-                default => null,
             };
             $this->regAlloc->free($rhsReg);
             $this->storeExprResult($a->target, $currentReg);
@@ -2438,7 +2432,7 @@ final class Codegen
                     $this->emitLine('str ' . $tmpAddr->x() . ', [sp, #-16]!');
                     $evaluatedArgs[] = $tmpAddr;
                     $this->regAlloc->free($tmpAddr);
-                } elseif (($argType instanceof StructCType || $argType instanceof UnionCType) && $argSize > 0 && $argSize <= 16) {
+                } elseif (($argType instanceof StructCType || $argType instanceof UnionCType) && $argSize > 0) {
                     $addrReg = $this->emitAddr($arg);
                     if ($argSize > 8) {
                         $this->emitLine('str ' . $addrReg->x() . ', [sp, #-16]!');
@@ -2593,9 +2587,6 @@ final class Codegen
                 $this->emitLine('bl _' . $funcName);
             }
 
-            if ($variadicStackArgSize > 0) {
-                $this->emitLine('add sp, sp, #' . $variadicStackArgSize);
-            }
             if ($stackArgSize > 0) {
                 $this->emitLine('add sp, sp, #' . $stackArgSize);
             }
@@ -3089,9 +3080,7 @@ final class Codegen
                     $this->emitLine('and ' . $addrReg->x() . ', ' . $addrReg->x() . ', x16');
                 } else {
                     $this->emitLine('mov x16, #' . ($mask & 0xffff));
-                    if ($mask > 0xffff) {
                         $this->emitLine('movk x16, #' . (($mask >> 16) & 0xffff) . ', lsl #16');
-                    }
                     if ($mask > 0xffffff) {
                         $this->emitLine('movk x16, #' . (($mask >> 32) & 0xffff) . ', lsl #32');
                     }
@@ -3349,7 +3338,7 @@ final class Codegen
         $this->emitLine('sub sp, sp, #16');
         $this->emitLine('str ' . $addrReg->x() . ', [sp, #0]');
         $totalSize = $t->sizeInBytes() ?? 0;
-        if ($t instanceof IncompleteArrayCType && $expr instanceof InitListExpr) {
+        if ($t instanceof IncompleteArrayCType) {
             $elemSize = $t->of->sizeInBytes() ?? 4;
             $totalSize = max($elemSize * count($expr->values), $elemSize);
         }

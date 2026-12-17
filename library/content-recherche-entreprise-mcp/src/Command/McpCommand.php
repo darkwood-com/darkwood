@@ -21,7 +21,7 @@ class McpCommand extends Command
     {
         $buffer = '';
 
-        while (true) {
+        while (!feof(STDIN)) {
             $line = fgets(STDIN);
             if (false === $line) {
                 usleep(1000);
@@ -44,7 +44,7 @@ class McpCommand extends Command
     private function processLine(OutputInterface $output, string $line): void
     {
         try {
-            $payload = json_decode($line, true, JSON_THROW_ON_ERROR);
+            $payload = json_decode($line, true, flags: JSON_THROW_ON_ERROR);
 
             $method = $payload['method'] ?? null;
 

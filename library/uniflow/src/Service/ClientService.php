@@ -9,6 +9,7 @@ use App\Repository\ClientRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LogicException;
 
 class ClientService
 {
@@ -20,7 +21,11 @@ class ClientService
     public function __construct(
         protected EntityManagerInterface $em
     ) {
-        $this->clientRepository = $this->em->getRepository(Client::class);
+        $repository = $this->em->getRepository(Client::class);
+        if (!$repository instanceof ClientRepository) {
+            throw new LogicException('Expected ClientRepository.');
+        }
+        $this->clientRepository = $repository;
     }
 
     public function save(Client $client): Client

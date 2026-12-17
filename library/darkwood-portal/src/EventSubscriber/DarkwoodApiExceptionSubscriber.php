@@ -74,7 +74,7 @@ final readonly class DarkwoodApiExceptionSubscriber implements EventSubscriberIn
                     static fn (array $frame): array => [
                         'file' => $frame['file'] ?? null,
                         'line' => $frame['line'] ?? null,
-                        'function' => $frame['function'] ?? null,
+                        'function' => $frame['function'],
                         'class' => $frame['class'] ?? null,
                     ],
                     $throwable->getTrace()

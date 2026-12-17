@@ -6,6 +6,7 @@ namespace Darkwood\IaExceptionBundle\Service;
 
 use Darkwood\IaExceptionBundle\Model\ExceptionAiAnalysis;
 use Darkwood\IaExceptionBundle\Model\ExceptionContext;
+use InvalidArgumentException;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\AI\Agent\AgentInterface;
 use Symfony\AI\Platform\Message\Message;
@@ -40,9 +41,13 @@ PROMPT;
         private readonly AgentInterface $agent,
         private readonly CacheItemPoolInterface $cache,
         private readonly int $cacheTtl,
-        private readonly int $timeoutMs,
+        int $timeoutMs,
         private readonly bool $includeTrace,
-    ) {}
+    ) {
+        if ($timeoutMs <= 0) {
+            throw new InvalidArgumentException('Timeout must be positive.');
+        }
+    }
 
     /**
      * Returns AI analysis or null on any failure (timeout, parse error, etc).

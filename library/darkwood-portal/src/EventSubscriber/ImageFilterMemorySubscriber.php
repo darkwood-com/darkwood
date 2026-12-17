@@ -30,7 +30,7 @@ final readonly class ImageFilterMemorySubscriber
         }
 
         $current = ini_get('memory_limit');
-        if ('-1' === $current || (false !== $current && ini_parse_quantity($current) >= ini_parse_quantity(self::MEMORY_LIMIT))) {
+        if ('-1' === $current || (ini_parse_quantity($current) >= ini_parse_quantity(self::MEMORY_LIMIT))) {
             return;
         }
 

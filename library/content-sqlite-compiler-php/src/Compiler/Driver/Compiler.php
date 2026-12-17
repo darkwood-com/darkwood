@@ -96,8 +96,8 @@ final class Compiler
         $timings['preprocess'] = (hrtime(true) - $t0) / 1_000_000;
         $metrics['tokenCount'] = count($tokens);
 
-        if ($this->diagnostics->hasErrors()) {
-            return new CompilationResult(false, diagnostics: $this->diagnostics->diagnostics, timingsMs: $timings, metrics: $metrics);
+        if (null !== ($failure = $this->failure($timings, $metrics))) {
+            return $failure;
         }
 
         $t0 = hrtime(true);
@@ -106,8 +106,8 @@ final class Compiler
         unset($parser, $tokens);
         $timings['parse'] = (hrtime(true) - $t0) / 1_000_000;
 
-        if ($this->diagnostics->hasErrors()) {
-            return new CompilationResult(false, diagnostics: $this->diagnostics->diagnostics, timingsMs: $timings, metrics: $metrics);
+        if (null !== ($failure = $this->failure($timings, $metrics))) {
+            return $failure;
         }
 
         $t0 = hrtime(true);
@@ -117,8 +117,8 @@ final class Compiler
         unset($sema);
         $timings['sema'] = (hrtime(true) - $t0) / 1_000_000;
 
-        if ($this->diagnostics->hasErrors()) {
-            return new CompilationResult(false, diagnostics: $this->diagnostics->diagnostics, timingsMs: $timings, metrics: $metrics);
+        if (null !== ($failure = $this->failure($timings, $metrics))) {
+            return $failure;
         }
 
         $t0 = hrtime(true);
@@ -150,5 +150,11 @@ final class Compiler
         unset($assembly);
 
         return $result;
+    }
+    private function failure(array $timings, array $metrics): ?CompilationResult
+    {
+        return $this->diagnostics->hasErrors()
+            ? new CompilationResult(false, diagnostics: $this->diagnostics->diagnostics, timingsMs: $timings, metrics: $metrics)
+            : null;
     }
 }

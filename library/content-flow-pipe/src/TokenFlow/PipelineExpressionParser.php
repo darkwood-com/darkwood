@@ -31,7 +31,7 @@ final class PipelineExpressionParser
         }
 
         $segments = preg_split('/\s*\|>\s*/', $expression);
-        if ($segments === false || $segments === []) {
+        if ($segments === false) {
             throw new \InvalidArgumentException('Failed to parse pipeline expression.');
         }
 

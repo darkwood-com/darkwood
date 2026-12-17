@@ -96,15 +96,11 @@ final class Sema
   /** @var array<string, int> */
   public array $enumConstants = [];
 
-  private CType $functionReturnType;
-  private bool $inFunction = false;
-
   public function __construct(
     private readonly DiagnosticEngine $diags,
   ) {
     $this->globalScope = new Scope();
     $this->currentScope = $this->globalScope;
-    $this->functionReturnType = IntCType::$instance;
   }
 
   /**
@@ -264,8 +260,7 @@ final class Sema
   private function analyzeFunctionBody(FuncDecl $fd, CompoundStmt $body): void
   {
     $this->currentScope = new Scope(parent: $this->globalScope, isFunctionScope: true);
-    $this->inFunction = true;
-    $this->functionReturnType = $this->resolveType($fd->returnType);
+    $this->resolveType($fd->returnType);
 
     foreach ($fd->params as $param) {
       $this->currentScope->insert(Symbol::variable(
@@ -278,7 +273,6 @@ final class Sema
     $this->analyzeCompoundStmt($body);
 
     $this->currentScope = $this->globalScope;
-    $this->inFunction = false;
   }
 
   private function analyzeStmt(Stmt $stmt): void

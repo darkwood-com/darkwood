@@ -88,10 +88,6 @@ final class PollRunner
             $events = $context->wait($timeout);
             $busy += (hrtime(true) - $t0) / 1e6;
 
-            if (!is_iterable($events)) {
-                continue;
-            }
-
             foreach ($events as $event) {
                 foreach ($handles as $i => $handle) {
                     if ($event !== $handle || $meta[$i]['done']) {

@@ -61,8 +61,8 @@ final class ProcessVideoScenesFlow extends Flow
      */
     public static function sortForkSceneResultsBySceneIndex(array $results): array
     {
-        $ordered = array_values($results);
-        usort($ordered, static fn (array $a, array $b): int => ($a['sceneIndex'] ?? 0) <=> ($b['sceneIndex'] ?? 0));
+        $ordered = $results;
+        usort($ordered, static fn (array $a, array $b): int => $a['sceneIndex'] <=> $b['sceneIndex']);
 
         return $ordered;
     }
@@ -125,7 +125,7 @@ final class ProcessVideoScenesFlow extends Flow
         $scene = $this->projectMapper->sceneFromArray($result['sceneData']);
         $this->projectMapper->replaceSceneAtIndex($project, $index, $scene);
         $payload->sceneClipReports[] = SceneClipRenderReport::fromArray($result['clipReport']);
-        if ($result['anyFailed'] ?? false) {
+        if ($result['anyFailed']) {
             $payload->anyFailed = true;
         }
     }

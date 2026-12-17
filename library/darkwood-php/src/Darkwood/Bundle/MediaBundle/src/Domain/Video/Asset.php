@@ -73,6 +73,7 @@ final class Asset
         $this->lastError = null;
     }
 
+    /** @param array<string, mixed> $metadata */
     public function complete(string $path, array $metadata = []): void
     {
         $this->status = AssetStatus::Completed;

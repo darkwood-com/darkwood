@@ -29,6 +29,7 @@ final class SyliusRepositoryFactory implements RepositoryFactory
         private readonly array $entities,
     ) {}
 
+    /** @return EntityRepository<object> */
     public function getRepository(EntityManagerInterface $entityManager, string $entityName): EntityRepository
     {
         if (in_array($entityName, $this->entities, true)) {

@@ -351,7 +351,7 @@ final class MacroExpander
         if ($i + 1 < $count) {
           $nextToken = $body[$i + 1];
           if ($nextToken->kind === TokenKind::Identifier && $args !== null && array_key_exists($nextToken->spelling, $args)) {
-            $stringized = $this->stringize($args[$nextToken->spelling] ?? []);
+            $stringized = $this->stringize($args[$nextToken->spelling]);
             $result[] = new Token(
               kind: TokenKind::StringLiteral,
               spelling: $stringized,

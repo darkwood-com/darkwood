@@ -63,8 +63,8 @@ final class PublishDraftFlow extends Flow
             return new PublishDraftPayload('', '', '', PublishDraftPayload::ACTION_CORRECT);
         }
         $payload->setNormalizedTopic(trim($payload->getTopic()));
-        $payload->setNormalizedDraft(is_string($payload->getDraft()) ? $payload->getDraft() : '');
-        $payload->setNormalizedNotes(is_string($payload->getNotes()) ? $payload->getNotes() : '');
+        $payload->setNormalizedDraft($payload->getDraft());
+        $payload->setNormalizedNotes($payload->getNotes());
         self::execute($payload);
         return $payload;
     }

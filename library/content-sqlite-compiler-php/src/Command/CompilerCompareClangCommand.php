@@ -103,7 +103,7 @@ final class CompilerCompareClangCommand extends Command
     {
         preg_match_all('/^(_?\w+):/m', $asm, $matches);
 
-        return array_values(array_unique($matches[1] ?? []));
+        return array_values(array_unique($matches[1]));
     }
 
     /**
@@ -113,7 +113,7 @@ final class CompilerCompareClangCommand extends Command
     {
         preg_match_all('/^\s*\.(\w+)/m', $asm, $matches);
         $counts = [];
-        foreach ($matches[1] ?? [] as $name) {
+        foreach ($matches[1] as $name) {
             $counts[$name] = ($counts[$name] ?? 0) + 1;
         }
 

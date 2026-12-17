@@ -36,9 +36,6 @@ final class ConnectedAccountResolver
 
         if ($toolkitSlug !== null) {
             foreach ($items as $account) {
-                if (!\is_array($account)) {
-                    continue;
-                }
                 $accToolkit = $account['toolkit'] ?? null;
                 $accSlug = \is_array($accToolkit) ? ($accToolkit['slug'] ?? null) : null;
                 if (\is_string($accSlug) && $accSlug === $toolkitSlug) {

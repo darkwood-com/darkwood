@@ -8,11 +8,11 @@ use App\Application\Video\Port\VideoDefinitionLoaderInterface;
 use App\Application\Video\Port\VideoProjectRepositoryInterface;
 use App\Application\Video\Port\VideoProjectSetupInterface;
 use App\Application\Video\Port\VideoRendererInterface;
+use App\Flow\Model\VideoGenerationPayload;
 use App\Infrastructure\Video\Persistence\JsonVideoProjectMapper;
 use App\Infrastructure\Video\Rendering\RenderingSummaryJsonWriter;
 use App\Infrastructure\Video\Rendering\ScenarioConcatFfmpegRenderer;
 use App\Infrastructure\Video\Rendering\VideoBenchmarkReportWriter;
-use App\Infrastructure\Video\Storage\LocalArtifactStorage;
 use Flow\Driver\FiberDriver;
 use Flow\FlowFactory;
 use Flow\FlowInterface;
@@ -24,6 +24,7 @@ use Flow\FlowInterface;
  */
 final class VideoGenerationFlowFactory
 {
+    /** @var FiberDriver<mixed, mixed> */
     private readonly FiberDriver $driver;
 
     public function __construct(
@@ -37,13 +38,14 @@ final class VideoGenerationFlowFactory
         private readonly VideoBenchmarkReportWriter $benchmarkReportWriter,
         private readonly ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
         private readonly RenderingSummaryJsonWriter $renderingSummaryWriter,
-        private readonly LocalArtifactStorage $artifactStorage,
     ) {
         $this->driver = new FiberDriver();
     }
 
     /**
      * Prepare → process scenes → finalize; sequential composition via FlowFactory.
+     *
+     * @return FlowInterface<VideoGenerationPayload>
      */
     public function createPipeline(): FlowInterface
     {
@@ -69,7 +71,6 @@ final class VideoGenerationFlowFactory
                 $this->benchmarkReportWriter,
                 $this->scenarioConcatRenderer,
                 $this->renderingSummaryWriter,
-                $this->artifactStorage,
                 $this->projectSetup,
                 $driver,
             );
@@ -79,11 +80,12 @@ final class VideoGenerationFlowFactory
     /**
      * One scene per Ip({@see VideoScenePayload}); await after one or more pushes for async orchestration.
      */
-    public function createSceneGenerationFlow(): FlowInterface
+    public function createSceneGenerationFlow(): VideoSceneGenerationFlow
     {
         return new VideoSceneGenerationFlow($this->sceneStep, $this->driver);
     }
 
+    /** @return FiberDriver<mixed, mixed> */
     public function getDriver(): FiberDriver
     {
         return $this->driver;

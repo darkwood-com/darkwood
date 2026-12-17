@@ -30,6 +30,6 @@ final class ExceptionAiAnalyzerTest extends TestCase
         $analyzer = new ExceptionAiAnalyzer($agent, new ArrayAdapter(), 60, 1000, false);
         $exception = new RuntimeException('Sample');
         self::assertSame('Missing entry', $analyzer->analyze($exception)?->englishException);
-        self::assertSame(0.9, $analyzer->analyze($exception)?->confidence);
+        self::assertSame(0.9, $analyzer->analyze($exception)->confidence);
     }
 }

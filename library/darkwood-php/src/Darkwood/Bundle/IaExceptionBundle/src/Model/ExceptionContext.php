@@ -41,11 +41,11 @@ final class ExceptionContext
     public static function fromArray(array $data): self
     {
         return new self(
-            class: $data['class'] ?? '',
-            message: $data['message'] ?? '',
-            file: $data['file'] ?? '',
-            line: (int) ($data['line'] ?? 0),
-            trace: $data['trace'] ?? '',
+            class: $data['class'],
+            message: $data['message'],
+            file: $data['file'],
+            line: (int) ($data['line']),
+            trace: $data['trace'],
         );
     }
 

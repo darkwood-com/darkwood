@@ -24,10 +24,10 @@ class DarkwoodMonetizationTest extends CommonWebTestCase
         $client = $this->createApiClientWithBetaKey(isPremium: false, dailyLimit: 2);
 
         $client->request(Request::METHOD_POST, '/api/darkwood/action', [], [], [], '{"query":{"state":"main"}}');
-        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertResponseStatusCodeSame(200);
 
         $client->request(Request::METHOD_POST, '/api/darkwood/action', [], [], [], '{"query":{"state":"main"}}');
-        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertResponseStatusCodeSame(200);
 
         $client->request(Request::METHOD_POST, '/api/darkwood/action', [], [], [], '{"query":{"state":"main"}}');
         self::assertSame(429, $client->getResponse()->getStatusCode());
@@ -44,7 +44,7 @@ class DarkwoodMonetizationTest extends CommonWebTestCase
 
         for ($i = 0; $i < 4; $i++) {
             $client->request(Request::METHOD_POST, '/api/darkwood/action', [], [], [], '{"query":{"state":"main"}}');
-            self::assertSame(200, $client->getResponse()->getStatusCode());
+            self::assertResponseStatusCodeSame(200);
         }
     }
 
@@ -65,7 +65,7 @@ class DarkwoodMonetizationTest extends CommonWebTestCase
         $client = $this->createApiClientWithBetaKey(isPremium: true, dailyLimit: 10);
 
         $client->request(Request::METHOD_GET, '/api/darkwood/archives');
-        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertResponseStatusCodeSame(200);
 
         $data = json_decode($client->getResponse()->getContent(), true);
         self::assertArrayHasKey('archives', $data);

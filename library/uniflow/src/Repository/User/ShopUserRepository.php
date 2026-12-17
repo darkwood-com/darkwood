@@ -8,6 +8,12 @@ use App\Entity\User\ShopUser as User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
+/**
+ * @extends ServiceEntityRepository<User>
+ *
+ * @method null|User findOneByUsername(string $username)
+ * @method null|User findOneByEmail(string $email)
+ */
 class ShopUserRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)

@@ -17,7 +17,6 @@ final class ValidateJob implements JobInterface
 
     public function __invoke($data): ExcerptResult
     {
-        assert($data instanceof ExcerptDraft);
 
         $excerpt = trim($data->excerpt);
         if ($excerpt === '' || mb_strlen($excerpt) < $this->minLength) {

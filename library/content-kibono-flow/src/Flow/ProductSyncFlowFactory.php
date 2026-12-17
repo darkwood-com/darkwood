@@ -107,17 +107,14 @@ final class ProductSyncFlowFactory
                 return $pipeline;
             };
 
-            yield static function (Pipeline $pipeline) use ($io, $outputDir) {
+            yield static function (Pipeline $pipeline) use ($io) {
                 $io->section('[load] accumulate and write output file');
                 $start = hrtime(true);
                 $batchId = 'unknown';
 
                 $pipeline->load(
                     StepCode::fromString('loader'),
-                    new class($outputDir) implements LoaderInterface, FlushableInterface {
-                        private string $batchId = 'unknown';
-
-                        public function __construct(private readonly string $outputDir) {}
+                    new class implements LoaderInterface, FlushableInterface {
 
                         /** @return Generator<null|ResultBucketInterface<mixed>> */
                         public function load(): Generator

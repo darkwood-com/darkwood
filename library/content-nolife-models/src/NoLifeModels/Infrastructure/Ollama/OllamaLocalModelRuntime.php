@@ -106,7 +106,7 @@ final class OllamaLocalModelRuntime implements LocalModelRuntimeInterface
         $tokensPerSecond = null;
         if (null !== $evalCount && $evalCount > 0 && null !== $evalDurationNs && $evalDurationNs > 0) {
             $seconds = $evalDurationNs / 1_000_000_000;
-            $tokensPerSecond = $seconds > 0 ? $evalCount / $seconds : null;
+            $tokensPerSecond = $evalCount / $seconds;
         }
 
         return new InferenceMetrics(

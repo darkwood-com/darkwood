@@ -12,6 +12,6 @@ final class AgentOutputTest extends TestCase
         $output = new AgentOutput(['ok' => true], ['artifact.md'], ['meta' => 1]);
         $json = json_encode($output, \JSON_THROW_ON_ERROR);
 
-        self::assertIsString($json);
+        self::assertJson($json);
     }
 }

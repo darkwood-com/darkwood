@@ -49,7 +49,7 @@ final class MarioAgentOrchestrator
         } catch (\Throwable) {
             throw new \RuntimeException('AI generation failed. Check provider access and retry. No level was generated.');
         }
-        $resultText = \is_string($content) ? $content : json_encode($content, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        $resultText = $content;
         $payload = $this->extractJsonPayload($resultText);
 
         return [

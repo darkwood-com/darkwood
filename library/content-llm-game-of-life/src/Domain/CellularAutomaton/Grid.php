@@ -132,9 +132,6 @@ final class Grid
             }
 
             foreach ($row as $state) {
-                if (!$state instanceof CellState) {
-                    throw new InvalidArgumentException('Grid must contain only CellState values.');
-                }
             }
         }
     }

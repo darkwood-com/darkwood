@@ -12,7 +12,6 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 use function count;
 use function in_array;
-use function is_array;
 
 final readonly class DarkwoodActionProcessor implements ProcessorInterface
 {
@@ -22,7 +21,7 @@ final readonly class DarkwoodActionProcessor implements ProcessorInterface
 
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): mixed
     {
-        if (!$data instanceof DarkwoodMcpActionInput || !is_array($data->query)) {
+        if (!$data instanceof DarkwoodMcpActionInput) {
             throw new BadRequestHttpException('A query object is required.');
         }
         if ([] !== array_diff(array_keys($context['mcp_data'] ?? []), ['query'])) {

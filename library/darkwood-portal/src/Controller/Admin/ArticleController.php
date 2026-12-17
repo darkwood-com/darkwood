@@ -64,7 +64,7 @@ class ArticleController extends AbstractController
 
         $entity->setUpdated(new DateTime());
         $entityTranslation = $entity->getOneTranslation($request->getLocale());
-        if (!$entityTranslation instanceof ArticleTranslation || $entityTranslation->getLocale() !== $request->getLocale()) {
+        if ($entityTranslation->getLocale() !== $request->getLocale()) {
             $entityTranslation = new ArticleTranslation();
             $entityTranslation->setLocale($request->getLocale());
             $entity->addTranslation($entityTranslation);
@@ -78,7 +78,6 @@ class ArticleController extends AbstractController
     #[Route('/{_locale}/articles/delete/{id}', name: 'admin_article_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var Article $article */
         $article = $this->articleService->findOneToEdit($id);
         if (!$article) {
             throw $this->createNotFoundException('Article not found');

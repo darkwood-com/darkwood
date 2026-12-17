@@ -29,7 +29,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 
 #[AsCommand(
     name: 'voice:worker',
@@ -79,10 +78,6 @@ final class VoiceWorkerCommand extends Command
         ));
 
         $receiver = $this->transportProvider->getTransportForSession($sessionId);
-        if (!$receiver instanceof ReceiverInterface) {
-            $io->error('Transport does not support receiving.');
-            return Command::FAILURE;
-        }
 
         $driver = new FiberDriver();
 

@@ -22,7 +22,7 @@ final class NotFoundExceptionSubscriberTest extends TestCase
         (new NotFoundExceptionSubscriber())->onKernelException($event);
 
         self::assertSame(404, $event->getResponse()?->getStatusCode());
-        self::assertStringContainsString('Page not found', (string) $event->getResponse()?->getContent());
+        self::assertStringContainsString('Page not found', (string) $event->getResponse()->getContent());
 
         $serverError = new ExceptionEvent($kernel, Request::create('/broken'), HttpKernelInterface::MAIN_REQUEST, new RuntimeException());
         (new NotFoundExceptionSubscriber())->onKernelException($serverError);

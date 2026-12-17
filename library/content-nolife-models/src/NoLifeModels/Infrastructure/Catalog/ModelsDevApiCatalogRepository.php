@@ -88,9 +88,6 @@ final class ModelsDevApiCatalogRepository implements ModelCatalogRepositoryInter
     {
         $rows = [];
         foreach ($entries as $e) {
-            if (!$e instanceof ModelCatalogEntry) {
-                continue;
-            }
             $rows[] = self::entryToPlainRow($e);
         }
 

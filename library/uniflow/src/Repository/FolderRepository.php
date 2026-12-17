@@ -70,7 +70,7 @@ class FolderRepository extends ServiceEntityRepository
         if ($level === 1) {
             $qb->andWhere('f.slug = :slug')->setParameter('slug', $slug);
             $qb->andWhere('f.parent IS NULL');
-        } elseif ($level > 1) {
+        } else {
             for ($i = $level - 2; $i >= 0; $i--) {
                 $slug = $path[$i];
                 if ($i === $level - 2) {

@@ -140,10 +140,10 @@ class PageRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param string $ref
-     * @param string $host
-     * @param null   $locale
-     * @param null   $ttl
+     * @param string      $ref
+     * @param string      $host
+     * @param null|string $locale
+     * @param null        $ttl
      *
      * @throws NonUniqueResultException
      */

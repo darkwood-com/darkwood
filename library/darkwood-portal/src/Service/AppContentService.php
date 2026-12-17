@@ -72,7 +72,7 @@ class AppContentService
     /**
      * Find one to edit.
      *
-     * @param string $id
+     * @param int $id
      */
     public function findOneToEdit($id): ?AppContent
     {

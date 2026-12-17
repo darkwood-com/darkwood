@@ -69,7 +69,7 @@ final class LambdaEvaluationService
 
         return [
             ...$this->primitiveBindings($context, $primitiveNames),
-            ...array_values($arguments),
+            ...$arguments,
         ];
     }
 

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Behat\Transliterator\Transliterator;
-use Doctrine\Common\Comparable;
 use Gedmo\Sluggable\Util\Urlizer;
 use Http\Discovery\MessageFactoryDiscovery;
 use Http\Discovery\Psr17FactoryDiscovery;
@@ -38,7 +37,7 @@ foreach ([Taxon::class, ProductVariant::class] as $class) {
     $second = new $class();
     $first->setCode('blue');
     $second->setCode('blue');
-    $check($first instanceof Comparable && 0 === $first->compareTo($second), $class);
+    $check(0 === $first->compareTo($second), $class);
     $second->setCode('green');
     $check(0 !== $first->compareTo($second), $class);
 }

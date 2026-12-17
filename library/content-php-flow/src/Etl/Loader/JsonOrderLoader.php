@@ -20,7 +20,7 @@ final class JsonOrderLoader implements Loader
             $rows->all()
         );
 
-        $batchId = $context->batch?->id ?? 'unknown';
+        $batchId = $context->batch->id ?? 'unknown';
         $file = $context->outputDir.'/orders-'.$batchId.'.json';
 
         if (!is_dir($context->outputDir)) {

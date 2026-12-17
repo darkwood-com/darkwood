@@ -84,7 +84,7 @@ class RsaUtil
         $decrypted = "";
         $part_len = $this->key_len / 8;
         //url  中的get传值默认会吧+号过滤成' '，替换回来就好了
-        str_replace('% ', '+', $encrypted);
+        $encrypted = str_replace('% ', '+', $encrypted);
         echo $encrypted;
         $base64_decoded = base64_decode($encrypted);
         $parts = str_split($base64_decoded, $part_len);

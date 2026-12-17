@@ -22,7 +22,7 @@ final readonly class ScrapeUrl implements ProcessorInterface
             $parts = explode('TAGS:', $this->service->generate($data->url), 2);
             $tags = array_map('trim', explode(',', $parts[1] ?? ''));
 
-            return new Summary($data->url, trim($parts[0]), array_values(array_filter($tags, 'strlen')));
+            return new Summary($data->url, trim($parts[0]), array_values(array_filter($tags, static fn (string $tag): bool => $tag !== '')));
         } catch (\Exception) {
             // Preserve the original HTTP envelope without disclosing upstream diagnostics.
             return new JsonResponse(['error' => 'Unable to summarize this page.'], 500);

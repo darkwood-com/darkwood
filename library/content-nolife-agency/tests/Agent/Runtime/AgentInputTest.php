@@ -12,6 +12,6 @@ final class AgentInputTest extends TestCase
         $input = new AgentInput(['a' => 1], ['b' => 2]);
         $json = json_encode($input, \JSON_THROW_ON_ERROR);
 
-        self::assertIsString($json);
+        self::assertJson($json);
     }
 }

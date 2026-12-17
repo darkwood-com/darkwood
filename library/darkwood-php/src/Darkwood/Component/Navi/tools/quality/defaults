@@ -30,7 +30,17 @@ fi
 case "$1" in
     phpstan)
         [[ ${#sources[@]} -gt 0 ]]
-        tool phpstan analyse --level=3 --memory-limit=1G --no-progress "${sources[@]}" ;;
+        package_type=$(php -r 'echo json_decode(file_get_contents("composer.json"), true, flags: JSON_THROW_ON_ERROR)["type"] ?? "";')
+        case "$package_type" in
+            library|symfony-bundle) level=6 ;;
+            *) level=5 ;;
+        esac
+        status=0
+        tool phpstan analyse -c "$here/doctrine.php" --level="$level" --memory-limit=1G --no-progress "${sources[@]}" || status=$?
+        if [[ -f tools/phpstan/check-api ]]; then
+            tool phpstan analyse --level=8 --memory-limit=1G --no-progress src/Api || status=$?
+        fi
+        exit "$status" ;;
     php-cs-fixer)
         [[ ${#sources[@]} -gt 0 ]]
         tool php-cs-fixer fix --config="$here/style.php" --allow-unsupported-php-version=yes --using-cache=no --dry-run --diff "${sources[@]}" ;;

@@ -542,7 +542,7 @@ final class GenerateVideoCliCommand extends Command
         } elseif ($isFake && $fallback) {
             $lines[] = '  Real provider attempted: <info>yes</> (failed)';
             $lines[] = '  Fake fallback used: <comment>yes</>';
-        } elseif ($isFake && !$fallback) {
+        } elseif ($isFake) {
             $lines[] = '  Real provider attempted: <comment>no</>';
             $lines[] = '  Fake fallback used: <info>no</>';
             $lines[] = '  <comment>Tip:</> enable Replicate (video/voice), set <options=bold>VIDEO_REAL_FOR_FIRST_SCENE_ONLY=1</> for all scenes real (or <options=bold>=0</> for scene 1 only), and configure <options=bold>VIDEO_VIDEO_REPLICATE_API_TOKEN</>.';

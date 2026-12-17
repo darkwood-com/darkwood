@@ -263,6 +263,9 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
 
     private function renderDocumentCard(string $type, array $data): ?HtmlElement
     {
+        if (!in_array($type, ['slide', 'page', 'flow'], true)) {
+            return null;
+        }
         [$product, $urlPattern, $coverPattern] = match ($type) {
             'slide' => [
                 'Darkwood Slide',

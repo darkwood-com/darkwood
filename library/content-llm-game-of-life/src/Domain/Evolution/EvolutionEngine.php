@@ -60,6 +60,6 @@ final readonly class EvolutionEngine
             }
         }
 
-        return array_values(array_slice($next, 0, $targetSize));
+        return array_slice($next, 0, $targetSize);
     }
 }

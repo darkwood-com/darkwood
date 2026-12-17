@@ -147,10 +147,8 @@ class Armor
     public function setImage(File $image): void
     {
         $this->image = $image;
-        if ($image) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getImageName(): ?string

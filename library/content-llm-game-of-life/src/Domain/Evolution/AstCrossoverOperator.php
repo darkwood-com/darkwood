@@ -31,17 +31,17 @@ final readonly class AstCrossoverOperator
 
         $childA = [
             'type' => 'sequence',
-            'nodes' => array_values(array_merge(
+            'nodes' => array_merge(
                 array_slice($leftNodes, 0, $leftPoint),
                 array_slice($rightNodes, $rightPoint),
-            )),
+            ),
         ];
         $childB = [
             'type' => 'sequence',
-            'nodes' => array_values(array_merge(
+            'nodes' => array_merge(
                 array_slice($rightNodes, 0, $rightPoint),
                 array_slice($leftNodes, $leftPoint),
-            )),
+            ),
         ];
 
         return [$this->ensureNextNode($childA), $this->ensureNextNode($childB)];
@@ -59,6 +59,6 @@ final readonly class AstCrossoverOperator
             $nodes[] = ['type' => 'next'];
         }
 
-        return ['type' => 'sequence', 'nodes' => array_values($nodes)];
+        return ['type' => 'sequence', 'nodes' => $nodes];
     }
 }

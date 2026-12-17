@@ -75,6 +75,6 @@ class CommonWebTestCase extends WebTestCase
             $this->assertNull($result, "HTML for page url {$request->getUri()} is not valid, check {$result}");
         }*/
 
-        self::assertTrue(true);
+        $this->validatePageUrl($url);
     }
 }

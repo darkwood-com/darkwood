@@ -807,7 +807,6 @@ final class Preprocessor
         '>' => $left > $right ? 1 : 0,
         '<=' => $left <= $right ? 1 : 0,
         '>=' => $left >= $right ? 1 : 0,
-        default => $left,
       };
     }
     return $left;
@@ -868,7 +867,6 @@ final class Preprocessor
         '*' => $left * $right,
         '/' => $right !== 0 ? intdiv($left, $right) : 0,
         '%' => $right !== 0 ? $left % $right : 0,
-        default => $left,
       };
     }
     return $left;

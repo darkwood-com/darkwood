@@ -25,7 +25,7 @@ final class DarkwoodStateTool implements ToolFactoryInterface
     {
         foreach ($this->client->listTools()->tools as $remote) {
             if ('get_darkwood_state' === $remote->name && true === $remote->annotations?->readOnlyHint) {
-                yield new Tool(new ExecutionReference(self::class), $remote->name, $remote->description ?? 'Observe the existing Darkwood player.', $remote->inputSchema, effectHints: new ToolEffectHints(readOnlyHint: true, destructiveHint: false, idempotentHint: true));
+                yield new Tool(new ExecutionReference(self::class), $remote->name, $remote->description ?? 'Observe the existing Darkwood player.', ToolParameters::fromSchema($remote->inputSchema), effectHints: new ToolEffectHints(readOnlyHint: true, destructiveHint: false, idempotentHint: true));
 
                 return;
             }

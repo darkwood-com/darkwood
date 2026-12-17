@@ -781,7 +781,7 @@ class DarkwoodGameService
         $sessionDailyKey = 'fightDaily:' . $player->getId();
         $sessionDaily = $this->getActiveSession()->get($sessionDailyKey);
         $enemy = $this->getOrCreateDailyEnemy();
-        if (!is_array($sessionDaily) && $enemy) {
+        if (!is_array($sessionDaily)) {
             $sessionDaily = ['player_current_life' => $user->getPlayer()->getLifeMax(), 'player_life_lose' => 0, 'enemy_current_life' => $enemy->getPlayer()->getLifeMax(), 'enemy_life_lose' => 0];
         }
 
@@ -898,7 +898,7 @@ class DarkwoodGameService
                     $token->setUser($user);
                     $session = $request->getSession();
                     $lastUsernameKey = SecurityRequestAttributes::LAST_USERNAME;
-                    $lastUsername = $session instanceof SessionInterface ? $session->get($lastUsernameKey) : '';
+                    $lastUsername = $session->get($lastUsernameKey);
                     $csrfToken = $this->tokenManager->getToken('authenticate')->getValue();
                     $parameters['last_username'] = $lastUsername;
                     $parameters['csrf_token'] = $csrfToken;
@@ -918,7 +918,7 @@ class DarkwoodGameService
 
             $session = $request->getSession();
             $lastUsernameKey = SecurityRequestAttributes::LAST_USERNAME;
-            $lastUsername = $session instanceof SessionInterface ? $session->get($lastUsernameKey) : '';
+            $lastUsername = $session->get($lastUsernameKey);
             $csrfToken = $this->tokenManager->getToken('authenticate')->getValue();
             $parameters['last_username'] = $lastUsername;
             $parameters['csrf_token'] = $csrfToken;
@@ -969,7 +969,7 @@ class DarkwoodGameService
 
         if ($parameters['state'] === 'users') {
             $query = $this->userService->findActiveQuery();
-            $request->query->set('sort', $pagination?->sort ?? '');
+            $request->query->set('sort', $pagination->sort ?? '');
             $users = $this->paginator->paginate($query, PageNumber::fromRequest($request, 56), 56);
             $parameters['users'] = $users;
 
@@ -978,7 +978,7 @@ class DarkwoodGameService
 
         if ($parameters['state'] === 'rank') {
             $query = $this->findActiveQuery($parameters['mode']);
-            $request->query->set('sort', $pagination?->sort ?? '');
+            $request->query->set('sort', $pagination->sort ?? '');
             $players = $this->paginator->paginate($query, PageNumber::fromRequest($request, 56), 56);
             $parameters['players'] = $players;
 
@@ -1002,7 +1002,7 @@ class DarkwoodGameService
             }
 
             $query = $this->commentService->findActiveCommentByPageQuery($page);
-            $request->query->set('sort', $pagination?->sort ?? '');
+            $request->query->set('sort', $pagination->sort ?? '');
             $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
             $parameters['form'] = $form->createView();
             $parameters['comments'] = $comments;

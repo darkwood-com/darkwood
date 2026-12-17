@@ -9,6 +9,7 @@ use App\Repository\ContactRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use LogicException;
 
 class ContactService
 {
@@ -20,7 +21,11 @@ class ContactService
     public function __construct(
         protected EntityManagerInterface $em
     ) {
-        $this->contactRepository = $this->em->getRepository(Contact::class);
+        $repository = $this->em->getRepository(Contact::class);
+        if (!$repository instanceof ContactRepository) {
+            throw new LogicException('Expected ContactRepository.');
+        }
+        $this->contactRepository = $repository;
     }
 
     public function save(Contact $contact): Contact

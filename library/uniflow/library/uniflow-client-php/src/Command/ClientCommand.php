@@ -84,7 +84,7 @@ class ClientCommand extends Command
             // Create program instance and run flows
             $program = new Program($programData);
             $flows = $program->deserializeFlowsData();
-            $runner = new Runner($commandArgs, $api, $this->agentBridge);
+            $runner = new Runner($this->agentBridge);
             $runner->run($flows);
 
             $io->success('Program execution completed successfully');

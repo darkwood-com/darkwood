@@ -31,7 +31,7 @@ final class BlackfireSignalHandler
         return $signals;
     }
 
-    public function handleSignal(int $signal, callable $onStop): int|false
+    public function handleSignal(int $signal, callable $onStop): false
     {
         if (\in_array($signal, [\SIGTERM, \SIGINT], true)) {
             $onStop('Signal received, stopping after current task.');

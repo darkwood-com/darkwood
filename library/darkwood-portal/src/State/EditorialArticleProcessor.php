@@ -143,7 +143,7 @@ final readonly class EditorialArticleProcessor implements ProcessorInterface
             $coverImageUrl = trim($coverImageUrl);
             $applied = 0;
             foreach ($article->getTranslations() as $translation) {
-                if (!$translation instanceof ArticleTranslation || $this->articleService->hasUsableCover($translation)) {
+                if ($this->articleService->hasUsableCover($translation)) {
                     continue;
                 }
 
@@ -162,9 +162,6 @@ final readonly class EditorialArticleProcessor implements ProcessorInterface
         $coveredTranslations = $this->articleService->applyEditorialCover($article, $payload);
         $this->articleService->saveEditorialPublication($article, $payload, $coveredTranslations);
         $primaryTranslation = $article->getOneTranslation('en');
-        if (!$primaryTranslation instanceof ArticleTranslation) {
-            $primaryTranslation = $article->getTranslations()->first();
-        }
 
         $translationSlugs = [];
         foreach ($article->getTranslations() as $translation) {
@@ -175,7 +172,7 @@ final readonly class EditorialArticleProcessor implements ProcessorInterface
             'id' => $article->getId(),
             'covered_translations' => $coveredTranslations,
             'generation_id' => $article->getGenerationId(),
-            'slug' => $primaryTranslation instanceof ArticleTranslation ? $primaryTranslation->getSlug() : null,
+            'slug' => $primaryTranslation->getSlug(),
             'translation_slugs' => $translationSlugs,
             'status' => $existing instanceof Article ? 'updated' : 'created',
         ];

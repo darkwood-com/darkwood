@@ -36,6 +36,6 @@ final class WorkflowDefinitionValidatorTest extends TestCase
         $loader = new WorkflowDefinitionLoader(dirname(__DIR__, 2).'/config/agency-workflows');
         $validator = new WorkflowDefinitionValidator($registry);
         $validator->validate($loader->load('client-website'));
-        self::assertTrue(true);
+        $this->expectNotToPerformAssertions();
     }
 }

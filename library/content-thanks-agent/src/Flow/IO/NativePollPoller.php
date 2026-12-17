@@ -55,10 +55,6 @@ final class NativePollPoller implements PollerInterface
         $readyRead = [];
         $readyWrite = [];
 
-        if (!is_iterable($events)) {
-            return [[], []];
-        }
-
         foreach ($events as $event) {
             $meta = $map[spl_object_id($event)];
             if ('read' === $meta['mode']) {

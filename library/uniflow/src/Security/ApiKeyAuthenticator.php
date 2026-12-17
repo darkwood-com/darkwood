@@ -81,8 +81,6 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
      *
      *      return array('api_key' => $request->headers->get('X-API-TOKEN'));
      *
-     * @return mixed Any non-null value
-     *
      * @throws UnexpectedValueException If null is returned
      */
     public function authenticate(Request $request): Passport

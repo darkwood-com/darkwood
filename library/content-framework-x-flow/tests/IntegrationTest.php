@@ -7,9 +7,7 @@ namespace App\Tests;
 use App\AppFactory;
 use App\Http\JsonErrorHandler;
 use PHPUnit\Framework\TestCase;
-use Psr\Http\Message\ResponseInterface;
 use React\Http\Message\ServerRequest;
-use function React\Async\await;
 
 final class IntegrationTest extends TestCase
 {
@@ -48,9 +46,6 @@ final class IntegrationTest extends TestCase
         );
 
         $response = $app($request);
-        if (!$response instanceof ResponseInterface) {
-            $response = await($response);
-        }
 
         self::assertSame(201, $response->getStatusCode());
         $report = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Security\DarkwoodOidcClient;
+use ArrayObject;
 use LogicException;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -26,9 +27,10 @@ final class DarkwoodOidcClientTest extends TestCase
             'token_endpoint' => 'https://id.example/token',
             'jwks_uri' => 'https://id.example/jwks',
         ];
-        $query = [];
+        /** @var ArrayObject<string, string> $query */
+        $query = new ArrayObject();
         $encode = static fn (string $value): string => rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
-        $http = new MockHttpClient(static function (string $method, string $url, array $options) use (&$query, $encode, $key, $rsa, $metadata): MockResponse {
+        $http = new MockHttpClient(static function (string $method, string $url, array $options) use ($query, $encode, $key, $rsa, $metadata): MockResponse {
             $payload = match ($url) {
                 'https://id.example/.well-known/openid-configuration' => $metadata,
                 'https://id.example/jwks' => [
@@ -61,7 +63,8 @@ final class DarkwoodOidcClientTest extends TestCase
         $session = new Session(new MockArraySessionStorage());
         $begin = Request::create('/auth/continue');
         $begin->setSession($session);
-        parse_str(parse_url($client->buildAuthorizeUrl($begin), PHP_URL_QUERY), $query);
+        parse_str(parse_url($client->buildAuthorizeUrl($begin), PHP_URL_QUERY), $parameters);
+        $query->exchangeArray($parameters);
         self::assertSame('openid email', $query['scope']);
         $callback = Request::create('/auth/callback?' . http_build_query(['code' => 'test-code', 'state' => $query['state']]));
         $callback->setSession($session);

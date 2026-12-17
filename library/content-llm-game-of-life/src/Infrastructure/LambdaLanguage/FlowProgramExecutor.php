@@ -102,7 +102,6 @@ final readonly class FlowProgramExecutor implements ProgramExecutorInterface
             'mirror' => [[
                 'axis' => $node['axis'] ?? null,
             ]],
-            'next' => [],
             default => [],
         };
 

@@ -18,7 +18,6 @@ final class FetchJob implements JobInterface
 
     public function __invoke($data): RawDocument
     {
-        assert($data instanceof DocumentRequest);
 
         return new RawDocument($data->uri, $this->source->fetch($data->uri));
     }

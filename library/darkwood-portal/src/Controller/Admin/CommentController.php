@@ -62,7 +62,6 @@ class CommentController extends AbstractController
     #[Route('/{_locale}/comments/delete/{id}', name: 'admin_comment_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var Comment $comment */
         $comment = $this->commentService->findOneToEdit($id);
         if (!$comment) {
             throw $this->createNotFoundException('Comment not found');

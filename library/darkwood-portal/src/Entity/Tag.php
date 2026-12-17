@@ -50,7 +50,7 @@ class Tag implements Stringable
     {
         $tagTs = $this->getOneTranslation();
 
-        return $tagTs ? $tagTs->getTitle() : '';
+        return $tagTs->getTitle();
     }
 
     /**

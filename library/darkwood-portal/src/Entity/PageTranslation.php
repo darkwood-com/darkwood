@@ -255,10 +255,8 @@ class PageTranslation implements Stringable
     public function setImage(File $image): void
     {
         $this->image = $image;
-        if ($image) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getImageName(): ?string
@@ -285,10 +283,8 @@ class PageTranslation implements Stringable
     public function setThumbnailImage(File $thumbnailImage): void
     {
         $this->thumbnailImage = $thumbnailImage;
-        if ($thumbnailImage) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getThumbnailImageName(): ?string
@@ -405,10 +401,8 @@ class PageTranslation implements Stringable
     public function setTwitterImage(File $twitterImage): void
     {
         $this->twitterImage = $twitterImage;
-        if ($twitterImage) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getTwitterImageName(): ?string
@@ -465,10 +459,8 @@ class PageTranslation implements Stringable
     public function setOgImage($ogImage): void
     {
         $this->ogImage = $ogImage;
-        if ($ogImage) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getOgImageName(): ?string

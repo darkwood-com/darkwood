@@ -10,6 +10,7 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Exception;
+use LogicException;
 use Symfony\Component\Uid\Uuid;
 
 class ConfigService
@@ -22,7 +23,11 @@ class ConfigService
     public function __construct(
         protected EntityManagerInterface $em
     ) {
-        $this->configRepository = $this->em->getRepository(Config::class);
+        $repository = $this->em->getRepository(Config::class);
+        if (!$repository instanceof ConfigRepository) {
+            throw new LogicException('Expected ConfigRepository.');
+        }
+        $this->configRepository = $repository;
     }
 
     public function save(Config $config): Config
@@ -61,7 +66,7 @@ class ConfigService
     public function updateConfig(Config $config, array $data): bool
     {
         if (isset($data['mediumToken'])) {
-            $config->setMediumToken($data['mediumToken']);
+            return false; // The discontinued Medium integration cannot persist credentials.
         }
 
         try {
@@ -81,7 +86,7 @@ class ConfigService
     public function getJson(Config $config): array
     {
         return [
-            'mediumToken' => $config->getMediumToken(),
+            'mediumToken' => null,
         ];
     }
 }

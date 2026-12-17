@@ -36,6 +36,8 @@ use function is_string;
 #[Route(host: '%blog_host%')]
 class BlogController extends AbstractController
 {
+    use PortalUser;
+
     public function __construct(
         private readonly CommonController $commonController,
         private readonly TranslatorInterface $translator,
@@ -51,9 +53,9 @@ class BlogController extends AbstractController
     {
         $page = $this->commonController->getPage($request, $ref);
         $query = $this->articleService->findActivesQueryBuilder($request->getLocale());
-        $request->query->set('sort', $pagination?->sort ?? '');
+        $request->query->set('sort', $pagination->sort ?? '');
 
-        $articles = $this->paginator->paginate($query, $pagination?->page ?? 1, 10);
+        $articles = $this->paginator->paginate($query, $pagination->page ?? 1, 10);
         $lastAutoArticle = $this->articleService->findLatestAutoArticle($request->getLocale());
         $lastWatchArticle = $this->articleService->findLatestWatchArticle($request->getLocale());
         $lastReleaseArticle = $this->articleService->findLatestReleaseArticle($request->getLocale());
@@ -92,7 +94,7 @@ class BlogController extends AbstractController
             ArticleType::Creator => $this->articleService->findCreatorActivesQueryBuilder($locale),
             default => throw $this->createNotFoundException(),
         };
-        $articles = $this->paginator->paginate($query, $pagination?->page ?? 1, 10);
+        $articles = $this->paginator->paginate($query, $pagination->page ?? 1, 10);
 
         return $this->render('blog/pages/home.html.twig', [
             'page' => $page,
@@ -122,7 +124,7 @@ class BlogController extends AbstractController
     {
         $locale = $request->getLocale();
         $tag = $tags->findPublishedSummaries($locale, $id)[0] ?? throw $this->createNotFoundException();
-        $listed = $this->paginator->paginate($articles->findPublishedByTagQueryBuilder($id, $locale), $pagination?->page ?? 1, 10);
+        $listed = $this->paginator->paginate($articles->findPublishedByTagQueryBuilder($id, $locale), $pagination->page ?? 1, 10);
 
         return $this->render('blog/pages/tag.html.twig', [
             'page' => $this->commonController->getPage($request, 'home'),
@@ -223,7 +225,7 @@ class BlogController extends AbstractController
         }
 
         $comment = new CommentArticle();
-        $comment->setUser($this->getUser());
+        $comment->setUser($this->portalUser());
         $comment->setPage($page->getPage());
         $comment->setArticle($article);
 
@@ -241,7 +243,7 @@ class BlogController extends AbstractController
         $query = $this->commentService->findActiveCommentByArticleQuery($article);
         $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
-        $isPremiumUser = $this->entitlementService->isPremium($this->getUser());
+        $isPremiumUser = $this->entitlementService->isPremium($this->portalUser());
 
         $translation = $article->getOneTranslation($request->getLocale());
         $safeMarkdown = DarkwoodEmbedExtension::usedIn((string) $translation->getContent())
@@ -266,7 +268,7 @@ class BlogController extends AbstractController
             'form' => $form,
             'comments' => $comments,
             'isPremiumUser' => $isPremiumUser,
-            'reactionSummary' => $this->articleReactionService->getSummary($article, $this->getUser()),
+            'reactionSummary' => $this->articleReactionService->getSummary($article, $this->portalUser()),
             'reactionEmojis' => $this->articleReactionService->getAvailableEmojis(),
             'relatedArticles' => $this->articleService->findRelatedArticles($article, $request->getLocale(), 4),
         ]);
@@ -296,7 +298,7 @@ class BlogController extends AbstractController
             throw $this->createNotFoundException('Article not found !');
         }
 
-        $user = $this->getUser();
+        $user = $this->portalUser();
         if (!$user instanceof User) {
             return new JsonResponse(['error' => 'Authentication required.'], Response::HTTP_UNAUTHORIZED);
         }
@@ -313,6 +315,6 @@ class BlogController extends AbstractController
      */
     private function buildReactionSummaries(array $articles): array
     {
-        return $this->articleReactionService->getSummariesForArticles($articles, $this->getUser());
+        return $this->articleReactionService->getSummariesForArticles($articles, $this->portalUser());
     }
 }

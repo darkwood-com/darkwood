@@ -13,8 +13,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 
 #[Route('/api/v1/uniflow/config')]
@@ -27,9 +25,6 @@ class ConfigController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
-            throw new AccessDeniedException('This config does not have access to this section.');
-        }
 
         $config = $this->configService->findOne();
         if (!$config instanceof Config) {
@@ -44,9 +39,6 @@ class ConfigController extends AbstractController
     {
         /** @var User $user */
         $user = $this->getUser();
-        if (!$user instanceof UserInterface) {
-            throw new AccessDeniedException('This config does not have access to this section.');
-        }
 
         $config = $this->configService->findOne();
         if (!$config instanceof Config) {

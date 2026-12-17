@@ -11,6 +11,7 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Exception;
+use LogicException;
 use Symfony\Component\Uid\Uuid;
 
 class FolderService
@@ -23,7 +24,11 @@ class FolderService
     public function __construct(
         protected EntityManagerInterface $em
     ) {
-        $this->folderRepository = $this->em->getRepository(Folder::class);
+        $repository = $this->em->getRepository(Folder::class);
+        if (!$repository instanceof FolderRepository) {
+            throw new LogicException('Expected FolderRepository.');
+        }
+        $this->folderRepository = $repository;
     }
 
     public function save(Folder $folder): Folder

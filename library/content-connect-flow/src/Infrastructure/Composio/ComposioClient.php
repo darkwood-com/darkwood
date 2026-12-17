@@ -53,7 +53,7 @@ final class ComposioClient
             'headers' => $this->headers(),
             'query' => array_filter([
                 'user_ids' => $userId,
-            ], static fn (mixed $v): bool => $v !== null && $v !== ''),
+            ], static fn (mixed $v): bool => $v !== ''),
         ]);
 
         if ($response->getStatusCode() !== 200) {

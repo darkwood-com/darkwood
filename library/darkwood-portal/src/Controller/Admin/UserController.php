@@ -62,7 +62,6 @@ class UserController extends AbstractController
     #[Route('/{_locale}/users/delete/{id}', name: 'admin_user_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var User $user */
         $user = $this->userService->findOneToEdit($id);
         if (!$user) {
             throw $this->createNotFoundException('User not found');

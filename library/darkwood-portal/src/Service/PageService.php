@@ -203,7 +203,7 @@ class PageService
     /**
      * Find one to edit.
      *
-     * @param string $id
+     * @param int $id
      */
     public function findOneToEdit($id): ?Page
     {
@@ -230,8 +230,8 @@ class PageService
     }
 
     /**
-     * @param null $locale
-     * @param null $type
+     * @param null|string $locale
+     * @param null|string $type
      *
      * @return Page[]
      */

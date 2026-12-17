@@ -144,11 +144,6 @@ final class Lexer
     return $this->tokens;
   }
 
-  private function currentLoc(): SourceLoc
-  {
-    return new SourceLoc(fileId: $this->fileId, offset: $this->pos);
-  }
-
   private function byteAt(int $index): int
   {
     return ord($this->source[$index]);

@@ -51,7 +51,7 @@ final readonly class AstMutationOperator
             $nodes[] = ['type' => 'next'];
         }
 
-        return ['type' => 'sequence', 'nodes' => array_values($nodes)];
+        return ['type' => 'sequence', 'nodes' => $nodes];
     }
 
     /**

@@ -24,7 +24,7 @@ final readonly class DarkwoodStateProvider implements ProviderInterface
         private DarkwoodResultNormalizer $normalizer,
     ) {}
 
-    public function provide(Operation $operation, array $uriVariables = [], array $context = []): array|JsonResponse|null
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): ?JsonResponse
     {
         $request = $this->requestStack->getCurrentRequest();
         if (!$request instanceof Request) {

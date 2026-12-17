@@ -61,7 +61,6 @@ class SiteController extends AbstractController
     #[Route('/{_locale}/sites/delete/{id}', name: 'admin_site_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var Site $site */
         $site = $this->siteService->findOneToEdit($id);
         if (!$site) {
             throw $this->createNotFoundException('Site not found');

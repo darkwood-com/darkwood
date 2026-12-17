@@ -18,7 +18,7 @@ final readonly class HelloCvProfileProvider implements ProviderInterface
         private HelloCvRepositoryService $helloCvRepository,
     ) {}
 
-    public function provide(Operation $operation, array $uriVariables = [], array $context = []): ?HelloCvProfile
+    public function provide(Operation $operation, array $uriVariables = [], array $context = []): HelloCvProfile
     {
         return $this->helloCvRepository->getProfile();
     }

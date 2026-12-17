@@ -49,6 +49,5 @@ final class ImplementationCoupledTest extends TestCase
         $flow->await();
 
         // Green. We never asserted what the excerpt *means*.
-        $this->assertTrue(true);
     }
 }

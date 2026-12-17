@@ -26,7 +26,7 @@ final readonly class CreateProgram implements ProcessorInterface
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): Program
     {
         $user = $this->security->getUser();
-        if (!$user instanceof ShopUser || !$data instanceof Program) {
+        if (!$user instanceof ShopUser) {
             throw new AccessDeniedException();
         }
 

@@ -11,17 +11,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\Yaml\Yaml;
-use Twig\Extra\Markdown\DefaultMarkdown as Markdown;
 
 use function count;
 
 #[Route('/', name: 'app_shop_')]
 class DocController extends AbstractController
 {
-    public function __construct(
-        private readonly Markdown $markdown,
-    ) {}
-
     #[Route('/docs/{slug?}', name: 'doc', methods: ['GET'])]
     public function doc(?string $slug = null): Response
     {

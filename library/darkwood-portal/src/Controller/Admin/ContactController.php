@@ -61,7 +61,6 @@ class ContactController extends AbstractController
     #[Route('/{_locale}/contacts/delete/{id}', name: 'admin_contact_delete')]
     public function delete(Request $request, $id): RedirectResponse
     {
-        /** @var Contact $contact */
         $contact = $this->contactService->findOneToEdit($id);
         if (!$contact) {
             throw $this->createNotFoundException('Contact not found');

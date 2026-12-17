@@ -348,7 +348,7 @@ class BlogArticleService
     /**
      * Find one to edit.
      *
-     * @param string $id
+     * @param int $id
      */
     public function findOneToEdit($id): ?Article
     {
@@ -382,8 +382,8 @@ class BlogArticleService
     }
 
     /**
-     * @param null $locale
-     * @param null $limit
+     * @param null|string $locale
+     * @param null|int    $limit
      *
      * @return Paginator<Article>
      */
@@ -567,7 +567,7 @@ class BlogArticleService
         $path = (string) parse_url($url, PHP_URL_PATH);
         $extension = pathinfo($path, PATHINFO_EXTENSION);
 
-        if (is_string($extension) && '' !== $extension) {
+        if ('' !== $extension) {
             return $extension;
         }
 

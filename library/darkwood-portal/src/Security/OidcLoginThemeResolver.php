@@ -58,7 +58,7 @@ final readonly class OidcLoginThemeResolver
         }
 
         $theme = $this->themeMap[$clientId] ?? self::DEFAULT_THEME;
-        if (!is_string($theme) || '' === $theme || 1 !== preg_match('/\A[a-z0-9_-]+\z/', $theme)) {
+        if (('' === $theme) || (1 !== preg_match('/\A[a-z0-9_-]+\z/', $theme))) {
             return $this->fallbackOrDefault($request);
         }
 

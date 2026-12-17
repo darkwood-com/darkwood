@@ -263,7 +263,6 @@ final readonly class DarkwoodOidcClient
 
     private function loadJwkSet(string $jwksUri): JWKSet
     {
-        /** @var array{keys: list<array<string, mixed>>} $jwks */
         $jwks = $this->cache->get($this->jwksCacheKey($jwksUri), function (ItemInterface $item) use ($jwksUri): array {
             $item->expiresAfter(3600);
             $response = $this->httpClient->request('GET', $jwksUri, ['max_redirects' => 0, 'timeout' => 8]);

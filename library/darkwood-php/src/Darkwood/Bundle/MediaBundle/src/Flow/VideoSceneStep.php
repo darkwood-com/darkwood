@@ -71,6 +71,7 @@ class VideoSceneStep
      * Runs generation + scene mux, persists this scene into project.json under a file lock (parallel-safe),
      * then returns data for the parent Flow (clip report ordering). Does not append parent clip reports.
      */
+    /** @return array<string, mixed> */
     public function processSceneForFork(VideoGenerationPayload $generation, int $sceneIndex): array
     {
         $payload = new VideoScenePayload($generation, $sceneIndex);
@@ -146,7 +147,7 @@ class VideoSceneStep
                 }
             }
 
-            if ($index === 0 && $benchmarkPresets !== [] && $firstSceneVideoOptions !== null) {
+            if ($index === 0 && $benchmarkPresets !== []) {
                 $baseVideo = $firstSceneVideoOptions;
                 unset($baseVideo['replicate_benchmark_presets']);
                 $this->sceneGenerationService->generateSceneWithVideoBenchmarkPresets(

@@ -5,21 +5,17 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\User\ShopUser as User;
-use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class AuthService
 {
     public function __construct(
-        private readonly EntityManagerInterface $em,
         private readonly UserService $userService,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly JWTTokenManagerInterface $jwtManager,
-        private readonly HttpClientInterface $httpClient,
         // private string $facebookAppId,
         // private string $facebookAppSecret,
         // private string $githubClientId,

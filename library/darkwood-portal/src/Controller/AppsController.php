@@ -20,6 +20,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route(host: '%apps_host%')]
 class AppsController extends AbstractController
 {
+    use PortalUser;
+
     public function __construct(
         private readonly CommonController $commonController,
         private readonly TranslatorInterface $translator,
@@ -94,7 +96,7 @@ class AppsController extends AbstractController
         }
 
         $comment = new CommentPage();
-        $comment->setUser($this->getUser());
+        $comment->setUser($this->portalUser());
         $comment->setPage($page->getPage());
 
         $form = $this->createForm(CommentType::class, $comment);

@@ -10,9 +10,6 @@ use App\Form\RegisterType;
 use App\Service\AuthService;
 use App\Service\ConfigService;
 use App\Service\UserService;
-use Doctrine\ORM\NonUniqueResultException;
-use Doctrine\ORM\OptimisticLockException;
-use Doctrine\ORM\ORMException;
 use Exception;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -86,9 +83,6 @@ class SecurityController extends AbstractController
     }
 
     /**
-     * @throws NonUniqueResultException
-     * @throws ORMException
-     * @throws OptimisticLockException
      * @throws TransportExceptionInterface
      */
     /**
@@ -126,9 +120,6 @@ class SecurityController extends AbstractController
      */
 
     /**
-     * @throws NonUniqueResultException
-     * @throws ORMException
-     * @throws OptimisticLockException
      * @throws TransportExceptionInterface
      */
     /**
@@ -165,11 +156,6 @@ class SecurityController extends AbstractController
      * }
      */
 
-    /**
-     * @throws NonUniqueResultException
-     * @throws ORMException
-     * @throws OptimisticLockException
-     */
     /**
      * #[Route(path: '/login/medium', name: 'api_login_medium', methods: ['POST'])]
      * public function mediumLogin(Request $request): JsonResponse
@@ -222,12 +208,6 @@ class SecurityController extends AbstractController
      * 'token' => $this->jwtTokenManager->create($user),
      * ]);
      * }
-     */
-
-    /**
-     * @throws NonUniqueResultException
-     * @throws ORMException
-     * @throws OptimisticLockException
      */
     #[Route(path: '/register', name: 'api_register', methods: ['POST'])]
     public function register(Request $request): JsonResponse

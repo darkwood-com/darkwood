@@ -127,7 +127,7 @@ class Article implements Stringable
     {
         $articleTs = $this->getOneTranslation();
 
-        return $articleTs ? $articleTs->getTitle() : '';
+        return $articleTs->getTitle();
     }
 
     /**

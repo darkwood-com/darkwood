@@ -15,10 +15,6 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
 #[Route('/api/v1/uniflow/auth')]
 class AuthController extends AbstractController
 {
-    public function __construct(
-        private readonly AuthService $authService
-    ) {}
-
     /*#[Route(path: '/login', name: 'api_auth_login', methods: ['POST'])]
     public function login(Request $request): JsonResponse
     {

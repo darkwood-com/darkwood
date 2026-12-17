@@ -60,7 +60,7 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
     private function processLine(string $line): void
     {
         try {
-            $payload = json_decode($line, true, JSON_THROW_ON_ERROR);
+            $payload = json_decode($line, true, flags: JSON_THROW_ON_ERROR);
             $method = $payload['method'] ?? null;
             $id = $payload['id'] ?? 0;
 
@@ -73,7 +73,7 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
             };
         } catch (\Throwable $e) {
             $response = $this->sendApplicationError($e);
-            $id = $payload['id'] ?? 0 ?? null;
+            $id = $payload['id'] ?? 0;
         }
 
         if (!$response) {
@@ -155,7 +155,6 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
 
     private function callCommand(string $commandName, array $parameters = []): array
     {
-        try {
             return [
                 'result' => [
                     'content' => [
@@ -166,9 +165,6 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
                     ],
                 ],
             ];
-        } catch (\Throwable $e) {
-            return $this->sendApplicationError($e);
-        }
     }
 
     private function sendProtocolError(string $message): array

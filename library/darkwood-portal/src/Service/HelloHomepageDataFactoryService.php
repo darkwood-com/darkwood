@@ -150,7 +150,7 @@ final readonly class HelloHomepageDataFactoryService
     {
         $primary = null;
         if ($proj->links !== []) {
-            $primary = $proj->links[0]['url'] ?? null;
+            $primary = $proj->links[0]['url'];
         }
 
         return [

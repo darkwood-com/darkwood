@@ -17,7 +17,6 @@ use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 use Twig\Environment;
@@ -27,6 +26,8 @@ use function array_slice;
 #[Route(host: '%hello_host%')]
 class HelloController extends AbstractController
 {
+    use PortalUser;
+
     public function __construct(
         private readonly Environment $twig,
         private readonly MailerInterface $mailer,
@@ -36,7 +37,6 @@ class HelloController extends AbstractController
         private readonly ContactSubmissionNotifier $contactSubmissionNotifier,
         private readonly HelloHomepageDataFactoryService $helloHomepageDataFactory,
         private readonly BlogArticleService $articleService,
-        private readonly CsrfTokenManagerInterface $tokenManager
     ) {}
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'hello_home', defaults: ['ref' => 'home'])]
@@ -48,7 +48,7 @@ class HelloController extends AbstractController
         if ('POST' === $request->getMethod()) {
             $form->handleRequest($request);
             if ($form->isSubmitted() && $form->isValid()) {
-                $contact->setUser($this->getUser());
+                $contact->setUser($this->portalUser());
                 $this->contactService->save($contact);
                 $this->contactSubmissionNotifier->notify($contact, 'hello');
                 $this->container->get('request_stack')->getSession()->getFlashBag()->add('success', $this->translator->trans('common.contact.submited'));

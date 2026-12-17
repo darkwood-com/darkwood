@@ -51,11 +51,6 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     private const int TOTP_DIGITS = 6;
 
-    /**
-     * Key used for the private $password property when this object is cast to array (PHP internal format).
-     */
-    private const string PASSWORD_ARRAY_KEY = "\0" . self::class . "\0password";
-
     #[ORM\Column(length: 255, nullable: true)]
     protected $civility = 'm';
 
@@ -495,10 +490,8 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     public function setImage(File $image): void
     {
         $this->image = $image;
-        if ($image) {
-            // doctrine listeners event
-            $this->updated = new DateTime('now');
-        }
+        // doctrine listeners event
+        $this->updated = new DateTime('now');
     }
 
     public function getImageName(): ?string

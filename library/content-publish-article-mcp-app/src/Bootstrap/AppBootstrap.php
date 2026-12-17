@@ -64,9 +64,7 @@ final class AppBootstrap
             $flow($ip);
             $flow->await();
             $data = $ip->data;
-            return $data instanceof PublishDraftPayload
-                ? ($data->getDraftText() ?? '')
-                : ($data instanceof GenerateDraftPayload ? ($data->getDraftText() ?? '') : '');
+            return $data->getDraftText() ?? '';
         };
 
         $publishDraftRunner = static function (string $topic, string $draft, string $notes, string $action) use ($flow): PublishDraftPayload {
@@ -74,9 +72,7 @@ final class AppBootstrap
             $flow($ip);
             $flow->await();
             $data = $ip->data;
-            return $data instanceof PublishDraftPayload
-                ? $data
-                : new PublishDraftPayload($topic, $draft, $notes, $action);
+            return $data;
         };
 
         $mcpServer = new McpServer();

@@ -103,7 +103,7 @@ class AstraService
                 'json' => $findPayload,
             ]);
             $findResult = json_decode($findResponse->getContent(), true);
-            $exists = isset($findResult['data']['document']) && $findResult['data']['document'] !== null;
+            $exists = isset($findResult['data']['document']);
 
             if ($exists) {
                 // Mise à jour si l'entreprise existe

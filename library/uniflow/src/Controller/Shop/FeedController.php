@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Shop;
 
 use App\Entity\Program;
+use App\Entity\User\ShopUser;
 use App\Model\Page;
 use App\Repository\FolderRepository;
 use App\Repository\ProgramRepository;
@@ -16,7 +17,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 #[Route('/', name: 'app_shop_')]
 class FeedController extends AbstractController
@@ -34,7 +34,7 @@ class FeedController extends AbstractController
     public function embed(string $path): Response
     {
         $user = $this->shopUserRepository->findOneByUidOrUsername('public');
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof ShopUser) {
             throw $this->createNotFoundException('User not found');
         }
 
@@ -63,12 +63,12 @@ class FeedController extends AbstractController
     {
         $user = $user === 'me' ? $this->getUser() : $this->shopUserRepository->findOneByUidOrUsername($user);
 
-        if (!$user instanceof UserInterface) {
+        if (!$user instanceof ShopUser) {
             throw $this->createNotFoundException('User not found');
         }
 
         $currentUser = $this->getUser();
-        $canEdit = $currentUser instanceof UserInterface && $currentUser->getId() === $user->getId();
+        $canEdit = $currentUser instanceof ShopUser && $currentUser->getId() === $user->getId();
         $search = $request->request->getString('search');
         if ($request->isMethod('POST')) {
             if (!$canEdit || !$this->isCsrfTokenValid('feed_create', $request->request->getString('_token'))) {

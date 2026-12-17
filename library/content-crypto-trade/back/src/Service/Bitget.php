@@ -56,7 +56,7 @@ class Bitget
         $headerArray = $this->getHead(self::GET, $url, null);
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $requestUrl);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headerArray);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
 
@@ -72,10 +72,10 @@ class Bitget
         $headerArray = $this->getHead(self::POST, $url, $data);
         $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $requestUrl);
-        curl_setopt($curl, CURLOPT_POST, 1);
+        curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headerArray);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 10);
         $output = curl_exec($curl);
         curl_close($curl);
@@ -86,7 +86,7 @@ class Bitget
     {
         $timestamp = self::getTimestamp();
         $sign = self::getSign($timestamp, $method, $requestPath, $body, $this->apiSecret);
-        if (self::signType == "RSA") {
+        if (static::signType === "RSA") {
             $sign = self::getSignByRSA($timestamp, $method, $requestPath, $body, $this->apiSecret);
         }
 
