@@ -10,7 +10,6 @@ use App\Repository\User\ShopUserRepository;
 use App\Security\OidcShopUserProvider;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 
@@ -36,7 +35,7 @@ final class OidcShopUserProviderTest extends TestCase
     public function testItNeverProvisionsAnUnknownSubject(): void
     {
         $repository = $this->createMock(EntityRepository::class);
-        $repository->method('findOneBy')->willReturn(null);
+        $repository->expects(self::once())->method('findOneBy')->willReturn(null);
         $provider = $this->createProvider($repository);
 
         $this->expectException(UserNotFoundException::class);
@@ -53,7 +52,7 @@ final class OidcShopUserProviderTest extends TestCase
             ->with(['uid' => $user->getUid()])
             ->willReturn($user)
         ;
-        $provider = $this->createProvider($this->createMock(EntityRepository::class), $shopUsers);
+        $provider = $this->createProvider(self::createStub(EntityRepository::class), $shopUsers);
 
         self::assertSame($user, $provider->refreshUser($user));
     }
@@ -64,12 +63,11 @@ final class OidcShopUserProviderTest extends TestCase
     private function createProvider(EntityRepository $repository, ?ShopUserRepository $shopUsers = null): OidcShopUserProvider
     {
         $entityManager = $this->createMock(EntityManagerInterface::class);
-        self::assertInstanceOf(MockObject::class, $entityManager);
-        $entityManager->expects(self::any())->method('getRepository')->with(UserOAuth::class)->willReturn($repository);
+        $entityManager->expects(null === $shopUsers ? self::once() : self::never())->method('getRepository')->with(UserOAuth::class)->willReturn($repository);
 
         return new OidcShopUserProvider(
             $entityManager,
-            $shopUsers ?? $this->createMock(ShopUserRepository::class),
+            $shopUsers ?? self::createStub(ShopUserRepository::class),
             'example',
         );
     }
