@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use Composer\CaBundle\CaBundle;
 use Darkwood\Bundle\DarkwoodBundle\Api\PublicReadingClient;
 use LengthException;
 use RuntimeException;
@@ -29,7 +30,11 @@ final readonly class Sync
     public function __construct(private Library $library)
     {
         [$this->target,$this->origin] = require dirname(__DIR__) . '/config/target.php';
-        $this->http = HttpClient::create(['max_redirects' => 0, 'max_duration' => 3.0, 'timeout' => 2.0]);
+        $options = ['max_redirects' => 0, 'max_duration' => 3.0, 'timeout' => 2.0];
+        if (isset($_SERVER['NATIVELLA_DATA_DIR'])) {
+            $options['cafile'] = CaBundle::getBundledCaBundlePath();
+        }
+        $this->http = HttpClient::create($options);
         $this->client = new PublicReadingClient($this->http, $this->origin);
     }
 

@@ -29,3 +29,7 @@ Development uses loopback. A staging build requires TARGET=staging and STAGING_O
 The packager copies an explicit file set to an empty staging directory, installs the production lock, checks for unexpected files and compares the full extracted file manifest against the staged files. This is a reproducibility check, not a guarantee of confidentiality. Treat all packaged PHP as readable. Audit public text, dependencies, transport trust, permissions, target identifiers and signing separately before release.
 
 Identity is intentionally deferred. A public OAuth client will require an external browser, a verified callback, PKCE and protected storage on every supported device. No account data belongs in the anonymous cache.
+
+## TLS in native builds
+
+The embedded PHP runtime can point to the template builder's certificate directory. Native requests explicitly use the public Mozilla roots distributed by composer/ca-bundle. Keep this dependency current and rebuild native clients for trust-store updates. The packaging audit accepts only the expected public CA file with the same digest as the locked installation. Hostname and peer verification remain enabled.
