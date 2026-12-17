@@ -18517,6 +18517,74 @@
                 }
             ]
         },
+        "advent-17-ice-maze": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-17-ice-maze-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Three Steps or 131?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-17"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-17-ice-maze-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Keep the recipe",
+                            "Start at (0,0) with seed 20261217. List unvisited rooms clockwise from north. Advance the generator once per passage, even when only one choice remains."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-17-ice-maze-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One way in",
+                            "Open a passage only into a new room. Backtrack when trapped. Every new room joins the same tree. After 203 openings all 204 rooms are connected."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-17-ice-maze-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Choose the gates",
+                            "From any room, find a farthest room. Search again from there. On a tree the second search gives the diameter. From (1,2) to (0,0) the ice forces 131 steps."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
+        },
         "daily-field-mapping": {
             "count": 4,
             "slides": [
@@ -19291,8 +19359,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "Two desks each attempt ten tickets. A spends six euros. B spends eight. Which desk would you fund?",
-                            "A choice at the station"
+                            "A choice at the station",
+                            "Two desks each attempt ten tickets. A spends six euros. B spends eight. Which desk would you fund?"
                         ],
                         "code": [],
                         "links": [],

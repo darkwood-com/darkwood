@@ -127,7 +127,7 @@ class PresentationContentTest extends TestCase
                 }
             }
         }
-        $this->assertSame(763, $total);
+        $this->assertSame(771, $total);
         $this->assertSame([], $failures);
     }
 }
