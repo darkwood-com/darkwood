@@ -5,6 +5,7 @@ on:
     paths:
       - 'library/**'
       - '.github/scripts/php-quality-matrix.php'
+      - '.github/php-quality.tsv'
       - '.github/workflows/navi-card.yml'
       - '.github/distribution-cards.json'
       - '.github/workflows/php-quality.yml'
@@ -12,6 +13,7 @@ on:
     paths:
       - 'library/**'
       - '.github/scripts/php-quality-matrix.php'
+      - '.github/php-quality.tsv'
       - '.github/workflows/navi-card.yml'
       - '.github/distribution-cards.json'
       - '.github/workflows/php-quality.yml'
@@ -54,6 +56,7 @@ jobs:
         run: |
           matrix=$(php .github/scripts/php-quality-matrix.php)
           printf '%s\n' "$matrix" > "$RUNNER_TEMP/php-quality.json"
+          bash library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/coverage .github/php-quality.tsv < "$RUNNER_TEMP/php-quality.json"
           php library/darkwood-php/src/Darkwood/Component/Navi/tools/inventory.php . "$RUNNER_TEMP/php-quality.json"
           {
             echo "matrix=$matrix"

@@ -1,17 +1,27 @@
 #!/usr/bin/env bash
-# Run from the repository root. Scan tracked locks, including development tools.
+# Run from the repository root. Full audit by default, including archive snapshots.
 set -euo pipefail
+scope=${1:-all}
+case "$scope" in all|active|archives) ;; *) exit 2 ;; esac
 list=$(mktemp)
-trap 'rm "$list"' EXIT
+trap 'rm -f "$list"' EXIT
 git ls-files -z -- composer.lock 'library/*/composer.lock' > "$list"
 [[ -s "$list" ]]
 failed=0
 count=0
 while IFS= read -r -d '' lock; do
     case "/$lock" in */vendor/*|*/node_modules/*) continue ;; esac
+    dir=$(dirname "$lock")
+    group=active
+    while [[ "$dir" != . ]]; do
+        if [[ -f "$dir/ARCHIVE.md" ]]; then group=archives; break; fi
+        dir=$(dirname "$dir")
+    done
+    [[ "$scope" == all || "$group" == "$scope" ]] || continue
     echo "Auditing $lock"
     count=$((count+1))
     composer --no-plugins --no-scripts --working-dir="$(dirname "$lock")" audit --locked --abandoned=report --no-interaction || failed=1
 done < "$list"
-echo "Checked $count dependency locks"
+echo "Checked $count dependency locks ($scope)"
+if [[ "$scope" != archives && "$count" == 0 ]]; then exit 2; fi
 exit "$failed"
