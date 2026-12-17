@@ -101,7 +101,7 @@ phpunit: ## Launch PHPUnit test suite
 	composer phpunit
 
 rector: ## Instant Upgrades and Automated Refactoring
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) exec php "(cd tools/rector && composer install && ./vendor/bin/rector process)"
+	@bash ../darkwood-php/src/Darkwood/Component/Navi/tools/rector/check
 
 
 ##

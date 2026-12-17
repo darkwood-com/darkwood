@@ -1,4 +1,4 @@
-{% extends ""~ site_ref ~"/base.html.twig" %}
+{% extends "" ~ site_ref ~ "/base.html.twig" %}
 
 {% block content %}
 
@@ -13,8 +13,8 @@
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
-    {% if form.firstname.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form.firstname) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.firstname.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form.firstname) }}</div>{% endif %}
     <fieldset>
         <legend>{{ 'common.profile.infos.title'|trans }}</legend>
         <ul>
@@ -22,17 +22,17 @@
                 {{ form_label(form.firstname, 'common.profile.infos.firstname') }}
                 {{ form_widget(form.firstname) }}
             </li>
-            {% if form.lastname.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.lastname) }}</div></li>{% endif %}
+            {% if form.lastname.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.lastname) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.lastname, 'common.profile.infos.lastname') }}
                 {{ form_widget(form.lastname) }}
             </li>
-            {% if form.birthday.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.birthday) }}</div></li>{% endif %}
+            {% if form.birthday.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.birthday) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.birthday, 'common.profile.infos.birthday') }}
-                {{ form_widget(form.birthday, {'attr':{'class': 'DatePicker'} }) }}
+                {{ form_widget(form.birthday, {'attr': {'class': 'DatePicker'}}) }}
             </li>
-            {% if form.city.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.city) }}</div></li>{% endif %}
+            {% if form.city.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.city) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.city, 'common.profile.infos.city') }}
                 {{ form_widget(form.city) }}
@@ -45,17 +45,17 @@
                 {{ form_help(form.locale, {help_attr: {class: 'small mb-2'}}) }}
                 {{ form_errors(form.locale) }}
             </li>
-            {% if form.comment.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.comment) }}</div></li>{% endif %}
+            {% if form.comment.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.comment) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.comment, 'common.profile.infos.comment') }}
-                {{ form_widget(form.comment, {'attr':{'rows': '5'} }) }}
+                {{ form_widget(form.comment, {'attr': {'rows': '5'}}) }}
             </li>
         </ul>
     </fieldset>
     <fieldset>
         <legend>{{ 'common.profile.image.title'|trans }}</legend>
         <ul>
-            {% if form.image.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.image) }}</div></li>{% endif %}
+            {% if form.image.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.image) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.image, 'common.profile.image.image') }}
                 <img src="{{ asset(vich_uploader_asset(form.vars['value'], 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user_profile') }}">
@@ -66,17 +66,17 @@
     <fieldset>
         <legend>{{ 'common.profile.password.title'|trans }}</legend>
         <ul>
-            {% if form.current_password.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.current_password) }}</div></li>{% endif %}
+            {% if form.current_password.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.current_password) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.current_password, 'common.profile.password.old_password') }}
                 {{ form_widget(form.current_password) }}
             </li>
-            {% if form.plainPassword.first.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
+            {% if form.plainPassword.first.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.plainPassword.first, 'common.profile.password.new_password_first') }}
                 {{ form_widget(form.plainPassword.first) }}
             </li>
-            {% if form.plainPassword.second.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
+            {% if form.plainPassword.second.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
             <li>
                 {{ form_label(form.plainPassword.second, 'common.profile.password.new_password_second') }}
                 {{ form_widget(form.plainPassword.second) }}
@@ -90,7 +90,7 @@
                 {{ form_widget(form.totpEnabled) }}
                 {{ form_label(form.totpEnabled) }}
             </li>
-            {#<li>
+            {# <li>
                 <small>
                     Optional. Disabled by default.
                     {% if app.user and app.user.totpAuthenticationEnabled %}
@@ -100,7 +100,7 @@
                         Check and save to configure an authenticator app.
                     {% endif %}
                 </small>
-            </li>#}
+            </li> #}
         </ul>
     </fieldset>
     <ul>

@@ -1,4 +1,4 @@
-{{ form_start(form, {'attr':{'id':'form_article'}}) }}
+{{ form_start(form, {'attr': {'id': 'form_article'}}) }}
     <h1 class="article-header">
         {% if edit is defined %}
             {{ form.title.vars['value'] }} <small>
@@ -19,10 +19,10 @@
                         <div class="panel-heading">
 
                             <div class="panel-heading-btn">
-                                {#<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" data-click="panel-expand" data-original-title="" title=""><i class="fa fa-expand"></i></a>
-                                <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-success" data-click="panel-reload"><i class="fa fa-repeat"></i></a>#}
+                                {# <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" data-click="panel-expand" data-original-title="" title=""><i class="fa fa-expand"></i></a>
+                                <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-success" data-click="panel-reload"><i class="fa fa-repeat"></i></a> #}
                                 <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-warning" data-click="panel-collapse"><i class="fa fa-minus"></i></a>
-                                {#<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" data-click="panel-remove"><i class="fa fa-times"></i></a>#}
+                                {# <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" data-click="panel-remove"><i class="fa fa-times"></i></a> #}
                             </div>
                             <h4 class="panel-title">
                                 <i class="fa fa-cog"></i> Propriétés de l'article
@@ -37,17 +37,17 @@
                                 Attention, certaines données sont <strong>obligatoires</strong> (*).
                             </p>
 
-                            {% if form.title.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.title) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.title.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {{ form_label(form.title, 'Titre *', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}
+                            {% if form.title.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.title) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.title.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {{ form_label(form.title, 'Titre *', {'label_attr': {'class': 'col-md-2 control-label'}}) }}
                                 <div class="col-md-10">
-                                    {{ form_widget(form.title, { 'attr': {'class': 'form-control'} }) }}
+                                    {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
                                 </div>
                             </div>
 
-                            {% if form.article.tags.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.article.tags) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.article.tags.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {{ form_label(form.article.tags, 'Tags', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}
+                            {% if form.article.tags.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.article.tags) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.article.tags.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {{ form_label(form.article.tags, 'Tags', {'label_attr': {'class': 'col-md-2 control-label'}}) }}
                                 <div class="col-md-10">
                                     {{ form_widget(form.article.tags) }}
                                 </div>
@@ -59,11 +59,11 @@
                                 });
                             </script>
 
-                            {% if form.content.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.content) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.content.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {{ form_label(form.content, 'Contenu', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}
+                            {% if form.content.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.content) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.content.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {{ form_label(form.content, 'Contenu', {'label_attr': {'class': 'col-md-2 control-label'}}) }}
                                 <div class="col-md-10">
-                                    {{ form_widget(form.content, { 'attr': {'class': 'form-control meditor'} }) }}
+                                    {{ form_widget(form.content, {'attr': {'class': 'form-control meditor'}}) }}
                                 </div>
                             </div>
 
@@ -107,12 +107,12 @@
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Créé le</strong></div>
-                        <div class="col-md-8">{{ form.vars['value'].created | date("d/m/Y à H:i", "Europe/Paris") }}</div>
+                        <div class="col-md-8">{{ form.vars['value'].created|date("d/m/Y à H:i", "Europe/Paris") }}</div>
 
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Mis à jour le</strong></div>
-                        <div class="col-md-8">{{ form.vars['value'].updated | date("d/m/Y à H:i", "Europe/Paris") }}</div>
+                        <div class="col-md-8">{{ form.vars['value'].updated|date("d/m/Y à H:i", "Europe/Paris") }}</div>
 
                         <div class="col-md-12"><hr/></div>
 
@@ -124,26 +124,26 @@
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Type</strong></div>
-                        <div class="col-md-8">{% if form.article.type.vars['errors'] |length > 0 %}<div class="alert alert-danger alert-form">{{ form_errors(form.article.type) }}</div>{% endif %}
-                            <div class="form-group {% if form.article.type.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {{ form_widget(form.article.type, { 'attr': {'class': 'form-control'} }) }}
+                        <div class="col-md-8">{% if form.article.type.vars['errors']|length > 0 %}<div class="alert alert-danger alert-form">{{ form_errors(form.article.type) }}</div>{% endif %}
+                            <div class="form-group {% if form.article.type.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {{ form_widget(form.article.type, {'attr': {'class': 'form-control'}}) }}
                             </div>
                         </div>
 
-                        {#<div class="col-md-12"><hr/></div>
+                        {# <div class="col-md-12"><hr/></div>
 
 						<div class="col-md-4 text-right"><strong>Article public</strong></div>
 						<div class="col-md-8">
 							<a href="{{ path('blog_article', {'slug': form.vars['value'].slug, '_locale': form.vars['value'].locale}) }}" target="_blank">
 								Voir l'article <i class="fa fa-external-link"></i>
 							</a>
-						</div>#}
+						</div> #}
 						<div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Export locales</strong></div>
-                        <div class="col-md-8">{% if form.export_locales.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.export_locales) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.export_locales.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {#{{ form_label(form.export_locales, 'Export locales', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}#}
+                        <div class="col-md-8">{% if form.export_locales.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.export_locales) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.export_locales.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {# {{ form_label(form.export_locales, 'Export locales', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }} #}
                                 <div class="col-md-10 toggle-button" data-on="success" data-off="danger">
                                     {{ form_widget(form.export_locales) }}
                                 </div>
@@ -153,11 +153,11 @@
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Activé</strong></div>
-                        <div class="col-md-8">{% if form.active.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.active.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {#{{ form_label(form.active, 'Active', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}#}
+                        <div class="col-md-8">{% if form.active.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.active.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {# {{ form_label(form.active, 'Active', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }} #}
                                 <div class="col-md-10 toggle-button" data-on="success" data-off="danger">
-                                    {{ form_widget(form.active, { 'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'} }) }}
+                                    {{ form_widget(form.active, {'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'}}) }}
                                 </div>
                             </div>
                         </div>
@@ -181,18 +181,18 @@
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Type</strong></div>
-                        <div class="col-md-8">{% if form.article.type.vars['errors'] |length > 0 %}<div class="alert alert-danger alert-form">{{ form_errors(form.article.type) }}</div>{% endif %}
-                            <div class="form-group {% if form.article.type.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {{ form_widget(form.article.type, { 'attr': {'class': 'form-control'} }) }}
+                        <div class="col-md-8">{% if form.article.type.vars['errors']|length > 0 %}<div class="alert alert-danger alert-form">{{ form_errors(form.article.type) }}</div>{% endif %}
+                            <div class="form-group {% if form.article.type.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {{ form_widget(form.article.type, {'attr': {'class': 'form-control'}}) }}
                             </div>
                         </div>
 
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Export locales</strong></div>
-                        <div class="col-md-8">{% if form.export_locales.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.export_locales) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.export_locales.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {#{{ form_label(form.export_locales, 'Export locales', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}#}
+                        <div class="col-md-8">{% if form.export_locales.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.export_locales) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.export_locales.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {# {{ form_label(form.export_locales, 'Export locales', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }} #}
                                 <div class="col-md-10 toggle-button" data-on="success" data-off="danger">
                                     {{ form_widget(form.export_locales) }}
                                 </div>
@@ -202,11 +202,11 @@
                         <div class="col-md-12"><hr/></div>
 
                         <div class="col-md-4 text-right"><strong>Activé</strong></div>
-                        <div class="col-md-8">{% if form.active.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
-                            <div class="form-group {% if form.active.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                                {#{{ form_label(form.active, 'Active', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}#}
+                        <div class="col-md-8">{% if form.active.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
+                            <div class="form-group {% if form.active.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                                {# {{ form_label(form.active, 'Active', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }} #}
                                 <div class="col-md-10 toggle-button" data-on="success" data-off="danger">
-                                    {{ form_widget(form.active, { 'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'} }) }}
+                                    {{ form_widget(form.active, {'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'}}) }}
                                 </div>
                             </div>
                         </div>

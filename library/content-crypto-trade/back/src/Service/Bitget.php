@@ -61,7 +61,6 @@ class Bitget
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
 
         $output = curl_exec($ch);
-        curl_close($ch);
         return $output;
     }
 
@@ -78,7 +77,6 @@ class Bitget
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 10);
         $output = curl_exec($curl);
-        curl_close($curl);
         return $output;
     }
 

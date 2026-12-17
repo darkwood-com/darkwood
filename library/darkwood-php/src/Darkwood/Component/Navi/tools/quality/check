@@ -35,7 +35,13 @@ if [[ "$task" == auto ]]; then
     if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         git ls-files --error-unmatch -- bin/console >/dev/null 2>&1 || exit 0
     fi
-    task=all
+    # Observe the existing checks without another kernel boot. Preserve pipefail.
+    bash "$here/check" all 2>&1 | awk '
+        { print }
+        /User Deprecated:|PHP Deprecated:|\[deprecation\]/ { count++ }
+        END { printf "Symfony deprecation log lines: %d\n", count }
+    '
+    exit 0
 fi
 if [[ "$card" == darkwood-portal ]]; then
     # Reuse only the tracked synthetic environment used by the fixture job.

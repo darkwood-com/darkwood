@@ -50,3 +50,70 @@ the Navi shell. The other modes are php-cs-fixer and phpunit. Outside Nix set
 NAVI_PHARS=true to use the verified PHARs. Linux x64 CI uses the checked
 Symfony Language Tools archive for source-only diagnostics on Symfony apps
 and bundles. Existing runtime checks remain separate.
+
+## Rector and deprecations
+
+Run from the root of an installed Composer project in the same PHP shell as CI.
+Set TOOL to the absolute path of this checkout's tools/rector directory. In
+the public monorepo the owner is library/darkwood-php/src/Darkwood/Component/Navi.
+In the private monorepo use tools/rector at the root.
+
+    bash "$TOOL/check" --install
+    bash "$TOOL/check"
+    bash "$TOOL/check" --json
+    bash "$TOOL/check" --strict
+
+Run the installation once and after a tool lock change. The tool lock is
+independent from application dependencies. The private repo carries a snapshot
+so a CircleCI checkout needs no public sibling. Compare composer.json,
+composer.lock, castor.php, check, scan.php, deprecations.neon and rector.php
+with the public owner when updating. For a standalone mirror that imports a
+Castor task, export NAVI_RECTOR_DIR pointing at the installed shared tool.
+
+The coverage inventory enables both checks for active PHPStan projects.
+Scan src and app, or root PHP scripts, Output and jev for flat projects.
+Exclude vendor and fixtures. This pass does not cover test suites, YAML or Twig.
+Rector selects upgrades from the project's PHP constraint and installed
+Symfony, Doctrine and Twig versions. The CI target for Portify, which has no
+declared minimum, is 8.6. Use the PHP 8.5 shell for Portal App.
+
+The normal PHPStan run keeps its original level and suppression checks. The
+separate deprecation pass selects deprecated symbol diagnostics from the
+extension. Its counts can include several references to one API. Console
+checks count lines mentioning deprecations, including dependencies, during
+the existing Symfony checks. They do not measure production traffic.
+
+Analysis failures and reintroduced obsolete curl_close or imagedestroy calls
+fail CI. Other proposals are advisory pending review. Use --strict
+locally to reject all findings. For a reviewed single project in a clean
+branch, --apply runs Rector on that project's sources. It is disabled under
+CI. Review the diff, run style, regular PHPStan, existing tests and smoke
+checks, then run the report again. No change to dependency code is required.
+
+Where a lock exists, the scan compares installed runtime package versions
+and source references with composer.lock. A mismatch fails CI and prevents
+local --apply. The local read-only report includes drift and flags provisional
+results. Run composer install in a clean checkout before reviewing changes.
+
+## Twig CS Fixer
+
+The repository runs one blocking check across active Twig files, including
+templates outside standard Symfony directories. The owner is Navi. Keep the
+private snapshot identical, including the tool lock and Twig ruleset.
+No application dependency is required. From the repository root run
+
+    TOOL="$PWD/library/darkwood-php/src/Darkwood/Component/Navi/tools/twig-cs-fixer"
+    composer --working-dir="$TOOL" install --no-scripts --no-plugins --no-interaction
+    php "$TOOL/check.php" --list
+    php "$TOOL/check.php"
+
+Run the same command inside a card to narrow the scope. Only an explicit
+local --fix can rewrite files. Review whitespace and rendered HTML, then
+run the check again and Symfony lint:twig in installed applications.
+CI uses --github for GitHub annotations and text output in CircleCI.
+
+Coverage records the nearest Composer owner of each tracked template.
+The linter also includes new unignored files. Archived trees, fixtures,
+dependencies, tools and generated directories are excluded. A new owner
+requires regeneration of the quality inventory. A failed scan or a style
+violation returns nonzero. No finding is automatically accepted.

@@ -61,7 +61,6 @@ class SlackController
                 ]);
 
                 $response = curl_exec($ch);
-                curl_close($ch);
 
                 $data = json_decode($response, true);
 
@@ -110,7 +109,6 @@ class SlackController
                 ]);
 
                 $response = curl_exec($ch);
-                curl_close($ch);
 
                 $data = json_decode($response, true);
 

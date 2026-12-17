@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+tool=$(cd "$(dirname "$0")" && pwd)
+if [[ ${1:-} == --install ]]; then
+    exec composer --working-dir="$tool" install --no-interaction --no-scripts --no-plugins --no-progress --prefer-dist
+fi
+exec php "$tool/scan.php" "$@"

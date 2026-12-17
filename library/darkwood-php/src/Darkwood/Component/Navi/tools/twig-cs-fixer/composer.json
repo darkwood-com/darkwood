@@ -1,0 +1,6 @@
+{
+  "require-dev": {
+    "vincentlanglet/twig-cs-fixer": "^4.2"
+  },
+  "license": "MIT"
+}

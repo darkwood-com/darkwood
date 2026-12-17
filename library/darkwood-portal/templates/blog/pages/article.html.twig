@@ -6,7 +6,7 @@
 <script src="{{ asset('blog/darkwood-embed.js') }}?v=1" defer></script>
 {% endif %}
 {% set articleTranslation = article.getOneTranslation(app.request.locale) %}
-{% set canonicalUrl = url('blog_article', { _locale: articleTranslation.locale, slug: articleTranslation.slug }) %}
+{% set canonicalUrl = url('blog_article', {_locale: articleTranslation.locale, slug: articleTranslation.slug}) %}
 {% set excerpt = (articleTranslation.content|default('')|striptags|replace({"\n": " ", "\r": " "})|trim)|slice(0, 160) %}
 {% set description = excerpt|default(articleTranslation.title)|slice(0, 160) %}
 {% set inLanguage = app.request.locale == 'fr' ? 'fr-FR' : (app.request.locale == 'de' ? 'de-DE' : 'en-US') %}
@@ -143,12 +143,12 @@
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
-    {% if form.content.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.content.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
     <ul>
         <li class="centered">
-            {{ form_label(form.content, 'common.comment.comment', {'label_attr':{'class': 'centered'}}) }}
-            {{ form_widget(form.content, {'attr':{'class': 'centered', 'rows': '5', 'cols': '35'} }) }}
+            {{ form_label(form.content, 'common.comment.comment', {'label_attr': {'class': 'centered'}}) }}
+            {{ form_widget(form.content, {'attr': {'class': 'centered', 'rows': '5', 'cols': '35'}}) }}
         </li>
     </ul>
     <ul>

@@ -7,12 +7,12 @@
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
-    {% if form.content.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.content.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
     <ul>
         <li class="centered">
-            {{ form_label(form.content, 'common.comment.message', {'label_attr':{'class': 'centered'}}) }}
-            {{ form_widget(form.content, {'attr':{'class': 'centered', 'rows': '5', 'cols': '35'} }) }}
+            {{ form_label(form.content, 'common.comment.message', {'label_attr': {'class': 'centered'}}) }}
+            {{ form_widget(form.content, {'attr': {'class': 'centered', 'rows': '5', 'cols': '35'}}) }}
         </li>
     </ul>
     <ul>

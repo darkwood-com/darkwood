@@ -1,57 +1,57 @@
-library/content-composio-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-connect-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-crypto-trade/back	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-cursor-slack-symfony	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-darkwood-intent	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-darkwood-memory	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-darkwood-showreel	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-composio-mcp	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-connect-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-crypto-trade/back	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-cursor-slack-symfony	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-darkwood-intent	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-darkwood-memory	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-darkwood-showreel	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-diablo-php	composer
 library/content-flow-jev	composer
-library/content-flow-live	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-flow-partial-function-application	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-flow-pipe	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-flow-thispersondoesnotexist	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-framework-x-flow	composer	php-cs-fixer	phpstan	phpunit
+library/content-flow-live	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-flow-partial-function-application	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-flow-pipe	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-flow-thispersondoesnotexist	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-framework-x-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
 library/content-hearthbreaker	composer	phpunit
-library/content-joplin-api	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-kibono-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-laravel-pipeline	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-llm-game-of-life	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-mario-orquestration	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-navi-key-management	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-nolife-agency	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-nolife-language	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-joplin-api	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-kibono-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-laravel-pipeline	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-llm-game-of-life	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-mario-orquestration	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-navi-key-management	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-nolife-agency	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-nolife-language	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-nolife-local	composer
-library/content-nolife-models	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-nolife-tests	composer	php-cs-fixer	phpstan	phpunit
-library/content-nolife-tokens	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-nolife-tracker	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-nolife-models	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-nolife-tests	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/content-nolife-tokens	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-nolife-tracker	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-omer-quotes	composer	phpunit
-library/content-php-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-physical-ai-paris-builders-day-2026	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-prime-ai-answer	composer	php-cs-fixer	phpstan	phpunit
-library/content-publish-article-mcp-app	composer	php-cs-fixer	phpstan	phpunit
+library/content-php-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-physical-ai-paris-builders-day-2026	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-prime-ai-answer	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/content-publish-article-mcp-app	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
 library/content-quake-3-arena-php	composer
-library/content-recherche-entreprise-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-rxjs-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-recherche-entreprise-mcp	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-rxjs-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-sketchup-shape	composer
-library/content-sqlite-compiler-php	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-thanks-agent	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-thumbnail-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-url-scrapping-api	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-vibephp-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/content-warship	composer	php-cs-fixer	phpstan	phpunit
+library/content-sqlite-compiler-php	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-thanks-agent	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-thumbnail-mcp	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-url-scrapping-api	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-vibephp-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/content-warship	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
 library/darkwood-ai-php	composer	php-cs-fixer
-library/darkwood-ai-php/examples	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-ai-php/src/platform/src/Bridge/Jev	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/darkwood-php/src/Darkwood/Bundle/IaExceptionBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/darkwood-php/src/Darkwood/Bundle/MediaBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/darkwood-php/src/Darkwood/Component/Flow	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-php/src/Darkwood/Component/Navi	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-portal	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/darkwood-portal-app	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/flowvox	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/slide	composer	php-cs-fixer	phpstan	phpunit
-library/uniflow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/uniflow/library/uniflow-client-php	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/darkwood-ai-php/examples	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/darkwood-ai-php/src/platform/src/Bridge/Jev	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/darkwood-php/src/Darkwood/Bundle/IaExceptionBundle	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/darkwood-php/src/Darkwood/Bundle/MediaBundle	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
+library/darkwood-php/src/Darkwood/Component/Flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/darkwood-php/src/Darkwood/Component/Navi	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/darkwood-portal	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/darkwood-portal-app	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/flowvox	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/slide	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
+library/uniflow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/uniflow/library/uniflow-client-php	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp

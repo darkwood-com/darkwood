@@ -1,14 +1,14 @@
 {% set hasCounts = summary.counts|default({})|filter(v => v > 0)|length > 0 %}
 {% set emojiGlyphs = {} %}
 {% for emoji in reactionEmojis %}
-    {% set emojiGlyphs = emojiGlyphs|merge({ (emoji.value): (':' ~ emoji.textShortCode ~ ':')|emojify(emoji.emojifyCatalog) }) %}
+    {% set emojiGlyphs = emojiGlyphs|merge({(emoji.value): (':' ~ emoji.textShortCode ~ ':')|emojify(emoji.emojifyCatalog)}) %}
 {% endfor %}
 
 {% if not compact|default(false) or hasCounts %}
 <div
     class="article-reactions{% if compact|default(false) %} article-reactions--compact{% endif %}"
     data-article-reactions
-    data-toggle-url="{{ path('blog_article_reaction', { slug: slug }) }}"
+    data-toggle-url="{{ path('blog_article_reaction', {slug: slug}) }}"
     {% if app.user %}data-csrf-token="{{ csrf_token('article_reaction') }}"{% endif %}
     data-login-url="{{ path('security_login') }}"
     data-emoji-glyphs="{{ emojiGlyphs|json_encode }}"

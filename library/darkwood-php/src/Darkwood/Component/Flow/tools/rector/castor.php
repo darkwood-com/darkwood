@@ -2,18 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Tools;
+use function Castor\import;
 
-use Castor\Attribute\AsTask;
-
-use function Castor\context;
-use function Castor\run;
-
-#[AsTask(description: 'Instant Upgrades and Automated Refactoring', aliases: ['rector'])]
-function rector(): int
-{
-    return run(
-        [__DIR__ . '/vendor/bin/rector process'],
-        context()->withAllowFailure()->withTty(true),
-    )->getExitCode();
+$tools = getenv('NAVI_RECTOR_DIR') ?: __DIR__ . '/../../../Navi/tools/rector';
+// A distribution mirror can run its other tasks without the monorepo.
+if (is_file($tools . '/castor.php')) {
+    import($tools . '/castor.php');
 }

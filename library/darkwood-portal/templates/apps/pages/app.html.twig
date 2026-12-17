@@ -3,10 +3,10 @@
 {% block content %}
 
 <div class="project {{ page.page.theme }}">
-{% if contents | length > 0 %}
+{% if contents|length > 0 %}
 <div class="container banner">
     <div class="row banner-image">
-        <div class="col"><img src="{{ asset(vich_uploader_asset(page.page, 'banner')) | imagine_filter('app_cover') }}" alt="{{ 'apps.app.banner'|trans }}" class="center" /></div>
+        <div class="col"><img src="{{ asset(vich_uploader_asset(page.page, 'banner'))|imagine_filter('app_cover') }}" alt="{{ 'apps.app.banner'|trans }}" class="center" /></div>
     </div>
     <div class="row banner-links">
         <div class="col text-center"><a href="{{ path('apps_app', {'ref': page.page.ref}) }}">{{ 'apps.app.home'|trans }}</a></div>
@@ -57,12 +57,12 @@
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
-    {% if form.content.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.content.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
     <ul>
         <li class="centered">
-            {{ form_label(form.content, 'common.comment.comment', {'label_attr':{'class': 'centered'}}) }}
-            {{ form_widget(form.content, {'attr':{'class': 'centered', 'rows': '5', 'cols': '35'} }) }}
+            {{ form_label(form.content, 'common.comment.comment', {'label_attr': {'class': 'centered'}}) }}
+            {{ form_widget(form.content, {'attr': {'class': 'centered', 'rows': '5', 'cols': '35'}}) }}
         </li>
     </ul>
     <ul>

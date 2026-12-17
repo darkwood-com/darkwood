@@ -8,7 +8,7 @@
         <key>title</key>
         <string>{{ 'darkwood.play.main.login'|trans }}</string>
         <key>link</key>
-        <string>{{ url('darkwood_play', {'display':display, 'state':'login'}) }}</string>
+        <string>{{ url('darkwood_play', {'display': display, 'state': 'login'}) }}</string>
     </dict>
     {% elseif mode == 'users' %}
         <key>contentNavigation</key>
@@ -16,14 +16,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.users'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'users'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'users'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_general'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'plist', 'mode':'rank'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'plist', 'mode': 'rank'}) }}</string>
         </dict>
     {% elseif mode == 'rank' %}
         <key>contentNavigation</key>
@@ -31,14 +31,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_general'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'rank'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'rank'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_by_class'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'rank', 'mode':'by_class_human'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'rank', 'mode': 'by_class_human'}) }}</string>
         </dict>
     {% elseif mode == 'rank_by_class' %}
         <key>contentNavigation</key>
@@ -46,14 +46,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_by_class'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'rank', 'mode':'by_class_human'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'rank', 'mode': 'by_class_human'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_daily_fight'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'rank', 'mode':'daily_fight_by_defeats'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'rank', 'mode': 'daily_fight_by_defeats'}) }}</string>
         </dict>
     {% elseif mode == 'rank_daily_battle' %}
         <key>contentNavigation</key>
@@ -61,14 +61,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.rank_daily_fight'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'rank', 'mode':'daily_fight_by_defeats'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'rank', 'mode': 'daily_fight_by_defeats'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.users'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'users'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'users'}) }}</string>
         </dict>
     {% elseif mode == 'chat' %}
         <key>contentNavigation</key>
@@ -76,14 +76,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.chat'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'chat'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'chat'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.guestbook'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'plist', 'mode':'guestbook'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'plist', 'mode': 'guestbook'}) }}</string>
         </dict>
     {% elseif mode == 'guestbook' %}
         <key>contentNavigation</key>
@@ -91,14 +91,14 @@
             <key>title</key>
             <string>{{ 'darkwood.play.main.guestbook'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'guestbook'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'guestbook'}) }}</string>
         </dict>
         <key>rightNavigation</key>
         <dict>
             <key>title</key>
             <string>{{ 'darkwood.play.main.chat'|trans }}</string>
             <key>link</key>
-            <string>{{ url('darkwood_play', {'display':display, 'state':'plist', 'mode':'chat'}) }}</string>
+            <string>{{ url('darkwood_play', {'display': display, 'state': 'plist', 'mode': 'chat'}) }}</string>
         </dict>
     {% else %}
         <key>version</key>

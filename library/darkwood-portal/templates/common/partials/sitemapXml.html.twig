@@ -3,7 +3,7 @@
 {% for url in urls %}
     <url>
         <loc>{{ url.loc }}</loc>
-        <lastmod>{{ url.date | date('Y-m-d') }}</lastmod>
+        <lastmod>{{ url.date|date('Y-m-d') }}</lastmod>
         <priority>0.8</priority>
     </url>
 {% endfor %}

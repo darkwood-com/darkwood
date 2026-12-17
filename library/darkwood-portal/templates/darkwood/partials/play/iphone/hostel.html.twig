@@ -46,7 +46,7 @@
                 {% if loop.index == 1 %}
                     <td rowspan="4"><img src="{{ asset('/darkwood/images/apps/web/hostel.jpg') }}"></td>
                 {% endif %}
-                <td><a id="action_buy" class="go icon" data-state="hostel" data-action-regeneration="{{ key }}">{{ ('darkwood.play.label.regeneration'~loop.index)|trans }}</a></td>
+                <td><a id="action_buy" class="go icon" data-state="hostel" data-action-regeneration="{{ key }}">{{ ('darkwood.play.label.regeneration' ~ loop.index)|trans }}</a></td>
                 <td>{{ regeneration.life }} {{ 'darkwood.play.label.for'|trans }} {{ regeneration.price }} {{ 'darkwood.play.label.gold'|trans }}</td>
             </tr>
         {% endfor %}

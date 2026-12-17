@@ -1,5 +1,5 @@
 <p id="actions">
-    <a id="action_return" href="{{ url('darkwood_play', {'display': display, 'state':'profile', 'username': user.username}) }}" class="icon left">{{ 'darkwood.play.label.back'|trans }}</a>
+    <a id="action_return" href="{{ url('darkwood_play', {'display': display, 'state': 'profile', 'username': user.username}) }}" class="icon left">{{ 'darkwood.play.label.back'|trans }}</a>
 </p>
 
 <table>
@@ -32,7 +32,7 @@
 {% else %}
     <p>{{ 'darkwood.play.label.report_confirm'|trans }}</p>
     <p id="actions">
-        <a id="action_yes" href="{{ url('darkwood_play', {'display': display, 'state':'report', 'username': user.username, 'confirm': 'true'}) }}" class="icon left">{{ 'darkwood.play.label.yes'|trans }}</a>
-        <a id="action_no" href="{{ url('darkwood_play', {'display': display, 'state':'profile', 'username': user.username}) }}" class="icon left">{{ 'darkwood.play.label.no'|trans }}</a>
+        <a id="action_yes" href="{{ url('darkwood_play', {'display': display, 'state': 'report', 'username': user.username, 'confirm': 'true'}) }}" class="icon left">{{ 'darkwood.play.label.yes'|trans }}</a>
+        <a id="action_no" href="{{ url('darkwood_play', {'display': display, 'state': 'profile', 'username': user.username}) }}" class="icon left">{{ 'darkwood.play.label.no'|trans }}</a>
     </p>
 {% endif %}

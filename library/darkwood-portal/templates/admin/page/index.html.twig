@@ -21,13 +21,13 @@
                             <h3 class="panel-title">
                                 <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#all">
                                     <i class="fa fa-list-ul" style="margin-right: 8px"></i>
-                                    {#{{ label }}#}Liste des pages
+                                    {# {{ label }} #}Liste des pages
                                 </a>
                             </h3>
                         </div>
                         <div id="all" class="panel-collapse collapse in">
                             <div class="panel-body">
-                                {% if entities | length > 0 %}
+                                {% if entities|length > 0 %}
                                     <table class="table table-hover table-striped">
                                         <thead>
                                         <tr>
@@ -48,7 +48,7 @@
                                                 <td style="vertical-align: middle"><a href="{{ path('admin_page_edit', {'id': page.id}) }}">{{ page.getOneTranslation(app.request.locale).title }}</a></td>
                                                 <td style="vertical-align: middle">{% if page.ref is not empty %}{{ page.ref }}{% endif %}</td>
                                                 <td style="vertical-align: middle">{{ page.site.name }}</td>
-                                                <td style="vertical-align: middle;text-align:center;">{% if page.getOneTranslation(app.request.locale).active %}<span class="text text-success"><i class="fa fa-check text-success"></i>{# <b>Activé</b>#}</span>{% else %}<span class="text text-danger"><i class="fa fa-times text-danger"></i>{# <b>Désactivé</b> #}</span>{% endif %}</td>
+                                                <td style="vertical-align: middle;text-align:center;">{% if page.getOneTranslation(app.request.locale).active %}<span class="text text-success"><i class="fa fa-check text-success"></i>{# <b>Activé</b> #}</span>{% else %}<span class="text text-danger"><i class="fa fa-times text-danger"></i>{# <b>Désactivé</b> #}</span>{% endif %}</td>
                                             </tr>
                                         {% endfor %}
                                         </tbody>
@@ -91,8 +91,8 @@
                         <dl>
                             <form action="{{ path('admin_page_create') }}" method="get" style="font-size: 13px;">
 
-                                {#<dt>Créer la page</dt>#}
-                                {#<input type="submit" class="btn btn-success btn-block" value="Créer la page"/>#}
+                                {# <dt>Créer la page</dt> #}
+                                {# <input type="submit" class="btn btn-success btn-block" value="Créer la page"/> #}
                                 <hr />
                                 <button type="submit" class="btn btn-success btn-block">Créer la page <i class="fa fa-file-text-o  pull-right"></i></button>
 
@@ -105,7 +105,7 @@
                                 </select>
                                 #}
 
-                                {#Puis cliquer sur ce bouton pour créer votre page #}
+                                {# Puis cliquer sur ce bouton pour créer votre page #}
 
                                 <script type="text/javascript">
                                     var templateDefault = $('#createPageBreed option:selected').data('td');

@@ -9,12 +9,12 @@
 {% block body %}
 
 {% set navItems = [
-    { href: '#about', label: 'hello.menu.about'|trans },
-    { href: '#work', label: 'hello.menu.work'|trans },
-    { href: '#skills', label: 'hello.section.skills'|trans },
-    { href: '#projects', label: 'hello.menu.projects'|trans },
-    { href: '#blog', label: 'hello.menu.blog'|trans },
-    { href: '#contact', label: 'hello.menu.contact'|trans }
+    {href: '#about', label: 'hello.menu.about'|trans},
+    {href: '#work', label: 'hello.menu.work'|trans},
+    {href: '#skills', label: 'hello.section.skills'|trans},
+    {href: '#projects', label: 'hello.menu.projects'|trans},
+    {href: '#blog', label: 'hello.menu.blog'|trans},
+    {href: '#contact', label: 'hello.menu.contact'|trans}
 ] %}
 
 <div class="container-fluid theme theme-hello">
@@ -46,7 +46,7 @@
             <li><a href="{{ item.href }}">{{ item.label }}</a></li>
         {% endfor %}
     </ul>
-    <header class="masthead{#} masthead--hybrid#}">
+    <header class="masthead{# } masthead--hybrid #}">
         <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
             <div class="d-flex justify-content-center">
                 <div class="text-center">
@@ -230,10 +230,10 @@
                                                 </div>
                                             </div>
 
-                                            {#<div class="hello-showreel__media-plate hello-showreel__media-plate--portrait">
+                                            {# <div class="hello-showreel__media-plate hello-showreel__media-plate--portrait">
                                                 <span class="hello-showreel__media-label">Replaceable opening plate</span>
                                                 <p>Portrait, title still, or short opening clip.</p>
-                                            </div>#}
+                                            </div> #}
                                         </div>
                                     </div>
                                 </div>
@@ -319,11 +319,11 @@
                                                 <h3>{{ 'hello.showreel.scenes.assembly.module_c_title'|trans }}</h3>
                                                 <p>{{ 'hello.showreel.scenes.assembly.module_c_body'|trans }}</p>
                                             </article>
-                                            {#<article class="hello-showreel__assembly-module hello-showreel__assembly-module--d hello-showreel__media-plate">
+                                            {# <article class="hello-showreel__assembly-module hello-showreel__assembly-module--d hello-showreel__media-plate">
                                                 <span class="hello-showreel__assembly-index">D4</span>
                                                 <h3>Replaceable visual plate</h3>
                                                 <p>UI captures, project stills, client marks, or footage.</p>
-                                            </article>#}
+                                            </article> #}
                                         </div>
                                     </div>
                                 </div>
@@ -523,31 +523,31 @@
                         {{ form_widget(form._token) }}
                         {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
                         {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-                        {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+                        {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
                         <div class="row">
-                            {% if form.email.vars['errors'] |length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.email) }}</div></div></div>{% endif %}
+                            {% if form.email.vars['errors']|length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.email) }}</div></div></div>{% endif %}
                             <div class="col-12">
                                 <div class="mb-3">
-                                    {{ form_label(form.email, 'common.contact.email', {'label_attr':{'class': 'form-label text-white'}}) }}
-                                    {{ form_widget(form.email, {'attr':{'class': 'form-control'} }) }}
+                                    {{ form_label(form.email, 'common.contact.email', {'label_attr': {'class': 'form-label text-white'}}) }}
+                                    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
                                 </div>
                             </div>
-                            {% if form.website.vars['errors'] |length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.website) }}</div></div></div>{% endif %}
+                            {% if form.website.vars['errors']|length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.website) }}</div></div></div>{% endif %}
                             <div class="col-12">
                                 <div class="mb-3">
-                                    {{ form_label(form.website, 'common.contact.website', {'label_attr':{'class': 'form-label text-white'}}) }}
-                                    {{ form_widget(form.website, {'attr':{'class': 'form-control'} }) }}
+                                    {{ form_label(form.website, 'common.contact.website', {'label_attr': {'class': 'form-label text-white'}}) }}
+                                    {{ form_widget(form.website, {'attr': {'class': 'form-control'}}) }}
                                 </div>
                             </div>
-                            {% if form.content.vars['errors'] |length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.content) }}</div></div></div>{% endif %}
+                            {% if form.content.vars['errors']|length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.content) }}</div></div></div>{% endif %}
                             <div class="col-12">
                                 <div class="mb-3">
-                                    {{ form_label(form.content, 'common.contact.message', {'label_attr':{'class': 'form-label text-white'}}) }}
-                                    {{ form_widget(form.content, {'attr':{'class': 'form-control', 'rows': '5', 'cols': '35'} }) }}
+                                    {{ form_label(form.content, 'common.contact.message', {'label_attr': {'class': 'form-label text-white'}}) }}
+                                    {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': '5', 'cols': '35'}}) }}
                                 </div>
                             </div>
                             {% if form.recaptcha.vars.recaptcha_enabled %}
-                            {% if form.recaptcha.vars['errors'] |length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.recaptcha) }}</div></div></div>{% endif %}
+                            {% if form.recaptcha.vars['errors']|length > 0 %}<div class="col-12"><div class="mb-3"><div class="alert_error">{{ form_errors(form.recaptcha) }}</div></div></div>{% endif %}
                             <div class="col-12">
                                 <div class="mb-3">
                                     <label class="required text-white">{{ 'common.contact.recaptcha'|trans }}</label>

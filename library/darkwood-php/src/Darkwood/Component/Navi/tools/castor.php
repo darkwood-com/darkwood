@@ -15,5 +15,6 @@ import(__DIR__ . '/php-cs-fixer/castor.php');
 import(__DIR__ . '/phpstan/castor.php');
 import(__DIR__ . '/phpunit/castor.php');
 import(__DIR__ . '/rector/castor.php');
+import(__DIR__ . '/twig-cs-fixer/castor.php');
 import(__DIR__ . '/symfony-lsp/castor.php');
 import(__DIR__ . '/quality/castor.php');

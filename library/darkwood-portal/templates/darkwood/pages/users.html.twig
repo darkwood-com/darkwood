@@ -3,8 +3,8 @@
 {% block content %}
 <h1>{{ page.title }}</h1>
 <p id="actions">
-    {{ knp_pagination_sortable(users, 'common.users.sort_by_register_day'|trans, 'u.created', {'id': 'action_sort_by_register_day', 'class': 'icon left' ~ (users.isSorted('u.created') ? ' selected':'')}, {}, 'common/partials/sortable_link.html.twig') }}
-    {{ knp_pagination_sortable(users, 'common.users.sort_by_names'|trans, 'u.username', {'id': 'action_sort_by_names', 'class': 'icon left' ~ (users.isSorted('u.username') ? ' selected':'')}, {}, 'common/partials/sortable_link.html.twig') }}
+    {{ knp_pagination_sortable(users, 'common.users.sort_by_register_day'|trans, 'u.created', {'id': 'action_sort_by_register_day', 'class': 'icon left' ~ (users.isSorted('u.created') ? ' selected' : '')}, {}, 'common/partials/sortable_link.html.twig') }}
+    {{ knp_pagination_sortable(users, 'common.users.sort_by_names'|trans, 'u.username', {'id': 'action_sort_by_names', 'class': 'icon left' ~ (users.isSorted('u.username') ? ' selected' : '')}, {}, 'common/partials/sortable_link.html.twig') }}
 </p>
 
 {% include 'darkwood/partials/player-list.html.twig' with {users: users} only %}

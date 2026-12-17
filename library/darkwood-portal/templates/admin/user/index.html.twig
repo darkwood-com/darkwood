@@ -24,7 +24,7 @@
                         <h4 class="panel-title"><i class="fa fa-book" style="margin-right: 8px"></i> Liste</h4>
                     </div>
                     <div class="panel-body">
-                        {% if entities | length > 0 %}
+                        {% if entities|length > 0 %}
                             <div class="table-responsive">
                                 <table class="table table-hover table-striped">
                                     <thead>
@@ -55,7 +55,7 @@
                                             <td style="vertical-align:middle;">{{ user.email }}</td>
                                             <td style="vertical-align:middle;">
                                                 <span class="label label-warning">
-                                                {{ user.roles | json_encode }}
+                                                {{ user.roles|json_encode }}
                                                 </span>
                                             </td>
                                             <td style="vertical-align:middle;">{{ user.created|date("m/d/Y", "Europe/Paris") }}</td>

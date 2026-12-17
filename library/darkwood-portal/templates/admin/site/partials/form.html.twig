@@ -16,11 +16,11 @@
                 {{ form_row(form.host) }}
                 {{ form_row(form.position) }}
 
-                {% if form.active.vars['errors'] |length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
-                <div class="form-group {% if form.active.vars['errors'] |length > 0 %}has-error has-feedback{% endif %}">
-                    {{ form_label(form.active, 'Active', { 'label_attr': { 'class': 'col-md-2 control-label' }}) }}
+                {% if form.active.vars['errors']|length > 0 %}<div class="col-md-2 control-label"></div><div class="col-md-10"><div class="alert alert-danger alert-form">{{ form_errors(form.active) }}</div></div>{% endif %}
+                <div class="form-group {% if form.active.vars['errors']|length > 0 %}has-error has-feedback{% endif %}">
+                    {{ form_label(form.active, 'Active', {'label_attr': {'class': 'col-md-2 control-label'}}) }}
                     <div class="col-md-10 toggle-button" data-on="success" data-off="danger">
-                        {{ form_widget(form.active, { 'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'} }) }}
+                        {{ form_widget(form.active, {'attr': {'style': 'border:none; box-shadow: none;margin-top: 0px;', 'class': 'form-control switch-button'}}) }}
                     </div>
                 </div>
             </div>

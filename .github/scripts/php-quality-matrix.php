@@ -142,6 +142,8 @@ foreach (array_filter($paths) as $path) {
         $entry[$tool] = true;
     }
     $entry['defaults'] = implode(' ', $defaults);
+    $entry['rector'] = $entry['deprecations'] = !empty($entry['phpstan']);
+    $entry['twig-cs-fixer'] = naviHasTwig($dir);
     $projects[$dir] = $entry;
 }
 

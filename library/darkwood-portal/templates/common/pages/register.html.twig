@@ -1,4 +1,4 @@
-{% extends ""~ site_ref ~"/base.html.twig" %}
+{% extends "" ~ site_ref ~ "/base.html.twig" %}
 
 {% block javascript %}
     {{ parent() }}
@@ -13,29 +13,29 @@
     {{ form_errors(form._token) }}
     {{ form_widget(form._token) }}
     <ul>
-        {% if form.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form) }}</div></li>{% endif %}
-        {% if form.username.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.username) }}</div></li>{% endif %}
+        {% if form.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form) }}</div></li>{% endif %}
+        {% if form.username.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.username) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.username, 'common.register.username') }}
             {{ form_widget(form.username) }}
         </li>
-        {% if form.email.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.email) }}</div></li>{% endif %}
+        {% if form.email.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.email) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.email, 'common.register.email') }}
             {{ form_widget(form.email) }}
         </li>
-        {% if form.plainPassword.first.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
+        {% if form.plainPassword.first.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.plainPassword.first, 'common.register.plain_password_first') }}
             {{ form_widget(form.plainPassword.first) }}
         </li>
-        {% if form.plainPassword.second.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
+        {% if form.plainPassword.second.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.plainPassword.second, 'common.register.plain_password_second') }}
             {{ form_widget(form.plainPassword.second) }}
         </li>
         {% if form.recaptcha.vars.recaptcha_enabled %}
-        {% if form.recaptcha.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.recaptcha) }}</div></li>{% endif %}
+        {% if form.recaptcha.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.recaptcha) }}</div></li>{% endif %}
         <li>
             <label class="required">{{ 'common.register.recaptcha'|trans }}</label>
             {% include 'common/partials/captcha-widget.html.twig' with {captcha: form.recaptcha.vars, widget_classes: 'd-flex justify-content-center'} only %}

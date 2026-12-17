@@ -1,0 +1,12 @@
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+parameters:
+    level: 0
+    parallel:
+        maximumNumberOfProcesses: 1
+    # The normal PHPStan pass owns suppressions for rules outside this profile.
+    reportUnmatchedIgnoredErrors: false
+    excludePaths:
+        analyse:
+            - '*/vendor/*'
+            - '*/fixtures/*'

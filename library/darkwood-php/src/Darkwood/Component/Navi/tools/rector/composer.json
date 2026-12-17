@@ -1,5 +1,7 @@
 {
+    "license": "MIT",
     "require-dev": {
-        "rector/rector": "2.9.5"
+        "rector/rector": "2.9.5",
+        "phpstan/phpstan-deprecation-rules": "^2.0"
     }
 }

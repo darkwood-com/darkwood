@@ -48,7 +48,6 @@ class ScrapUrlJob implements JobInterface
 
         $urlContent->content = curl_multi_getcontent($ch);
         curl_multi_remove_handle($this->mh, $ch);
-        curl_close($ch);
 
         return $urlContent;
     }

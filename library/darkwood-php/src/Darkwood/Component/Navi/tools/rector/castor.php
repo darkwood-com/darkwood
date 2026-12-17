@@ -10,18 +10,15 @@ use Castor\Attribute\AsTask;
 use function Castor\context;
 use function Castor\run;
 
-#[AsTask(description: 'Instant Upgrades and Automated Refactoring', aliases: ['rector'])]
+#[AsTask(description: 'Preview Rector upgrades and deprecations', aliases: ['rector'])]
 function rector(
-    #[AsOption(description: 'Apply the proposed changes')]
-    bool $apply,
+    #[AsOption(description: 'Write Rector changes in this project')]
+    bool $apply = false,
 ): int {
-    $command = [__DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR__ . '/rector.php'];
-    if (!$apply) {
-        $command[] = '--dry-run';
+    $command = ['bash', __DIR__ . '/check'];
+    if ($apply) {
+        $command[] = '--apply';
     }
 
-    return run(
-        $command,
-        context()->withAllowFailure()->withTty(true),
-    )->getExitCode();
+    return run($command, context()->withAllowFailure())->getExitCode();
 }

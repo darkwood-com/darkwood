@@ -18,9 +18,9 @@
             </button>
         </div>
 
-        {% for j in 0..board.height-1 %}
+        {% for j in 0..board.height - 1 %}
             <div class="row">
-                {% for i in 0..board.width-1 %}
+                {% for i in 0..board.width - 1 %}
                     {% set cell = board.grid[i + j * board.height] %}
                     <div class="col p-0">
                         <div class="ratio ratio-1x1">

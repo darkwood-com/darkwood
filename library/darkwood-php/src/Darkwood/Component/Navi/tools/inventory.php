@@ -65,7 +65,7 @@ foreach ($matrix as $job) {
     $dir = $job['directory'];
     $path = cardPath($dir, $cards) ?? throw new RuntimeException("Uncatalogued CI directory {$dir}");
     $checks = ['composer'];
-    foreach (['php-cs-fixer', 'phpstan', 'phpunit', 'symfony-lsp'] as $tool) {
+    foreach (['php-cs-fixer', 'phpstan', 'phpunit', 'symfony-lsp', 'rector', 'deprecations', 'twig-cs-fixer'] as $tool) {
         if ($job[$tool] ?? false) {
             $checks[] = $tool;
         }

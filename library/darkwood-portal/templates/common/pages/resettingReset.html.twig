@@ -1,4 +1,4 @@
-{% extends ""~ site_ref ~"/base.html.twig" %}
+{% extends "" ~ site_ref ~ "/base.html.twig" %}
 
 {% block content %}
 
@@ -8,14 +8,14 @@
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
     <ul>
-        {% if form.plainPassword.first.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
+        {% if form.plainPassword.first.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.first) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.plainPassword.first) }}
             {{ form_widget(form.plainPassword.first) }}
         </li>
-        {% if form.plainPassword.second.vars['errors'] |length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
+        {% if form.plainPassword.second.vars['errors']|length > 0 %}<li><div class="alert_error">{{ form_errors(form.plainPassword.second) }}</div></li>{% endif %}
         <li>
             {{ form_label(form.plainPassword.second) }}
             {{ form_widget(form.plainPassword.second) }}

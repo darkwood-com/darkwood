@@ -24,7 +24,7 @@
                 {% for m in models %}
                     <tr>
                         <td class="mono">{{ m.name }}</td>
-                        <td>{% if m.sizeBytes %}{{ (m.sizeBytes / (1024**3))|number_format(2) }} GB{% else %}—{% endif %}</td>
+                        <td>{% if m.sizeBytes %}{{ (m.sizeBytes / (1024 ** 3))|number_format(2) }} GB{% else %}—{% endif %}</td>
                         <td>{{ m.modifiedAt ?? '—' }}</td>
                     </tr>
                 {% endfor %}

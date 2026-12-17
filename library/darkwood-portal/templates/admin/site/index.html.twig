@@ -27,7 +27,7 @@
                         {{ site.name }}
                         <span class="text text-default" style="color:darkgray; font-size: 12px;">{{ site.host }}</span>
 
-                        {%  if site.pages|length <= 0 %}
+                        {% if site.pages|length <= 0 %}
                             <a href="{{ path('admin_site_delete', {'id': site.id}) }}" style="height:43px;font-size: 12px;margin-left: 10px;line-height: 30px;" onclick="return confirm('Êtes-vous sûr(e)? la suppression est definitive.')" class="btn btn-danger pull-right"><i class="fa fa-times"></i> <b>Supprimer</b></a>
                         {% endif %}
                         <a href="{{ path('admin_site_edit', {'id': site.id}) }}" style="height:43px;font-size: 12px;margin-left: 10px;line-height: 30px;" class="btn btn-info pull-right"><i class="fa fa-pencil"></i> <b>Éditer</b></a>

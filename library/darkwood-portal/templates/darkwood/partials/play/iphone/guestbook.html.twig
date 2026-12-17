@@ -1,14 +1,14 @@
-<form id="chat_form" action="{{ url('darkwood_play', {'display': display, 'state':'guestbook'}) }}" method="post" novalidate="novalidate">
+<form id="chat_form" action="{{ url('darkwood_play', {'display': display, 'state': 'guestbook'}) }}" method="post" novalidate="novalidate">
     {{ form_errors(form._token) }}
     {{ form_widget(form._token) }}
     {% for flashMessage in app.session.flashbag.get('success') %}<div class="alert_success">{{ flashMessage }}</div>{% endfor %}
     {% for flashMessage in app.session.flashbag.get('error') %}<div class="alert_error">{{ flashMessage }}</div>{% endfor %}
-    {% if form.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
-    {% if form.content.vars['errors'] |length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
+    {% if form.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form) }}</div>{% endif %}
+    {% if form.content.vars['errors']|length > 0 %}<div class="alert_error">{{ form_errors(form.content) }}</div>{% endif %}
     <ul>
         <li class="centered">
-            {{ form_label(form.content, 'common.comment.message', {'label_attr':{'class': 'centered'}}) }}
-            {{ form_widget(form.content, {'attr':{'class': 'centered', 'rows': '5', 'cols': '35'} }) }}
+            {{ form_label(form.content, 'common.comment.message', {'label_attr': {'class': 'centered'}}) }}
+            {{ form_widget(form.content, {'attr': {'class': 'centered', 'rows': '5', 'cols': '35'}}) }}
         </li>
     </ul>
     <ul>
@@ -24,7 +24,7 @@
     {% for comment in comments %}
     <li>
         {% if comment.user %}
-        <a href="{{ url('darkwood_play', {'display': display, 'state':'profile', 'username': comment.user.username}) }}" class="author">
+        <a href="{{ url('darkwood_play', {'display': display, 'state': 'profile', 'username': comment.user.username}) }}" class="author">
             <img src="{{ asset(vich_uploader_asset(comment.user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user') }}" alt="{{ 'common.profile.infos.avatar'|trans }}"><br />
             {{ comment.user.username }}
         </a>
@@ -40,7 +40,7 @@
             <div class="date">
                 {{ 'common.comment.on'|trans }} {{ comment.created|format_datetime('long', 'short') }}
             </div><br />
-            <a href="{{ url('darkwood_play', {'display': display, 'state':'report', 'username': comment.user.username}) }}" class="report">{{ 'darkwood.play.label.report'|trans }}</a>
+            <a href="{{ url('darkwood_play', {'display': display, 'state': 'report', 'username': comment.user.username}) }}" class="report">{{ 'darkwood.play.label.report'|trans }}</a>
         </div>
     </li>
     {% endfor %}

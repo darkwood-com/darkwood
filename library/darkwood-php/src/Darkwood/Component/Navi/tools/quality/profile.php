@@ -27,3 +27,22 @@ function naviDefaults(string $directory, array $checks): array
 
     return $defaults;
 }
+
+function naviHasTwig(string $directory): bool
+{
+    static $owners = null;
+    if (null === $owners) {
+        require_once __DIR__ . '/../twig-cs-fixer/files.php';
+        $owners = [];
+        foreach (naviTwigFiles(true) as $file) {
+            for ($dir = dirname($file); '.' !== $dir; $dir = dirname($dir)) {
+                if (is_file($dir . '/composer.json')) {
+                    $owners[$dir] = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    return isset($owners[$directory]);
+}

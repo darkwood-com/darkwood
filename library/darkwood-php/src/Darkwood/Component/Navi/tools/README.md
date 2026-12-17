@@ -31,3 +31,14 @@ contrôles PHP. Elle peut aussi lire un autre checkout et sa propre matrice.
 Une entrée dans `tools` indique un chemin présent, y compris les ressources
 et outils spécialisés. Seule la section `ci` indique les contrôles prévus
 par projet. Aucun outil de la card inspectée n’est exécuté.
+
+Le profil Rector et la détection des dépréciations partagent une installation
+Composer isolée. Depuis une card installée, utiliser les commandes du
+[guide qualité](quality/README.md#rector-and-deprecations). Les propositions
+sont disponibles en simulation par défaut. Toute écriture reste locale et
+explicite, projet par projet.
+
+Le [contrôle Twig](quality/README.md#twig-cs-fixer) est bloquant. Depuis
+une card, après installation de l’outil partagé, lancer
+`castor --castor-file="$NAVI/tools/castor.php" twig-cs-fixer`.
+Ajouter `--apply` seulement pour corriger les fichiers locaux.

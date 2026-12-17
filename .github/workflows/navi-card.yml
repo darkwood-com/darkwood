@@ -130,6 +130,11 @@ jobs:
           chmod +x "$RUNNER_TEMP"/navi-{php,check,install}
           "$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-install"
 
+      - name: Rector and deprecation report
+        if: inputs.phpstan && steps.install.outcome == 'success'
+        run: |
+          "$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/../rector/check" --install
+          "$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/../rector/check"
       - name: PHP CS Fixer
         if: inputs.php-cs-fixer
         run: '"$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" php-cs-fixer --dry-run'
