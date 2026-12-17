@@ -17,6 +17,7 @@ use App\Entity\Traits\TimestampTrait;
 use App\Entity\Traits\UidTrait;
 use App\Entity\User\ShopUser as User;
 use App\Repository\ProgramRepository;
+use ArrayObject;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -29,8 +30,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ApiResource(
     operations: [
-        new Get(openapi: new Operation(security: [new \ArrayObject(), ['JWT' => []]])),
-        new GetCollection(openapi: new Operation(security: [new \ArrayObject(), ['JWT' => []]])),
+        new Get(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
+        new GetCollection(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
         // The processor assigns the authenticated owner before running API Platform validation.
         new Post(
             openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),

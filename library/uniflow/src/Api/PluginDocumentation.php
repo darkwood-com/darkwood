@@ -9,6 +9,8 @@ use ApiPlatform\OpenApi\OpenApi;
 use Sylius\Bundle\ApiBundle\OpenApi\Documentation\DocumentationModifierInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
+use function in_array;
+
 /** Remove legacy path labels emitted as invalid "ref" fields by the installed plugins. */
 #[AutoconfigureTag('sylius.open_api.modifier', ['priority' => -1000])]
 final class PluginDocumentation implements DocumentationModifierInterface

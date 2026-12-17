@@ -19,6 +19,7 @@ use App\Service\BlogArticleService;
 use App\Service\CommentService;
 use App\Service\DarkwoodEntitlementService;
 use App\Validator\Constraints\PaginationDTO;
+use DateTimeImmutable;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -208,7 +209,7 @@ class BlogController extends AbstractController
             $created = $article->getCreated();
             if (!$request->isMethodSafe() || $article->isPremium() || !$translation->getActive()
                 || $translation->getLocale() !== $request->getLocale() || $translation->getSlug() !== $slug
-                || $created === null || $created > new \DateTimeImmutable()) {
+                || $created === null || $created > new DateTimeImmutable()) {
                 throw $this->createNotFoundException();
             }
 

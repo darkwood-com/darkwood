@@ -12,7 +12,7 @@ use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ProductVariant;
 use Sylius\Component\Core\Model\Taxon;
 
-require dirname(__DIR__).'/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
 
 $check = static function (bool $valid, string $message): void {
     if (!$valid) {
@@ -21,16 +21,16 @@ $check = static function (bool $valid, string $message): void {
 };
 
 // These contracts are intentionally limited to the audited consumers.
-$lock = json_decode(file_get_contents(dirname(__DIR__).'/composer.lock'), true, flags: JSON_THROW_ON_ERROR);
+$lock = json_decode(file_get_contents(dirname(__DIR__) . '/composer.lock'), true, flags: JSON_THROW_ON_ERROR);
 foreach (['behat/transliterator', 'doctrine/common', 'php-http/message-factory'] as $name) {
     $consumers = [];
     foreach ([...$lock['packages'], ...$lock['packages-dev']] as $package) {
-        $check($package['name'] !== $name, "Unexpected installation of $name");
+        $check($package['name'] !== $name, "Unexpected installation of {$name}");
         if (isset($package['require'][$name])) {
             $consumers[] = $package['name'];
         }
     }
-    $check(['sylius/sylius'] === $consumers, "Review the compatibility layer for $name");
+    $check(['sylius/sylius'] === $consumers, "Review the compatibility layer for {$name}");
 }
 
 foreach ([Taxon::class, ProductVariant::class] as $class) {

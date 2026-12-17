@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Markdown;
 
 use League\CommonMark\CommonMarkConverter;
+use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\Attributes\AttributesExtension;
+use League\CommonMark\Extension\CommonMark\Node\Block\FencedCode;
 use League\CommonMark\Extension\Table\TableExtension;
 use Twig\Extension\RuntimeExtensionInterface;
 
@@ -27,8 +29,8 @@ final readonly class ArticleMarkdown implements RuntimeExtensionInterface
 
         if ($this->cards && str_contains($source, 'blog-article')) {
             $env = $converter->getEnvironment();
-            $env->addEventListener(\League\CommonMark\Event\DocumentParsedEvent::class, $this->cards->resolve(...));
-            $env->addRenderer(\League\CommonMark\Extension\CommonMark\Node\Block\FencedCode::class, $this->cards, 30);
+            $env->addEventListener(DocumentParsedEvent::class, $this->cards->resolve(...));
+            $env->addRenderer(FencedCode::class, $this->cards, 30);
         }
 
         return $converter->convert($source)->getContent();

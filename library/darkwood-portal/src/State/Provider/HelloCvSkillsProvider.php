@@ -9,6 +9,8 @@ use ApiPlatform\State\ProviderInterface;
 use App\ApiResource\HelloCvSkill;
 use App\Service\HelloCvRepositoryService;
 
+use function is_string;
+
 /**
  * @implements ProviderInterface<HelloCvSkill>
  */

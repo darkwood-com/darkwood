@@ -27,12 +27,12 @@ final class AppTest extends TestCase
                     return new JsonMockResponse(['capabilities' => [str_contains($body, 'nomic') ? 'embedding' : 'completion']]);
                 }
                 if (str_ends_with($url, '/embed')) {
-                    ++$embeddings;
+                    $embeddings++;
 
                     return new JsonMockResponse(['embeddings' => [$vector]]);
                 }
                 if (str_ends_with($url, '/embeddings')) {
-                    ++$embeddings;
+                    $embeddings++;
 
                     return new JsonMockResponse(['data' => [['embedding' => $vector, 'index' => 0]]]);
                 }
@@ -58,6 +58,7 @@ final class AppTest extends TestCase
                 : [Ollama::createPlatform('http://localhost:11434/', httpClient: $client), 'llama3.2', 'nomic-embed-text'];
             $path = tempnam(sys_get_temp_dir(), 'certification');
             self::assertNotFalse($path);
+
             try {
                 $index = new CertificationIndex($platform, $chat, $embedding, $path, new ArrayAdapter());
                 $documents = [new TextDocument('doc', str_repeat('example text ', 30), new Metadata([Metadata::KEY_SOURCE => 'example-source']))];

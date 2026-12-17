@@ -6,6 +6,4 @@ namespace App\Http;
 
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
-final class InvalidPageException extends BadRequestHttpException
-{
-}
+final class InvalidPageException extends BadRequestHttpException {}

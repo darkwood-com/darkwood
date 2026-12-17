@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Job\SymfonyCertification;
 
+use RuntimeException;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\PlatformInterface;
@@ -52,7 +53,7 @@ final class CertificationIndex
         }
 
         if ([] === $rows) {
-            throw new \RuntimeException('No documents found. The previous index was preserved.');
+            throw new RuntimeException('No documents found. The previous index was preserved.');
         }
 
         (new Filesystem())->dumpFile($this->path, json_encode($rows, JSON_THROW_ON_ERROR));
@@ -61,7 +62,7 @@ final class CertificationIndex
     public function load(): void
     {
         if (!is_file($this->path)) {
-            throw new \RuntimeException('Missing Symfony AI index. Rebuild explicitly with --scrap=1 before starting the quiz.');
+            throw new RuntimeException('Missing Symfony AI index. Rebuild explicitly with --scrap=1 before starting the quiz.');
         }
 
         $rows = json_decode((new Filesystem())->readFile($this->path), true, flags: JSON_THROW_ON_ERROR);

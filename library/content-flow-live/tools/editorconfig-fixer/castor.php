@@ -8,6 +8,7 @@ use Castor\Attribute\AsTask;
 
 use function Castor\context;
 use function Castor\run;
+use function dirname;
 
 #[AsTask(description: 'Fixes text files based on given .editorconfig declarations', aliases: ['editorconfig-fixer'])]
 function editorconfigFixer(): int

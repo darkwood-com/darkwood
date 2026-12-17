@@ -132,8 +132,47 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
 
         return $this->playerCard(
-            $type, $product, $title, $description, $cover, $ratio, $iframe,
+            $type,
+            $product,
+            $title,
+            $description,
+            $cover,
+            $ratio,
+            $iframe,
             $origin . '/' . $path . '/' . $matches[1],
+        );
+    }
+
+    public function articleCard(
+        string $title,
+        string $summary,
+        ?string $image,
+        string $lang,
+        string $day,
+        string $date,
+        string $url,
+        string $cta,
+    ): HtmlElement {
+        $metadata = new HtmlElement('ul', ['class' => 'dw-embed-meta'], [
+            new HtmlElement('li', [], new HtmlElement('time', ['datetime' => $day], Xml::escape($date))),
+        ]);
+        $iframe = new HtmlElement('iframe', [
+            'src' => $url . '?reader=1', 'title' => $title, 'lang' => $lang,
+            'sandbox' => 'allow-scripts', 'loading' => 'lazy', 'referrerpolicy' => 'no-referrer',
+        ]);
+
+        return $this->playerCard(
+            'blog-article',
+            'Darkwood Blog',
+            $title,
+            $summary,
+            $image === null ? '' : self::cover($image),
+            'article',
+            $iframe,
+            $url,
+            $metadata,
+            $lang,
+            $cta,
         );
     }
 
@@ -282,30 +321,6 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         ]);
 
         return $this->playerCard($type, $product, $title, $description, $cover, $type, $iframe, $url, $metadata);
-    }
-
-    public function articleCard(
-        string $title,
-        string $summary,
-        ?string $image,
-        string $lang,
-        string $day,
-        string $date,
-        string $url,
-        string $cta,
-    ): HtmlElement {
-        $metadata = new HtmlElement('ul', ['class' => 'dw-embed-meta'], [
-            new HtmlElement('li', [], new HtmlElement('time', ['datetime' => $day], Xml::escape($date))),
-        ]);
-        $iframe = new HtmlElement('iframe', [
-            'src' => $url . '?reader=1', 'title' => $title, 'lang' => $lang,
-            'sandbox' => 'allow-scripts', 'loading' => 'lazy', 'referrerpolicy' => 'no-referrer',
-        ]);
-
-        return $this->playerCard(
-            'blog-article', 'Darkwood Blog', $title, $summary, $image === null ? '' : self::cover($image),
-            'article', $iframe, $url, $metadata, $lang, $cta,
-        );
     }
 
     private function productHeader(string $type, string $product): HtmlElement

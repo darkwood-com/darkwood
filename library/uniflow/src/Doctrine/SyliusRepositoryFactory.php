@@ -12,6 +12,8 @@ use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
 
+use function in_array;
+
 /** Remove once ResourceBundle no longer calls spl_object_hash() on PHP 8.6. */
 #[AsDecorator('sylius.doctrine.orm.container_repository_factory')]
 final class SyliusRepositoryFactory implements RepositoryFactory
@@ -21,11 +23,11 @@ final class SyliusRepositoryFactory implements RepositoryFactory
 
     /** @param list<class-string> $entities */
     public function __construct(
-        #[AutowireDecorated] private readonly RepositoryFactory $inner,
+        #[AutowireDecorated]
+        private readonly RepositoryFactory $inner,
         #[Autowire(param: 'sylius.doctrine.orm.container_repository_factory.entities')]
         private readonly array $entities,
-    ) {
-    }
+    ) {}
 
     public function getRepository(EntityManagerInterface $entityManager, string $entityName): EntityRepository
     {

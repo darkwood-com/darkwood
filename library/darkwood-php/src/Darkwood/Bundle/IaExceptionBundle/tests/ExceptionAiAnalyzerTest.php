@@ -24,7 +24,8 @@ final class ExceptionAiAnalyzerTest extends TestCase
             ->with(self::isInstanceOf(MessageBag::class))
             ->willReturn(new Execution(static function (): Generator {
                 yield new Result(new TextResult('{"english_exception":"Missing entry","confidence":0.9}'));
-            }));
+            }))
+        ;
 
         $analyzer = new ExceptionAiAnalyzer($agent, new ArrayAdapter(), 60, 1000, false);
         $exception = new RuntimeException('Sample');

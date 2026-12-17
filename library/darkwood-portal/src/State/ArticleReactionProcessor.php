@@ -47,7 +47,8 @@ final readonly class ArticleReactionProcessor implements ProcessorInterface
         }
 
         $query = $this->articleRepository->createQueryBuilder('a')
-            ->where('a.id = :id')->setParameter('id', $articleId);
+            ->where('a.id = :id')->setParameter('id', $articleId)
+        ;
         if (!$this->access->isGranted('ROLE_ADMIN')) {
             $query->innerJoin('a.translations', 't')->andWhere('t.active = true');
         }

@@ -15,13 +15,13 @@ use Symfony\Component\Yaml\Yaml;
 
 final class PageNumberTest extends TestCase
 {
-    #[DataProvider('pages')]
+    #[DataProvider('providePaginationCases')]
     public function testPagination(string $query, int $expected): void
     {
-        self::assertSame($expected, PageNumber::fromRequest(Request::create('/player-list'.$query), 56));
+        self::assertSame($expected, PageNumber::fromRequest(Request::create('/player-list' . $query), 56));
     }
 
-    public static function pages(): iterable
+    public static function providePaginationCases(): iterable
     {
         yield ['', 1];
         yield ['?page=0', 1];
@@ -29,37 +29,37 @@ final class PageNumberTest extends TestCase
         yield ['?page=12&sort=u.created', 12];
     }
 
-    #[DataProvider('invalidPages')]
+    #[DataProvider('provideInvalidPageReturnsBadRequestCases')]
     public function testInvalidPageReturnsBadRequest(string $query): void
     {
         try {
-            PageNumber::fromRequest(Request::create('/player-list?page'.$query), 56);
+            PageNumber::fromRequest(Request::create('/player-list?page' . $query), 56);
             self::fail('Expected invalid page to be rejected.');
         } catch (InvalidPageException $exception) {
             self::assertSame(400, $exception->getStatusCode());
         }
     }
 
-    public static function invalidPages(): iterable
+    public static function provideInvalidPageReturnsBadRequestCases(): iterable
     {
         yield ['='];
         yield ['=-5%20invalid'];
         yield ['=1.5'];
         yield ['[]=1'];
         yield ['[nested][]=1'];
-        yield ['='.PHP_INT_MAX];
-        yield ['='.PHP_INT_MAX.'0'];
+        yield ['=' . PHP_INT_MAX];
+        yield ['=' . PHP_INT_MAX . '0'];
     }
 
     public function testOnlyPaginationErrorsAreIgnoredAmongBadRequests(): void
     {
-        $config = Yaml::parseFile(__DIR__.'/../config/packages/sentry.yaml');
+        $config = Yaml::parseFile(__DIR__ . '/../config/packages/sentry.yaml');
         $events = 0;
         $client = ClientBuilder::create([
             'default_integrations' => false,
             'ignore_exceptions' => $config['when@prod']['sentry']['options']['ignore_exceptions'],
             'before_send' => static function () use (&$events): null {
-                ++$events;
+                $events++;
 
                 return null;
             },

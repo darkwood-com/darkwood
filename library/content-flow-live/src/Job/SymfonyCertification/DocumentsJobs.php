@@ -6,9 +6,9 @@ namespace App\Job\SymfonyCertification;
 
 use App\EnumType\SymfonyCertification\CertificationEnumType;
 use Flow\JobInterface;
+use PharData;
 use Symfony\AI\Store\Document\Metadata;
 use Symfony\AI\Store\Document\TextDocument;
-use PharData;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;

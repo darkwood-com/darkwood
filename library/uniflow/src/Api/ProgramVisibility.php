@@ -24,14 +24,14 @@ final readonly class ProgramVisibility implements QueryCollectionExtensionInterf
         }
 
         $alias = $queryBuilder->getRootAliases()[0];
-        $condition = $alias.'.public = true';
+        $condition = $alias . '.public = true';
         $user = $this->security->getUser();
         if ($user instanceof ShopUser && null !== $user->getId()) {
             $owner = $queryNameGenerator->generateParameterName('owner');
-            $condition .= ' OR '.$alias.'.user = :'.$owner;
+            $condition .= ' OR ' . $alias . '.user = :' . $owner;
             $queryBuilder->setParameter($owner, $user);
         }
-        $queryBuilder->andWhere('('.$condition.')');
+        $queryBuilder->andWhere('(' . $condition . ')');
     }
 
     public function applyToItem(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, array $identifiers, ?Operation $operation = null, array $context = []): void

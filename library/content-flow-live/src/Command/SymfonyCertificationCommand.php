@@ -27,6 +27,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Cache\CacheInterface;
 use ValueError;
 
+use function in_array;
 use function sprintf;
 
 #[AsCommand(

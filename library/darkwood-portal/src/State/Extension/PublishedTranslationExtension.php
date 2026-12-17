@@ -15,6 +15,8 @@ use App\Entity\PageTranslation;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
+use function in_array;
+
 final readonly class PublishedTranslationExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
     public function __construct(private AuthorizationCheckerInterface $access) {}
@@ -37,21 +39,22 @@ final readonly class PublishedTranslationExtension implements QueryCollectionExt
         }
         $root = $query->getRootAliases()[0];
         if (in_array($resource, [ArticleTranslation::class, PageTranslation::class], true)) {
-            $query->andWhere($root.'.active = true');
+            $query->andWhere($root . '.active = true');
 
             return;
         }
 
         // Restrict the actual fetch join, including embedded translations, before pagination.
         foreach ($query->getDQLPart('join')[$root] ?? [] as $join) {
-            if ($root.'.translations' === $join->getJoin()) {
-                $query->andWhere($join->getAlias().'.active = true');
+            if ($root . '.translations' === $join->getJoin()) {
+                $query->andWhere($join->getAlias() . '.active = true');
 
                 return;
             }
         }
-        $query->innerJoin($root.'.translations', 'publishedTranslation')
+        $query->innerJoin($root . '.translations', 'publishedTranslation')
             ->addSelect('publishedTranslation')
-            ->andWhere('publishedTranslation.active = true');
+            ->andWhere('publishedTranslation.active = true')
+        ;
     }
 }

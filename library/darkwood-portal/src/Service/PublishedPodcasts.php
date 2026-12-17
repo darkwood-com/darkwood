@@ -11,6 +11,7 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 use function count;
+use function dirname;
 
 final readonly class PublishedPodcasts
 {
@@ -77,11 +78,11 @@ final readonly class PublishedPodcasts
         });
 
         $directory = dirname(__DIR__, 2);
-        $catalogue = json_decode(file_get_contents($directory.'/config/daily-podcasts.json'), true, flags: JSON_THROW_ON_ERROR);
+        $catalogue = json_decode(file_get_contents($directory . '/config/daily-podcasts.json'), true, flags: JSON_THROW_ON_ERROR);
         $local = [];
         foreach ($catalogue as $id => $entry) {
             $name = basename($entry['file']);
-            $path = $directory.'/public/daily-audio/'.$name;
+            $path = $directory . '/public/daily-audio/' . $name;
             $published = strtotime($entry['publishedAt']);
             if (!$published || $published > time() || !is_file($path) || !filesize($path)) {
                 continue;
@@ -91,7 +92,7 @@ final readonly class PublishedPodcasts
                 'id' => $id,
                 'title' => $entry['title'],
                 'description' => $entry['description'],
-                'audio_file' => 'https://podcast.darkwood.com/daily-audio/'.rawurlencode($name),
+                'audio_file' => 'https://podcast.darkwood.com/daily-audio/' . rawurlencode($name),
                 'audio_bytes' => filesize($path),
                 'cover' => self::COVER_URL,
                 'published' => $published,

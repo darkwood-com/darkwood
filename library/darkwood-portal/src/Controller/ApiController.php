@@ -98,7 +98,7 @@ class ApiController extends AbstractController
         }
 
         if (!$uploadedFile->isValid() || !$uploadedFile->isFile() || !$uploadedFile->isReadable()) {
-            $tooLarge = in_array($uploadedFile->getError(), [\UPLOAD_ERR_INI_SIZE, \UPLOAD_ERR_FORM_SIZE], true);
+            $tooLarge = in_array($uploadedFile->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
 
             return new JsonResponse(
                 ['error' => $tooLarge ? 'Image exceeds the upload limit' : 'Image upload failed'],

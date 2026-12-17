@@ -16,21 +16,21 @@ final class ApiContractTest extends WebTestCase
     public function testPublicAndProtectedRoutes(): void
     {
         $client = self::createClient();
-        $base = 'https://'.self::getContainer()->getParameter('api_host').'/api/';
-        $client->request('GET', $base.'hello_skills', server: ['HTTP_ACCEPT' => 'application/json']);
+        $base = 'https://' . self::getContainer()->getParameter('api_host') . '/api/';
+        $client->request('GET', $base . 'hello_skills', server: ['HTTP_ACCEPT' => 'application/json']);
         self::assertResponseIsSuccessful();
         $skills = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
         self::assertNotEmpty($skills);
         $category = $skills[0]['category'];
-        $client->request('GET', $base.'hello_skills', ['category' => $category], server: ['HTTP_ACCEPT' => 'application/json']);
+        $client->request('GET', $base . 'hello_skills', ['category' => $category], server: ['HTTP_ACCEPT' => 'application/json']);
         self::assertResponseIsSuccessful();
         self::assertJsonStringEqualsJsonString(json_encode(array_values(array_filter($skills, static fn ($s) => $s['category'] === $category)), JSON_THROW_ON_ERROR), $client->getResponse()->getContent());
 
-        $client->request('GET', $base.'hello_skills?category=does-not-exist', server: ['HTTP_ACCEPT' => 'application/json']);
+        $client->request('GET', $base . 'hello_skills?category=does-not-exist', server: ['HTTP_ACCEPT' => 'application/json']);
         self::assertJsonStringEqualsJsonString('[]', $client->getResponse()->getContent());
 
         foreach (['articles', 'newsletter-subscribers', 'article-reaction-counts/by-slug/fr/test', 'article_reactions'] as $path) {
-            $client->jsonRequest('article_reactions' === $path ? 'POST' : 'GET', $base.$path);
+            $client->jsonRequest('article_reactions' === $path ? 'POST' : 'GET', $base . $path);
             self::assertResponseStatusCodeSame(401);
         }
     }
@@ -40,7 +40,7 @@ final class ApiContractTest extends WebTestCase
         $client = self::createClient();
         $client->disableReboot();
         $container = self::getContainer();
-        $base = 'https://'.$container->getParameter('api_host').'/api/';
+        $base = 'https://' . $container->getParameter('api_host') . '/api/';
         $em = $container->get('doctrine')->getManager();
         $connection = $em->getConnection();
         if (!($connection->getParams()['memory'] ?? false)) {
@@ -59,11 +59,11 @@ final class ApiContractTest extends WebTestCase
         $admin = (new User())->setUsername('editor')->setEnabled(true)->setRoles(['ROLE_ADMIN'])->setIsVerified(true);
         $em->persist($user);
         $em->persist($admin);
-        for ($i = 0; $i < 32; ++$i) {
+        for ($i = 0; $i < 32; $i++) {
             $article = (new Article())->setType(0 === $i ? ArticleType::Auto : ArticleType::Manual);
             $translation = new ArticleTranslation();
-            $translation->setTitle('Published '.$i);
-            $translation->setSlug('published-'.$i);
+            $translation->setTitle('Published ' . $i);
+            $translation->setSlug('published-' . $i);
             $translation->setLocale('fr');
             $article->addTranslation($translation);
             $em->persist($article);
@@ -71,7 +71,7 @@ final class ApiContractTest extends WebTestCase
         foreach ([$article, new Article()] as $parent) {
             $draft = new ArticleTranslation();
             $draft->setTitle('Confidential draft');
-            $draft->setSlug('draft-'.spl_object_id($parent));
+            $draft->setSlug('draft-' . spl_object_id($parent));
             $draft->setActive(false);
             $draft->setLocale('en');
             $parent->addTranslation($draft);
@@ -82,58 +82,58 @@ final class ApiContractTest extends WebTestCase
         $draftParent = $parent->getId();
         $em->clear();
         $manager = $container->get('lexik_jwt_authentication.jwt_manager');
-        $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer '.$manager->create($user));
+        $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer ' . $manager->create($user));
         $client->setServerParameter('HTTP_ACCEPT', 'application/json');
         foreach (['articles' => 30, 'articles?page=2' => 2, 'articles?type=auto' => 1] as $path => $count) {
-            $client->request('GET', $base.$path);
+            $client->request('GET', $base . $path);
             self::assertResponseIsSuccessful();
             $rows = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
             self::assertCount($count, $rows);
             self::assertStringNotContainsString('Confidential draft', $client->getResponse()->getContent());
         }
         self::assertSame('auto', $rows[0]['type']);
-        foreach (['article_translations/'.$draftId, 'articles/'.$draftParent] as $privatePath) {
-            $client->request('GET', $base.$privatePath);
+        foreach (['article_translations/' . $draftId, 'articles/' . $draftParent] as $privatePath) {
+            $client->request('GET', $base . $privatePath);
             self::assertResponseStatusCodeSame(404);
         }
-        $client->jsonRequest('POST', $base.'article_reactions', ['article' => (string) $draftParent, 'emoji' => 'heart']);
+        $client->jsonRequest('POST', $base . 'article_reactions', ['article' => (string) $draftParent, 'emoji' => 'heart']);
         self::assertResponseStatusCodeSame(404);
-        $client->request('GET', $base.'articles?type=invalid');
+        $client->request('GET', $base . 'articles?type=invalid');
         self::assertResponseStatusCodeSame(422);
-        $client->jsonRequest('POST', $base.'articles', ['type' => 'manual']);
+        $client->jsonRequest('POST', $base . 'articles', ['type' => 'manual']);
         self::assertResponseStatusCodeSame(403);
-        foreach (['https://'.$container->getParameter('api_host').'/api/articles/1', '1'] as $reference) {
-            $client->jsonRequest('POST', $base.'article_reactions', ['article' => $reference, 'emoji' => 'heart']);
+        foreach (['https://' . $container->getParameter('api_host') . '/api/articles/1', '1'] as $reference) {
+            $client->jsonRequest('POST', $base . 'article_reactions', ['article' => $reference, 'emoji' => 'heart']);
             self::assertResponseStatusCodeSame(201);
             self::assertJsonStringEqualsJsonString('{"counts":{"heart":1},"userReactions":["heart"],"active":true}', $client->getResponse()->getContent());
         }
-        $client->jsonRequest('POST', $base.'article_reactions', ['article' => '1', 'emoji' => 'invalid']);
+        $client->jsonRequest('POST', $base . 'article_reactions', ['article' => '1', 'emoji' => 'invalid']);
         self::assertResponseStatusCodeSame(400);
-        $client->jsonRequest('POST', $base.'article_reactions', ['article' => '999', 'emoji' => 'heart']);
+        $client->jsonRequest('POST', $base . 'article_reactions', ['article' => '999', 'emoji' => 'heart']);
         self::assertResponseStatusCodeSame(404);
-        $client->request('GET', $base.'newsletter-subscribers');
+        $client->request('GET', $base . 'newsletter-subscribers');
         self::assertResponseStatusCodeSame(403);
         foreach (['watch', 'creator'] as $type) {
-            $client->jsonRequest('POST', $base.$type.'-articles', ['generation_id' => 'sample']);
+            $client->jsonRequest('POST', $base . $type . '-articles', ['generation_id' => 'sample']);
             self::assertResponseStatusCodeSame(403);
         }
-        $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer '.$manager->create($admin));
-        $client->request('GET', $base.'newsletter-subscribers');
+        $client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer ' . $manager->create($admin));
+        $client->request('GET', $base . 'newsletter-subscribers');
         self::assertResponseIsSuccessful();
         self::assertTrue($client->getResponse()->headers->hasCacheControlDirective('no-store'));
-        $client->request('GET', $base.'article_translations/'.$draftId);
+        $client->request('GET', $base . 'article_translations/' . $draftId);
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('Confidential draft', $client->getResponse()->getContent());
-        $client->jsonRequest('POST', $base.'articles', ['type' => 'manual', 'tags' => [], 'comments' => []], ['HTTP_ACCEPT' => 'application/ld+json']);
+        $client->jsonRequest('POST', $base . 'articles', ['type' => 'manual', 'tags' => [], 'comments' => []], ['HTTP_ACCEPT' => 'application/ld+json']);
         self::assertResponseStatusCodeSame(201);
         $created = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
         self::assertStringContainsString('/api/articles/', $created['@id']);
         foreach (['watch', 'creator'] as $type) {
-            $endpoint = $base.$type.'-articles';
+            $endpoint = $base . $type . '-articles';
             $client->request('POST', $endpoint, server: ['CONTENT_TYPE' => 'application/json'], content: '{');
             self::assertResponseStatusCodeSame(400);
             $payload = [
-                'generation_id' => 'test-'.$type,
+                'generation_id' => 'test-' . $type,
                 'translations' => [['locale' => 'fr', 'title' => 'Title', 'content' => 'Example', 'premium_content' => 'Example']],
             ];
             foreach (['created', 'updated'] as $status) {
@@ -141,7 +141,7 @@ final class ApiContractTest extends WebTestCase
                 self::assertResponseStatusCodeSame(201);
                 $result = json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR);
                 self::assertSame($status, $result['status']);
-                $client->request('GET', $base.'articles/'.$result['id']);
+                $client->request('GET', $base . 'articles/' . $result['id']);
                 self::assertResponseIsSuccessful();
                 self::assertSame($type, json_decode($client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR)['type']);
             }
