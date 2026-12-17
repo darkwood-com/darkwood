@@ -105,7 +105,7 @@ jobs:
         if: inputs.phpstan
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: /tmp/phpstan
+          path: ${{ inputs.working-directory == 'library/darkwood-portal-app' && 'library/darkwood-portal-app/var/phpstan' || '/tmp/phpstan' }}
           key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-
@@ -134,7 +134,7 @@ jobs:
         if: ${{ !cancelled() && inputs.phpstan && steps.install.outcome == 'success' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          path: /tmp/phpstan
+          path: ${{ inputs.working-directory == 'library/darkwood-portal-app' && 'library/darkwood-portal-app/var/phpstan' || '/tmp/phpstan' }}
           key: stan-v1-${{ runner.os }}-${{ inputs.php-version }}-${{ inputs.working-directory }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Symfony application checks
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -156,11 +156,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: '"$RUNNER_TEMP/navi-php" tools/symfony-lsp/check.sh github'
 
-      - name: Portal App diagnostics and reproducible packaging
+      - name: Portal App Symfony diagnostics
         if: inputs.working-directory == 'library/darkwood-portal-app'
-        run: |
-          "$RUNNER_TEMP/navi-php" symfony lsp:check --format=github
-          "$RUNNER_TEMP/navi-php" bash tools/nativella/verify
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/navi-php" symfony lsp:check --format=github'
+
+      - name: Portal App reproducible packaging
+        if: inputs.working-directory == 'library/darkwood-portal-app'
+        run: '"$RUNNER_TEMP/navi-php" bash tools/nativella/verify'
 
       - name: Public reading API, OpenAPI and offline client
         if: inputs.working-directory == 'library/darkwood-portal'
