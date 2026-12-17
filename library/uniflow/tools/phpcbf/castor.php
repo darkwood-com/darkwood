@@ -12,7 +12,7 @@ use function Castor\run;
 function phpcbf(): int
 {
     return run(
-        [__DIR__ . '/vendor/bin/phpcbf', '--standard=' . __DIR__ . '/phpcs.xml'],
+        [__DIR__ . '/../phpcs/vendor/bin/phpcbf', '--standard=' . __DIR__ . '/phpcs.xml'],
         allowFailure: true,
     )->getExitCode();
 }

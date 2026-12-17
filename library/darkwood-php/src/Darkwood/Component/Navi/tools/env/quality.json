@@ -1,0 +1,18 @@
+{
+  "phpstan": {
+    "url": "https://github.com/phpstan/phpstan/releases/download/2.3.7/phpstan.phar",
+    "sha256": "87fa9aa451bb9b61d7c65d40ec7d14d5bab67e3ad74ce75a09b3140d6f22631a"
+  },
+  "psalm": {
+    "url": "https://github.com/vimeo/psalm/releases/download/7.12.0/psalm.phar",
+    "sha256": "6d632443537a38d7089983d16b14d7e798434a578e501dd8342f35656136d17b"
+  },
+  "php-cs-fixer": {
+    "url": "https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/releases/download/v3.95.33/php-cs-fixer.phar",
+    "sha256": "b5250585d52f38ab769a53af0be737ae8723aaf67e2f195ebdbae8a086e7a5f0"
+  },
+  "phpunit": {
+    "url": "https://phar.phpunit.de/phpunit-13.5.2.phar",
+    "sha256": "1e7392ca29b4e0caec0a8a7891947e671dd3620204e2b3f38056fdea846c93a8"
+  }
+}

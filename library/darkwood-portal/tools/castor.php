@@ -10,7 +10,11 @@ use function Castor\capture;
 use function Castor\context;
 use function Castor\import;
 use function Castor\run;
+use function define;
+use function defined;
 use function dirname;
+
+defined('CASTOR_USE_CHDIR') || define('CASTOR_USE_CHDIR', false);
 
 import(__DIR__ . '/env/castor.php');
 import(__DIR__ . '/php-cs-fixer/castor.php');

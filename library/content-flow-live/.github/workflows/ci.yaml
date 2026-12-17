@@ -72,16 +72,15 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: xsl, openswoole
-          tools: composer
+          tools: composer, php-cs-fixer:3.95.33
           coverage: none # disable XDebug for tests
 
       - name: Install dependencies
         run: |
           composer install
-          composer install -d tools/php-cs-fixer
 
       - name: Check and fix coding styles using PHP CS Fixer
-        run: (cd tools && php-cs-fixer/vendor/bin/php-cs-fixer fix --config php-cs-fixer/.php-cs-fixer.php  --diff --dry-run)
+        run: (cd tools && php-cs-fixer fix --allow-unsupported-php-version=yes --config php-cs-fixer/.php-cs-fixer.php  --diff --dry-run)
 
 #  phpcbf:
 #    name: Clean code with PHP Code Beautifier and Fixer
@@ -103,10 +102,10 @@ jobs:
 #      - name: Install dependencies
 #        run: |
 #          composer install
-#          composer install -d tools/phpcbf
+#          composer install -d tools/phpcs
 #
 #      - name: Clean code with PHP Code Beautifier and Fixer
-#        run: (cd tools && phpcbf/vendor/bin/phpcbf --standard=phpcbf/phpcs.xml)
+#        run: (cd tools && phpcs/vendor/bin/phpcbf --standard=phpcbf/phpcs.xml)
 
 #  phpcs:
 #    name: Run PHP Code Sniffer
@@ -173,16 +172,15 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: xsl, openswoole
-          tools: composer
+          tools: composer, phpstan:2.3.7, phpunit:13.5.2
           coverage: none # disable XDebug for tests
 
       - name: 'Install dependencies'
         run: |
           composer install
-          composer install -d tools/phpstan
 
       - name: Execute PHPStan analysis
-        run: (cd tools && phpstan/vendor/bin/phpstan --configuration=phpstan/phpstan.neon)
+        run: (cd tools && NAVI_PHPUNIT_PHAR="$(realpath "$(command -v phpunit)")" phpstan analyse --memory-limit=1G --configuration=phpstan/phpstan.neon)
 
   phpunit:
     name: Launch PHPUnit test suite

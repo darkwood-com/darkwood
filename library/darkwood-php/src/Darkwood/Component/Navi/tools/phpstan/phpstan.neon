@@ -2,7 +2,7 @@ parameters:
 	level: 3
 	bootstrapFiles:
 		- ../../vendor/autoload.php
-		- ../phpunit/vendor/autoload.php
+		- %env.NAVI_PHPUNIT_PHAR%
 	paths:
 		- ../../src
 		- ../../tests

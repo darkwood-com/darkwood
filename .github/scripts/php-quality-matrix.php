@@ -41,10 +41,15 @@ foreach (array_filter($paths) as $path) {
 
     $hasCastor = isset($files["$dir/castor.php"]) || isset($files["$dir/tools/castor.php"]);
     $tools = [];
+    $sharedTools = [];
     foreach (['php-cs-fixer', 'phpstan', 'phpunit'] as $tool) {
         $tools[$tool] = isset($files["$dir/tools/$tool/composer.json"]);
+        if (!$tools[$tool] && isset($files["$dir/tools/$tool/castor.php"])) {
+            $sharedTools[] = $tool;
+            $tools[$tool] = true;
+        }
         if ($tools[$tool] && !$hasCastor) {
-            throw new RuntimeException("$dir: $tool has a tools manifest but the Castor entry point is missing.");
+            throw new RuntimeException("$dir: $tool has a tool definition but the Castor entry point is missing.");
         }
     }
     $tools['php-cs-fixer'] = $tools['php-cs-fixer'] || isset($requirements['friendsofphp/php-cs-fixer']) || isset($requirements['php-cs-fixer/shim']);
@@ -94,7 +99,17 @@ foreach (array_filter($paths) as $path) {
     if ($entry['nix-args'] !== '[]') {
         $entry['nix-file'] = 'tools/env/shell.nix';
         // Preserve the existing exception for the PHP 8.6 parser until the fixer supports it.
-        $entry['php-cs-fixer'] = false;
+        $entry['php-cs-fixer'] = $mirror['packageId'] !== 'flow';
+    }
+
+    if ($sharedTools && $entry['nix-file'] === '' && $dir !== 'library/darkwood-portal-app') {
+        $env = str_repeat('../', substr_count($dir, '/')).'darkwood-php/src/Darkwood/Component/Navi/tools/env';
+        $entry['nix-file'] = $env.'/shell.nix';
+        $args = ['--arg', 'withQualityTools', 'true'];
+        if ($card === 'content-flow-live') {
+            array_push($args, '--arg', 'extraExtensions', '{ all, ... }: [ all.openswoole ]');
+        }
+        $entry['nix-args'] = json_encode($args, JSON_THROW_ON_ERROR);
     }
 
     // Nativella uses PHP 8.5. Navi supplies the quality binaries outside the shipped vendor tree.

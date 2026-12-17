@@ -13,7 +13,7 @@ use function Castor\run;
 function phpstan(): int
 {
     return run(
-        [__DIR__ . '/vendor/bin/phpstan', '--configuration=' . __DIR__ . '/phpstan.neon.dist'],
+        ['phpstan', 'analyse', '--memory-limit=1G', '--configuration=' . __DIR__ . '/phpstan.neon.dist'],
         context()->withAllowFailure(),
     )->getExitCode();
 }

@@ -42,15 +42,25 @@ same npm commands as the monorepo and mirror workflows.
 
 Projects with Castor expose the aliases `php-cs-fixer`, `phpstan` and
 `phpunit` in `castor.php` or `tools/castor.php`. Keep project-specific
-configuration and versions with the project. Composer installs the project
-and the manifests under `tools/php-cs-fixer`, `tools/phpstan` and
-`tools/phpunit` for enabled checks. For a project with the latter layout:
+configuration under `tools/<name>/`. A Castor task without an isolated
+manifest selects the Navi quality profile in the monorepo matrix. The
+task can still use the project's own binary for plugins or framework
+integration. Projects without Castor keep their original project binaries.
+Only add a tool manifest when a separate dependency graph is necessary.
+PHPCBF uses the same installation as PHPCS. See the [inventory guide](../src/Darkwood/Component/Navi/tools/README.md).
 
-```bash
+From the repository root, for a PHP 8.6 card with the default extensions
+
+```sh
+env_file=$PWD/library/darkwood-php/src/Darkwood/Component/Navi/tools/env/shell.nix
+cd library/darkwood-portal
+nix --extra-experimental-features 'nix-command flakes' develop --file "$env_file" --arg withQualityTools true
 composer install
-composer --working-dir=tools/php-cs-fixer install
-composer --working-dir=tools/phpstan install
-composer --working-dir=tools/phpunit install
+for tool in php-cs-fixer phpstan phpunit; do
+  if test -f "tools/$tool/composer.json"; then
+    composer --working-dir="tools/$tool" install
+  fi
+done
 castor --castor-file=tools/castor.php php-cs-fixer --dry-run
 castor --castor-file=tools/castor.php phpstan
 castor --castor-file=tools/castor.php phpunit
@@ -123,9 +133,9 @@ or an unsupported PHP constraint fails discovery with the project path.
 
 `Darkwood PHP quality` runs the full matrix with `fail-fast: false`.
 Packages with no configured quality tool still run Composer installation.
-Flow and Navi keep their pinned PHP 8.6 shell with OpenSwoole. Their pinned
-PHP CS Fixer cannot parse PHP 8.6, so PHPStan and PHPUnit are the active
-checks for those two packages. MediaBundle keeps its Symfony LSP check.
+Flow and Navi keep their pinned PHP 8.6 shell with OpenSwoole. Navi runs all
+three checks. Flow keeps the style exception for syntax unsupported by
+the current fixer. Portal App uses its PHP 8.5 shell. MediaBundle keeps its Symfony LSP check.
 
 A change to a component invokes the same reusable workflow in that
 component’s mirror pipeline. The publishing job needs its successful

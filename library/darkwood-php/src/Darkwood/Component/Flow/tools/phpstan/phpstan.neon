@@ -1,10 +1,10 @@
 parameters:
 	level: 6
 	scanDirectories:
-		- vendor/openswoole/ide-helper/src
+		- ../../vendor/openswoole/ide-helper/src
 	bootstrapFiles:
 		- bootstrap.php
-		- vendor/autoload.php
+		- ../../vendor/autoload.php
 		- ../phpunit/vendor/autoload.php
 	paths:
 		- ../../examples

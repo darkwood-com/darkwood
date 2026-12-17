@@ -15,11 +15,12 @@ function phpCsFixer(
     #[AsOption(description: 'Only shows which files would have been modified')]
     bool $dryRun,
 ): int {
-    $command = [__DIR__ . '/vendor/bin/php-cs-fixer', 'fix', '--config', __DIR__ . '/.php-cs-fixer.php'];
+    $command = ['php-cs-fixer', 'fix', '--config', __DIR__ . '/.php-cs-fixer.php'];
 
     if ($dryRun) {
         $command[] = '--dry-run';
         $command[] = '--diff';
+        $command[] = '--allow-unsupported-php-version=yes';
     }
 
     return run($command, context()->withAllowFailure())->getExitCode();

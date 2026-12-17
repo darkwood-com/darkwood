@@ -12,7 +12,11 @@ nix --extra-experimental-features 'nix-command flakes' develop --file ./shell.ni
 
 `default` et le profil qualité utilisent PHP 8.6.0. La version vient du verrou Nixpkgs, indépendamment de celle du client et du daemon Nix.
 
-Le socle minimal apporte PHP, ses extensions natives par défaut et Composer. Le profil `quality` ajoute Symfony CLI, Castor, PHPStan, Psalm, PHPUnit et PHP-CS-Fixer. Psalm utilise le PHAR officiel vérifié par empreinte. Rector reste fourni par le verrou Composer de `tools/rector`. Les outils isolés sous `tools/` et leurs lockfiles restent prioritaires pour les contrôles propres au projet ; les versions globales ne remplacent pas les contraintes Composer de ces outils. Satis et les exemples préexistants restent des sorties optionnelles : ils ne sont plus requis pour ouvrir le shell minimal.
+Le socle minimal fournit PHP et Composer. Le profil `quality` ajoute
+Symfony CLI, Castor et les quatre PHAR verrouillés dans `quality.json`.
+Chaque mise à jour doit vérifier la provenance et le SHA-256 des fichiers.
+Rector et les outils qui nécessitent un environnement Composer spécifique
+restent isolés. Les commandes de développement sont dans [le guide](../README.md).
 
 ## Composition dans une card
 

@@ -47,6 +47,8 @@ jobs:
       - id: projects
         run: |
           matrix=$(php .github/scripts/php-quality-matrix.php)
+          printf '%s\n' "$matrix" > "$RUNNER_TEMP/php-quality.json"
+          php library/darkwood-php/src/Darkwood/Component/Navi/tools/inventory.php . "$RUNNER_TEMP/php-quality.json"
           {
             echo "matrix=$matrix"
             echo "count=$(jq '.include | length' <<< "$matrix")"

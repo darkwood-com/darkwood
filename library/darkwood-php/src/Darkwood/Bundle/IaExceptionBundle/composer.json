@@ -32,12 +32,10 @@
     "scripts": {
         "test": "tools/phpunit/vendor/bin/phpunit --configuration=tools/phpunit/phpunit.dist.xml",
         "php-cs-fixer": [
-            "composer install -d tools/php-cs-fixer",
-            "tools/php-cs-fixer/vendor/bin/php-cs-fixer fix --config tools/php-cs-fixer/.php-cs-fixer.php --dry-run --diff"
+            "php-cs-fixer fix --config tools/php-cs-fixer/.php-cs-fixer.php --dry-run --diff"
         ],
         "phpstan": [
-            "composer install -d tools/phpstan",
-            "tools/phpstan/vendor/bin/phpstan analyse --configuration=tools/phpstan/phpstan.neon --memory-limit=1024M"
+            "phpstan analyse --configuration=tools/phpstan/phpstan.neon --memory-limit=1024M"
         ],
         "phpunit": [
             "composer install -d tools/phpunit",

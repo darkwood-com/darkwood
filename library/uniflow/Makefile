@@ -92,10 +92,10 @@ import-database: ## import-database
 ##-------------
 
 php-cs-fixer: ## Check and fix coding styles using PHP CS Fixer
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) exec php "(cd tools/php-cs-fixer && composer install && ./vendor/bin/php-cs-fixer fix --config ./.php-cs-fixer.php)"
+	castor --castor-file=tools/castor.php php-cs-fixer
 
 phpstan: ## Execute PHPStan analysis
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) exec php "(cd tools/phpstan && composer install && ./vendor/bin/phpstan --configuration=../../phpstan.neon)"
+	castor --castor-file=tools/castor.php phpstan
 
 phpunit: ## Launch PHPUnit test suite
 	composer phpunit

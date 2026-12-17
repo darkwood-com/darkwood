@@ -242,56 +242,12 @@
               });
             };
 
-            # nix run .#phpunit -- --version
-            phpunit = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "phpunit";
-
-                runtimeInputs = [
-                  php
-                ];
-
-                text = ''
-                  ${lib.getExe pkgs.phpunit} "$@"
-                '';
-              });
-            };
-
-            # nix run .#phpstan -- --version
-            phpstan = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "phpstan";
-
-                runtimeInputs = [
-                  php
-                  pkgs.phpstan
-                ];
-
-                text = ''
-                  ${lib.getExe pkgs.phpstan} "$@"
-                '';
-              });
-            };
-
-            # nix run .#psalm -- --version
-            psalm = {
-              type = "app";
-              program = lib.getExe (pkgs.writeShellApplication {
-                name = "psalm";
-
-                runtimeInputs = [
-                  php
-                  php.packages.psalm
-                ];
-
-                text = ''
-                  ${lib.getExe php.packages.psalm} "$@"
-                '';
-              });
-            };
-        };
+        } // (let
+          quality = import ./quality.nix { packageSet = pkgs; runtime = php; };
+        in builtins.mapAttrs (name: binary: {
+          type = "app";
+          program = "${binary}/bin/${name}";
+        }) quality.binaries);
       };
   };
 }
