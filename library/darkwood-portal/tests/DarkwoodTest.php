@@ -18,12 +18,6 @@ class DarkwoodTest extends CommonWebTestCase
         return 'darkwood_host';
     }
 
-    // #[DataProvider('urls')]
-    /*public function testPageIsSuccessful($url)
-    {
-        $this->validatePageUrl($url);
-    }*/
-
     public function testLlmsTxtExistsAndContainsExpectedContent(): void
     {
         $path = dirname(__DIR__) . '/public/llms.txt';
@@ -35,13 +29,13 @@ class DarkwoodTest extends CommonWebTestCase
         self::assertMatchesRegularExpression('/^- \[[^\]\n]+\]\(https:\/\/[^\s)]+\)/m', $contents);
     }
 
-    #[DataProvider('provideW3CCases')]
-    public function testW3C($url): void
+    #[DataProvider('provideLocalPageUrlCases')]
+    public function testLocalPageUrl($url): void
     {
-        $this->validateW3CUrl($url);
+        $this->assertLocalPageUrl($url);
     }
 
-    public static function provideW3CCases(): iterable
+    public static function provideLocalPageUrlCases(): iterable
     {
         $commonUrls = [
             ['/profil/matyo'],

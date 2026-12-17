@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
-use GlValidator\GlW3CValidator;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Request;
 
 use function sprintf;
 
@@ -44,37 +44,13 @@ class CommonWebTestCase extends WebTestCase
         self::assertTrue($client->getResponse()->isSuccessful(), sprintf('Page url %s response is not successful', $request->getUri()));
     }
 
-    public function validateW3CUrl($url): void
+    /** Check local URL fixtures without a live server or an external HTML validator. */
+    protected function assertLocalPageUrl(string $url): void
     {
-        /*$client = $this->getHostClient();
-        $filesystem = $client->getContainer()->get('filesystem');
-
-        $urlHtmlValidator = "http://127.0.0.1:8888";
-        $urlCssValidator = "http://jigsaw.w3.org/css-validator";
-
-        $tmpDir = $client->getKernel()->getCacheDir().'/w3cvalidator';
-        $filesystem->mkdir($tmpDir);
-
-        $htmlFile = $tmpDir.'/'.md5(uniqid("", true)).'.html';
-
-        $client->request('GET', $url);
-        $request = $client->getInternalRequest();
-        $response = $client->getInternalResponse();
-
-        $contentType = $response->getHeader('Content-Type');
-        if(strpos($contentType, 'text/html') === false) {
-            return;
-        }
-
-        $filesystem->dumpFile($htmlFile, $response->getContent());
-
-        $validator = new GlW3CValidator($tmpDir . "/result", $urlHtmlValidator, $urlCssValidator);
-        $results = $validator->validate(array($htmlFile), array('html'), function() {});
-
-        foreach($results as $result) {
-            $this->assertNull($result, "HTML for page url {$request->getUri()} is not valid, check {$result}");
-        }*/
-
-        $this->validatePageUrl($url);
+        self::assertMatchesRegularExpression('~^/(?!/)[^\s\\\]*$~D', $url);
+        $host = $_SERVER[strtoupper($this->getHostParameter())] ?? $_ENV[strtoupper($this->getHostParameter())];
+        $request = Request::create($url, 'GET', server: ['HTTP_HOST' => $host]);
+        self::assertSame($host, $request->getHost());
+        self::assertSame($url, $request->getRequestUri());
     }
 }

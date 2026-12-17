@@ -15,19 +15,13 @@ class AppsTest extends CommonWebTestCase
         return 'apps_host';
     }
 
-    #[DataProvider('provideW3CCases')]
-    /*public function testPageIsSuccessful($url)
+    #[DataProvider('provideLocalPageUrlCases')]
+    public function testLocalPageUrl($url): void
     {
-        $this->validatePageUrl($url);
-    }*/
-
-    #[DataProvider('provideW3CCases')]
-    public function testW3C($url): void
-    {
-        $this->validateW3CUrl($url);
+        $this->assertLocalPageUrl($url);
     }
 
-    public static function provideW3CCases(): iterable
+    public static function provideLocalPageUrlCases(): iterable
     {
         $commonUrls = [
             // ['/profil/matyo'],

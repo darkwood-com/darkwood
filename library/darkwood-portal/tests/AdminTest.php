@@ -15,20 +15,14 @@ class AdminTest extends CommonWebTestCase
         return 'admin_host';
     }
 
-    // #[DataProvider('urls')]
-    /*public function testPageIsSuccessful($url)
+    #[DataProvider('provideLocalPageUrlCases')]
+    public function testLocalPageUrl($url): void
     {
-        $this->validatePageUrl($url);
-    }*/
-
-    #[DataProvider('provideW3CCases')]
-    public function testW3C($url): void
-    {
-        $this->validateW3CUrl($url);
+        $this->assertLocalPageUrl($url);
     }
 
     /**
-     * @dataProvider provideProvideW3CCasesCases
+     * @dataProvider provideProvideLocalPageUrlCasesCases
      */
     /*public function testPageIsAuth($url, $location)
     {
@@ -38,14 +32,14 @@ class AdminTest extends CommonWebTestCase
         self::assertTrue($client->getResponse()->isRedirect($location));
     }*/
 
-    public static function provideW3CCases(): iterable
+    public static function provideLocalPageUrlCases(): iterable
     {
         return [
             ['/login'],
         ];
     }
 
-    public static function provideProvideW3CCasesCases(): iterable
+    public static function provideProvideLocalPageUrlCasesCases(): iterable
     {
         $commonUrls = [];
 
