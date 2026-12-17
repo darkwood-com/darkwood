@@ -24,7 +24,7 @@ SQLite stores up to 24 articles and 6 MiB of serialized data per language. Image
 
 ## Targets
 
-Development uses loopback. A staging build requires TARGET=staging and STAGING_ORIGIN set to an explicit HTTPS origin. TARGET=production selects the public API origin. Both switches are for controlled integration after server availability has been verified. No production service is installed by this repository. Do not mix environments on one device without clearing local data. The current identifier is for development only.
+Development uses loopback. A staging build requires TARGET=staging and STAGING_ORIGIN set to an explicit HTTPS origin. TARGET=production selects the public API origin. Both switches are for controlled integration after server availability has been verified. No production service is installed by this repository. SQLite stores are isolated by target and origin. The original development file remains available to development builds. The current identifier is for development only.
 
 The packager copies an explicit file set to an empty staging directory, installs the production lock, checks for unexpected files and compares the full extracted file manifest against the staged files. This is a reproducibility check, not a guarantee of confidentiality. Treat all packaged PHP as readable. Audit public text, dependencies, transport trust, permissions, target identifiers and signing separately before release.
 

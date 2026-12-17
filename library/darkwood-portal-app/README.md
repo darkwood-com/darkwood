@@ -54,3 +54,15 @@ nix develop -c php ../darkwood-portal-app/tests/openapi.php api:openapi:export -
 The contract test creates a short-lived record in the local fixture. Avoid concurrent tests against the same fixture. It checks localized lists and details, visibility, filtering, image downloads, edits, removal outside the current page and preference retention. The authorization test checks anonymous denial on the original article routes.
 
 See [reading and distribution](docs/architecture.md) for the API, synchronization limits and build boundaries. This application does not require the API Platform server packages at runtime.
+
+## Preview with live public data
+
+After the four reading operations have been deployed, use the public read-only API without running the local fixture. Stop the previous Web preview before reusing its port.
+
+```sh
+nix develop -c env TARGET=production bin/dev web
+nix develop -c env TARGET=production bin/build macos
+nix develop -c env TARGET=production bin/build ios
+```
+
+Launch with the same preview commands as above. Production content, preferences and favorites use a separate SQLite store. The local development builds retain their development application identifier.

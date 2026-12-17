@@ -20,7 +20,9 @@ final class Library
     public function __construct()
     {
         $dir = $_SERVER['NATIVELLA_DATA_DIR'] ?? dirname(__DIR__) . '/var';
-        $this->db = new PDO('sqlite:' . $dir . '/reading.sqlite');
+        [$target, $origin] = require dirname(__DIR__) . '/config/target.php';
+        $name = $target === 'development' ? 'reading' : 'reading-' . hash('sha256', $target . '/' . $origin);
+        $this->db = new PDO('sqlite:' . $dir . '/' . $name . '.sqlite');
         $this->json = new JsonEncoder();
         $this->db->exec('PRAGMA busy_timeout=2000;
             CREATE TABLE IF NOT EXISTS preferences (name TEXT PRIMARY KEY, value TEXT NOT NULL);
