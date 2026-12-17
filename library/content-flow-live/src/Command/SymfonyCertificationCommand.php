@@ -65,7 +65,7 @@ class SymfonyCertificationCommand extends Command
 
         try {
             $certificationType = CertificationEnumType::from($input->getArgument('certification'));
-        } catch (ValueError $e) {
+        } catch (ValueError) {
             $io->error('Invalid certification specified. Available options are: ' . implode(', ', array_column(CertificationEnumType::cases(), 'value')));
 
             return Command::FAILURE;

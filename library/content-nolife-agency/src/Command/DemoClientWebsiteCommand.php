@@ -143,7 +143,7 @@ final class DemoClientWebsiteCommand extends Command
         $this->deliveryReportWriter->write($runDirectory, $workflowSummary);
         $candidateAuditSources = [
             rtrim($this->runRootDir, '/').'/audit/agent-runs/'.$runId.'.jsonl',
-            dirname(dirname(rtrim($this->runRootDir, '/'))).'/audit/agent-runs/'.$runId.'.jsonl',
+            dirname(rtrim($this->runRootDir, '/'), 2).'/audit/agent-runs/'.$runId.'.jsonl',
         ];
         $auditSource = null;
         foreach ($candidateAuditSources as $candidate) {

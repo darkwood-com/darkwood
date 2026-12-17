@@ -54,7 +54,7 @@ class WaveFunctionCollapseCommand extends Command
 
         try {
             $dataSet = DataSetEnumType::from($dataSetValue);
-        } catch (ValueError $e) {
+        } catch (ValueError) {
             $io->error('Invalid dataset specified. Available options are: ' . implode(', ', array_column(DataSetEnumType::cases(), 'value')));
 
             return Command::FAILURE;

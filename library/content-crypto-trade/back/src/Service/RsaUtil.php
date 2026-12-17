@@ -43,19 +43,19 @@ class RsaUtil
      */
     public static function createKeys($key_size = 1024)
     {
-        $config = array(
+        $config = [
             "private_key_bits" => $key_size,
             "private_key_type" => self::RSA_ALGORITHM_KEY_TYPE,
-        );
+        ];
         $res = openssl_pkey_new($config);
         openssl_pkey_export($res, $private_key);
         $public_key_detail = openssl_pkey_get_details($res);
         $public_key = $public_key_detail["key"];
 
-        return array(
+        return [
             "public_key" => $public_key,
             "private_key" => $private_key,
-        );
+        ];
     }
 
     /*

@@ -83,8 +83,15 @@ extension. Its counts can include several references to one API. Console
 checks count lines mentioning deprecations, including dependencies, during
 the existing Symfony checks. They do not measure production traffic.
 
-Analysis failures and reintroduced obsolete curl_close or imagedestroy calls
-fail CI. Other proposals are advisory pending review. Use --strict
+The blocking profile checks obsolete curl_close and imagedestroy calls.
+For PHP projects it also enforces short arrays, explicit public method
+visibility, multi-level dirname, unused catch variable removal and ::class
+on objects. Symfony Console commands additionally use named exit codes.
+Rector selects rules applicable to the installed versions. Both CI and
+Navi maintenance fail on gated findings and analysis errors. Review any
+new rule against the complete project family before enabling it. Check
+CSV separators, exception hierarchies and mutability before accepting
+related suggestions. Remaining rules are advisory. Use --strict
 locally to reject all findings. For a reviewed single project in a clean
 branch, --apply runs Rector on that project's sources. It is disabled under
 CI. Review the diff, run style, regular PHPStan, existing tests and smoke

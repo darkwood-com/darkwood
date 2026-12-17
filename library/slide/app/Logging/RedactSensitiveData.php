@@ -31,13 +31,13 @@ class RedactSensitiveData
                 $clean[$key] = '[REDACTED]';
             } elseif ($value instanceof Throwable) {
                 // Exception arguments, chained response bodies and traces can contain credentials.
-                $clean[$key] = ['type' => get_class($value), 'message' => '[REDACTED]', 'file' => $value->getFile(), 'line' => $value->getLine()];
+                $clean[$key] = ['type' => $value::class, 'message' => '[REDACTED]', 'file' => $value->getFile(), 'line' => $value->getLine()];
             } elseif (is_array($value)) {
                 $clean[$key] = $this->values($value, $depth + 1);
             } elseif (is_string($value)) {
                 $clean[$key] = $this->text($value);
             } elseif (is_object($value)) {
-                $clean[$key] = '[object:'.get_class($value).']';
+                $clean[$key] = '[object:'.$value::class.']';
             } else {
                 $clean[$key] = $value;
             }

@@ -97,7 +97,7 @@ class JoplinService
             ]);
 
             return $response->getContent() === 'JoplinClipperServer';
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
     }

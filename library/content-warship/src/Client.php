@@ -112,7 +112,7 @@ class Client {
      * place boats on my board
      */
     public function setup(): void {
-        $boatLengths = array(5, 4, 3, 3, 2);
+        $boatLengths = [5, 4, 3, 3, 2];
         foreach($boatLengths as $boatLength) {
             do {
                 $x = mt_rand(0, 9);

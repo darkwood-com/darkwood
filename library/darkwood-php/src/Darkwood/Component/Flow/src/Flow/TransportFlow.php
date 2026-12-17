@@ -47,7 +47,7 @@ class TransportFlow extends FlowDecorator
                     return $all;
                 }, [])));
                 $this->producer->ack($envelope);
-            } catch (Exception $e) {
+            } catch (Exception) {
                 $this->producer->reject($envelope);
             }
         });

@@ -64,7 +64,7 @@ class Bitget
         return $output;
     }
 
-    function doPost($url, $data)
+    public function doPost($url, $data)
     {
         $data = json_encode($data);
         $requestUrl = self::restApiUrl . $url;
@@ -80,7 +80,7 @@ class Bitget
         return $output;
     }
 
-    function getHead($method, $requestPath, $body)
+    public function getHead($method, $requestPath, $body)
     {
         $timestamp = self::getTimestamp();
         $sign = self::getSign($timestamp, $method, $requestPath, $body, $this->apiSecret);
@@ -88,7 +88,7 @@ class Bitget
             $sign = self::getSignByRSA($timestamp, $method, $requestPath, $body, $this->apiSecret);
         }
 
-        $headerArray = array();
+        $headerArray = [];
         $headerArray[0] = "Content-type:application/json;";
         $headerArray[1] = "ACCESS-KEY:" . $this->apiKey;
         $headerArray[2] = "ACCESS-SIGN:" . $sign;
@@ -97,7 +97,7 @@ class Bitget
         return $headerArray;
     }
 
-    function buildGetParams($para)
+    public function buildGetParams($para)
     {
         $arg = "";
 
@@ -127,7 +127,7 @@ class Bitget
         return "?".$arg;
     }
 
-    function sort_data($data){
+    public function sort_data($data){
         ksort($data);
         $result = [];
         foreach ($data as $key => $val) {

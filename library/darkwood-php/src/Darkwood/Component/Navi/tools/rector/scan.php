@@ -1,7 +1,13 @@
 <?php
 
 declare(strict_types=1);
+use Rector\Php54\Rector\Array_\LongArrayToShortArrayRector;
+use Rector\Php70\Rector\FuncCall\MultiDirnameRector;
+use Rector\Php80\Rector\Catch_\RemoveUnusedVariableInCatchRector;
+use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
+use Rector\Symfony\Symfony51\Rector\ClassMethod\CommandConstantReturnCodeRector;
+use Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector;
 
 // Run from the installed project, keeping the tool's Composer graph isolated.
 function analyse(array $command): array
@@ -68,10 +74,21 @@ if ($apply) {
 
 $rector = analyse([__DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR__ . '/rector.php', '--dry-run', '--output-format=json', '--no-progress-bar', ...$sources]);
 $stan = analyse([__DIR__ . '/vendor/bin/phpstan', 'analyse', '-c', __DIR__ . '/deprecations.neon', '--no-progress', '--error-format=json', '--memory-limit=1G', ...$sources]);
-// Gate only reviewed PHP 8 no-ops. Other rules still require human review.
+// Rector selects applicable rules from each project's PHP and framework versions.
+$enforced = [
+    LongArrayToShortArrayRector::class,
+    MultiDirnameRector::class,
+    RemoveUnusedVariableInCatchRector::class,
+    ClassOnObjectRector::class,
+    CommandConstantReturnCodeRector::class,
+    ExplicitPublicClassMethodRector::class,
+];
 $blocking = $changes = $deprecated = [];
 foreach ($rector['file_diffs'] ?? [] as $diff) {
     $changes[$diff['file']] = $diff['applied_rectors'];
+    if (array_intersect($enforced, $diff['applied_rectors'])) {
+        $blocking[$diff['file']] = true;
+    }
     if (in_array(RemoveFuncCallRector::class, $diff['applied_rectors'], true)
         && preg_match('/^-\s*(?:curl_close|imagedestroy)\(\$\w+\);/m', $diff['diff'])) {
         $blocking[$diff['file']] = true;
@@ -105,6 +122,6 @@ if (in_array('--json', $argv, true)) {
     }
 }
 if ($blocking && !in_array('--json', $argv, true)) {
-    fwrite(STDERR, 'Blocking obsolete calls in ' . implode(', ', $blocking) . PHP_EOL);
+    fwrite(STDERR, 'Blocking modernization findings in ' . implode(', ', $blocking) . PHP_EOL);
 }
 exit($blocking || (in_array('--strict', $argv, true) && ($changes || $deprecated || $drift)) ? 1 : 0);
