@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
+script=$(realpath "$0")
+cd "$(dirname "$script")/../.."
 dest=$(cd "$1" && pwd)
 portal=../darkwood-portal/public
 bundle=../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle

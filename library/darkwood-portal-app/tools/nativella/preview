@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eu
+script=$(realpath "$0")
+cd "$(dirname "$script")/../.."
+case "$1" in
+  macos) open "$(cat var/build/macos.current)/Darkwood.app";;
+  ios|ipad)
+    udid=${SIMULATOR_ID:-$(xcrun simctl list devices available -j | php -r '
+        $devices=json_decode(stream_get_contents(STDIN),true)["devices"];
+        $matches=[];
+        foreach ($devices as $runtime=>$rows) {
+            if (!str_contains($runtime,"iOS")) continue;
+            foreach ($rows as $d) if (str_starts_with($d["name"],$argv[1]==="ios"?"iPhone":"iPad")) $matches[]=$d;
+        }
+        usort($matches,fn($a,$b)=>($b["state"]==="Booted")<=>($a["state"]==="Booted"));
+        echo $matches[0]["udid"]??"";' "$1")}
+    test -n "$udid" || { echo "No matching simulator.";exit 1; }
+    xcrun simctl bootstatus "$udid" -b
+    open -a DeviceHub || open -a Simulator
+    xcrun simctl install "$udid" "$(cat var/build/ios.current)/Darkwood.app"
+    xcrun simctl launch --terminate-running-process "$udid" com.darkwood.portalapp.dev17;;
+  android)
+    adb reverse tcp:18951 tcp:18951
+    adb install -r "$(cat var/build/android.current)/Darkwood.apk"
+    adb shell monkey -p com.darkwood.portalapp.dev17 1;;
+  *) exit 2;;
+esac

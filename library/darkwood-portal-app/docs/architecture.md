@@ -14,7 +14,7 @@ The provider selects only active translations of non-premium articles whose crea
 
 ## Dependencies
 
-bin/resources imports a fixed selection of assets and PHP client classes from the current revision of DarkwoodBundle and the official Portal artwork. The bundle requires PHP 8.6 as a whole. Only its standalone ApiClient and PublicReadingClient are assembled for this PHP 8.5 target. Changes to these files must be tested on both runtimes. Rerun bin/setup after changing shared resources. The app owns the layout, local navigation and translated controls. It renders a limited Markdown subset, cached illustrations and links to public blog-article embeds. Unsupported embeds do not execute. There is no arbitrary embedded browser or native command bridge exposed to editorial content.
+tools/nativella/resources imports a fixed selection of assets and PHP client classes from the current revision of DarkwoodBundle and the official Portal artwork. The bundle requires PHP 8.6 as a whole. Only its standalone ApiClient and PublicReadingClient are assembled for this PHP 8.5 target. Changes to these files must be tested on both runtimes. Rerun bin/setup after changing shared resources. The app owns the layout, local navigation and translated controls. It renders a limited Markdown subset, cached illustrations and links to public blog-article embeds. Unsupported embeds do not execute. There is no arbitrary embedded browser or native command bridge exposed to editorial content.
 
 ## Offline behaviour
 

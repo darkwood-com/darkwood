@@ -6,4 +6,3 @@
 /config/reference.php
 /config/schema.json
 .DS_Store
-/tools/.castor.stub.php

@@ -1,9 +1,1 @@
-#!/bin/bash
-set -eu
-cd "$(dirname "$0")/.."
-# Keep the reading database, fixtures, downloads and installed applications.
-for path in var/cache var/build public/shared shared; do
-  if [[ -d "$path" && ! -L "$path" ]]; then
-    find "$path" -depth -delete
-  fi
-done
+../tools/nativella/clean

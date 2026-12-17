@@ -8,7 +8,7 @@ $manifest = [];
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
     $name = substr($file->getPathname(), strlen($root));
     $publicRoots = $name === 'vendor/composer/ca-bundle/res/cacert.pem'
-        && hash_file('sha256', $file->getPathname()) === hash_file('sha256', __DIR__ . '/../' . $name);
+        && hash_file('sha256', $file->getPathname()) === hash_file('sha256', dirname(__DIR__, 2) . '/' . $name);
     if ($file->isLink() || !$file->isFile()
         || !preg_match('~^(?:vendor/(?:composer/|symfony/|psr/|twig/|autoload(?:_runtime)?\.php$|bin/)|bin/console$|public/(?:index\.php$|shared/)|shared/Api/(?:ApiClient|PublicReadingClient)\.php$|src/(?:Kernel|Sync|Controller|Library)\.php$|templates/portal\.html\.twig$|translations/messages\.(fr|en|de)\.yaml$|config/(?:target\.php|bundles\.php|routes\.yaml|services\.yaml|packages/framework\.yaml)$|composer\.(?:lock|json)$|LICENSE\.md$|symfony\.lock$)~D', $name)
         || (!$publicRoots && preg_match('~(?:^|/)(?:\.env|\.git/)|\.(?:sqlite|pem|key|log|bak)$~i', $name))

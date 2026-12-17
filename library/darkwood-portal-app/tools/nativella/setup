@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+script=$(realpath "$0")
+cd "$(dirname "$script")/../.."
+tools/nativella/resources .
+composer install --no-interaction --prefer-dist
+composer check-platform-reqs
+php bin/console cache:clear

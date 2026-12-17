@@ -1,7 +1,1 @@
-#!/bin/bash
-set -eu
-cd "$(dirname "$0")/.."
-bin/resources .
-composer install --no-interaction --prefer-dist
-composer check-platform-reqs
-php bin/console cache:clear
+../tools/nativella/setup
