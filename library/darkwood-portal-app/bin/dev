@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+case "${1:-web}" in
+  web) exec php -S 127.0.0.1:18952 -t public;;
+  api)
+    [[ -e var/fixture/api.sqlite ]] || php tests/seed.php
+    cd ../darkwood-portal
+    exec nix --extra-experimental-features 'nix-command flakes' develop -c php -S 127.0.0.1:18951 "$OLDPWD/tests/api.php";;
+  *) exit 2;;
+esac

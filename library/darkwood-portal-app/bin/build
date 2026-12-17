@@ -1,0 +1,66 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+platform=${1:-macos}
+case "$platform" in
+  macos) template='' ;;
+  ios|ipad) platform=ios; template=nativella-ios-template-iphonesimulator-arm64.zip ;;
+  android) template=nativella-android-template-arm64.apk ;;
+  *) exit 2 ;;
+esac
+mkdir -p var/tools var/build
+case "$(uname -sm)" in
+  "Darwin arm64") nv=nativella-macos-aarch64 ;;
+  *) echo "Use an Apple Silicon Mac for these development builds."; exit 1 ;;
+esac
+for f in $nv $template; do
+  file="var/tools/$f"
+  if [[ ! -f "$file" ]]; then
+    curl -fsSL "https://github.com/lyrixx/nativella/releases/download/v0.8.0/$f" -o "$file.part"
+    mv "$file.part" "$file"
+  fi
+  expected=$(awk -v f="$f" '$2==f{print $1}' bin/checksums)
+  test -n "$expected" && test "$expected" = "$(shasum -a 256 "$file"|awk '{print $1}')" || exit 1
+done
+nv="$PWD/var/tools/$nv"
+chmod 700 "$nv"
+"$nv" --version | grep '0.8.0'
+job=$(mktemp -d "$PWD/var/build/$platform.XXXXXXXX")
+stage="$job/app"
+mkdir -p "$stage"/{bin,config/packages,src,public,templates,translations}
+cp composer.json composer.lock symfony.lock LICENSE.md "$stage/"
+cp bin/console "$stage/bin/"
+cp config/{services,routes}.yaml config/bundles.php "$stage/config/"
+cp config/packages/framework.yaml "$stage/config/packages/"
+cp src/{Kernel,Controller,Library,Sync}.php "$stage/src/"
+cp public/index.php "$stage/public/"
+cp templates/portal.html.twig "$stage/templates/"
+cp translations/messages.{fr,en,de}.yaml "$stage/translations/"
+bin/resources "$stage"
+case "${TARGET:-development}" in
+  development) cp config/target.php "$stage/config/";;
+  production) echo "<?php return ['production','https://api.darkwood.com'];" > "$stage/config/target.php";;
+  staging) php -r '$u=getenv("STAGING_ORIGIN");if(!preg_match("~^https://[a-z0-9.-]+$~D",$u)) exit(2); echo "<?php return ".var_export(["staging",$u],true).";";' >"$stage/config/target.php";;
+  *) exit 2;;
+esac
+(cd "$stage" && composer install --prefer-dist --no-dev --no-scripts --no-progress --no-interaction --optimize-autoloader && composer check-platform-reqs --no-dev >/dev/null)
+php bin/audit "$stage" >"$job/manifest"
+case "$platform" in
+  macos) "$nv" build "$stage" --no-prepare -o "$job/Darkwood.app"
+    archive="$job/Darkwood.app/Contents/Resources/nativella.bundle";;
+  ios) "$nv" ios "$stage" --template "var/tools/$template" --no-prepare -o "$job/Darkwood.app"
+    archive="$job/Darkwood.app/nativella.bundle";;
+  android) "$nv" android "$stage" --template "var/tools/$template" --no-prepare -o "$job/Darkwood.apk"
+    unzip -p "$job/Darkwood.apk" assets/nativella.bundle >"$job/nativella.bundle"
+    archive="$job/nativella.bundle";;
+esac
+mkdir "$job/check"
+tar -tf "$archive" >"$job/entries"
+test "$(wc -l <"$job/entries")" -eq "$(wc -l <"$job/manifest")"
+tar -xf "$archive" -C "$job/check"
+php bin/audit "$job/check" >"$job/verified"
+cmp "$job/manifest" "$job/verified"
+shasum -a 256 "$archive"
+printf '%s\n' "$job" >"var/build/$platform.current"
+echo "$job"

@@ -1,0 +1,6 @@
+services:
+    _defaults: { autowire: true, autoconfigure: true }
+    App\Controller:
+        arguments: { $translator: '@translator' }
+    App\Library: ~
+    App\Sync: ~

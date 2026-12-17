@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{ locale }}" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darkwood · {{ screen|trans }}</title>
+<link rel="stylesheet" href="/shared/styles/darkwood-shared.css">
+<link rel="stylesheet" href="/shared/app.css">
+<script src="/shared/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">{{ 'skip'|trans }}</a>
+<header>
+<div class="bar">
+<a class="brand" href="/"><img src="/shared/logo.svg" alt="">Darkwood</a>
+<nav aria-label="Darkwood">
+{% for n in ['home','blog','products','saved','settings'] %}
+<a href="/?view={{ n }}" {% if screen == n %}aria-current="page"{% endif %}>{{ n|trans }}</a>
+{% endfor %}
+</nav>
+</div>
+</header>
+<main id="content">
+<div class="tools">
+{% if target != 'production' %}<small class="badge">{{ target|trans }}</small>{% endif %}
+<form action="{{ route }}" method="post" id="sync" {% if refresh %}data-auto{% endif %}>
+<button name="action" value="refresh">↻ {{ 'refresh'|trans }}</button>
+</form>
+</div>
+{% if state in ['offline','ok','clear'] %}<div class="notice" role="status">{{ state|trans }}</div>{% endif %}
+{% if screen == 'settings' %}
+<h1>{{ 'settings'|trans }}</h1>
+{% for key,options in {locale:languages,theme:themes} %}
+<h2>{{ key|trans }}</h2>
+<form class="buttons" method="post" action="{{ route }}">
+<input type="hidden" name="action" value="{{ key }}">
+{% for value in options %}<button name="value" value="{{ value }}" aria-pressed="{{ value in [locale,theme] ? 'true':'false' }}">{{ value|trans }}</button>{% endfor %}
+</form>
+{% endfor %}
+<h2>{{ 'storage'|trans }}</h2>
+<form method="post" action="{{ route }}"><button name="action" value="clear">{{ 'delete_cache'|trans }}</button></form>
+{% elseif not data.time %}
+<h1>Darkwood</h1><p>{{ 'first'|trans }}</p>
+{% elseif screen == 'article' %}
+<a class="back" href="/?view=blog&page={{ page }}">← Blog</a>
+{% if article %}
+<article>
+<small>{{ article.published|slice(0,10) }} · {{ article.type }}</small>
+<h1>{{ article.title }}</h1>
+<form method="post" action="{{ route }}"><input type="hidden" name="on" value="{{ article.id in stars ? '0':'1' }}"><button name="action" value="star">{{ (article.id in stars ? 'remove':'save')|trans }}</button></form>
+{% if article.files[article.cover] is defined %}<img class="hero" src="/image/{{ article.files[article.cover] }}" alt="">{% endif %}
+<div class="story">{% for block in blocks %}
+{% if block.kind == 'heading' %}<h2>{{ block.text }}</h2>
+{% elseif block.kind == 'image' %}<img src="/image/{{ block.key }}" alt="{{ block.text }}">
+{% elseif block.kind == 'link' %}<a class="embedded" href="{{ block.href }}" rel="noreferrer noopener">{{ block.text }} ↗</a>
+{% else %}<span>{{ block.text }}</span>{% endif %}
+{% endfor %}</div>
+{% if article.url matches '~^https://blog[.]darkwood[.]com/(fr/|de/)?article/[a-zA-Z0-9_-]+$~D' %}<a rel="noreferrer noopener" href="{{ article.url }}">{{ 'original_link'|trans }} ↗</a>{% endif %}
+</article>
+{% else %}<p>{{ 'missing'|trans }}</p>{% endif %}
+{% elseif screen == 'product' %}
+<a class="back" href="/?view=products">← {{ 'products'|trans }}</a>
+{% if product %}
+<img class="icon" src="/shared/products/{{ product.id=='dj-matyo'?'djmatyo':product.id }}.svg" alt="">
+<h1>{{ product.title }}</h1><p>{{ product.content }}</p>
+{% if product.available and product.url matches '~^https://([a-z0-9-]+[.])?(darkwood[.]com|darkwaar[.]com|uniflow[.]io)/$~D' %}
+<a class="embedded" href="{{ product.url }}" rel="noreferrer noopener">{{ 'visit'|trans }} ↗</a>
+{% endif %}
+{% else %}<p>{{ 'missing'|trans }}</p>{% endif %}
+{% else %}
+{% if screen in ['home','products'] %}
+<h1>{{ 'products'|trans }}</h1>
+<div class="products {{ screen=='home'?'rail':'' }}">{% for item in data.products %}
+<a href="/?view=product&id={{ item.id }}"><img src="/shared/products/{{ item.id=='dj-matyo'?'djmatyo':item.id }}.svg" alt="">{{ item.title }}</a>
+{% endfor %}</div>
+{% endif %}
+{% if screen!='products' %}
+<h2>{{ (screen=='home'?'recent':screen)|trans }}</h2>
+<div class="cards">{% for item in stories %}
+<a class="card" href="/?view=article&id={{ item.id }}&page={{ page }}">
+{% if item.files[item.cover] is defined %}<img src="/image/{{ item.files[item.cover] }}" alt="">{% endif %}
+<div><small>{{ item.published|slice(0,10) }} · {{ item.type }}</small><h3>{{ item.title }}</h3><p>{{ item.excerpt }}</p></div></a>
+{% else %}<p>{{ (screen=='saved'?'empty_saved':'missing')|trans }}</p>{% endfor %}</div>
+{% if screen!='saved' %}<div class="pager">
+{% if page>1 %}<a href="/?view=blog&page={{ page-1 }}">← {{ 'prev'|trans }}</a>{% endif %}
+{% if next %}<a href="/?view=blog&page={{ page+1 }}">{{ 'next'|trans }} →</a>{% endif %}
+</div>{% endif %}
+{% endif %}
+{% endif %}
+<footer>Darkwood · {{ 'last'|trans }} {{ data.time ? data.time|date('Y-m-d H:i','UTC')~' UTC':'—' }}</footer>
+</main>
+</body></html>

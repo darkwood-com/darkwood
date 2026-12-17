@@ -873,6 +873,25 @@
       ]
     },
     {
+      "id": "darkwood-portal-app",
+      "path": "library/darkwood-portal-app",
+      "domain": "darkwood",
+      "description": "Darkwood public reader for desktop and mobile, built with Symfony and Nativella.",
+      "kind": "product",
+      "status": "working",
+      "dependencies": [
+        "darkwood-php",
+        "darkwood-portal"
+      ],
+      "topics": [
+        "php",
+        "symfony",
+        "nativella",
+        "mobile",
+        "desktop"
+      ]
+    },
+    {
       "id": "content-adventofcode",
       "path": "library/content-adventofcode",
       "domain": "matyo91",

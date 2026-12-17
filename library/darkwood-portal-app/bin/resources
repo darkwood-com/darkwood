@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dest=$(cd "$1" && pwd)
+portal=../darkwood-portal/public
+bundle=../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle
+mkdir -p "$dest/shared/Api" "$dest/public/shared/"{fonts,styles,products}
+cp "$bundle"/src/Api/{ApiClient,PublicReadingClient}.php "$dest/shared/Api/"
+cp "$portal"/{logo.svg,icons/icon-512x512.png} "$dest/public/shared/"
+cp "$portal"/common/images/components/theme-dark/site/header/darkwood.webp "$dest/public/shared/"
+cp "$bundle"/assets/fonts/{Jost-400-Book.woff2,Jost-500-Medium.woff2,OFL-Jost.txt} "$dest/public/shared/fonts/"
+cp "$bundle"/assets/images/products/{darkwaar,darkwood,djmatyo,flow,geo,heroclip,job,podcast,slide,uniflow}.svg "$dest/public/shared/products/"
+cp "$bundle/assets/styles/darkwood-shared.css" "$dest/public/shared/styles/"
+cp assets/{app.css,app.js} "$dest/public/shared/"

@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$root = realpath($argv[1]) . '/';
+$manifest = [];
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
+    $name = substr($file->getPathname(), strlen($root));
+    if ($file->isLink() || !$file->isFile()
+        || !preg_match('~^(?:vendor/(?:composer/|symfony/|psr/|twig/|autoload(?:_runtime)?\.php$|bin/)|bin/console$|public/(?:index\.php$|shared/)|shared/Api/(?:ApiClient|PublicReadingClient)\.php$|src/(?:Kernel|Sync|Controller|Library)\.php$|templates/portal\.html\.twig$|translations/messages\.(fr|en|de)\.yaml$|config/(?:target\.php|bundles\.php|routes\.yaml|services\.yaml|packages/framework\.yaml)$|composer\.(?:lock|json)$|LICENSE\.md$|symfony\.lock$)~D', $name)
+        || preg_match('~(?:^|/)(?:\.env|\.git/)|\.(?:sqlite|pem|key|log|bak)$~i', $name)
+        || preg_match('~-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:postgres(?:ql)?|redis|smtp)://[^\s/]+:[^\s/@]+@|ghp_[A-Za-z0-9]{36}|/Users/[^/]+/(?:Sites|Library|Documents)/~', file_get_contents($file->getPathname()))) {
+        throw new RuntimeException('Unexpected file or content in ' . $name);
+    }
+    $manifest[$name] = hash_file('sha256', $file->getPathname());
+}
+ksort($manifest);
+foreach ($manifest as $name => $sum) {
+    echo "{$sum}  {$name}\n";
+}

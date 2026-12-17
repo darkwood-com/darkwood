@@ -1,0 +1,82 @@
+{
+    "type": "project",
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.5",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "symfony/asset": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/serializer": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "symfony/flex": "^2.12"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "sort-packages": true,
+        "platform": {
+            "php": "8.5.13"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/",
+            "Darkwood\\Bundle\\DarkwoodBundle\\Api\\": "shared/Api/"
+        }
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-iconv": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
+    },
+    "conflict": {
+        "symfony/symfony": "*"
+    },
+    "extra": {
+        "symfony": {
+            "allow-contrib": false,
+            "require": "8.2.*"
+        },
+        "nativella": {
+            "name": "Darkwood",
+            "identifier": "com.darkwood.portalapp.dev17",
+            "icon": "public/shared/icon-512x512.png",
+            "window": {
+                "title": "Darkwood",
+                "width": 1080,
+                "height": 780,
+                "minWidth": 360,
+                "minHeight": 500
+            },
+            "version": "0.1.0"
+        },
+        "runtime": {
+            "disable_dotenv": true
+        }
+    },
+    "name": "darkwood/darkwood-portal-app",
+    "description": "Public Darkwood reader for desktop and mobile"
+}
