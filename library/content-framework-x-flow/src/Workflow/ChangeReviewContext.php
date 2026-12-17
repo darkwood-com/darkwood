@@ -52,7 +52,6 @@ final class ChangeReviewContext
     }
 
     /**
-     * @param array<string, mixed> $output
      */
     public function beginStep(string $name): float
     {

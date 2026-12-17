@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Run only where the card has no dedicated configuration for this tool.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+if [[ "$1" == symfony-lsp ]]; then
+    exec bash "$here/lsp"
+fi
+tool() {
+    local tool=$1
+    shift
+    if [[ "${NAVI_PHARS:-}" == true ]]; then
+        local phar
+        phar=$(php -r 'require $argv[1]; echo qualityPhar($argv[2]);' "$here/../env/phar.php" "$tool")
+        php "$phar" "$@"
+    else
+        "$tool" "$@"
+    fi
+}
+sources=()
+for dir in src app; do
+    if [[ -d "$dir" ]]; then sources+=("$dir"); fi
+done
+if (( ${#sources[@]} == 0 )); then
+    for f in *.php; do [[ -f "$f" && "$f" != castor.php ]] && sources+=("$f"); done
+    for dir in Output jev; do [[ ! -d "$dir" ]] || sources+=("$dir"); done
+fi
+if [[ -d tests ]]; then
+    while IFS= read -r -d '' test; do sources+=("$test"); done < <(find tests -name '*Test.php' -not -path '*/fixtures/*' -print0)
+fi
+case "$1" in
+    phpstan)
+        [[ ${#sources[@]} -gt 0 ]]
+        tool phpstan analyse --level=3 --memory-limit=1G --no-progress "${sources[@]}" ;;
+    php-cs-fixer)
+        [[ ${#sources[@]} -gt 0 ]]
+        tool php-cs-fixer fix --config="$here/style.php" --allow-unsupported-php-version=yes --using-cache=no --dry-run --diff "${sources[@]}" ;;
+    phpunit)
+        tool phpunit --no-configuration --cache-directory var/cache/navi-phpunit --fail-on-empty-test-suite --bootstrap vendor/autoload.php "$here/CardTest.php"
+        if [[ -d tests && -n $(find tests -name '*Test.php' -print -quit) ]]; then
+            tool phpunit --cache-directory var/cache/navi-phpunit --bootstrap vendor/autoload.php --fail-on-empty-test-suite tests
+        fi ;;
+    *) exit 2 ;;
+esac

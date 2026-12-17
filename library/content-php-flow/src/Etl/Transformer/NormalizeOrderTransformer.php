@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Etl\Transformer;
 
 use App\Etl\FlowContext;
-use App\Etl\Row;
 use App\Etl\Rows;
 use App\Etl\Transformer;
 

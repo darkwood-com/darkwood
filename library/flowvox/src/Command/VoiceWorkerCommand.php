@@ -165,7 +165,7 @@ final class VoiceWorkerCommand extends Command
 
         $cleanupStreamPoll = null;
         if ($useWhisperStream) {
-            $cleanupStreamPoll = $driver->tick(1, function () use ($sessionId): void {
+            $cleanupStreamPoll = $driver->tick(1, function (): void {
                 static $lastPollAt = 0.0;
                 $now = microtime(true);
                 if ($now - $lastPollAt < 0.25) {
@@ -186,7 +186,9 @@ final class VoiceWorkerCommand extends Command
         }
 
         $onStop = function () use ($cleanupInputProvider, $cleanupHeartbeat, $cleanupStreamPoll, $sessionId, $io): void {
-            $cleanupStreamPoll?->invoke();
+            if ($cleanupStreamPoll !== null) {
+                $cleanupStreamPoll();
+            }
             $cleanupHeartbeat();
             $cleanupInputProvider();
 

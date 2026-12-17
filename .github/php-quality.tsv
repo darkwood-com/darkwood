@@ -1,57 +1,57 @@
-library/content-composio-mcp	composer
-library/content-connect-flow	composer	phpunit
-library/content-crypto-trade/back	composer	phpunit
-library/content-cursor-slack-symfony	composer	phpunit
-library/content-darkwood-intent	composer	phpunit
-library/content-darkwood-memory	composer	phpunit
-library/content-darkwood-showreel	composer
+library/content-composio-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-connect-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-crypto-trade/back	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-cursor-slack-symfony	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-darkwood-intent	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-darkwood-memory	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-darkwood-showreel	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
 library/content-diablo-php	composer
 library/content-flow-jev	composer
-library/content-flow-live	composer	php-cs-fixer	phpstan	phpunit
-library/content-flow-partial-function-application	composer
-library/content-flow-pipe	composer
-library/content-flow-thispersondoesnotexist	composer
-library/content-framework-x-flow	composer	phpunit
+library/content-flow-live	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-flow-partial-function-application	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-flow-pipe	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-flow-thispersondoesnotexist	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-framework-x-flow	composer	php-cs-fixer	phpstan	phpunit
 library/content-hearthbreaker	composer	phpunit
-library/content-joplin-api	composer
-library/content-kibono-flow	composer
-library/content-laravel-pipeline	composer	phpunit
-library/content-llm-game-of-life	composer	phpunit
-library/content-mario-orquestration	composer
-library/content-navi-key-management	composer	phpunit
-library/content-nolife-agency	composer	phpunit
-library/content-nolife-language	composer
+library/content-joplin-api	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-kibono-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-laravel-pipeline	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-llm-game-of-life	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-mario-orquestration	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-navi-key-management	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-nolife-agency	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-nolife-language	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
 library/content-nolife-local	composer
-library/content-nolife-models	composer	phpunit
-library/content-nolife-tests	composer	phpunit
-library/content-nolife-tokens	composer
-library/content-nolife-tracker	composer
+library/content-nolife-models	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-nolife-tests	composer	php-cs-fixer	phpstan	phpunit
+library/content-nolife-tokens	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-nolife-tracker	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
 library/content-omer-quotes	composer	phpunit
-library/content-php-flow	composer
-library/content-physical-ai-paris-builders-day-2026	composer	phpunit
-library/content-prime-ai-answer	composer
-library/content-publish-article-mcp-app	composer
+library/content-php-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-physical-ai-paris-builders-day-2026	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-prime-ai-answer	composer	php-cs-fixer	phpstan	phpunit
+library/content-publish-article-mcp-app	composer	php-cs-fixer	phpstan	phpunit
 library/content-quake-3-arena-php	composer
-library/content-recherche-entreprise-mcp	composer
-library/content-rxjs-flow	composer
+library/content-recherche-entreprise-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-rxjs-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
 library/content-sketchup-shape	composer
-library/content-sqlite-compiler-php	composer
-library/content-thanks-agent	composer	phpunit
-library/content-thumbnail-mcp	composer
-library/content-url-scrapping-api	composer
-library/content-vibephp-flow	composer
-library/content-warship	composer	phpstan	phpunit
+library/content-sqlite-compiler-php	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-thanks-agent	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-thumbnail-mcp	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-url-scrapping-api	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-vibephp-flow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/content-warship	composer	php-cs-fixer	phpstan	phpunit
 library/darkwood-ai-php	composer	php-cs-fixer
-library/darkwood-ai-php/examples	composer
-library/darkwood-ai-php/src/platform/src/Bridge/Jev	composer	phpstan	phpunit
-library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle	composer
-library/darkwood-php/src/Darkwood/Bundle/IaExceptionBundle	composer	php-cs-fixer	phpstan	phpunit
+library/darkwood-ai-php/examples	composer	php-cs-fixer	phpstan	phpunit
+library/darkwood-ai-php/src/platform/src/Bridge/Jev	composer	php-cs-fixer	phpstan	phpunit
+library/darkwood-php/src/Darkwood/Bundle/DarkwoodBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/darkwood-php/src/Darkwood/Bundle/IaExceptionBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
 library/darkwood-php/src/Darkwood/Bundle/MediaBundle	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
-library/darkwood-php/src/Darkwood/Component/Flow	composer	phpstan	phpunit
+library/darkwood-php/src/Darkwood/Component/Flow	composer	php-cs-fixer	phpstan	phpunit
 library/darkwood-php/src/Darkwood/Component/Navi	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-portal	composer	php-cs-fixer	phpstan	phpunit
-library/darkwood-portal-app	composer	php-cs-fixer	phpstan	phpunit
-library/flowvox	composer
-library/slide	composer	phpunit
-library/uniflow	composer	php-cs-fixer	phpstan	phpunit
-library/uniflow/library/uniflow-client-php	composer
+library/darkwood-portal	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/darkwood-portal-app	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/flowvox	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/slide	composer	php-cs-fixer	phpstan	phpunit
+library/uniflow	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp
+library/uniflow/library/uniflow-client-php	composer	php-cs-fixer	phpstan	phpunit	symfony-lsp

@@ -36,7 +36,7 @@ class TestThumbnailCommand extends Command
         $io->note(sprintf('Testing thumbnail generation for name: %s', $name));
 
         try {
-            $result = ($this->thumbnailTool)($name);
+            $result = $this->thumbnailTool->generateThumbnailImage($name);
             $io->success($result);
             return Command::SUCCESS;
         } catch (\Throwable $e) {
@@ -44,4 +44,4 @@ class TestThumbnailCommand extends Command
             return Command::FAILURE;
         }
     }
-} 
+}

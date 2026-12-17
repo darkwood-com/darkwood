@@ -24,5 +24,13 @@
         "psr-4": {
             "Darkwood\\Bundle\\DarkwoodBundle\\": "src/"
         }
+    },
+    "require-dev": {
+        "symfony/console": "^8.2",
+        "symfony/rate-limiter": "^8.2",
+        "api-platform/metadata": "^4.2",
+        "doctrine/orm": "^3",
+        "gedmo/doctrine-extensions": "^3",
+        "symfony/security-csrf": "^8.2"
     }
 }

@@ -49,7 +49,7 @@ final class CampaignCreateCommand extends Command
         $reportPath = $runDir.'/campaign-report.md';
         $lines = ["# Campaign Run {$projectSlug}", '', "Run ID: `{$runId}`", '', '## Agent Outputs'];
         foreach ($results as $agentName => $agentOutput) {
-            $lines[] = sprintf('- `%s`: %s', $agentName, json_encode($agentOutput->payload(), \JSON_THROW_ON_ERROR));
+            $lines[] = sprintf('- `%s`: %s', $agentName, json_encode($agentOutput->payload, \JSON_THROW_ON_ERROR));
         }
         file_put_contents($reportPath, implode("\n", $lines)."\n");
 

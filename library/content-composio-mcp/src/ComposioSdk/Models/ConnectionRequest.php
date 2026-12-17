@@ -31,9 +31,9 @@ class ConnectionRequest
     /**
      * Save user access data.
      * @param array $data The data to save.
-     * @param array $data['fieldInputs'] The field inputs to save.
-     * @param string|null $data['redirectUrl'] The redirect URL for completing the connection flow.
-     * @param string|null $data['entityId'] The entity ID associated with the user.
+     * Field 'fieldInputs' (array) The field inputs to save.
+     * Field 'redirectUrl' (string|null) The redirect URL for completing the connection flow.
+     * Field 'entityId' (string|null) The entity ID associated with the user.
      * @return array The response from the server.
      * @throws \Exception If the request fails.
      */
@@ -43,7 +43,7 @@ class ConnectionRequest
             'connectedAccountId' => $this->connectedAccountId,
         ]);
 
-        return $this->client->createConnection([
+        return $this->client->connectedAccounts->create([
             'requestBody' => [
                 'integrationId' => $connectedAccount['integrationId'],
                 'data' => $data['fieldInputs'],

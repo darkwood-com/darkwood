@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\NoLifeModels\Infrastructure\Catalog;
 
 use App\NoLifeModels\Domain\Catalog\ModelCatalogRepositoryInterface;
-use App\NoLifeModels\Domain\Model\ModelCatalogEntry;
 
 /**
  * Merges models.dev API with JSON overrides and in-memory fallbacks for unknown ids.

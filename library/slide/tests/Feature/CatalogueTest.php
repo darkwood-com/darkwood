@@ -31,6 +31,8 @@ class CatalogueTest extends TestCase
         $this->assertCount(count($registry), $links);
         $actual = [];
         foreach ($links as $link) {
+            $this->assertInstanceOf(\DOMElement::class, $link);
+            $this->assertInstanceOf(\DOMElement::class, $link->parentNode);
             $actual[$link->parentNode->getAttribute('data-presentation-id')] = ['url' => $link->getAttribute('href'), 'title' => trim($link->getElementsByTagName('span')->item(0)->textContent)];
         }
         $this->assertCount(count($registry), $actual);

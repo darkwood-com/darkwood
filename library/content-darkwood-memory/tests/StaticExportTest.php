@@ -43,6 +43,7 @@ final class StaticExportTest extends KernelTestCase
                 self::assertStringNotContainsString('method="post"', strtolower($html));
                 self::assertStringNotContainsString('app_secret', strtolower($html));
                 foreach ($crawler->filter('[href], [src], [poster], [action]') as $element) {
+                    self::assertInstanceOf(\DOMElement::class, $element);
                     foreach (['href', 'src', 'poster', 'action'] as $attribute) {
                         $url = $element->getAttribute($attribute);
                         if (!str_starts_with($url, 'https://') && !str_starts_with($url, 'http://') && !str_starts_with($url, '//')) continue;

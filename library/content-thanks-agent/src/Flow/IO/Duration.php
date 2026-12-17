@@ -41,7 +41,7 @@ final readonly class Duration
     public function toNative(): mixed
     {
         if (class_exists(\Time\Duration::class)) {
-            return \Time\Duration::fromTotalMicroseconds((int) ($this->seconds * 1_000_000));
+            return \Time\Duration::fromMicroseconds((int) ($this->seconds * 1_000_000));
         }
 
         return $this->seconds;

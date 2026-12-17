@@ -280,7 +280,6 @@ final class MacroExpander
   }
 
   /**
-   * @param list<list<Token>> $args
    * @param list<string> $hideSet
    * @return list<Token>
    */

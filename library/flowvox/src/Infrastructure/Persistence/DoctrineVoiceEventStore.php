@@ -51,9 +51,6 @@ final class DoctrineVoiceEventStore
         $this->em->flush();
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
     private function onRecordingStarted(VoiceWorkerSession $session, VoiceDomainEvent $event): void
     {
         $wavPath = (string) ($event->payload['wavPath'] ?? '');
@@ -64,9 +61,6 @@ final class DoctrineVoiceEventStore
         $this->activeRecordings[$session->getId()] = $recording;
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
     private function onRecordingStopped(VoiceWorkerSession $session, VoiceDomainEvent $event): void
     {
         $recording = $this->activeRecordings[$session->getId()] ?? null;
@@ -80,9 +74,6 @@ final class DoctrineVoiceEventStore
         $session->setStatus(WorkerStatus::Stopping);
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
     private function onTranscriptionPartial(VoiceWorkerSession $session, VoiceDomainEvent $event): void
     {
         $session->setStatus(WorkerStatus::Transcribing);
@@ -95,9 +86,6 @@ final class DoctrineVoiceEventStore
         $this->em->persist($segment);
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
     private function onTranscriptionFinal(VoiceWorkerSession $session, VoiceDomainEvent $event): void
     {
         $text = (string) ($event->payload['text'] ?? '');
@@ -121,9 +109,6 @@ final class DoctrineVoiceEventStore
         unset($this->activeRecordings[$session->getId()], $this->activeTranscriptions[$session->getId()], $this->segmentSequences[$session->getId()]);
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
     private function onError(VoiceWorkerSession $session, VoiceDomainEvent $event): void
     {
         $session->setStatus(WorkerStatus::Error);

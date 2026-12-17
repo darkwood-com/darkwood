@@ -9,7 +9,6 @@ use App\Compiler\Common\Decl;
 use App\Compiler\Common\DiagnosticEngine;
 use App\Compiler\Common\SourceManager;
 use App\Compiler\Parser\Parser;
-use App\Compiler\Preproc\Lexer;
 use App\Compiler\Preproc\Preprocessor;
 use App\Compiler\Sema\Sema;
 
@@ -50,7 +49,6 @@ final class Compiler
     }
 
     /**
-     * @param list<Decl> $decls
      *
      * @return list<Decl>
      */

@@ -2,6 +2,9 @@ name: Navi monorepo checks
 on:
   workflow_call:
     inputs:
+      defaults-list:
+        type: string
+        default: ''
       working-directory:
         type: string
         default: .
@@ -73,6 +76,9 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     env:
       CI: 'true'
+      NAVI_DEFAULTS: ${{ inputs.defaults-list }}
+      NAVI_PHARS: ${{ inputs.nix-file == '' && 'true' || 'false' }}
+      NAVI_QUALITY: ${{ github.workspace }}/library/darkwood-php/src/Darkwood/Component/Navi/tools/quality
       COMPOSER_CACHE_DIR: /home/runner/.cache/composer
       NAVI_NIX_FILE: ${{ inputs.nix-file }}
       NAVI_NIX_ARGS: ${{ inputs.nix-args }}
@@ -85,7 +91,7 @@ jobs:
         with:
           php-version: ${{ inputs.php-version }}
           extensions: ${{ inputs.extensions }}
-          tools: ${{ inputs.symfony-lsp && 'composer, symfony-cli' || 'composer' }}
+          tools: ${{ inputs.symfony-lsp && !contains(inputs.defaults-list, 'symfony-lsp') && 'composer, symfony-cli' || 'composer' }}
           coverage: none
       - uses: cachix/install-nix-action@d9186cbdca7adedf113a159fa91f725a27866771 # v31
         if: inputs.nix-file != ''
@@ -151,10 +157,14 @@ jobs:
           "$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" phpunit
 
       - name: Symfony LSP
-        if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.symfony-lsp }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.symfony-lsp && !contains(inputs.defaults-list, 'symfony-lsp') && inputs.working-directory != 'library/darkwood-portal-app' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: '"$RUNNER_TEMP/navi-php" tools/symfony-lsp/check.sh github'
+
+      - name: Symfony LSP source diagnostics
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && contains(inputs.defaults-list, 'symfony-lsp') }}
+        run: bash "$NAVI_QUALITY/lsp"
 
       - name: Portal App Symfony diagnostics
         if: inputs.working-directory == 'library/darkwood-portal-app'

@@ -36,7 +36,6 @@ class Runner {
         Then, find a free slot this week (May 14 2025) in my calendar that would be ideal to respond to ALL important emails and create a calendar event.");*/
         $message = new UserMessage("fetch my last email subject from gmail");
         //$message = new UserMessage("recherche l'entreprise LaPoste à Paris");
-        /** @var Agent */
         $agent = $context['agent'];
         echo $agent->chat($message)->getMessage()?->getContent()."\n";
         die(); // @todo remove this line

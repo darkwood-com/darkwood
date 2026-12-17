@@ -15,12 +15,9 @@ use stdClass;
 final class FlowCollector
 {
     /**
-     * @template T
-     *
      * @param FlowInterface<mixed> $flow
      * @param Ip<mixed>            $ip
      *
-     * @return T
      */
     public static function run(FlowInterface $flow, Ip $ip): mixed
     {

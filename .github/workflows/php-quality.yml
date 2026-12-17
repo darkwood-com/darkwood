@@ -83,5 +83,6 @@ jobs:
       mysql: ${{ matrix.mysql }}
       prepare-task: ${{ matrix.prepare-task }}
       symfony-lsp: ${{ matrix.symfony-lsp }}
+      defaults-list: ${{ matrix.defaults }}
       nix-file: ${{ matrix.nix-file }}
       nix-args: ${{ matrix.nix-args }}

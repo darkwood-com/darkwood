@@ -48,7 +48,7 @@ final class DemoController extends AbstractController
         }
         $form = $builder->getForm();
         $form->handleRequest($request);
-        if ($form->isSubmitted() && $form->isValid() && $buttons) {
+        if ($form->isSubmitted() && $form->isValid() && $buttons && $form instanceof \Symfony\Component\Form\Form) {
             $examples->act($slug, $form->getClickedButton()?->getName() ?? '', $form->getData(), $request->getSession());
             return $this->redirectToRoute('demo', ['slug' => $slug], Response::HTTP_SEE_OTHER);
         }

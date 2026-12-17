@@ -99,7 +99,7 @@ final class ProfileDemoCommand extends Command implements SignalableCommandInter
 
     public function handleSignal(int $signal, int|false $previousExitCode = 0): int|false
     {
-        return $this->blackfireHandler->handleSignal($signal, function (string $reason) use ($previousExitCode): void {
+        return $this->blackfireHandler->handleSignal($signal, function (string $reason): void {
             $this->shouldStop = true;
         });
     }

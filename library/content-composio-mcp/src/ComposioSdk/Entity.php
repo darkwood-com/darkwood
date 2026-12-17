@@ -51,7 +51,6 @@ class Entity
                 throw new \Exception('No connected account found');
             }
 
-
             // Find the connected account for the specific toolkit
             $toolkitSlug = $action['toolkit']['slug'] ?? null;
             $connectedAccount = null;
@@ -100,7 +99,7 @@ class Entity
         foreach ($connectedAccounts['items'] as $connectedAccount) {
             if ($app === $connectedAccount['appName']) {
                 $creationDate = new \DateTime($connectedAccount['createdAt']);
-                if ((!$latestAccount || ($latestCreationDate && $creationDate > $latestCreationDate)) 
+                if ((!$latestAccount || ($latestCreationDate && $creationDate > $latestCreationDate))
                     && $connectedAccount['status'] === "ACTIVE") {
                     $latestCreationDate = $creationDate;
                     $latestAccount = $connectedAccount;
@@ -191,4 +190,4 @@ class Entity
             'redirectUri' => $redirectUrl
         ]);
     }
-} 
+}

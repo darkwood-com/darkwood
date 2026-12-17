@@ -12,7 +12,6 @@ use Flow\Event\AsyncEvent;
 use Flow\Event\PullEvent;
 use Flow\Exception\LogicException;
 use Flow\Exception\RuntimeException;
-use Flow\Ip;
 use Flow\JobInterface;
 use Generator;
 use Throwable;

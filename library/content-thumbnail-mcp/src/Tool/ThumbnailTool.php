@@ -16,8 +16,8 @@ final class ThumbnailTool
     }
     
     /**
-     * @param string  $prompt 
-     * @return string 
+     * @param string  $prompt
+     * @return string
      */
     #[McpTool(name: 'generate_thumbnail_image', description: 'Generate a thumbnail image')]
     public function generateThumbnailImage(string $prompt): string
@@ -49,8 +49,8 @@ final class ThumbnailTool
                 // Now, generate a Studio Ghibli style version using the image URL
                 $ghibliResult = $this->createGhibliImage("In the style of Studio Ghibli", $imageUrl);
                 
-                return sprintf("Created thumbnail for '%s'. Original Image URL: %s\nGhibli Style Image URL: %s", 
-                    $prompt, 
+                return sprintf("Created thumbnail for '%s'. Original Image URL: %s\nGhibli Style Image URL: %s",
+                    $prompt,
                     $imageUrl,
                     $ghibliResult
                 );
@@ -75,7 +75,7 @@ final class ThumbnailTool
     
     /**
      * Creates a Studio Ghibli style image based on a prompt
-     * 
+     *
      * @param string $prompt The name to use in the prompt
      * @param string|null $imageUrl Optional URL to an existing image for img2img
      * @return string The URL to the generated image
@@ -108,4 +108,4 @@ final class ThumbnailTool
         
         return $data['output'][0];
     }
-} 
+}

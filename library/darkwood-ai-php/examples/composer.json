@@ -6,9 +6,10 @@
     "require": {
         "php": "^8.6",
         "darkwood/ai-jev-platform": "dev-main",
+        "symfony/ai-platform": "^0.15",
+        "symfony/console": "^8.2",
         "symfony/dotenv": "^8.2",
-        "symfony/http-client": "^8.2",
-        "symfony/ai-platform": "^0.15"
+        "symfony/http-client": "^8.2"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,

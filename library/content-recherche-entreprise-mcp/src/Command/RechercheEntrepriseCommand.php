@@ -152,9 +152,9 @@ class RechercheEntrepriseCommand extends Command
                 }
             }
 
-            $io->info(sprintf('Page %s/%s - %s résultats trouvés', 
-                $data['page'], 
-                $data['total_pages'], 
+            $io->info(sprintf('Page %s/%s - %s résultats trouvés',
+                $data['page'],
+                $data['total_pages'],
                 $data['total_results']
             ));
 
@@ -164,4 +164,4 @@ class RechercheEntrepriseCommand extends Command
             return Command::FAILURE;
         }
     }
-} 
+}

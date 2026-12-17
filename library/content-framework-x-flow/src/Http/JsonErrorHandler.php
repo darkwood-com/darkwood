@@ -22,6 +22,7 @@ use React\Promise\PromiseInterface;
  * Logs full details locally; never returns stack traces, absolute paths, or raw
  * exception internals to clients.
  */
+// @phpstan-ignore class.extendsFinalByPhpDoc (FrameworkX checks instanceof ErrorHandler before installing its HTML fallback.)
 final class JsonErrorHandler extends ErrorHandler
 {
     public function __construct(

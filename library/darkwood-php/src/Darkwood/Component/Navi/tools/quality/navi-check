@@ -2,6 +2,9 @@
 set -euo pipefail
 # nix develop uses a transient TMPDIR. Keep PHPStan results across CI runs.
 if [[ "$1" == phpstan && "${GITHUB_ACTIONS:-}" == true ]]; then export TMPDIR=/tmp; fi
+if [[ " ${NAVI_DEFAULTS:-} " == *" $1 "* ]]; then
+  exec bash "$NAVI_QUALITY/defaults" "$1"
+fi
 if [[ -f castor.php ]]; then
   exec castor --no-interaction "$@"
 elif [[ -f tools/castor.php ]]; then

@@ -19,7 +19,7 @@ final class NativePollPoller implements PollerInterface
     public function isNativeAvailable(): bool
     {
         return class_exists(\Io\Poll\Context::class)
-            && class_exists(\Io\Poll\StreamPollHandle::class);
+            && class_exists(\StreamPollHandle::class);
     }
 
     public function name(): string
@@ -37,18 +37,18 @@ final class NativePollPoller implements PollerInterface
         $map = [];
 
         foreach ($read as $stream) {
-            $handle = new \Io\Poll\StreamPollHandle($stream);
-            $context->add($handle, \Io\Poll\Event::Read);
-            $map[spl_object_id($handle)] = ['stream' => $stream, 'mode' => 'read'];
+            $handle = new \StreamPollHandle($stream);
+            $watcher = $context->add($handle, [\Io\Poll\Event::Read]);
+            $map[spl_object_id($watcher)] = ['stream' => $stream, 'mode' => 'read'];
         }
         foreach ($write as $stream) {
-            $handle = new \Io\Poll\StreamPollHandle($stream);
-            $context->add($handle, \Io\Poll\Event::Write);
-            $map[spl_object_id($handle)] = ['stream' => $stream, 'mode' => 'write'];
+            $handle = new \StreamPollHandle($stream);
+            $watcher = $context->add($handle, [\Io\Poll\Event::Write]);
+            $map[spl_object_id($watcher)] = ['stream' => $stream, 'mode' => 'write'];
         }
 
         $timeout = class_exists(\Time\Duration::class)
-            ? \Time\Duration::fromTotalMicroseconds((int) ($timeoutSeconds * 1_000_000))
+            ? \Time\Duration::fromMicroseconds((int) ($timeoutSeconds * 1_000_000))
             : $timeoutSeconds;
 
         $events = $context->wait($timeout);
@@ -60,14 +60,12 @@ final class NativePollPoller implements PollerInterface
         }
 
         foreach ($events as $event) {
-            foreach ($map as $meta) {
-                if ('read' === $meta['mode']) {
-                    $readyRead[] = $meta['stream'];
-                } else {
-                    $readyWrite[] = $meta['stream'];
-                }
+            $meta = $map[spl_object_id($event)];
+            if ('read' === $meta['mode']) {
+                $readyRead[] = $meta['stream'];
+            } else {
+                $readyWrite[] = $meta['stream'];
             }
-            break;
         }
 
         return [array_values(array_unique($readyRead)), array_values(array_unique($readyWrite))];

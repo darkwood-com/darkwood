@@ -50,4 +50,4 @@ class ComposioToolSet
     ): array {
         return $this->client->getEntity($entityId)->execute($action, $params);
     }
-} 
+}

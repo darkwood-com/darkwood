@@ -23,7 +23,7 @@ final class LogOptimizer
         /** @var list<string> $coarseParts */
         $coarseParts = [];
 
-        $flush = function () use (&$out, &$prev, &$count, &$fineOmissions, &$coarseParts, $granularity): void {
+        $flush = static function (?string &$prev, int &$count) use (&$out, &$fineOmissions, &$coarseParts, $granularity): void {
             if ($prev === null) {
                 return;
             }
@@ -56,7 +56,7 @@ final class LogOptimizer
             }
 
             if ($this->isHighSignal($line)) {
-                $flush();
+                $flush($prev, $count);
                 $out[] = $line;
                 continue;
             }
@@ -66,12 +66,12 @@ final class LogOptimizer
                 continue;
             }
 
-            $flush();
+            $flush($prev, $count);
             $prev = $line;
             $count = 1;
         }
 
-        $flush();
+        $flush($prev, $count);
 
         $omissions = [];
         $visible = implode("\n", $out);

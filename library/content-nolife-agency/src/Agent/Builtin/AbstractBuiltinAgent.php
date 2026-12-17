@@ -3,7 +3,6 @@
 namespace App\Agent\Builtin;
 
 use App\Agent\Contract\AgentInterface;
-use App\Agent\Definition\AgentDefinition;
 use App\Agent\Runtime\AgentContext;
 use App\Agent\Runtime\AgentInput;
 use App\Agent\Runtime\AgentOutput;

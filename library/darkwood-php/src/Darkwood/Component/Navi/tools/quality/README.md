@@ -27,3 +27,19 @@ No argument checks both scopes. Do not execute archived code without review.
 Portal CI checks the public reading contract against the offline client.
 The client job checks two independent unsigned staging trees, not platform
 binaries. Workflows using sibling cards belong to the monorepo only.
+
+## Card defaults
+
+The matrix calls profile.php for active Composer directories. Existing tool
+configurations take precedence. Review the TSV diff when adding or retiring a
+project. Standalone scripts, apps and libraries get a level 3 PHPStan check,
+a read-only style check and a PHPUnit suite. CardTest checks Composer loading,
+PSR-4 paths and the kernel type. Scripts without classes get a syntax check.
+These smoke tests do not establish business coverage. Add tests/*Test.php
+for behaviour. Dedicated configurations keep their own rules and levels.
+
+Run bash /path/to/tools/quality/defaults phpstan from an installed card in
+the Navi shell. The other modes are php-cs-fixer and phpunit. Outside Nix set
+NAVI_PHARS=true to use the verified PHARs. Linux x64 CI uses the checked
+Symfony Language Tools archive for source-only diagnostics on Symfony apps
+and bundles. Existing runtime checks remain separate.

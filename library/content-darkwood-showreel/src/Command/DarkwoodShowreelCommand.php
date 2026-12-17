@@ -35,8 +35,15 @@ final class DarkwoodShowreelCommand extends Command
         $director->mount($tui);
 
         $tui
-            ->quitOn('q', 'ctrl+c')
-            ->onInput(fn (string $inputData): bool => $director->handleInput($inputData, $tui))
+            ->addListener(static function (\Symfony\Component\Tui\Event\InputEvent $event) use ($director, $tui): void {
+                $data = $event->getData();
+                if (in_array($data, ['q', "\x03"], true)) {
+                    $tui->stop();
+                    $event->stopPropagation();
+                } elseif ($director->handleInput($data, $tui)) {
+                    $event->stopPropagation();
+                }
+            })
             ->onTick(fn ($event): bool => $director->tick($event, $tui))
         ;
 

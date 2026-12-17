@@ -96,7 +96,11 @@ final readonly class LandingController
             }
         }
 
-        $request->getSession()->getFlashBag()->add('darkwood_landing:'.$slug, 'check_email');
+        $session = $request->getSession();
+        if (!$session instanceof \Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface) {
+            throw new \LogicException('A flash bag is required.');
+        }
+        $session->getFlashBag()->add('darkwood_landing:'.$slug, 'check_email');
 
         return $this->returnToLanding($slug, $request);
     }
@@ -130,7 +134,11 @@ final readonly class LandingController
             return $this->page($landing, $request, 'done', $success ? 'unsubscribed' : 'invalid_link');
         }
 
-        $request->getSession()->getFlashBag()->add('darkwood_landing:'.$slug, $success ? ($action === 'confirm' ? 'confirmed' : 'unsubscribed') : 'invalid_link');
+        $session = $request->getSession();
+        if (!$session instanceof \Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface) {
+            throw new \LogicException('A flash bag is required.');
+        }
+        $session->getFlashBag()->add('darkwood_landing:'.$slug, $success ? ($action === 'confirm' ? 'confirmed' : 'unsubscribed') : 'invalid_link');
 
         return $this->returnToLanding($slug, $request);
     }

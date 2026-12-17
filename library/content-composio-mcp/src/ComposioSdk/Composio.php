@@ -43,11 +43,11 @@ class Composio
         ];
         // Models should be instantiated with $this as dependency (to be implemented)
         $this->connectedAccounts = new ConnectedAccounts($this);
-        $this->apps = new Apps($this);
+        $this->apps = new Apps();
         $this->actions = new Actions($this);
-        $this->triggers = new Triggers($this);
-        $this->integrations = new Integrations($this);
-        $this->activeTriggers = new ActiveTriggers($this);
+        $this->triggers = new Triggers();
+        $this->integrations = new Integrations();
+        $this->activeTriggers = new ActiveTriggers();
     }
 
     public function getClientId(): ?string
@@ -108,4 +108,4 @@ class Composio
     {
         return new Entity($this, $id);
     }
-} 
+}

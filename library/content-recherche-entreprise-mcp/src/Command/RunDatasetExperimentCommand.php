@@ -41,7 +41,7 @@ class RunDatasetExperimentCommand extends Command
             // Load and validate input files
             $features = $this->loadJsonFile($input->getArgument('features-file'));
             $predictions = $this->loadJsonFile($input->getArgument('predictions-file'));
-            $groundTruth = $input->getArgument('ground-truth-file') 
+            $groundTruth = $input->getArgument('ground-truth-file')
                 ? $this->loadJsonFile($input->getArgument('ground-truth-file'))
                 : [];
 
@@ -98,4 +98,4 @@ class RunDatasetExperimentCommand extends Command
 
         return $data;
     }
-} 
+}

@@ -12,7 +12,11 @@ class RedactSensitiveData
 
     public function __invoke(Logger $logger): void
     {
-        $logger->pushProcessor(fn (LogRecord $record) => $record->with(
+        $handler = $logger->getLogger();
+        if (!$handler instanceof \Monolog\Logger) {
+            throw new \LogicException('Redaction requires Monolog.');
+        }
+        $handler->pushProcessor(fn (LogRecord $record) => $record->with(
             message: $this->text($record->message),
             context: $this->values($record->context),
             extra: $this->values($record->extra),

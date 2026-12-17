@@ -26,7 +26,7 @@ final class FileListOptimizer
             return new OptimizeResult('');
         }
 
-        $tree = [];
+        $tree = ['__dirs' => []];
         foreach ($paths as $path) {
             $parts = explode('/', $path);
             $node = &$tree;
@@ -38,7 +38,9 @@ final class FileListOptimizer
                 if ($isLeaf) {
                     $node['__files'][] = $part;
                 } else {
-                    $node['__dirs'][$part] ??= [];
+                    if (!isset($node['__dirs'][$part])) {
+                        $node['__dirs'][$part] = ['__dirs' => []];
+                    }
                     $node = &$node['__dirs'][$part];
                 }
             }

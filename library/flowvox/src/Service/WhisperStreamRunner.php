@@ -120,7 +120,7 @@ final class WhisperStreamRunner
             );
         }
 
-        $this->process->interrupt();
+        $this->process->signal(2);
         try {
             $this->process->wait();
         } catch (\Throwable) {

@@ -6,7 +6,6 @@ use Flow\Driver\FiberDriver;
 use Flow\ExceptionInterface;
 use Flow\FlowFactory;
 use Flow\Ip;
-use Flow\IpStrategy\MaxIpStrategy;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -79,7 +78,7 @@ class FetchThisPersonDoesNotExistCommand extends Command
         $driver = new FiberDriver();
         $savedFiles = [];
 
-        $flow = (new FlowFactory())->create(function () use ($count, $file, &$savedFiles, $driver) {
+        $flow = (new FlowFactory())->create(function () use ($file, &$savedFiles, $driver) {
             yield [
                 fn (int $index) => $this->fetchImage($index, $driver),
                 fn (ExceptionInterface $exception) => throw new \RuntimeException($exception->getMessage()),
@@ -138,9 +137,7 @@ class FetchThisPersonDoesNotExistCommand extends Command
         }
 
         try {
-            $responseHeaders = function_exists('http_get_last_response_headers')
-                ? (http_get_last_response_headers() ?: [])
-                : ($http_response_header ?? []);
+            $responseHeaders = http_get_last_response_headers() ?: [];
 
             $this->assertSuccessfulHttpResponse($responseHeaders);
 

@@ -37,7 +37,7 @@ final class AgentRunCommand extends Command
             'requester' => 'cli',
         ]);
 
-        $output->writeln(json_encode($result->payload(), \JSON_PRETTY_PRINT | \JSON_THROW_ON_ERROR));
+        $output->writeln(json_encode($result->payload, \JSON_PRETTY_PRINT | \JSON_THROW_ON_ERROR));
 
         return Command::SUCCESS;
     }

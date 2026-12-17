@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Exact standalone Symfony Language Tools release for the Linux x64 CI runners.
+set -euo pipefail
+version=0.24.2
+digest=d7e39420ad9058fb1edeaf13f0846c5e7c351467b90702336c12b8ce13f8a09f
+name=symfony-lsp-v$version-linux-x64
+dir=${RUNNER_TEMP:-/tmp}/navi-lsp-$digest
+if [[ ! -x "$dir/$name/symfony-lsp" ]]; then
+    mkdir -p "$dir"
+    curl -fsSL --retry 3 --max-time 180 "https://github.com/symfony/language-tools/releases/download/v$version/$name.tar.gz" -o "$dir/release.tgz"
+    echo "$digest  $dir/release.tgz" | sha256sum --check
+    tar -xzf "$dir/release.tgz" -C "$dir"
+fi
+exec "$dir/$name/symfony-lsp" check --source-only --format=github

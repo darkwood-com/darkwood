@@ -536,7 +536,7 @@ final class Parser
 
         $this->consume(TokenKind::Punct, ';');
 
-        return $firstDecl ?? new TypedefDecl(name: '', type: IntCType::$instance, loc: $loc);
+        return $firstDecl;
     }
 
     /**

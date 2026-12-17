@@ -72,7 +72,6 @@ use App\Compiler\Common\UnaryExpr;
 use App\Compiler\Common\UnaryOp;
 use App\Compiler\Common\UShortCType;
 use App\Compiler\Common\VarDecl;
-use App\Compiler\Common\VoidCType;
 use App\Compiler\Common\WhileStmt;
 use App\Compiler\Common\Stmt;
 use App\Compiler\Common\CType;
@@ -906,7 +905,6 @@ final class Codegen
         return $result;
     }
 
-
     private function emitFunction(FuncDecl $fd): void
     {
         $this->currentFuncName = $fd->name;
@@ -1157,7 +1155,6 @@ final class Codegen
             $this->emitStmt($stmt);
         }
     }
-
 
     private function emitStmt(Stmt $stmt): void
     {
@@ -3280,6 +3277,7 @@ final class Codegen
             ) {
                 $idx = $indexByDes[$key];
                 $prev = $outValues[$idx];
+                assert($prev instanceof InitListExpr);
                 $outValues[$idx] = $this->normalizeInitListPaths(new InitListExpr(
                     values: array_merge($prev->values, $v->values),
                     loc: $expr->loc,

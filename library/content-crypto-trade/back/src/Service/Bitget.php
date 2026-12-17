@@ -2,8 +2,6 @@
 
 namespace App\Service;
 
-use App\Service\RsaUtil;
-
 class Bitget
 {
     const POST = "POST";
@@ -108,7 +106,6 @@ class Bitget
         if ($para == null || $para == "") {
             return $arg;
         }
-
 
 //        $x = 0;
 //        foreach ($para as $key => $value) {

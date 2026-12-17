@@ -17,7 +17,7 @@ final readonly class AgentRegistry
         $indexed = [];
 
         foreach ($agents as $agent) {
-            $indexed[$agent->name()] = $agent;
+            $indexed[$agent->definition()->key] = $agent;
         }
 
         $this->indexedAgents = $indexed;

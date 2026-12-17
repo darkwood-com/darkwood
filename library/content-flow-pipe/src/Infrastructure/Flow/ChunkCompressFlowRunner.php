@@ -55,6 +55,7 @@ final class ChunkCompressFlowRunner
         $context->addDebug(sprintf(
             'compress (flow fan-out) processed %d chunks via %s',
             count($context->chunks),
+            $compressStep->displayName(),
         ));
 
         return $context;

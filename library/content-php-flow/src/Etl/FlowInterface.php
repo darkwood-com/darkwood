@@ -16,6 +16,8 @@ interface FlowInterface
 
     public function transformer(): Transformer;
 
+    public function pipeline(): Pipeline;
+
     public function loader(): Loader;
 
     /**

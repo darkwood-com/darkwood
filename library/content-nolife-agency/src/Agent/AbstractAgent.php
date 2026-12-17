@@ -10,6 +10,10 @@ use App\Agent\Runtime\AgentOutput;
 
 abstract class AbstractAgent implements AgentInterface
 {
+    abstract public function name(): string;
+
+    abstract public function role(): string;
+
     public function run(AgentInput $input, AgentContext $context): AgentOutput
     {
         return new AgentOutput(

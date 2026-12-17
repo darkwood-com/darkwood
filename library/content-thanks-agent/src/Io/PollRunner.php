@@ -16,7 +16,7 @@ final class PollRunner
     public function isAvailable(): bool
     {
         return class_exists(\Io\Poll\Context::class)
-            && class_exists(\Io\Poll\StreamPollHandle::class);
+            && class_exists(\StreamPollHandle::class);
     }
 
     /**
@@ -55,9 +55,9 @@ final class PollRunner
 
         foreach ($tasks as $i => $task) {
             $pair = $this->streams->openPair();
-            $handle = new \Io\Poll\StreamPollHandle($pair['read']);
-            $context->add($handle, \Io\Poll\Event::Read);
-            $handles[$i] = $handle;
+            $handle = new \StreamPollHandle($pair['read']);
+            $watcher = $context->add($handle, [\Io\Poll\Event::Read]);
+            $handles[$i] = $watcher;
             $meta[$i] = [
                 'task' => $task,
                 'write' => $pair['write'],
@@ -94,10 +94,10 @@ final class PollRunner
 
             foreach ($events as $event) {
                 foreach ($handles as $i => $handle) {
-                    if ($meta[$i]['done']) {
+                    if ($event !== $handle || $meta[$i]['done']) {
                         continue;
                     }
-                    // Best-effort match: drain corresponding stream when any read fires.
+                    // Drain only the ready stream.
                     if (is_resource($meta[$i]['stream'])) {
                         stream_get_contents($meta[$i]['stream']);
                         fclose($meta[$i]['stream']);

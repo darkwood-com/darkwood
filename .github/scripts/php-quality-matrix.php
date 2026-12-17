@@ -14,6 +14,8 @@ function readJson(string $path): array
     }
 }
 
+require_once 'library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/profile.php';
+
 $manifest = readJson('.github/distribution-cards.json');
 $mirrors = array_column(array_filter($manifest['cards'], static fn (array $entry): bool => isset($entry['git']['composer'])), null, 'source');
 $files = array_fill_keys(explode("\0", (string) shell_exec('git ls-files -z -- library')), true);
@@ -133,6 +135,13 @@ foreach (array_filter($paths) as $path) {
         $entry['php-cs-fixer'] = $entry['phpstan'] = $entry['phpunit'] = true;
     }
 
+    // The AI workspace owns development tooling. Its executable code is checked by the Jev and examples rows.
+    $entry['symfony-lsp'] = $entry['symfony-lsp'] || 'library/darkwood-portal-app' === $dir;
+    $defaults = 'library/darkwood-ai-php' === $dir ? [] : naviDefaults($dir, $entry);
+    foreach ($defaults as $tool) {
+        $entry[$tool] = true;
+    }
+    $entry['defaults'] = implode(' ', $defaults);
     $projects[$dir] = $entry;
 }
 

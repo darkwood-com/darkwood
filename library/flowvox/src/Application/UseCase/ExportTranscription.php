@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Application\UseCase;
 
-use App\Application\UseCase\ApplyFillerRemoval;
 use App\Entity\Transcription;
 use App\Repository\TranscriptionRepository;
 
