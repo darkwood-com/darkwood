@@ -89,8 +89,17 @@ jobs:
           if [[ "$REQUIRES_PHP" == true ]]; then
             rsync -a --checksum --delete --exclude='.git/' "$staging/" mirror/
           else
-            rsync -a --delete --exclude='.git/' --exclude='.github/workflows/' "$staging/" mirror/
+            rsync -a --checksum --delete --exclude='.git/' --exclude='.github/workflows/' "$staging/" mirror/
             rm -rf mirror/.github/workflows
+            # Keep the last published revision when only the monorepo changed.
+            # Regenerate both metadata files so missing or stale fields are repaired.
+            git -C mirror add --all
+            if git -C mirror diff --cached --quiet -- . ':(exclude).darkwood-mirror.json' ':(exclude)DISTRIBUTION_MIRROR.md'; then
+              previous=$(git -C mirror show HEAD:.darkwood-mirror.json 2>/dev/null | jq -r '.canonical_revision' || true)
+              if [[ "$previous" =~ ^[0-9a-f]{40}$ ]]; then
+                CANONICAL_SHA="$previous"
+              fi
+            fi
             cat > mirror/DISTRIBUTION_MIRROR.md <<EOF
           # Distribution mirror
 
