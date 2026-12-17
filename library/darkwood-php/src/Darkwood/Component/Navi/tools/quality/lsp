@@ -11,4 +11,4 @@ if [[ ! -x "$dir/$name/symfony-lsp" ]]; then
     echo "$digest  $dir/release.tgz" | sha256sum --check
     tar -xzf "$dir/release.tgz" -C "$dir"
 fi
-exec "$dir/$name/symfony-lsp" check --source-only --format=github
+exec "$dir/$name/symfony-lsp" check --project-root=. --source-only --format=github

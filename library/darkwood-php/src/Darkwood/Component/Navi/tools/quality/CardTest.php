@@ -5,8 +5,13 @@ declare(strict_types=1);
 namespace Darkwood\Quality;
 
 use Composer\Autoload\ClassLoader;
+use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Symfony\Component\HttpKernel\KernelInterface;
+
+use function strlen;
 
 final class CardTest extends TestCase
 {
@@ -23,7 +28,7 @@ final class CardTest extends TestCase
                 if (!is_dir($base) || $base === $root . '/') {
                     continue;
                 }
-                $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS));
+                $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS));
                 foreach ($files as $entry) {
                     if ('php' !== $entry->getExtension()) {
                         continue;
@@ -34,10 +39,10 @@ final class CardTest extends TestCase
                         continue;
                     }
                     self::assertSame(realpath($file), realpath((string) $loader->findFile($class)), $class);
-                    if (str_ends_with($class, '\\Kernel') && is_file('config/bundles.php')) {
+                    if (str_ends_with($class, '\Kernel') && is_file('config/bundles.php')) {
                         self::assertTrue(is_subclass_of($class, KernelInterface::class), $class);
                     }
-                    ++$checked;
+                    $checked++;
                 }
             }
         }

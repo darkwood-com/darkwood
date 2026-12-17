@@ -1,8 +1,9 @@
 <?php
 
 declare(strict_types=1);
+use PhpCsFixer\Config;
 
-return (new PhpCsFixer\Config())->setRules([
+return (new Config())->setRules([
     'full_opening_tag' => true,
     'lowercase_keywords' => true,
     'no_extra_blank_lines' => true,

@@ -18,7 +18,7 @@ permissions:
 jobs:
   quality:
     if: fromJSON(inputs.mirror).requires_php
-    uses: darkwood-com/darkwood-php-component-navi/.github/workflows/php-quality.yml@main
+    uses: ./.github/workflows/navi-card.yml
     with:
       working-directory: ${{ fromJSON(inputs.mirror).source }}
       package: ${{ fromJSON(inputs.mirror).composer }}
@@ -31,6 +31,7 @@ jobs:
       prepare-dotenv: ${{ fromJSON(inputs.mirror).quality.prepare-dotenv }}
       mysql: ${{ fromJSON(inputs.mirror).quality.mysql }}
       symfony-lsp: ${{ fromJSON(inputs.mirror).quality.symfony-lsp }}
+      defaults-list: ${{ fromJSON(inputs.mirror).quality.defaults }}
       nix-file: ${{ fromJSON(inputs.mirror).quality.nix-file }}
       nix-args: ${{ fromJSON(inputs.mirror).quality.nix-args }}
 
