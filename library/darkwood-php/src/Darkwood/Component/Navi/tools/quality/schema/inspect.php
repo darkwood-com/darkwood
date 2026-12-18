@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Kernel;
+use Doctrine\ORM\Tools\SchemaValidator;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
-use Doctrine\ORM\Tools\SchemaValidator;
 use Symfony\Component\Dotenv\Dotenv;
 
 // Executed from the card root in a separate process. Never emit SQL or connection details.
@@ -21,7 +22,7 @@ try {
             }
         }
     }
-    $kernel = new App\Kernel('prod', false);
+    $kernel = new Kernel('prod', false);
     $kernel->boot();
     $manager = $kernel->getContainer()->get('doctrine')->getManager();
     $connection = $manager->getConnection();
