@@ -11,19 +11,21 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\Uid\Uuid;
 use Twig\Attribute\AsTwigFunction;
 
+use function is_string;
+
 final readonly class WalletAccess
 {
     public function __construct(private Security $security, private CreditLedger $ledger) {}
 
     public static function enabled(): bool
     {
-        return getenv('PORTAL_COMMERCE') === '1' && getenv('PORTAL_WALLET') === '1';
+        return ($_ENV['PORTAL_COMMERCE'] ?? getenv('PORTAL_COMMERCE')) === '1' && ($_ENV['PORTAL_WALLET'] ?? getenv('PORTAL_WALLET')) === '1';
     }
 
     public function eligible(): bool
     {
-        $uid = getenv('PORTAL_WALLET_UID');
-        if (!self::enabled() || !$uid || !Uuid::isValid($uid) || !$this->security->isGranted('IS_AUTHENTICATED_FULLY') || !$this->security->isGranted('ROLE_SUPER_ADMIN')) {
+        $uid = ($_ENV['PORTAL_WALLET_UID'] ?? getenv('PORTAL_WALLET_UID'));
+        if (!self::enabled() || !is_string($uid) || !Uuid::isValid($uid) || !$this->security->isGranted('IS_AUTHENTICATED_FULLY') || !$this->security->isGranted('ROLE_SUPER_ADMIN')) {
             return false;
         }
         $user = $this->security->getUser();
@@ -47,7 +49,7 @@ final readonly class WalletAccess
     #[AsTwigFunction(name: 'portal_credit_header')]
     public function header(): ?array
     {
-        if (getenv('PORTAL_WALLET_HEADER') !== '1' || !$this->eligible()) {
+        if (($_ENV['PORTAL_WALLET_HEADER'] ?? getenv('PORTAL_WALLET_HEADER')) !== '1' || !$this->eligible()) {
             return null;
         }
         $me = $this->security->getUser();
