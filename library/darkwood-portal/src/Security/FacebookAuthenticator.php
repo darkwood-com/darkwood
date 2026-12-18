@@ -50,7 +50,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
         return $this->fetchAccessToken($this->getFacebookClient());
     }*/
 
-    public function getUser($credentials, UserProviderInterface $userProvider)
+    public function getUser($credentials, UserProviderInterface $userProvider): User
     {
         /** @var FacebookUser $facebookUser */
         $facebookUser = $this->getFacebookClient()->fetchUserFromToken($credentials);

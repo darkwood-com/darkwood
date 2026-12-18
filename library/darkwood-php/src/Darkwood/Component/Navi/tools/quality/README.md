@@ -159,6 +159,10 @@ Use --all in place of the card for the full inventory.
 | dead-conditions | Remove redundant branches before identical returns | Blocking, read-only |
 | constructor-defaults | Initialize constant property defaults at declaration | Blocking, read-only |
 | exception-chains | Preserve exception causes where safe | Blocking, read-only |
+| negative-comparisons | Group repeated inequality checks | Blocking, read-only |
+| single-comparisons | Simplify single-element membership tests | Blocking, read-only |
+| neutral-operations | Remove neutral arithmetic operations | Blocking, read-only |
+| union-returns | Infer return types and review inferred unions | Blocking, read-only |
 | set-code-quality | Full Rector codeQuality set | Advisory |
 | set-dead-code | Full Rector deadCode set | Advisory |
 | set-type-declarations | Full Rector typeDeclarations set | Advisory |
@@ -181,6 +185,10 @@ Review path normalization and initialization order before applying fixes.
 At trust boundaries, construct a sanitized failure from approved scalar fields.
 Never chain exceptions carrying credentials or private provider data.
 Audit with `--profile=exception-chains` or `--rector-profile=exception-chains`.
+
+Review evaluation order, numeric coercion and actual return contracts before
+applying fixes. Keep RemoveDuplicatedCaseInSwitchRector advisory. Moving a
+single label can redirect preceding fall-through cases into a different branch.
 
 Inspect a full [Rector set](https://getrector.com/documentation/set-lists) with
 `--profile=set-dead-code` or `--rector-profile=set-dead-code` before promoting

@@ -567,6 +567,9 @@ final class Parser
                         $this->advance();
                         break;
                     case 'typedef':
+                    case '__extension__':
+                    case '__typeof':
+                    case '__typeof__':
                         $this->advance();
                         break;
                     case 'const':
@@ -622,25 +625,6 @@ final class Parser
                         break;
                     case '__attribute__':
                     case '__attribute':
-                        $this->advance();
-                        if ($this->isPunct('(')) {
-                            $depth = 0;
-                            while (!$this->isAtEnd()) {
-                                if ($this->isPunct('(')) {
-                                    ++$depth;
-                                    $this->advance();
-                                } elseif ($this->isPunct(')')) {
-                                    --$depth;
-                                    $this->advance();
-                                    if ($depth === 0) {
-                                        break;
-                                    }
-                                } else {
-                                    $this->advance();
-                                }
-                            }
-                        }
-                        break;
                     case '__asm':
                     case '__asm__':
                         $this->advance();
@@ -661,11 +645,6 @@ final class Parser
                                 }
                             }
                         }
-                        break;
-                    case '__extension__':
-                    case '__typeof':
-                    case '__typeof__':
-                        $this->advance();
                         break;
                     default:
                         $done = true;

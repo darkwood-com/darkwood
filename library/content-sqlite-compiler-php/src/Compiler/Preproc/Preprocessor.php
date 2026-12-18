@@ -234,11 +234,6 @@ final readonly class Preprocessor
           case 'line':
           case 'error':
           case 'warning':
-            if ($isActive()) {
-              $this->processDirective($directiveTokens, $currentFileId, $output);
-            }
-            break;
-
           default:
             if ($isActive()) {
               $this->processDirective($directiveTokens, $currentFileId, $output);
@@ -318,7 +313,7 @@ final readonly class Preprocessor
       if ($b === 0x0A) {
         return true;
       }
-      if ($b !== 0x20 && $b !== 0x09 && $b !== 0x0D) {
+      if (!in_array($b, [0x20, 0x09, 0x0D], true)) {
         return false;
       }
       --$pos;
@@ -400,16 +395,6 @@ final readonly class Preprocessor
       case 'include':
         $this->processInclude($rest, $currentFileId, $output);
         break;
-      case 'if':
-      case 'ifdef':
-      case 'ifndef':
-      case 'elif':
-      case 'else':
-      case 'endif':
-        break;
-      case 'pragma':
-      case 'line':
-        break;
       case 'error':
         $msg = implode(' ', array_map(static fn (Token $t): string => $t->spelling, $rest));
         $this->diags->error("#error {$msg}", $first->loc);
@@ -418,6 +403,14 @@ final readonly class Preprocessor
         $msg = implode(' ', array_map(static fn (Token $t): string => $t->spelling, $rest));
         $this->diags->warning("#warning {$msg}", $first->loc);
         break;
+      case 'if':
+      case 'ifdef':
+      case 'ifndef':
+      case 'elif':
+      case 'else':
+      case 'endif':
+      case 'pragma':
+      case 'line':
       default:
         break;
     }

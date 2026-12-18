@@ -271,7 +271,6 @@ class DarkwoodGameService
             $price = $player->getLifeMax();
             switch ($i) {
                 case 0:
-                    $life /= 1;
                     $price /= 2;
 
                     break;

@@ -12,7 +12,7 @@ use function strlen;
 
 class AppService
 {
-    public function truncateHtml($html, $length = 100, $ending = '...')
+    public function truncateHtml($html, $length = 100, $ending = '...'): string
     {
         if (!is_string($html)) {
             trigger_error("Function 'truncate_html' expects argument 1 to be an string", E_USER_ERROR);

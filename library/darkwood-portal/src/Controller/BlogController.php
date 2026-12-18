@@ -187,7 +187,7 @@ class BlogController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/article/{slug}', 'en' => '/article/{slug}', 'de' => '/de/article/{slug}'], name: 'blog_article', defaults: ['ref' => 'article', 'slug' => null])]
-    public function article(Request $request, $ref, $slug)
+    public function article(Request $request, $ref, $slug): Response
     {
         if ($request->query->get('sort') && $request->query->get('sort') !== 'a.created') {
             throw $this->createNotFoundException('Sort query is not allowed');
