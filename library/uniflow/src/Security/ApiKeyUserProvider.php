@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Security;
 
-use App\Entity\User\ShopUser;
-use App\Repository\User\ShopUserRepository;
+use App\Entity\User\UniflowUser;
+use App\Repository\User\UniflowUserRepository;
 use App\Service\UserService;
-use Sylius\Component\User\Model\UserInterface as SyliusUserInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -15,12 +14,12 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 class ApiKeyUserProvider implements UserProviderInterface
 {
-    public function __construct(protected UserService $userService, private readonly ShopUserRepository $shopUserRepository) {}
+    public function __construct(protected UserService $userService, private readonly UniflowUserRepository $shopUserRepository) {}
 
     public function loadUserByApiKey($apiKey): UserInterface
     {
         $user = $this->shopUserRepository->findOneBy(['apiKey' => $apiKey, 'enabled' => true]);
-        if (!$user instanceof SyliusUserInterface) {
+        if (!$user instanceof UniflowUser || !$user->isEnabled()) {
             throw new UserNotFoundException();
         }
 
@@ -30,7 +29,7 @@ class ApiKeyUserProvider implements UserProviderInterface
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
         $user = $this->userService->findOneByEmailOrUsername($identifier);
-        if (!$user instanceof SyliusUserInterface) {
+        if (!$user instanceof UniflowUser || !$user->isEnabled()) {
             throw new UserNotFoundException();
         }
 
@@ -48,6 +47,6 @@ class ApiKeyUserProvider implements UserProviderInterface
 
     public function supportsClass(string $class): bool
     {
-        return ShopUser::class === $class;
+        return UniflowUser::class === $class;
     }
 }

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Entity\Folder;
-use App\Entity\User\ShopUser;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser;
+use App\Entity\User\UniflowUser as User;
 use App\Form\FolderType;
 use App\Service\FolderService;
 use App\Service\UserService;
@@ -40,7 +40,7 @@ class FolderController extends AbstractController
 
         if ($username !== 'me') {
             $user = $this->userService->findOneByUsername($username);
-            if (!$user instanceof ShopUser) {
+            if (!$user instanceof UniflowUser) {
                 throw new NotFoundHttpException();
             }
         }

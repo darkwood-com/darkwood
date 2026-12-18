@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Controller\Shop;
 
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
+use App\Entity\User\UniflowUser;
 use App\Model\Page;
 use App\Repository\FolderRepository;
 use App\Repository\ProgramRepository;
-use App\Repository\User\ShopUserRepository;
+use App\Repository\User\UniflowUserRepository;
 use App\Service\FolderService;
 use App\Service\ProgramService;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class FeedController extends AbstractController
 {
     public function __construct(
-        private readonly ShopUserRepository $shopUserRepository,
+        private readonly UniflowUserRepository $shopUserRepository,
         private readonly ProgramRepository $programRepository,
         private readonly ProgramService $programService,
         private readonly FolderRepository $folderRepository,
@@ -34,7 +34,7 @@ class FeedController extends AbstractController
     public function embed(string $path): Response
     {
         $user = $this->shopUserRepository->findOneByUidOrUsername('public');
-        if (!$user instanceof ShopUser) {
+        if (!$user instanceof UniflowUser) {
             throw $this->createNotFoundException('User not found');
         }
 
@@ -63,12 +63,12 @@ class FeedController extends AbstractController
     {
         $user = $user === 'me' ? $this->getUser() : $this->shopUserRepository->findOneByUidOrUsername($user);
 
-        if (!$user instanceof ShopUser) {
+        if (!$user instanceof UniflowUser) {
             throw $this->createNotFoundException('User not found');
         }
 
         $currentUser = $this->getUser();
-        $canEdit = $currentUser instanceof ShopUser && $currentUser->getId() === $user->getId();
+        $canEdit = $currentUser instanceof UniflowUser && $currentUser->getId() === $user->getId();
         $search = $request->request->getString('search');
         if ($request->isMethod('POST')) {
             if (!$canEdit || !$this->isCsrfTokenValid('feed_create', $request->request->getString('_token'))) {

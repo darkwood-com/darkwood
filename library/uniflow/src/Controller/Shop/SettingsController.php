@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Shop;
 
-use App\Entity\User\ShopUser;
+use App\Entity\User\UniflowUser;
 use App\Form\SettingsType;
 use App\Model\Page;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,7 +21,7 @@ class SettingsController extends AbstractController
     #[IsGranted('ROLE_USER')]
     public function settings(Request $request, EntityManagerInterface $entityManager): Response
     {
-        /** @var ShopUser $user */
+        /** @var UniflowUser $user */
         $user = $this->getUser();
 
         $form = $this->createForm(SettingsType::class, $user);

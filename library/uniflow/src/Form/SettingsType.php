@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Form;
 
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -18,7 +18,6 @@ class SettingsType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // $builder->add('customer', SettingsCustomerType::class);
         /*$builder->add('username', TextType::class, [
             'required' => false,
         ]);*/

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\DataFixture;
 
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 

@@ -1,61 +1,77 @@
 {
-    "name": "sylius/sylius-standard",
+    "name": "darkwood/uniflow",
     "type": "project",
-    "description": "Starting point for projects powered by Sylius eCommerce.",
+    "description": "Uniflow",
     "keywords": [
-        "symfony",
-        "sylius",
-        "distribution",
-        "ecommerce",
-        "cart",
-        "shopping"
+        "automation"
     ],
-    "homepage": "https://sylius.com",
+    "homepage": "https://uniflow.io",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Paweł Jędrzejewski"
-        },
-        {
-            "name": "Sylius project"
-        },
-        {
-            "name": "Community contributions"
-        }
-    ],
     "require": {
         "php": "^8.6",
+        "api-platform/doctrine-orm": "^5.0",
+        "api-platform/documentation": "^5.0",
+        "api-platform/jsonld": "^5.0",
+        "api-platform/openapi": "^5.0",
+        "api-platform/symfony": "^5.0",
+        "api-platform/validator": "^5.0",
+        "babdev/pagerfanta-bundle": "^4.8",
         "darkwood/darkwood-bundle": "dev-main",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/doctrine-migrations-bundle": "^3.7",
+        "doctrine/orm": "^3.6",
         "friendsofsymfony/rest-bundle": "^3.0",
+        "knplabs/knp-menu-bundle": "^3.8",
         "league/commonmark": "^2.7",
+        "lexik/jwt-authentication-bundle": "^3.2",
+        "liip/imagine-bundle": "^2.19",
         "psr/http-factory": "^1.1",
         "sentry/sentry-symfony": "^5.17",
-        "sylius/paypal-plugin": "^2.2",
-        "sylius/sylius": "^2.3.4",
+        "stof/doctrine-extensions-bundle": "^1.15",
+        "symfony/asset": "8.2.*",
         "symfony/asset-mapper": "8.2.*",
+        "symfony/cache": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/doctrine-messenger": "8.2.*",
         "symfony/dotenv": "8.2.*",
+        "symfony/expression-language": "8.2.*",
         "symfony/flex": "^2.11",
+        "symfony/form": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
         "symfony/http-client": "8.2.*",
+        "symfony/intl": "8.2.*",
+        "symfony/mailer": "8.2.*",
+        "symfony/messenger": "8.2.*",
+        "symfony/monolog-bundle": "^4.1",
         "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/security-csrf": "8.2.*",
+        "symfony/serializer": "8.2.*",
+        "symfony/stimulus-bundle": "^3.9",
         "symfony/string": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/uid": "8.2.*",
+        "symfony/ux-autocomplete": "^3.9",
+        "symfony/ux-icons": "^3.9",
+        "symfony/ux-live-component": "^3.9",
+        "symfony/ux-twig-component": "^3.9",
+        "symfony/validator": "8.2.*",
+        "symfony/webpack-encore-bundle": "^2.4",
+        "symfony/workflow": "8.2.*",
+        "symfony/yaml": "8.2.*",
         "twig/extra-bundle": "^3.21",
+        "twig/intl-extra": "^3.31",
         "twig/markdown-extra": "^3.21",
+        "twig/string-extra": "^3.24",
         "web-token/jwt-library": "^4.3.1",
         "willdurand/js-translation-bundle": "^8.0"
     },
     "require-dev": {
-        "dbrekelmans/bdi": "^1.3",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "friends-of-behat/page-object-extension": "^0.4.0",
-        "friends-of-behat/suite-settings-extension": "^1.1",
-        "friends-of-behat/symfony-extension": "^2.6.2",
-        "friends-of-behat/variadic-extension": "^1.6",
         "nyholm/psr7": "^1.8",
-        "sylius-labs/coding-standard": "^4.4",
-        "sylius-labs/suite-tags-extension": "~0.2",
         "symfony/browser-kit": "8.2.*",
         "symfony/debug-bundle": "8.2.*",
-        "symfony/intl": "8.2.*",
         "symfony/maker-bundle": "*",
         "symfony/web-profiler-bundle": "8.2.*"
     },
@@ -74,20 +90,15 @@
         }
     },
     "extra": {
-        "branch-alias": {
-            "dev-2.3": "2.3.x-dev"
-        },
         "symfony": {
             "allow-contrib": false,
-            "require": "8.2.*",
-            "endpoint": [
-                "https://api.github.com/repos/Sylius/SyliusRecipes/contents/index.json?ref=flex/main",
-                "flex://defaults"
-            ]
+            "require": "8.2.*"
         }
     },
     "autoload": {
-        "classmap": ["compat/"],
+        "classmap": [
+            "compat/"
+        ],
         "psr-4": {
             "App\\": "src/"
         }
@@ -102,17 +113,11 @@
     },
     "prefer-stable": true,
     "scripts": {
-        "post-autoload-dump": ["@php bin/patch-payum.php"],
         "post-install-cmd": [
             "@auto-scripts"
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ],
-        "post-create-project-cmd": [
-            "@php -r \"file_put_contents('.gitignore', str_replace('/composer.lock' . PHP_EOL, '', file_get_contents('.gitignore')));\"",
-            "@php bin/console sylius:inform-about-gus --ansi",
-            "@php bin/console sylius:show-plus-info --ansi"
         ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",

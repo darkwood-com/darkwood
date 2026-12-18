@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser;
+use App\Entity\User\UniflowUser as User;
 use App\Form\ProgramType;
 use App\Repository\ProgramRepository;
-use App\Repository\User\ShopUserRepository;
+use App\Repository\User\UniflowUserRepository;
 use App\Service\FolderService;
 use App\Service\ProgramService;
 use App\Service\TagService;
@@ -33,7 +33,7 @@ class ProgramController extends AbstractController
         protected ProgramService $programService,
         protected ProgramRepository $programRepository,
         protected TagService $tagService,
-        protected ShopUserRepository $shopUserRepository,
+        protected UniflowUserRepository $shopUserRepository,
         protected FolderService $folderService
     ) {}
 
@@ -48,7 +48,7 @@ class ProgramController extends AbstractController
             $fetchUser = $user;
         } else {
             $fetchUser = $this->shopUserRepository->findOneByUidOrUsername($username);
-            if (!$fetchUser instanceof ShopUser) {
+            if (!$fetchUser instanceof UniflowUser) {
                 throw new NotFoundHttpException();
             }
         }

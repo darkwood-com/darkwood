@@ -7,6 +7,7 @@ parameters:
 
 doctrine:
     dbal:
+        schema_filter: "~^(?!commerce_archive[.]|messenger_messages$)~"
         url: '%env(resolve:DATABASE_URL)%'
     orm:
 #        enable_lazy_ghost_objects: true
@@ -14,6 +15,8 @@ doctrine:
 #            auto_mapping: true
         entity_managers:
             default:
+                identity_generation_preferences:
+                    Doctrine\DBAL\Platforms\PostgreSQLPlatform: sequence
                 auto_mapping: true
                 mappings:
                     App:

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\Config;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use App\Form\RegisterType;
 use App\Service\AuthService;
 use App\Service\ConfigService;
@@ -212,7 +212,7 @@ class SecurityController extends AbstractController
     #[Route(path: '/register', name: 'api_register', methods: ['POST'])]
     public function register(Request $request): JsonResponse
     {
-        $form = $this->createForm(RegisterType::class, new User(), [
+        $form = $this->createForm(RegisterType::class, null, [
             'csrf_protection' => false,
         ]);
 
@@ -225,9 +225,12 @@ class SecurityController extends AbstractController
         }
 
         if ($form->isValid()) {
-            /** @var User $user */
-            $user = $form->getData();
-            $user->setPassword($this->userPasswordHasher->hashPassword($user, $user->getPlainPassword()));
+            $fields = $form->getData();
+            $user = new User();
+            $user->setEmail(trim($fields['email']));
+            $user->setUsername($user->getUid());
+            $user->setPassword($this->userPasswordHasher->hashPassword($user, $fields['password']));
+            $user->setEnabled(true);
             $this->userService->save($user);
 
             return new JsonResponse([

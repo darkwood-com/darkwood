@@ -8,7 +8,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use ApiPlatform\Validator\ValidatorInterface;
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
+use App\Entity\User\UniflowUser;
 use App\Service\ProgramService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -26,7 +26,7 @@ final readonly class CreateProgram implements ProcessorInterface
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): Program
     {
         $user = $this->security->getUser();
-        if (!$user instanceof ShopUser) {
+        if (!$user instanceof UniflowUser) {
             throw new AccessDeniedException();
         }
 

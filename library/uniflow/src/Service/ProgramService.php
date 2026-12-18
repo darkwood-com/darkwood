@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Entity\Program;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use App\Repository\ProgramRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;

@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Shop;
 
-use App\Entity\Customer\Customer;
-use App\Entity\User\ShopUser;
-use App\Repository\User\ShopUserRepository;
+use App\Entity\User\UniflowUser;
+use App\Repository\User\UniflowUserRepository;
 use App\Security\DarkwoodOidcClient;
 use App\Security\DarkwoodShopAuthenticator;
 use DateTime;
@@ -43,10 +42,6 @@ final class DarkwoodLoginController extends AbstractController
         $this->requireEnabled();
 
         try {
-            if ($request->query->getBoolean('checkout')) {
-                $this->saveTargetPath($request->getSession(), 'shop', $this->generateUrl('sylius_shop_checkout_address', ['_locale' => $request->getLocale()]));
-            }
-
             return $this->redirect($this->oidc->buildAuthorizeUrl($request));
         } catch (Throwable $exception) {
             $logger->warning('Uniflow Darkwood sign-in could not start.', ['type' => $exception::class]);
@@ -59,7 +54,7 @@ final class DarkwoodLoginController extends AbstractController
     #[Route('/auth/darkwood/callback', name: 'app_shop_darkwood_callback', methods: ['GET'])]
     public function callback(
         Request $request,
-        ShopUserRepository $users,
+        UniflowUserRepository $users,
         EntityManagerInterface $entityManager,
         Security $security,
         LoggerInterface $logger,
@@ -84,20 +79,16 @@ final class DarkwoodLoginController extends AbstractController
                     return $this->loginError('Darkwood Identity did not provide a usable email address for your new Uniflow account.');
                 }
                 $canonicalEmail = mb_strtolower($email);
-                if (null !== $entityManager->getRepository(Customer::class)->findOneBy(['emailCanonical' => $canonicalEmail])) {
+                if (null !== $users->findOneBy(['emailCanonical' => $canonicalEmail])) {
                     return $this->loginError('A Uniflow customer already uses this email. Sign in with the Darkwood account linked to that customer, or contact support.');
                 }
 
-                $customer = new Customer();
-                $customer->setEmail($email);
-                $customer->setEmailCanonical($canonicalEmail);
-                $user = new ShopUser();
-                $user->setCustomer($customer);
+                $user = new UniflowUser();
+                $user->setEmail($email);
                 $user->setDarkwoodUid($identity['id']);
                 $user->setUsername($user->getUid());
                 $user->setUsernameCanonical($user->getUid());
                 $user->setEnabled(true);
-                $entityManager->persist($customer);
                 $entityManager->persist($user);
             }
             if (!$user->isEnabled()) {

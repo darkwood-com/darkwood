@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Entity\Customer\Customer;
-use App\Entity\User\ShopUser as User;
-use App\Repository\User\ShopUserRepository as UserRepository;
+use App\Entity\User\UniflowUser as User;
+use App\Repository\User\UniflowUserRepository as UserRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
@@ -55,7 +54,6 @@ class UserService
     {
         $user = new User();
         $user->setUid(Uuid::v7()->toString());
-        $user->setCustomer(new Customer());
 
         if (isset($data['email'])) {
             $existingUser = $this->userRepository->findOneByEmail($data['email']);
@@ -110,8 +108,8 @@ class UserService
             'uid' => $user->getUid(),
             'email' => $user->getEmail(),
             'username' => $user->getUsername(),
-            'firstname' => $user->getCustomer()->getFirstName(),
-            'lastname' => $user->getCustomer()->getLastName(),
+            'firstname' => $user->getFirstName(),
+            'lastname' => $user->getLastName(),
             // 'facebookId' => $user->getFacebookId(),
             // 'githubId' => $user->getGithubId(),
             'apiKey' => $user->getApiKey(),

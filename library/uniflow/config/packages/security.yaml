@@ -1,95 +1,27 @@
 security:
     providers:
-        sylius_admin_user_provider:
-            id: sylius.admin_user_provider.email_or_name_based
-        sylius_api_admin_user_provider:
-            id: sylius.admin_user_provider.email_or_name_based
-        sylius_shop_user_provider:
-            id: sylius.shop_user_provider.email_or_name_based
-        sylius_api_shop_user_provider:
-            id: sylius.shop_user_provider.email_or_name_based
-        oidc_shop_user_provider:
-            id: App\Security\OidcShopUserProvider
         uid_provider:
             id: App\Provider\UidProvider
-
+        oidc_shop_user_provider:
+            id: App\Security\OidcUniflowUserProvider
     password_hashers:
-        Sylius\Component\User\Model\UserInterface: argon2i
+        App\Entity\User\UniflowUser: argon2i
     firewalls:
-        admin:
-            switch_user: true
-            context: admin
-            pattern: "%sylius.security.admin_regex%"
-            provider: sylius_admin_user_provider
-            user_checker: security.user_checker.chain.admin
-            form_login:
-                provider: sylius_admin_user_provider
-                login_path: sylius_admin_login
-                check_path: sylius_admin_login_check
-                failure_path: sylius_admin_login
-                default_target_path: sylius_admin_dashboard
-                use_forward: false
-                use_referer: true
-                enable_csrf: true
-                csrf_parameter: _csrf_admin_security_token
-                csrf_token_id: admin_authenticate
-            remember_me:
-                secret: "%env(APP_SECRET)%"
-                path: "/%sylius_admin.path_name%"
-                name: APP_ADMIN_REMEMBER_ME
-                lifetime: 31536000
-                remember_me_parameter: _remember_me
-            logout:
-                path: sylius_admin_logout
-                target: sylius_admin_login
-
-        api_admin:
-            pattern: "%sylius.security.api_admin_regex%/.*"
-            provider: sylius_api_admin_user_provider
-            user_checker: security.user_checker.chain.api_admin
+        customer_token:
+            pattern: '^/api/v2/shop/customers/token$'
+            provider: uid_provider
             stateless: true
-            entry_point: jwt
             json_login:
-                check_path: "%sylius.security.api_admin_route%/administrators/token"
+                check_path: /api/v2/shop/customers/token
                 username_path: email
                 password_path: password
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
-            jwt: true
-
         api_shop:
-            # Keep Sylius' JWT audience checks on the customer firewall.
-            pattern: '(?:%sylius.security.api_shop_regex%/.*|^/api/v2/programs(?:[./]|$))'
-            provider: sylius_api_shop_user_provider
-            user_checker: security.user_checker.chain.api_shop
+            pattern: '^/api/v2/programs(?:[./]|$)'
+            provider: uid_provider
             stateless: true
-            entry_point: jwt
-            json_login:
-                check_path: "%sylius.security.api_shop_route%/customers/token"
-                username_path: email
-                password_path: password
-                success_handler: lexik_jwt_authentication.handler.authentication_success
-                failure_handler: lexik_jwt_authentication.handler.authentication_failure
             jwt: true
-
-        blog_rss:
-            pattern: ^/blog/rss\.xml$
-            security: false
-
-        shop:
-            switch_user: { role: ROLE_ALLOWED_TO_SWITCH }
-            context: shop
-            entry_point: App\Security\DarkwoodShopAuthenticator
-            custom_authenticators: [App\Security\DarkwoodShopAuthenticator]
-            pattern: "^/$|%sylius.security.shop_regex%"
-            provider: sylius_shop_user_provider
-            user_checker: security.user_checker.chain.shop
-            logout:
-                path: sylius_shop_logout
-                target: sylius_shop_homepage
-                enable_csrf: true
-                invalidate_session: false
-        
         api_uniflow:
             pattern: ^/api/v1/uniflow
             provider: uid_provider
@@ -107,34 +39,15 @@ security:
             pattern:  ^/(_(profiler|wdt)|css|images|js)/
             security: false
 
+        shop:
+            context: shop
+            entry_point: App\Security\DarkwoodShopAuthenticator
+            custom_authenticators: [App\Security\DarkwoodShopAuthenticator]
+            provider: uid_provider
+            logout:
+                path: app_shop_logout
+                target: app_shop_home
+                enable_csrf: true
     access_control:
-        - { path: '^/api/v2/programs(?:[./]|$)', methods: [POST, PUT, DELETE], role: IS_AUTHENTICATED_FULLY }
-        - { path: "%sylius.security.admin_regex%/forgotten-password", role: PUBLIC_ACCESS }
-
-        - { path: "%sylius.security.admin_regex%/login", role: PUBLIC_ACCESS }
-        - { path: "%sylius.security.shop_regex%/login", role: PUBLIC_ACCESS }
-
-        - { path: "%sylius.security.shop_regex%/register", role: PUBLIC_ACCESS }
-        - { path: "%sylius.security.shop_regex%/verify", role: PUBLIC_ACCESS }
-
-        - { path: "%sylius.security.admin_regex%", role: ROLE_ADMINISTRATION_ACCESS }
-        - { path: "%sylius.security.shop_regex%/account", role: ROLE_USER }
-
-        - { path: "%sylius.security.api_admin_route%/administrators/reset-password", role: PUBLIC_ACCESS }
-        - { path: "%sylius.security.api_admin_regex%/.*", role: ROLE_API_ACCESS }
-        - { path: "%sylius.security.api_admin_route%/administrators/token", role: PUBLIC_ACCESS }
-        - { path: "%sylius.security.api_shop_account_regex%/.*", role: ROLE_USER }
-        - { path: "%sylius.security.api_shop_route%/customers/token", role: PUBLIC_ACCESS }
-        - { path: "%sylius.security.api_shop_regex%/.*", role: PUBLIC_ACCESS }
-        
-        # API Uniflow public routes
-        #- { path: "^/api/v1/uniflow/program/.*/list", role: PUBLIC_ACCESS }
-        #- { path: "^/api/v1/uniflow/program/public", role: PUBLIC_ACCESS }
-        #- { path: "^/api/v1/uniflow/program/.*/flows", role: PUBLIC_ACCESS, methods: [GET] }
-
-when@test: &security_test
-    security:
-        password_hashers:
-            Sylius\Component\User\Model\UserInterface: plaintext
-
-when@test_cached: *security_test
+        - { path: '^/api/v2/programs(?:[./]|$)', methods: [POST, PUT, PATCH, DELETE], role: IS_AUTHENTICATED_FULLY }
+        - { path: '^/(?:[a-z]{2}/)?account', role: ROLE_USER }

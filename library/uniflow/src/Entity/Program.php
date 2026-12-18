@@ -15,7 +15,7 @@ use ApiPlatform\OpenApi\Model\Response;
 use App\Api\CreateProgram;
 use App\Entity\Traits\TimestampTrait;
 use App\Entity\Traits\UidTrait;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use App\Repository\ProgramRepository;
 use ArrayObject;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -40,13 +40,13 @@ use Symfony\Component\Validator\Constraints as Assert;
     ),
     new Put(
         openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
-        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
+        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser().getUid() === user.getUid()",
         extraProperties: ['standard_put' => false],
         allowCreate: false,
     ),
     new Delete(
         openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
-        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
+        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser().getUid() === user.getUid()",
     ),
 ], cacheHeaders: ['public' => false, 'no_store' => true], normalizationContext: ['groups' => ['program', 'program:read']], denormalizationContext: ['groups' => ['program:write'], 'allow_extra_attributes' => false])]
 #[ORM\Table(name: 'uniflow_program')]

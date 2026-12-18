@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Entity\Customer\Customer;
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
+use App\Entity\User\UniflowUser;
 use App\Kernel;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,22 +25,18 @@ if (!($em->getConnection()->getParams()['memory'] ?? false)) {
 $jwt = $services->get('lexik_jwt_authentication.jwt_manager');
 $tokens = $uids = $ids = [];
 foreach (['alice', 'bob'] as $name) {
-    $user = new ShopUser();
+    $user = new UniflowUser();
     $user->setUsername($name);
     $user->setUsernameCanonical($name);
     $user->setEnabled(true);
-    $user->setPassword('synthetic');
-    $customer = new Customer();
-    $customer->setEmail($name.'@example.test');
-    $customer->setEmailCanonical($customer->getEmail());
-    $user->setCustomer($customer);
-    $em->persist($customer);
+    $user->setPassword(password_hash('synthetic', PASSWORD_ARGON2I));
+    $user->setEmail($name.'@example.test');
     $em->persist($user);
     foreach ([true, false] as $public) {
         $slug = $name.($public ? '-public' : '-private');
         $program = (new Program())->setName($slug)->setSlug($slug)->setUser($user)
             ->setUid(Uuid::v7()->toString())->setPublic($public)
-            ->setCreated(new DateTime())->setUpdated(new DateTime());
+            ->setCreated(new DateTimeImmutable())->setUpdated(new DateTimeImmutable());
         $em->persist($program);
         $em->flush();
         $ids[$slug] = $program->getId();
@@ -49,6 +44,14 @@ foreach (['alice', 'bob'] as $name) {
     $uids[$name] = $user->getUid();
     $tokens[$name] = $jwt->create($user);
 }
+
+$login = Request::create('https://localhost/api/v2/shop/customers/token', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"email":"alice@example.test","password":"synthetic"}');
+$loggedIn = $kernel->handle($login);
+if (200 !== $loggedIn->getStatusCode()) {
+    throw new RuntimeException('Legacy customer login failed: '.$loggedIn->getStatusCode());
+}
+$tokens['alice'] = json_decode($loggedIn->getContent(), true, flags: JSON_THROW_ON_ERROR)['token'];
+$kernel->terminate($login, $loggedIn);
 
 $base = '/api/v2/programs';
 $public = $base.'/'.$ids['alice-public'];

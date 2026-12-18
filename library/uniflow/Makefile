@@ -4,8 +4,6 @@
 
 .PHONY: run
 
-DOCKER_COMPOSE ?= docker compose
-DOCKER_USER ?= "$(shell id -u):$(shell id -g)"
 ENV ?= "dev"
 
 NIX=nix develop --extra-experimental-features nix-command --extra-experimental-features flakes --file ./shell.nix
@@ -34,60 +32,22 @@ front:
 front-build:
 	npm run build
 
-init: ## init
-	@make -s docker-compose-check
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm php composer install --no-interaction --no-scripts
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm nodejs
-	@make -s install
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) up -d
+init:
+	$(COMPOSER) install --no-scripts
+	npm ci --ignore-scripts
+	npm run build
 
-run: ## run
-	@make -s up
+install:
+	$(CONSOLE) doctrine:migrations:migrate -n
 
-asset: ## Build
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm php bin/console asset-map:compile
+run: php-serve
+
+asset:
+	$(CONSOLE) asset-map:compile
 
 cache: ## Reconstruire le cache de production avec PHP 8.6 (Nix)
 	APP_ENV=prod APP_DEBUG=0 $(NIX) --command $(CONSOLE) cache:clear --env=prod --no-interaction
 
-debug: ## debug
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) -f compose.yml -f compose.override.yml -f compose.debug.yml up -d
-
-up: ## up
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) up -d
-
-down: ## down
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) down
-
-install: ## install
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm php bin/console doctrine:database:create
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm php bin/console doctrine:schema:update --force
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm php bin/console sylius:install -s default -n
-
-clean: ## clean
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) down -v
-
-php-shell: ## php-shell
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) exec php sh
-
-node-shell: ## node-shell
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm -i nodejs sh
-
-node-watch: ## node-watch
-	@ENV=$(ENV) DOCKER_USER=$(DOCKER_USER) $(DOCKER_COMPOSE) run --rm -i nodejs "npm run watch"
-
-docker-compose-check: ## docker-compose-check
-	@$(DOCKER_COMPOSE) version >/dev/null 2>&1 || (echo "Please install docker compose binary or set DOCKER_COMPOSE=\"docker-compose\" for legacy binary" && exit 1)
-	@echo "You are using \"$(DOCKER_COMPOSE)\" binary"
-	@echo "Current version is \"$$($(DOCKER_COMPOSE) version)\""
-
-dump-database: ## dump-database
-	docker compose exec mysql mysqldump -u root uniflow_dev > dump.sql
-
-import-database: ## import-database
-	cat dump.sql | docker compose exec -T mysql mysql -u root uniflow_dev
-
-##
 ##DevOps
 ##-------------
 

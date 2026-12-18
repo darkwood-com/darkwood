@@ -6,7 +6,7 @@ namespace App\Controller\Api;
 
 use App\Entity\Folder;
 use App\Entity\Program;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use App\Form\SettingsType;
 use App\Service\ConfigService;
 use App\Service\FolderService;

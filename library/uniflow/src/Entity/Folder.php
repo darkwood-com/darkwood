@@ -6,7 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampTrait;
 use App\Entity\Traits\UidTrait;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser as User;
 use App\Repository\FolderRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;

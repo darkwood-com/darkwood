@@ -6,8 +6,8 @@ namespace App\Repository;
 
 use App\Entity\Folder;
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
-use App\Entity\User\ShopUser as User;
+use App\Entity\User\UniflowUser;
+use App\Entity\User\UniflowUser as User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -44,7 +44,7 @@ class ProgramRepository extends ServiceEntityRepository
             ->select('p')
         ;
 
-        if ($user instanceof ShopUser) {
+        if ($user instanceof UniflowUser) {
             $qb->andWhere('p.user = :user')->setParameter('user', $user);
         }
 

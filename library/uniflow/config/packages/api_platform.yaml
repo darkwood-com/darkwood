@@ -1,4 +1,6 @@
 api_platform:
+    serializer:
+        hydra_prefix: true
     title: Uniflow API
     version: 1.0.0
     mapping:

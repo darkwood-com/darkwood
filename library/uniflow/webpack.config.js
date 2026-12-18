@@ -8,37 +8,6 @@ if (Encore.isProduction()) {
     process.env.BABEL_ENV = 'production';
 }
 
-// Build the Sylius entries with the same Encore instance as the application.
-async function syliusConfig(name) {
-    const dir = path.dirname(require.resolve(`@sylius/${name}-bundle/package.json`));
-    Encore
-        .setOutputPath(`public/build/${name}/`)
-        .setPublicPath(`/build/${name}`)
-        .addEntry(`${name}-entry`, path.join(dir, 'entrypoint.js'))
-        .disableSingleRuntimeChunk()
-        .cleanupOutputBeforeBuild()
-        .enableSourceMaps(!Encore.isProduction())
-        .enableVersioning(Encore.isProduction())
-        .enableSassLoader(options => {
-            options.additionalData = `$rootDir: '${__dirname}';`;
-            options.sassOptions = { ...options.sassOptions, charset: false };
-        });
-    if (name === 'admin') {
-        Encore.addEntry('admin-product-entry', path.join(dir, 'product-entrypoint.js'));
-    }
-    const pending = Encore.getWebpackConfig();
-    Encore.reset();
-    const config = await pending;
-    config.name = name;
-    config.externals = { ...config.externals, window: 'window', document: 'document' };
-    Encore.reset();
-    return config;
-}
-
-const adminConfig = syliusConfig('admin');
-const shopConfig = syliusConfig('shop');
-
-// Shared controllers
 const common_controllers = path.resolve(__dirname, './assets/controllers.json');
 
 // App shop config
@@ -100,7 +69,7 @@ Encore
 
 const appAdminConfig = appConfig('app.admin');
 
-module.exports = Promise.all([shopConfig, adminConfig, appShopConfig, appAdminConfig]);
+module.exports = Promise.all([appShopConfig, appAdminConfig]);
 
 /**
  * Merge controllers.json from multiple files into one and store in cache

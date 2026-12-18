@@ -36,7 +36,7 @@ class RegisterType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => null, // App\Entity\User\ShopUser No data class, form will return array
+            'data_class' => null, // App\Entity\User\UniflowUser No data class, form will return array
             'csrf_protection' => true,
             'csrf_field_name' => '_csrf_shop_register_token',
             'csrf_token_id' => 'shop_register',

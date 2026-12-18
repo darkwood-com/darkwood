@@ -9,7 +9,7 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use App\Entity\Program;
-use App\Entity\User\ShopUser;
+use App\Entity\User\UniflowUser;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\SecurityBundle\Security;
 
@@ -26,7 +26,7 @@ final readonly class ProgramVisibility implements QueryCollectionExtensionInterf
         $alias = $queryBuilder->getRootAliases()[0];
         $condition = $alias . '.public = true';
         $user = $this->security->getUser();
-        if ($user instanceof ShopUser && null !== $user->getId()) {
+        if ($user instanceof UniflowUser && null !== $user->getId()) {
             $owner = $queryNameGenerator->generateParameterName('owner');
             $condition .= ' OR ' . $alias . '.user = :' . $owner;
             $queryBuilder->setParameter($owner, $user);

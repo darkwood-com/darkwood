@@ -1,9 +1,9 @@
 doctrine_migrations:
     storage:
         table_storage:
-            table_name: sylius_migrations
+            table_name: uniflow_migrations
     migrations_paths:
         # namespace is arbitrary but should be different from App\Migrations
         # as migrations classes should NOT be autoloaded
-        'App': '%kernel.project_dir%/migrations'
+        'UniflowMigrations': '%kernel.project_dir%/migrations/current'
     enable_profiler: false
