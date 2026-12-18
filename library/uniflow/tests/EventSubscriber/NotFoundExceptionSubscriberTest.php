@@ -16,7 +16,7 @@ final class NotFoundExceptionSubscriberTest extends TestCase
 {
     public function testItConvertsOnlyNotFoundExceptionsToA404Response(): void
     {
-        $kernel = $this->createStub(HttpKernelInterface::class);
+        $kernel = self::createStub(HttpKernelInterface::class);
         $event = new ExceptionEvent($kernel, Request::create('/missing'), HttpKernelInterface::MAIN_REQUEST, new NotFoundHttpException());
 
         (new NotFoundExceptionSubscriber())->onKernelException($event);
