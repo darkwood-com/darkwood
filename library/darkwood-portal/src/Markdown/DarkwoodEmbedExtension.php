@@ -23,7 +23,7 @@ use function is_string;
 
 final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeRendererInterface
 {
-    public const string FRAME_POLICY = 'frame-src https://blog.darkwood.com https://slide.darkwood.com https://page.darkwood.com/cards/ https://flow.darkwood.com/docs/ https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://podcast.darkwood.com/embed/episodes/ https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
+    public const string FRAME_POLICY = 'frame-src https://blog.darkwood.com https://slide.darkwood.com https://page.darkwood.com/cards/ https://flow.darkwood.com/docs/ https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
     private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
 
     private const array PRODUCTS = [
@@ -125,7 +125,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         }
 
         $iframe = new HtmlElement('iframe', [
-            'src' => $origin . '/' . $embedPath . '/' . $matches[1],
+            'src' => ($type === 'podcast' ? 'https://blog.darkwood.com' : $origin) . '/' . $embedPath . '/' . $matches[1],
             'title' => $product . ' — ' . $title,
             'sandbox' => match ($type) {
                 'clip', 'podcast' => '',

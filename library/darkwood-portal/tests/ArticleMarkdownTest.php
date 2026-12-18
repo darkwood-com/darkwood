@@ -188,7 +188,7 @@ final class ArticleMarkdownTest extends TestCase
             $html = $renderer->render(self::block('podcast', $url));
             self::assertStringContainsString('dw-embed--audio', $html);
             self::assertStringContainsString('href="' . $url . '"', $html);
-            self::assertStringContainsString('<template><iframe src="' . $base . 'embed/episodes/' . $id . '"', $html);
+            self::assertStringContainsString('<template><iframe src="https://blog.darkwood.com/embed/episodes/' . $id . '"', $html);
             self::assertStringContainsString('products/podcast.svg', $html);
         }
         foreach ([$base . 'fr/latest', $base . $id . '?src=other', 'https://example.org/fr/' . $id, $base . 'daily-audio/file.mp3'] as $url) {
