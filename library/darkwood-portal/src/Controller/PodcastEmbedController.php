@@ -9,10 +9,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
+
+use function strlen;
 
 final class PodcastEmbedController extends AbstractController
 {
-    #[Route('/embed/episodes/{id}', name: 'podcasts_embed', host: '%blog_host%', requirements: ['id' => '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'], methods: ['GET'])]
+    #[Route('/embed/episodes/{id}', name: 'podcasts_embed', requirements: ['id' => Requirement::UID_RFC9562], host: '%blog_host%', methods: ['GET'])]
     public function __invoke(string $id, PublishedPodcasts $publishedPodcasts): Response
     {
         $episodes = $publishedPodcasts->episodes();
