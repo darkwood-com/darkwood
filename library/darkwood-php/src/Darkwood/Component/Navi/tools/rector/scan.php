@@ -136,21 +136,12 @@ foreach ($rector['file_diffs'] ?? [] as $diff) {
 $interactions = $advisory ? array_keys($blocking) : [];
 // Advisory profiles relax Rector only. Application deprecations still block.
 $blocking = $advisory ? [] : $blocking;
-// Pending Mollie 4 migration. Match only these two trait consumers in Uniflow.
-$pendingMollie = basename(getcwd()) === 'uniflow' ? [
-    'src/Entity/Order/Order.php' => 'Usage of deprecated trait Sylius\MolliePlugin\Entity\RecurringOrderTrait in class App\Entity\Order\Order:',
-    'src/Entity/Product/ProductVariant.php' => 'Usage of deprecated trait Sylius\MolliePlugin\Entity\RecurringProductVariantTrait in class App\Entity\Product\ProductVariant:',
-] : [];
 foreach ($stan['files'] as $file => $info) {
     foreach ($info['messages'] as $message) {
         if (str_contains(strtolower($message['identifier'] ?? ''), 'deprecated')) {
             $path = substr($file, strlen(getcwd()) + 1);
             $deprecated[] = [$path, $message['line'], $message['message']];
-            if (isset($pendingMollie[$path]) && $pendingMollie[$path] === explode("\n", $message['message'], 2)[0]) {
-                unset($pendingMollie[$path]);
-            } else {
-                $blocking[$path] = true;
-            }
+            $blocking[$path] = true;
         } elseif (!$message['ignorable']) {
             throw new RuntimeException($message['message']);
         }
