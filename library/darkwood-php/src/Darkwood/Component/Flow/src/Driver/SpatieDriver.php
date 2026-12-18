@@ -92,7 +92,7 @@ class SpatieDriver implements DriverInterface
                     $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);
                 }
             }
-        } while ($this->countIps($stream['dispatchers']) > 0 or $this->ticks > 0);
+        } while ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0);
     }
 
     public function delay(float $seconds): void

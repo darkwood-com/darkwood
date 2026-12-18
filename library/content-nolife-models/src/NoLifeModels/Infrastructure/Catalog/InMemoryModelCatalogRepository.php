@@ -28,8 +28,6 @@ final class InMemoryModelCatalogRepository implements ModelCatalogRepositoryInte
                 family: 'claude-opus',
                 costPerMillionInput: 5.0,
                 costPerMillionOutput: 25.0,
-                costPerMillionReasoning: null,
-                limitMaxInput: null,
                 limitMaxOutput: 64_000,
                 reasoningEnabled: true,
                 toolCallEnabled: true,

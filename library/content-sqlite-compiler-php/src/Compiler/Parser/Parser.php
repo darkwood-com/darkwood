@@ -443,7 +443,6 @@ final class Parser
                     params: $this->lastFuncParams,
                     variadic: $this->lastFuncVariadic,
                     loc: $loc,
-                    body: null,
                     storageClass: $storageClass,
                     isInline: $isInline,
                 );
@@ -818,7 +817,6 @@ final class Parser
                             $fields[] = new RecordField(
                                 name: $fieldName,
                                 type: $fieldType,
-                                bitWidth: null,
                                 offset: $byteOff,
                                 bitOffset: 0,
                             );
@@ -867,7 +865,7 @@ final class Parser
                 : new UnionCType($this->completedRecords[$tag]);
         }
 
-        $rec = new RecordType(name: $tag ?? '', fields: [], size: null, alignment: null);
+        $rec = new RecordType(name: $tag ?? '', fields: []);
 
         return $isStruct ? new StructCType($rec) : new UnionCType($rec);
     }

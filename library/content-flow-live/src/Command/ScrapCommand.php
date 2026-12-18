@@ -58,7 +58,7 @@ class ScrapCommand extends Command
      *
      * @return array<mixed> The user data with todos and posts added
      */
-    public function getUserData($user, HttpClientInterface $httpClient): array
+    public function getUserData(array $user, HttpClientInterface $httpClient): array
     {
         $userId = $user['id'];
         $todosUrl = "https://jsonplaceholder.typicode.com/users/{$userId}/todos";

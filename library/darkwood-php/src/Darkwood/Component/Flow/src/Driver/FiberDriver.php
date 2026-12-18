@@ -176,7 +176,7 @@ class FiberDriver implements DriverInterface
 
             foreach ($fiberDatas as $i => $fiberData) { // @phpstan-ignore-line see https://github.com/phpstan/phpstan/issues/11468
                 try {
-                    if (!$fiberData['fiber']->isTerminated() and $fiberData['fiber']->isSuspended()) {
+                    if (!$fiberData['fiber']->isTerminated() && $fiberData['fiber']->isSuspended()) {
                         $fiberData['fiber']->resume();
                     } else {
                         $data = $fiberData['fiber']->getReturn();
@@ -196,7 +196,7 @@ class FiberDriver implements DriverInterface
 
                 continue;
             }
-        } while ($this->countIps($stream['dispatchers']) > 0 or count($this->ticks) > 0);
+        } while ($this->countIps($stream['dispatchers']) > 0 || count($this->ticks) > 0);
     }
 
     public function delay(float $seconds): void

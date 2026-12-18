@@ -22,22 +22,6 @@ class Entity
         if (!$action) {
             throw new \Exception("Could not find action: " . $actionName);
         }
-
-        /*$app = $this->client->apps->get([
-            'appKey' => $action['appKey']
-        ]);
-
-        if (($app['yaml'] ?? null) && ($app['yaml']['no_auth'] ?? false)) {
-            return $this->client->actions->execute([
-                'actionName' => $actionName,
-                'requestBody' => [
-                    'input' => $params,
-                    'appName' => $action['appKey']
-                ]
-            ]);
-        }*/
-
-        $connectedAccount = null;
         if ($connectedAccountId) {
             $connectedAccount = $this->client->connectedAccounts->get([
                 'connectedAccountId' => $connectedAccountId

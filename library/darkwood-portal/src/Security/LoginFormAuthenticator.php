@@ -97,7 +97,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         return $credentials;
     }
 
-    public function getUser($credentials, UserProviderInterface $userProvider)
+    public function getUser(array $credentials, UserProviderInterface $userProvider)
     {
         $token = new CsrfToken('authenticate', $credentials['csrf_token']);
         if (!$this->csrfTokenManager->isTokenValid($token)) {
@@ -116,7 +116,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
     /**
      * Used to upgrade (rehash) the user's password automatically over time.
      */
-    public function getPassword($credentials): ?string
+    public function getPassword(array $credentials): ?string
     {
         return $credentials['password'];
     }

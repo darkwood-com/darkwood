@@ -150,6 +150,10 @@ Use --all in place of the card for the full inventory.
 | property-defaults | Remove defaults assigned in constructors outside src/Entity | Blocking, read-only |
 | named-arguments | Order named arguments by signature | Blocking, read-only |
 | concatenation | Remove redundant casts during concatenation | Blocking, read-only |
+| boolean-operators | Replace logical and/or with &&/\|\| while preserving precedence | Blocking, read-only |
+| overwritten-assignments | Remove assignments overwritten in both branches | Blocking, read-only |
+| array-parameters | Infer array parameters from dimension access | Blocking, read-only |
+| named-null-defaults | Omit named null arguments with null defaults | Blocking, read-only |
 | set-code-quality | Full Rector codeQuality set | Advisory |
 | set-dead-code | Full Rector deadCode set | Advisory |
 | set-type-declarations | Full Rector typeDeclarations set | Advisory |
@@ -163,6 +167,11 @@ Keep the lists disjoint. Check that the combined prepared sets still cover the
 standard list after a lock update with Rector's list-rules command.
 Review attribute argument order when using reflection, closure return paths
 and array types before accepting changes. Check return covariance, subclasses, scalar coercion and callback input types.
+Before applying these checks, review side effects in overwritten expressions,
+ArrayAccess and external callers of typed methods, and argument-count checks.
+Run individual groups with `--profile=array-parameters` or
+`--rector-profile=named-null-defaults` during maintenance.
+
 Inspect a full [Rector set](https://getrector.com/documentation/set-lists) with
 `--profile=set-dead-code` or `--rector-profile=set-dead-code` before promoting
 individual rules. Check call evaluation order, side effects of unused expressions

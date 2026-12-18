@@ -207,7 +207,6 @@ final class DemoClientWebsiteCommand extends Command
             systemPrompt: 'You are a senior conversion copywriter for SaaS landing pages.',
             userPrompt: $prompt,
             options: ['temperature' => 0.9],
-            responseFormat: null,
             allowFallback: false,
         ));
         $output->writeln('Symfony AI call completed');

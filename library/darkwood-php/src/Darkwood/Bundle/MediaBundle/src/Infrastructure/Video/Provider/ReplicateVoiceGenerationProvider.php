@@ -156,7 +156,6 @@ final readonly class ReplicateVoiceGenerationProvider implements VoiceGeneration
 
         return new GeneratedAssetResult(
             path: $targetPath,
-            duration: null,
             metadata: $metadata,
         );
     }

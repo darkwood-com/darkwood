@@ -91,7 +91,7 @@ class SwooleDriver implements DriverInterface
                     }
                 }
                 co::sleep(1);
-            } while ($this->countIps($stream['dispatchers']) > 0 or $this->ticks > 0);
+            } while ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0);
         });
     }
 

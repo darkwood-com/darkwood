@@ -171,7 +171,7 @@ class ParallelDriver implements DriverInterface
             }
 
             $tick++;
-        } while ($this->countIps($stream['dispatchers']) > 0 or count($this->ticks) > 0);
+        } while ($this->countIps($stream['dispatchers']) > 0 || count($this->ticks) > 0);
     }
 
     public function delay(float $seconds): void

@@ -53,7 +53,7 @@ class SiteFixtures extends Fixture
         $manager->flush();
     }
 
-    public function createSite($params, ObjectManager $manager): Site
+    public function createSite(array $params, ObjectManager $manager): Site
     {
         $site = new Site();
         $site->setName($params['name']);

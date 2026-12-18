@@ -152,7 +152,6 @@ final readonly class ReplicateVideoGenerationProvider implements VideoGeneration
 
         return new GeneratedAssetResult(
             path: $targetPath,
-            duration: null,
             metadata: $metadata,
         );
     }

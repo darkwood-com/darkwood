@@ -73,7 +73,7 @@ class SlackController
 
                 return [$token, $channelId];
             };
-            yield function($data): array {
+            yield function(array $data): array {
                 [$token, $channelId] = $data;
                 $response = file_get_contents('https://slack.com/api/users.list', false, stream_context_create([
                     'http' => [
@@ -89,7 +89,7 @@ class SlackController
                 $member = array_shift($member);
                 return [$token, $channelId, $member];
             };
-            yield function($data): void {
+            yield function(array $data): void {
                 [$token, $channelId, $member] = $data;
                 $message = sprintf('<@%s> write an hello world in php', $member['id']);
 

@@ -44,8 +44,6 @@ class ProgramController extends AbstractController
         if ($username === 'me' && !$user instanceof User) {
             throw new AccessDeniedException('This user does not have access to this section.');
         }
-
-        $fetchUser = null;
         if ($username === 'me' || ($user instanceof User && $username === $user->getUsername())) {
             $fetchUser = $user;
         } else {
