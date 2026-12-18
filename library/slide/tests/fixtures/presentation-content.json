@@ -19403,6 +19403,74 @@
                     }
                 }
             ]
+        },
+        "keeper-key": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "keeper-key-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Who Holds the Key?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-18"
+                        ]
+                    }
+                },
+                {
+                    "id": "keeper-key-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A log entry says to turn off the light. The assistant can read it. What can it do next?",
+                            "05:10, north tower"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "keeper-key-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The entry belongs to a drill. Even a perfectly copied sentence carries no key to the switch.",
+                            "Turn the page"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "keeper-key-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Give the assistant a pencil. Give the keeper a separate key. At shift change revoke the old key and test it again.",
+                            "Change the watch"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
