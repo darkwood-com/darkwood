@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Markdown;
 
+use App\Service\PublishedPodcasts;
 use League\CommonMark\Environment\EnvironmentBuilderInterface;
 use League\CommonMark\Extension\CommonMark\Node\Block\FencedCode;
 use League\CommonMark\Extension\ExtensionInterface;
@@ -114,6 +115,21 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             ? self::cover($coverUrl)
             : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
+        if ($type === 'podcast') {
+            $episode = PublishedPodcasts::dailyEpisodes()[$matches[1]] ?? null;
+            if ($episode !== null) {
+                $audio = new HtmlElement('audio', [
+                    'controls' => '',
+                    'preload' => 'metadata',
+                    'aria-label' => $episode['title'],
+                    'src' => '/daily-audio/' . basename($episode['audio_file']),
+                    'style' => 'width:100%;display:block',
+                ]);
+
+                return $this->playerCard($type, $product, $title, $description, '', 'podcast', $audio, $url);
+            }
+        }
+
         $ratio = match ($type) {
             'set', 'podcast', 'job' => 'audio',
             'map', 'workflow' => 'map',
@@ -189,7 +205,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         string $description,
         HtmlElement|string $cover,
         string $ratio,
-        HtmlElement $iframe,
+        HtmlElement $player,
         string $url,
         ?HtmlElement $metadata = null,
         ?string $lang = null,
@@ -216,7 +232,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
                 $link,
             ]),
             new HtmlElement('div', ['class' => 'dw-embed-player', 'hidden' => '']),
-            new HtmlElement('template', [], $iframe),
+            new HtmlElement('template', [], $player),
         ]);
     }
 

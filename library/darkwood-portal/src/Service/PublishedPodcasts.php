@@ -77,6 +77,20 @@ final readonly class PublishedPodcasts
             return $episodes;
         });
 
+        $local = self::dailyEpisodes();
+        if (null === $external && [] === $local) {
+            return null;
+        }
+
+        $episodes = ($external ?? []) + $local;
+        uasort($episodes, static fn (array $a, array $b): int => $b['published'] <=> $a['published']);
+
+        return $episodes;
+    }
+
+    /** @return array<string, array{id: string, title: string, description: string, audio_file: string, audio_bytes: int, cover: string, published: int, duration: string}> */
+    public static function dailyEpisodes(): array
+    {
         $directory = dirname(__DIR__, 2);
         $catalogue = json_decode(file_get_contents($directory . '/config/daily-podcasts.json'), true, flags: JSON_THROW_ON_ERROR);
         $local = [];
@@ -100,14 +114,7 @@ final readonly class PublishedPodcasts
             ];
         }
 
-        if (null === $external && [] === $local) {
-            return null;
-        }
-
-        $episodes = ($external ?? []) + $local;
-        uasort($episodes, static fn (array $a, array $b): int => $b['published'] <=> $a['published']);
-
-        return $episodes;
+        return $local;
     }
 
     private static function isHttpsUrl(string $url): bool

@@ -186,13 +186,15 @@ final class ArticleMarkdownTest extends TestCase
         foreach (['fr/', '', 'de/'] as $prefix) {
             $url = $base . $prefix . $id;
             $html = $renderer->render(self::block('podcast', $url));
-            self::assertStringContainsString('dw-embed--audio', $html);
+            self::assertStringContainsString('dw-embed--podcast', $html);
             self::assertStringContainsString('href="' . $url . '"', $html);
-            self::assertStringContainsString('<template><iframe src="https://blog.darkwood.com/embed/episodes/' . $id . '"', $html);
+            self::assertStringContainsString('<template><audio controls', $html);
+            self::assertStringContainsString('src="/daily-audio/levier-sous-verre.mp3"', $html);
+            self::assertStringNotContainsString('autoplay', $html);
             self::assertStringContainsString('products/podcast.svg', $html);
         }
         foreach ([$base . 'fr/latest', $base . $id . '?src=other', 'https://example.org/fr/' . $id, $base . 'daily-audio/file.mp3'] as $url) {
-            self::assertStringNotContainsString('<iframe', $renderer->render(self::block('podcast', $url)));
+            self::assertStringNotContainsString('data-darkwood-embed', $renderer->render(self::block('podcast', $url)));
         }
     }
 
