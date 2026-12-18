@@ -134,20 +134,29 @@ foreach ($rector['file_diffs'] ?? [] as $diff) {
     }
 }
 $interactions = $advisory ? array_keys($blocking) : [];
+// Advisory profiles relax Rector only. Application deprecations still block.
+$blocking = $advisory ? [] : $blocking;
+// Pending Mollie 4 migration. Match only these two trait consumers in Uniflow.
+$pendingMollie = basename(getcwd()) === 'uniflow' ? [
+    'src/Entity/Order/Order.php' => 'Usage of deprecated trait Sylius\MolliePlugin\Entity\RecurringOrderTrait in class App\Entity\Order\Order:',
+    'src/Entity/Product/ProductVariant.php' => 'Usage of deprecated trait Sylius\MolliePlugin\Entity\RecurringProductVariantTrait in class App\Entity\Product\ProductVariant:',
+] : [];
 foreach ($stan['files'] as $file => $info) {
     foreach ($info['messages'] as $message) {
         if (str_contains(strtolower($message['identifier'] ?? ''), 'deprecated')) {
-            if (preg_match('/^Call to deprecated function (curl_close|imagedestroy|finfo_close)\(/', $message['message'])) {
-                $blocking[substr($file, strlen(getcwd()) + 1)] = true;
+            $path = substr($file, strlen(getcwd()) + 1);
+            $deprecated[] = [$path, $message['line'], $message['message']];
+            if (isset($pendingMollie[$path]) && $pendingMollie[$path] === explode("\n", $message['message'], 2)[0]) {
+                unset($pendingMollie[$path]);
+            } else {
+                $blocking[$path] = true;
             }
-            $deprecated[] = [substr($file, strlen(getcwd()) + 1), $message['line'], $message['message']];
         } elseif (!$message['ignorable']) {
             throw new RuntimeException($message['message']);
         }
     }
 }
-// Advisory profiles report interactions without turning them into CI failures.
-$blocking = $advisory ? [] : array_keys($blocking);
+$blocking = array_keys($blocking);
 if (in_array('--json', $argv, true)) {
     echo json_encode(compact('profile', 'interactions', 'blocking', 'changes', 'deprecated', 'drift'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), PHP_EOL;
 } else {

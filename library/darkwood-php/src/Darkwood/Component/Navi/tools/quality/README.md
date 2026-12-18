@@ -83,6 +83,14 @@ extension. Its counts can include several references to one API. Console
 checks count lines mentioning deprecations, including dependencies, during
 the existing Symfony checks. They do not measure production traffic.
 
+Application references to deprecated symbols fail CI and
+`navi:maintenance --modernize`, including calls into third-party APIs.
+Advisory Rector profiles keep this check active. The two existing Mollie
+recurring traits in Uniflow Order and ProductVariant remain visible until
+the payment migration. The scanner matches each file, trait and consumer
+once. Remove these entries in both copies of scan.php when migrating.
+Runtime deprecations inside vendor dependencies remain informational.
+
 The blocking profile checks obsolete curl_close, imagedestroy and finfo_close calls.
 For PHP projects it also enforces short arrays, explicit public method
 visibility, multi-level dirname, unused catch variable removal and ::class
