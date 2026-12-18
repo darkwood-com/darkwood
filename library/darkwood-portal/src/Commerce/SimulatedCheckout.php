@@ -4,9 +4,15 @@ declare(strict_types=1);
 
 namespace App\Commerce;
 
-use App\Entity\CommerceOffer;
+use App\Entity\Commerce\CommerceOrder;
+use App\Entity\Commerce\CommercePayment;
+use App\Entity\Commerce\CommerceProduct;
+use App\Entity\Commerce\CreditPackage;
 use Doctrine\DBAL\Connection;
 use DomainException;
+use Sylius\Component\Order\Model\OrderItem;
+use Sylius\Component\Order\Model\OrderItemUnit;
+use Sylius\Component\Payment\Model\PaymentInterface;
 
 use function in_array;
 
@@ -18,16 +24,42 @@ final readonly class SimulatedCheckout
     public function order(string $owner, string $sku, string $number): void
     {
         $this->guard();
-        $pack = $this->db->fetchAssociative('SELECT * FROM darkwood_portal_credit_package WHERE sku=? AND enabled', [$sku]);
-        if (!$pack) {
-            throw new DomainException('Unknown package');
-        }
-        $models = (new CommerceOffer('credit', $sku, 'demo', 'EUR', (int) $pack['price']))->preview();
-        $models['order']->setNumber($number);
-        $this->db->executeStatement("INSERT INTO darkwood_portal_commerce_order(number,owner,sku,units,amount,currency,state,refunded,created) VALUES(?,?,?,?,?,?,'pending',0,now()) ON CONFLICT DO NOTHING", [$number, $owner, $sku, $pack['units'], $models['payment']->getAmount(), $models['payment']->getCurrencyCode()]);
-        if (!$this->db->fetchOne('SELECT 1 FROM darkwood_portal_commerce_order WHERE number=? AND owner=? AND sku=?', [$number, $owner, $sku])) {
-            throw new DomainException('Order conflict');
-        }
+        $this->db->transactional(static function (Connection $db) use ($owner, $sku, $number): void {
+            $db->executeStatement('SELECT pg_advisory_xact_lock(hashtextextended(?,0))', ['order:' . $number]);
+            $previous = $db->fetchAssociative('SELECT owner,sku FROM darkwood_portal_commerce_order WHERE number=?', [$number]);
+            if ($previous) {
+                if ($previous['owner'] !== $owner || $previous['sku'] !== $sku) {
+                    throw new DomainException('Order conflict');
+                }
+
+                return;
+            }
+            $pack = $db->fetchAssociative("SELECT p.* FROM darkwood_portal_credit_package p JOIN darkwood_portal_commerce_product c ON c.code='credit' WHERE p.sku=? AND p.enabled AND c.enabled FOR SHARE", [$sku]);
+            if (!$pack) {
+                throw new DomainException('Unavailable package');
+            }
+            $product = new CommerceProduct();
+            $product->setCode('credit');
+            $variant = new CreditPackage();
+            $variant->setCode($sku);
+            $variant->units = (int) $pack['units'];
+            $variant->price = (int) $pack['price'];
+            $product->addVariant($variant);
+            $order = new CommerceOrder();
+            $order->setNumber($number);
+            $order->setState('pending');
+            $line = new OrderItem();
+            $line->setUnitPrice($variant->price);
+            new OrderItemUnit($line);
+            $order->addItem($line);
+            $order->completeCheckout();
+            $payment = new CommercePayment();
+            $payment->setAmount($order->getTotal());
+            $payment->setCurrencyCode('EUR');
+            $payment->setState(PaymentInterface::STATE_NEW);
+            $db->executeStatement('INSERT INTO darkwood_portal_commerce_order(number,owner,sku,units,amount,currency,state,refunded,created) VALUES(?,?,?,?,?,?,?,0,now())', [$order->getNumber(), $owner, $variant->getCode(), $variant->units, $order->getTotal(), $payment->getCurrencyCode(), $order->getState()]);
+            $db->executeStatement('INSERT INTO darkwood_portal_commerce_payment(order_number,currency,amount,state,refunded) VALUES(?,?,?,?,0)', [$number, $payment->getCurrencyCode(), $payment->getAmount(), $payment->getState()]);
+        });
     }
 
     public function receive(string $reference, string $number, string $outcome, int $amount): void
@@ -56,6 +88,10 @@ final readonly class SimulatedCheckout
             $o = $db->fetchAssociative('SELECT * FROM darkwood_portal_commerce_order WHERE number=? FOR UPDATE', [$n]);
             if (!$o) {
                 return false;
+            }
+            $payment = $db->fetchAssociative('SELECT * FROM darkwood_portal_commerce_payment WHERE order_number=? FOR UPDATE', [$n]);
+            if (!$payment || $payment['amount'] !== $o['amount'] || $payment['currency'] !== $o['currency'] || $payment['refunded'] !== $o['refunded']) {
+                throw new DomainException('Payment mismatch');
             }
             $state = $o['state'];
             $r = (int) $o['refunded'];
@@ -88,6 +124,14 @@ final readonly class SimulatedCheckout
             } elseif ($state === 'pending') {
                 $state = $e['outcome'];
             }
+            $paymentState = match ($state) {
+                'paid','partial' => PaymentInterface::STATE_COMPLETED,
+                'refunded' => PaymentInterface::STATE_REFUNDED,
+                'cancelled' => PaymentInterface::STATE_CANCELLED,
+                'refused' => PaymentInterface::STATE_FAILED,
+                default => throw new DomainException('Unexpected state')
+            };
+            $db->executeStatement('UPDATE darkwood_portal_commerce_payment SET state=?,refunded=? WHERE order_number=?', [$paymentState, $r, $n]);
             $db->executeStatement('UPDATE darkwood_portal_commerce_order SET state=?,refunded=? WHERE number=?', [$state, $r, $n]);
             $db->executeStatement('UPDATE darkwood_portal_commerce_notification SET processed=true WHERE reference=?', [$reference]);
 
@@ -95,9 +139,24 @@ final readonly class SimulatedCheckout
         });
     }
 
+    public function recover(): int
+    {
+        $this->guard();
+        $count = 0;
+        foreach ($this->db->fetchFirstColumn('SELECT reference FROM darkwood_portal_commerce_notification WHERE NOT processed ORDER BY created,reference') as $reference) {
+            try {
+                $count += (int) $this->process($reference);
+            } catch (DomainException) {
+                continue;
+            }
+        }
+
+        return $count;
+    }
+
     private function guard(): void
     {
-        if (getenv('PORTAL_FAKE_COMMERCE') !== '1' || !str_ends_with((string) $this->db->fetchOne('SELECT current_database()'), '_demo')) {
+        if (getenv('PORTAL_FAKE_COMMERCE') !== '1' || !in_array($this->db->fetchOne('SELECT current_database()'), ['portal_demo', 'p3_demo'], true)) {
             throw new DomainException('Demo only');
         }
     }

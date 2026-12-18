@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Darkwood\Bundle\DarkwoodBundle\Api;
+namespace Darkwood\Bundle\DarkwoodBundle\Api\Credit;
 
 final readonly class CreditBalance
 {

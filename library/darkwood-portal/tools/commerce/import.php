@@ -88,6 +88,26 @@ try {
             throw new RuntimeException('Controlled interruption');
         }
     }
+    $db->transactional(static function ($db) use ($ids, &$written): void {
+        $labels = $media = [];
+        foreach ($ids['sylius_product_translation'] as $label) {
+            if (isset($label['locale'],$label['name'])) {
+                $labels[$label['translatable_id']][$label['locale']] = array_intersect_key($label, array_flip(['name', 'slug', 'description', 'short_description']));
+            }
+        }
+        foreach ($ids['sylius_product_image'] as $file) {
+            $media[$file['owner_id']][] = $file['id'];
+        }
+        foreach ($ids['sylius_product'] as $id => $p) {
+            $images = $media[$id] ?? [];
+            sort($images);
+            $values = [$p['code'] ?? 'P' . $id, json_encode($labels[$id] ?? [], JSON_THROW_ON_ERROR), json_encode($images, JSON_THROW_ON_ERROR)];
+            $written += $db->executeStatement('INSERT INTO darkwood_portal_commerce_product(code,enabled,translations_json,media) VALUES(?,false,?,?) ON CONFLICT DO NOTHING', $values);
+            if (!$db->fetchOne('SELECT 1 FROM darkwood_portal_commerce_product WHERE code=? AND translations_json::jsonb=?::jsonb AND media::jsonb=?::jsonb', $values)) {
+                throw new RuntimeException('Product conflict');
+            }
+        }
+    });
     $written += (new ImportCatalog($db))->import($offers);
     $db->transactional(static function ($db) use ($map, &$written, &$matched): void {
         foreach ($map as $legacy => $uuid) {

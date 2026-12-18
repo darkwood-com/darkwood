@@ -5,21 +5,27 @@ declare(strict_types=1);
 namespace App\Entity\Commerce;
 
 use Doctrine\ORM\Mapping as ORM;
+use Override;
+use Sylius\Component\Product\Model\ProductVariant;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'darkwood_portal_credit_package')]
-class CreditPackage
+class CreditPackage extends ProductVariant
 {
-    #[ORM\Id]
-    #[ORM\Column(length: 64)]
-    public string $sku;
-
-    #[ORM\Column()]
+    #[ORM\Column(name: 'units', type: 'integer')]
     public int $units;
-
-    #[ORM\Column()]
+    #[ORM\Column(name: 'price', type: 'integer')]
     public int $price;
+    #[ORM\Id]
+    #[ORM\Column(name: 'sku', length: 64)]
+    #[Override]
+    protected $code;
+    #[ORM\Column(name: 'enabled', type: 'boolean')]
+    #[Override]
+    protected $enabled;
 
-    #[ORM\Column()]
-    public bool $enabled;
+    public function getId(): ?string
+    {
+        return $this->code;
+    }
 }

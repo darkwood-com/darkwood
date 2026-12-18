@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
+use App\Commerce\WalletAccess;
 use App\Commerce\WalletPreview;
 use App\Controller\PortalUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,12 +19,15 @@ final class WalletController extends AbstractController
     use PortalUser;
 
     #[Route('/account/credits', name: 'portal_wallet_preview', methods: ['GET', 'POST'])]
-    public function wallet(Request $request, WalletPreview $preview): Response
+    public function wallet(Request $request, WalletPreview $preview, WalletAccess $access): Response
     {
         if (getenv('PORTAL_FAKE_COMMERCE') !== '1' || $request->getClientIp() !== '127.0.0.1') {
             throw $this->createNotFoundException();
         }
         $this->denyAccessUnlessGranted('ROLE_USER');
+        if (!$access->eligible()) {
+            throw $this->createNotFoundException();
+        }
         $owner = $this->portalUser() ?? throw $this->createAccessDeniedException();
 
         return $preview->render($request, $owner->getUuid(), $this->isGranted('ROLE_ADMIN'), $this->generateUrl('portal_wallet_tokens'));

@@ -15,36 +15,36 @@ article{background:linear-gradient(120deg,#0c2943,#174872);color:white;margin-bo
 .card b{font-size:19px}.card button{width:100%;margin-top:5px}.line{justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--dw-border)}section{align-items:stretch}
 footer{padding:30px 0}.quiet{color:var(--dw-text);background:var(--dw-subtle)}.quiet:hover{background:var(--dw-border)}output{color:var(--dw-success)}@media(max-width:500px){main{padding:12px}nav{padding:9px 12px}form{gap:6px}select,button,input{font-size:15px;padding:10px}article{padding:16px}}
 </style>
-{% set sym=brands[brand][0] %}{% set plural=brands[brand][1] %}{% set token %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endset %}
-<header><nav><strong>Darkwood</strong><a class="pill" href="#wallet"><i>{{ sym }}</i> {{ balance.available }} {{ balance.available==1?brand:plural }}</a></nav></header>
+{% set sym = brands[brand][0] %}{% set plural = brands[brand][1] %}{% set token %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endset %}
+<header><nav><strong>Darkwood</strong><a class="pill" href="#wallet"><i>{{ sym }}</i> {{ balance.available }} {{ balance.available == 1 ? brand : plural }}</a></nav></header>
 <main id="wallet">
 <div class="line"><small>{{ t[12] }}</small><form>
-{% for key,options in {brand:brands|keys,lang:['fr','en','de'],theme:['dark','light','sepia']} %}
-<select aria-label="{{ key }}" name="{{ key }}">{% for opt in options %}<option {{ opt==_context[key]?'selected':'' }}>{{ opt }}</option>{% endfor %}</select>
+{% for key, options in {lang: ['fr', 'en', 'de'], theme: ['dark', 'light', 'sepia']} %}
+<select aria-label="{{ key }}" name="{{ key }}">{% for opt in options %}<option {{ opt == _context[key] ? 'selected' : '' }}>{{ opt }}</option>{% endfor %}</select>
 {% endfor %}<button>OK</button></form></div>
-<h1>{{ admin?t[11]:t[0] }}</h1>
+<h1>{{ admin ? t[11] : t[0] }}</h1>
 {% if flash %}<output>{{ flash }}</output>{% endif %}
-<article>{{ t[1] }}<b><i>{{ sym }}</i> {{ balance.available|number_format(0,',',' ') }} {{ balance.available==1?brand:plural }}</b>
-<span>{{ t[2] }} · {{ balance.reserved }} &nbsp; / &nbsp; {{ t[24] }} · {{ balance.available+balance.reserved }}</span></article>
+<article>{{ t[1] }}<b><i>{{ sym }}</i> {{ balance.available|number_format(0, ',', ' ') }} {{ balance.available == 1 ? brand : plural }}</b>
+<span>{{ t[2] }} · {{ balance.reserved }} &nbsp; / &nbsp; {{ t[24] }} · {{ balance.available + balance.reserved }} · Promo {{ promo.available }} / {{ promo.reserved }}</span></article>
 {% if admin %}
-<section>{% for k,v in stats %}<div class="card">{{ t[25+loop.index0] }}<br><b>{{ v }}</b></div>{% endfor %}</section>
-<h2>{{ t[13] }} · Demo</h2><form method="post">{{ token }}<input aria-label="{{ t[15] }}" type="number" required name="units" value="10"><input name="reason" placeholder="{{ t[14] }}" required><button name="op" value="adjust">{{ t[13] }}</button></form>
+<form><input name="lookup" required aria-label="Compte" placeholder="{{ target }}"><button>⌕</button> {{ target }}</form><section>{% for k, v in stats %}<div class="card">{{ t[25 + loop.index0] }}<br><b>{{ v }}</b></div>{% endfor %}</section>
+<h2>{{ t[13] }}</h2><form method="post">{{ token }}<input aria-label="{{ t[15] }}" type="number" required name="units" value="10"><input name="reason" placeholder="{{ t[14] }}" required><button name="op" value="adjust">{{ t[13] }}</button></form>
 {% else %}
 <form method="post">{{ token }}<input type="number" name="units" aria-label="{{ t[15] }}" min="1" value="50" required><button name="op" value="consume">{{ t[4] }}</button><button name="op" value="reserve">{{ t[5] }}</button></form>
 {% for h in holds %}<form class="line" method="post">{{ token }}{{ h.units }} · {{ h.expires }} UTC<input type="hidden" name="units" value="{{ h.units }}"><input type="hidden" name="number" value="{{ h.reference }}"><button name="op" value="confirm">{{ t[6] }}</button><button name="op" value="release">{{ t[7] }}</button></form>{% endfor %}
 {% endif %}
-<h2>{{ t[3] }} · {{ plural }}</h2>
-<section>{% for p in packs %}<div class="card"><small>{{ p.sku }}</small><br><b>{{ sym }} {{ p.units|number_format(0,',',' ') }}</b><p>{{ p.price//100 }}.{{ '%02d'|format(p.price%100) }} € <small>{{ t[29] }}</small></p><form method="post">{{ token }}<input type="hidden" name="sku" value="{{ p.sku }}">{% if admin %}<label>{{ plural }} <input type="number" min="1" name="units" value="{{ p.units }}"></label><label>€ × 100 <input type="number" min="1" name="price" value="{{ p.price }}"></label><button name="op" value="pack">{{ t[19] }}</button>{% else %}<button name="op" value="order">{{ t[3] }}</button>{% endif %}</form></div>{% endfor %}</section>
-<h2>{{ t[9] }}</h2>
-{% for o in orders %}<form class="line" method="post">{{ token }}<input type="hidden" name="number" value="{{ o.number }}"><span>{{ o.sku }} · {{ o.units }} {{ plural }} <small>#{{ o.number|slice(-8) }} · {{ ops[o.state] }}</small></span>
-{% if o.state=='pending' %}<button name="op" value="paid">{{ t[21] }}</button><button name="op" value="cancelled">{{ t[7] }}</button>{% elseif o.state=='paid' %}<button name="op" value="refund">{{ t[10] }}</button>{% endif %}</form>{% else %}<small>{{ t[28] }}</small>{% endfor %}
-<div class="line"><h2>{{ t[8] }}</h2><form><select name="filter" aria-label="{{ t[8] }}"><option value="">{{ t[16] }}</option>{% for x in ['grant','consume','reserve','confirm','release','expire','refund','increase','decrease'] %}<option value="{{ x }}" {{ filter==x?'selected':'' }}>{{ ops[x] }}</option>{% endfor %}</select><button>OK</button></form></div>
-{% for m in moves|slice(0,8) %}<div class="line"><span>{{ ops[m.operation] }} <small>{{ m.created }} UTC {{ m.reason }}</small></span><b>{{ m.sign }} {{ m.units }} {{ plural }}</b></div>{% else %}<small>{{ t[28] }}</small>{% endfor %}
-{% if page %}<a href="?page={{ page-1 }}&filter={{ filter|url_encode }}">{{ t[17] }}</a>{% endif %} {% if moves|length>8 %}<a href="?page={{ page+1 }}&filter={{ filter|url_encode }}">{{ t[18] }}</a>{% endif %}
+{% if store or admin %}<h2>{{ t[3] }} · {{ plural }}</h2>
+<section>{% for p in packs %}<div class="card"><small>{{ p.sku }}</small><br><b>{{ sym }} {{ p.units|number_format(0, ',', ' ') }}</b><p>{{ p.price // 100 }}.{{ '%02d'|format(p.price % 100) }} € <small>{{ t[29] }}</small></p><form method="post">{{ token }}<input type="hidden" name="sku" value="{{ p.sku }}">{% if admin %}<label>{{ plural }} <input type="number" min="1" name="units" value="{{ p.units }}"></label><label>€ × 100 <input type="number" min="1" name="price" value="{{ p.price }}"></label><button name="op" value="pack">{{ t[19] }}</button>{% elseif buy %}<button name="op" value="order">{{ t[3] }}</button>{% endif %}</form></div>{% endfor %}</section>
+{% endif %}<h2>{{ t[9] }}</h2>
+{% for o in orders %}<form class="line" method="post">{{ token }}<input type="hidden" name="number" value="{{ o.number }}"><span>{{ o.sku }} · {{ o.units }} {{ plural }} <small>#{{ o.number|slice(-8) }} · {{ ops[o.state] }} · {{ o.payment_status }} · {{ o.refunded }} ct</small></span>
+{% if not admin and o.state == 'pending' and buy %}<button name="op" value="paid">{{ t[21] }}</button><button name="op" value="cancelled">{{ t[7] }}</button>{% elseif not admin and o.state == 'paid' %}<button name="op" value="refund">{{ t[10] }}</button>{% endif %}</form>{% else %}<small>{{ t[28] }}</small>{% endfor %}
+<div class="line"><h2>{{ t[8] }}</h2><form><select name="filter" aria-label="{{ t[8] }}"><option value="">{{ t[16] }}</option>{% for x in ['grant', 'consume', 'reserve', 'confirm', 'release', 'expire', 'refund', 'increase', 'decrease'] %}<option value="{{ x }}" {{ filter == x ? 'selected' : '' }}>{{ ops[x] }}</option>{% endfor %}</select><button>OK</button></form></div>
+{% for m in moves|slice(0, 8) %}<div class="line"><span>{{ ops[m.operation] }} <small>{{ m.created }} UTC {{ m.reason }}</small></span><b>{{ m.sign }} {{ m.units }} {{ plural }}</b></div>{% else %}<small>{{ t[28] }}</small>{% endfor %}
+{% if page %}<a href="?page={{ page - 1 }}&filter={{ filter|url_encode }}">{{ t[17] }}</a>{% endif %} {% if moves|length > 8 %}<a href="?page={{ page + 1 }}&filter={{ filter|url_encode }}">{{ t[18] }}</a>{% endif %}
 {% if admin %}
 <details><summary>{{ t[26] }}</summary>{% for e in pending %}<p>#{{ e.order_number|slice(-8) }} · {{ ops[e.outcome] }} · {{ e.amount }} ct</p>{% endfor %}</details>
 <details><summary>{{ t[27] }}</summary>{% for c in catalog %}<div class="line">{{ c.product_code }} / {{ c.variant_code }} · {{ c.channel_code }} <b>{{ c.price }} × 0.01 {{ c.currency }}</b></div>{% endfor %}
-{% if page %}<a href="?page={{ page-1 }}">{{ t[17] }}</a>{% endif %} {% if catalog|length==20 %}<a href="?page={{ page+1 }}">{{ t[18] }}</a>{% endif %}</details>
+{% if page %}<a href="?page={{ page - 1 }}">{{ t[17] }}</a>{% endif %} {% if catalog|length == 20 %}<a href="?page={{ page + 1 }}">{{ t[18] }}</a>{% endif %}</details>
 {% endif %}
-{% if canManage %}<footer><form method="post">{{ token }}<button class="quiet" name="op" value="staff">{{ admin?t[20]:t[11] }} · Demo</button></form></footer>{% endif %}
+{% if canManage %}<footer><form method="post">{{ token }}<button class="quiet" name="op" value="staff">{{ admin ? t[20] : t[11] }}</button></form></footer>{% endif %}
 </main></html>

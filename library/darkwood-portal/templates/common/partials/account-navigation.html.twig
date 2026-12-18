@@ -1,4 +1,8 @@
 {% if app.user %}
+    {% set credits = portal_credit_header() %}
+    {% if credits %}
+        <a class="btn btn-sm text-nowrap" href="{{ url('portal_wallet_preview', {lang: app.request.locale}) }}">{{ credits.symbol }} {{ credits.amount }} {{ credits.label }}</a>
+    {% endif %}
     {% set profileActive = currentRoute == 'common_profile' and app.request.attributes.get('username') is null %}
     {{ include('@Darkwood/components/account-menu.html.twig', {
         display_name: app.user.username,

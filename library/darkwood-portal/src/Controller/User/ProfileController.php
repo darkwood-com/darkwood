@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
+use App\Commerce\WalletAccess;
 use App\Controller\CommonController;
 use App\Entity\Game\Player;
 use App\Entity\User;
@@ -29,7 +30,7 @@ class ProfileController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr/profil/{username}', 'en' => '/profile/{username}', 'de' => '/de/profil/{username}'], name: 'common_profile', defaults: ['ref' => 'profile'])]
-    public function profile(Request $request, $ref, $username = null): RedirectResponse|Response
+    public function profile(Request $request, WalletAccess $access, $ref, $username = null): RedirectResponse|Response
     {
         $page = $this->commonController->getPage($request, $ref);
         $siteRef = $page->getPage()->getSite()->getRef();
@@ -79,6 +80,6 @@ class ProfileController extends AbstractController
             }
         }
 
-        return $this->render('common/pages/profile.html.twig', ['page' => $page, 'form' => $form, 'site_ref' => $siteRef, 'wallet_preview' => '1' === getenv('PORTAL_FAKE_COMMERCE') && '127.0.0.1' === $request->getClientIp()]);
+        return $this->render('common/pages/profile.html.twig', ['page' => $page, 'form' => $form, 'site_ref' => $siteRef, 'wallet_preview' => $access->eligible() && '1' === getenv('PORTAL_FAKE_COMMERCE') && '127.0.0.1' === $request->getClientIp()]);
     }
 }

@@ -6,36 +6,38 @@ namespace App\Entity\Commerce;
 
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use Override;
+use Sylius\Component\Order\Model\Order;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'darkwood_portal_commerce_order')]
-class CommerceOrder
+class CommerceOrder extends Order
 {
-    #[ORM\Id]
-    #[ORM\Column(length: 64)]
-    public string $number;
-
-    #[ORM\Column(length: 36)]
+    #[ORM\Column(name: 'owner', length: 36)]
     public string $owner;
-
-    #[ORM\Column(length: 64)]
+    #[ORM\Column(name: 'sku', length: 64)]
     public string $sku;
-
-    #[ORM\Column()]
+    #[ORM\Column(name: 'units', type: 'integer')]
     public int $units;
-
-    #[ORM\Column()]
-    public int $amount;
-
-    #[ORM\Column(length: 3)]
+    #[ORM\Column(name: 'currency', length: 3)]
     public string $currency;
-
-    #[ORM\Column(length: 24)]
-    public string $state;
-
-    #[ORM\Column()]
+    #[ORM\Column(name: 'refunded', type: 'integer')]
     public int $refunded;
-
-    #[ORM\Column()]
+    #[ORM\Column(name: 'created', type: 'datetime_immutable')]
     public DateTimeImmutable $created;
+    #[ORM\Id]
+    #[ORM\Column(name: 'number', length: 64)]
+    #[Override]
+    protected $number;
+    #[ORM\Column(name: 'amount', type: 'integer')]
+    #[Override]
+    protected $total;
+    #[ORM\Column(name: 'state', length: 24)]
+    #[Override]
+    protected $state;
+
+    public function getId(): ?string
+    {
+        return $this->number;
+    }
 }

@@ -108,7 +108,8 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"App\\": "src/"
+			"App\\": "src/",
+			"Darkwood\\Bundle\\DarkwoodBundle\\Api\\Credit\\": "../darkwood-php/src/Darkwood/Bundle/DarkwoodBundle/src/Api/Credit/"
 		}
 	},
 	"autoload-dev": {

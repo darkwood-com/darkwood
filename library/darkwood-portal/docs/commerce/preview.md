@@ -1,28 +1,35 @@
-# Local credit preview
+# Portal commerce rehearsal
 
-This is a noncommercial simulator. No PSP, conversion, automatic production migration or sale is enabled. Never publish tools/ as a document root. PHP 8.6, PostgreSQL 17, pdo_pgsql and the regular Portal development environment are required. The API output class must come from the matching local darkwood-bundle checkout before the dev-main lock is renewed.
+No provider capture, recurring billing or production activation. Access requires an authenticated Portal session, a loopback request and an isolated PostgreSQL database named p3_demo. Do not serve tools/ or expose this environment. A test account must be provisioned with the normal Symfony password hasher. Never import credentials from another environment.
 
-Use an empty local database named portal_demo with no production credentials. In the Portal directory, after installing the locked dependencies and configuring the Symfony development environment with dummy providers, run the following in a local shell.
+## Install
 
-    export PORTAL_FAKE_COMMERCE=1
-    export DATABASE_URL="postgresql://$(whoami)@127.0.0.1:58932/portal_demo?serverVersion=17"
-    export DARKWOOD_CUSTOMER_DATABASE_URL="$DATABASE_URL"
-    php -d apc.enable_cli=1 tools/commerce/initialize.php
-    php -d apc.enable_cli=1 tools/commerce/seed.php
-    php -d apc.enable_cli=1 tools/commerce/verify.php
-    php -d apc.enable_cli=1 -S 127.0.0.1:8791 tools/commerce/demo.php
+Use the monorepo checkout, PHP 8.6, the card Nix environment, PostgreSQL 17 and local secrets. Install the Composer lock without plugins or scripts, then build assets with npm ci and npm run build. The Credit namespace is loaded from the sibling DarkwoodBundle source until the distribution mirror carries the DTO. No Composer path repository or new release is required.
 
-Initialize only once. The empty schema harness uses Doctrine metadata and the wallet migration SQL. It does not mark historical migrations as executed. Do not run migrate against this demo. The local fixture has a simulated administrator switch. The Symfony /account/credits route uses the authenticated Portal principal and ROLE_ADMIN separately. Both require loopback and portal_demo. GET /api/me/credits uses ROLE_USER and an independent PORTAL_CREDIT_READ flag, disabled by default.
+For a **new empty PostgreSQL database only**, after configuring local application variables, execute the following from the card root.
 
-## Data rehearsal
+    php tools/postgres/bootstrap.php --empty-postgres
+    php bin/console doctrine:migrations:migrate -n
+    php bin/console doctrine:schema:validate
 
-Run extract.php via standard input from the legacy Uniflow root with read-only privileges. Orders or payments stop extraction. The default projection carries numeric structure and prices only. REVIEWED_CATALOG_COPY=1 is for inspected, anonymized *_demo restores only. Inspect text and configuration before export. Media files are not included. Never commit snapshots or mappings.
+The immutable DDL snapshot includes ORM mappings through Version20261218113000. history.txt lists precisely the superseded historical versions. The installer records them with null execution dates and excludes all later migrations. Legacy MySQL operations cannot initialize a blank PostgreSQL database. The snapshot does not seed any website data. On an existing installation use the normal Doctrine journal, check versions and apply only pending compatible changes. Never bootstrap over existing data.
 
-    php tools/commerce/import.php --batch=250 < snapshot.json
+## Local switches
+
+Set PORTAL_COMMERCE, PORTAL_FAKE_COMMERCE, PORTAL_WALLET, PORTAL_WALLET_HEADER, PORTAL_STORE and PORTAL_PURCHASE to 1 only in the isolated simulator. ROLE_SUPER_ADMIN is required unless PORTAL_WALLET_ALL is explicitly enabled. PORTAL_CREDIT_READ gates the read API separately. No public promotion, funding, redemption or cross-product API exists. CREDIT_NAME, CREDIT_PLURAL and CREDIT_SYMBOL change presentation only. The test checkout is not an external PSP adapter.
+
+    php tools/commerce/seed.php
+    php tools/commerce/verify.php
+    php tools/commerce/concurrency.php
+    php bin/console portal:commerce:audit
+
+The audit runs one read-only SQL statement. A nonzero result needs review. Grants are keyed by order. Refund inputs are cumulative cents. Failed reversals never create negative balances. The simulated payment inbox can be retried with recover(). Historical Bonzai events must never be treated as simulator events.
+
+## Offline import
+
+Run extract.php from the legacy Uniflow root using a read-only account. REVIEWED_CATALOG_COPY=1 is only for reviewed, anonymized *_demo restores. Exclude all credentials, emails and sensitive metadata. Use a one-to-one customer ID to verified Portal UUID map. Never commit snapshots or mappings.
+
+    php tools/commerce/import.php --batch=250 --map=verified.json < snapshot.json
     php tools/commerce/import.php --batch=250 --apply --map=verified.json < snapshot.json
 
-Use a verified one-to-one customer ID to Portal UUID JSON object. No email matching. Run on a fresh isolated database for each snapshot. Compare counts and unresolved accounts, correct the source and retry immutable input. --stop=1 exercises a controlled interruption after one batch. Keep the staging area offline until every rejected row and all policy and pricing differences are resolved.
-
-## Semantics
-
-CreditLedger projects balances by source and destination from an append-only journal, serialized per wallet at PostgreSQL READ COMMITTED. No direct SQL access for clients. Grants and refunds are privileged actions. A confirmed sale uses a stable order reference. Refund notifications are cumulative EUR cents. Unavailable funds leave the event open for review. The fake checkout uses Sylius models for pricing, not a fully mapped Sylius order aggregate. No external callbacks. No recurring mandates. A worker for expired holds and manual review of stuck notifications are required before commercial use.
+Use --stop=3 to interrupt after three batches. Reuse an identical snapshot to resume. Conflicts require review. Orders and payments in the source stop extraction. Staged promotions are not activated. Control file digests, localized descriptions, tax and promotion rules separately before any cutover.

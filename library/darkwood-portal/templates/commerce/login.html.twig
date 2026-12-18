@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkwood · Recette</title>
+<link rel="stylesheet" href="/account/credits/tokens.css">
+<style>body{background:#091a28;color:#edf6ff;font:17px/1.6 var(--dw-font-sans);max-width:400px;margin:12vh auto;padding:24px}form{background:#102e47;padding:24px;border-radius:20px}input,button{box-sizing:border-box;display:block;width:100%;margin:8px 0 16px;padding:12px;border:0;border-radius:10px;font:inherit}button{background:#0865ca;color:white;cursor:pointer}small{color:#aecee3}</style>
+<h1>Darkwood</h1><form method="post">
+<h2>Mon portefeuille</h2><label>Identifiant<input name="username" autocomplete="username" required></label>
+<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+<button>Connexion</button><small>Recette locale · Paiements fictifs</small></form></html>
