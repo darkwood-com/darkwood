@@ -195,20 +195,15 @@ class ArticleTranslation implements Stringable
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
 
     /**
      * Set active.
-     *
-     * @param bool $active
      */
-    public function setActive($active): void
+    public function setActive(?bool $active): void
     {
         $this->active = $active;
     }

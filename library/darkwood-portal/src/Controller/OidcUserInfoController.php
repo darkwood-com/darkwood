@@ -54,7 +54,7 @@ final class OidcUserInfoController extends AbstractController
         $claims = ['sub' => $user->getUuid()];
         if (in_array('email', $scopes, true)) {
             $claims['email'] = (string) $user->getEmail();
-            $claims['email_verified'] = (bool) $user->isVerified();
+            $claims['email_verified'] = $user->isVerified();
         }
         if (in_array('profile', $scopes, true)) {
             $claims['preferred_username'] = $user->getUsername();

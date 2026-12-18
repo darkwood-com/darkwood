@@ -592,7 +592,7 @@ final class Codegen
         $val = $this->evalConstExpr($expr);
         if ($val !== null) {
             $this->emitInitializer(
-                new IntegerLiteral((int) $val, SourceLoc::unknown(), false, $type ?? IntCType::$instance),
+                new IntegerLiteral($val, SourceLoc::unknown(), false, $type ?? IntCType::$instance),
                 $size,
                 $type
             );

@@ -104,10 +104,8 @@ class Enemy
 
     /**
      * Set gold.
-     *
-     * @param int $gold
      */
-    public function setGold($gold): void
+    public function setGold(?int $gold): void
     {
         $this->gold = $gold;
     }
@@ -122,10 +120,8 @@ class Enemy
 
     /**
      * Set xp.
-     *
-     * @param int $xp
      */
-    public function setXp($xp): void
+    public function setXp(?int $xp): void
     {
         $this->xp = $xp;
     }
@@ -140,10 +136,8 @@ class Enemy
 
     /**
      * Set life.
-     *
-     * @param int $life
      */
-    public function setLife($life): void
+    public function setLife(?int $life): void
     {
         $this->life = $life;
     }
@@ -158,10 +152,8 @@ class Enemy
 
     /**
      * Set armor.
-     *
-     * @param int $armor
      */
-    public function setArmor($armor): void
+    public function setArmor(?int $armor): void
     {
         $this->armor = $armor;
     }
@@ -176,10 +168,8 @@ class Enemy
 
     /**
      * Set damageMin.
-     *
-     * @param int $damageMin
      */
-    public function setDamageMin($damageMin): void
+    public function setDamageMin(?int $damageMin): void
     {
         $this->damageMin = $damageMin;
     }
@@ -194,10 +184,8 @@ class Enemy
 
     /**
      * Set damageMax.
-     *
-     * @param int $damageMax
      */
-    public function setDamageMax($damageMax): void
+    public function setDamageMax(?int $damageMax): void
     {
         $this->damageMax = $damageMax;
     }
@@ -212,10 +200,8 @@ class Enemy
 
     /**
      * Set hitLuck.
-     *
-     * @param int $hitLuck
      */
-    public function setHitLuck($hitLuck): void
+    public function setHitLuck(?int $hitLuck): void
     {
         $this->hitLuck = $hitLuck;
     }
@@ -245,20 +231,15 @@ class Enemy
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(?string $title): void
     {
         $this->title = $title;
     }

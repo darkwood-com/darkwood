@@ -363,13 +363,13 @@ class DarkwoodGameService
         $index = (int) $index;
         $player = $this->getOrCreate($user);
         if ($index === 1) {
-            $player->setEquipment1(null);
+            $player->setEquipment1();
             $player->setEquipment1IsUse(false);
         } elseif ($index === 2) {
-            $player->setEquipment2(null);
+            $player->setEquipment2();
             $player->setEquipment2IsUse(false);
         } elseif ($index === 3) {
-            $player->setEquipment3(null);
+            $player->setEquipment3();
             $player->setEquipment3IsUse(false);
         }
 
@@ -538,11 +538,11 @@ class DarkwoodGameService
 
         $player->setGold($newGold);
         $player->setSword($sword);
-        $player->setEquipment1(null);
+        $player->setEquipment1();
         $player->setEquipment1IsUse(false);
-        $player->setEquipment2(null);
+        $player->setEquipment2();
         $player->setEquipment2IsUse(false);
-        $player->setEquipment3(null);
+        $player->setEquipment3();
         $player->setEquipment3IsUse(false);
 
         $this->em->flush();
@@ -555,11 +555,11 @@ class DarkwoodGameService
         $newGold = $player->getGold() + $swordInfo['sellPrice'];
         $player->setGold($newGold);
         $player->setSword($this->swordRepository->findDefault());
-        $player->setEquipment1(null);
+        $player->setEquipment1();
         $player->setEquipment1IsUse(false);
-        $player->setEquipment2(null);
+        $player->setEquipment2();
         $player->setEquipment2IsUse(false);
-        $player->setEquipment3(null);
+        $player->setEquipment3();
         $player->setEquipment3IsUse(false);
 
         $this->em->flush();
@@ -669,7 +669,7 @@ class DarkwoodGameService
         $session = $this->getSession($user);
         $result = ['mode' => null];
         if ($player->getLifeMin() <= 0) {
-            $player->setLastFight(null);
+            $player->setLastFight();
             $session = null;
             $result = ['lose_xp' => 0, 'lose_gold' => 0, 'enemy' => $enemy, 'lose_stats' => self::DEATH_LOSE_STATS];
             $result['lose_xp'] = (int) (self::DEATH_LOSE_STATS * $enemy->getXp());
@@ -687,7 +687,7 @@ class DarkwoodGameService
 
             $result = ['mode' => 'player_death', 'result' => $result];
         } elseif ($session['enemy_current_life'] <= 0) {
-            $player->setLastFight(null);
+            $player->setLastFight();
             // set player max fight
             $maxEnemy = $player->getMaxFight();
             if (!$maxEnemy instanceof Enemy || $enemy->getXp() > $maxEnemy->getXp()) {

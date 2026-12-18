@@ -29,7 +29,7 @@ final class ContactTelegramMessage
 
         $user = $contact->getUser();
         if ($user instanceof User) {
-            $lines[] = sprintf('User: #%d (%s)', (int) $user->getId(), (string) $user->getUsername());
+            $lines[] = sprintf('User: #%d (%s)', (int) $user->getId(), $user->getUsername());
         }
 
         if (null !== $contact->getId()) {

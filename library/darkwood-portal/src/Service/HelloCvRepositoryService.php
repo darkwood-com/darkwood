@@ -167,7 +167,7 @@ final readonly class HelloCvRepositoryService
      */
     private function anyContains(array $haystacks, string $q): bool
     {
-        return array_any($haystacks, static fn (string $text): bool => $text !== '' && str_contains(mb_strtolower((string) $text), $q));
+        return array_any($haystacks, static fn (string $text): bool => $text !== '' && str_contains(mb_strtolower($text), $q));
     }
 
     private function buildProfile(): HelloCvProfile

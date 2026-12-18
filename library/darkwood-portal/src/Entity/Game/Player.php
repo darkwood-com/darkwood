@@ -144,10 +144,8 @@ class Player
 
     /**
      * Set lifeMin.
-     *
-     * @param int $lifeMin
      */
-    public function setLifeMin($lifeMin): void
+    public function setLifeMin(?int $lifeMin): void
     {
         $this->lifeMin = $lifeMin;
     }
@@ -162,10 +160,8 @@ class Player
 
     /**
      * Set lifeMax.
-     *
-     * @param int $lifeMax
      */
-    public function setLifeMax($lifeMax): void
+    public function setLifeMax(?int $lifeMax): void
     {
         $this->lifeMax = $lifeMax;
     }
@@ -180,10 +176,8 @@ class Player
 
     /**
      * Set xp.
-     *
-     * @param int $xp
      */
-    public function setXp($xp): void
+    public function setXp(?int $xp): void
     {
         $this->xp = $xp;
     }
@@ -198,10 +192,8 @@ class Player
 
     /**
      * Set gold.
-     *
-     * @param int $gold
      */
-    public function setGold($gold): void
+    public function setGold(?int $gold): void
     {
         $this->gold = $gold;
     }
@@ -216,10 +208,8 @@ class Player
 
     /**
      * Set strength.
-     *
-     * @param int $strength
      */
-    public function setStrength($strength): void
+    public function setStrength(?int $strength): void
     {
         $this->strength = $strength;
     }
@@ -234,10 +224,8 @@ class Player
 
     /**
      * Set dexterity.
-     *
-     * @param int $dexterity
      */
-    public function setDexterity($dexterity): void
+    public function setDexterity(?int $dexterity): void
     {
         $this->dexterity = $dexterity;
     }
@@ -252,10 +240,8 @@ class Player
 
     /**
      * Set vitality.
-     *
-     * @param int $vitality
      */
-    public function setVitality($vitality): void
+    public function setVitality(?int $vitality): void
     {
         $this->vitality = $vitality;
     }
@@ -270,10 +256,8 @@ class Player
 
     /**
      * Set equipment1IsUse.
-     *
-     * @param bool $equipment1IsUse
      */
-    public function setEquipment1IsUse($equipment1IsUse): void
+    public function setEquipment1IsUse(?bool $equipment1IsUse): void
     {
         $this->equipment1IsUse = $equipment1IsUse;
     }
@@ -288,10 +272,8 @@ class Player
 
     /**
      * Set equipment2IsUse.
-     *
-     * @param bool $equipment2IsUse
      */
-    public function setEquipment2IsUse($equipment2IsUse): void
+    public function setEquipment2IsUse(?bool $equipment2IsUse): void
     {
         $this->equipment2IsUse = $equipment2IsUse;
     }
@@ -306,10 +288,8 @@ class Player
 
     /**
      * Set equipment3IsUse.
-     *
-     * @param bool $equipment3IsUse
      */
-    public function setEquipment3IsUse($equipment3IsUse): void
+    public function setEquipment3IsUse(?bool $equipment3IsUse): void
     {
         $this->equipment3IsUse = $equipment3IsUse;
     }
@@ -526,10 +506,8 @@ class Player
 
     /**
      * Set dailyBattleVictories.
-     *
-     * @param int $dailyBattleVictories
      */
-    public function setDailyBattleVictories($dailyBattleVictories): void
+    public function setDailyBattleVictories(?int $dailyBattleVictories): void
     {
         $this->dailyBattleVictories = $dailyBattleVictories;
     }
@@ -544,10 +522,8 @@ class Player
 
     /**
      * Set dailyBattleDefeats.
-     *
-     * @param int $dailyBattleDefeats
      */
-    public function setDailyBattleDefeats($dailyBattleDefeats): void
+    public function setDailyBattleDefeats(?int $dailyBattleDefeats): void
     {
         $this->dailyBattleDefeats = $dailyBattleDefeats;
     }

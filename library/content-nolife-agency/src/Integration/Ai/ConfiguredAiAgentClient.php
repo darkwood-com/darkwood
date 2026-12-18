@@ -33,7 +33,7 @@ final readonly class ConfiguredAiAgentClient implements AiAgentClient
         return match ($this->adapter ?? 'null') {
             'symfony_ai' => $this->symfonyAiClient,
             'null' => $this->nullAiClient,
-            default => throw new \RuntimeException(sprintf('Unsupported NOLIFE_AI_ADAPTER value "%s". Expected "null" or "symfony_ai".', (string) $this->adapter)),
+            default => throw new \RuntimeException(sprintf('Unsupported NOLIFE_AI_ADAPTER value "%s". Expected "null" or "symfony_ai".', $this->adapter)),
         };
     }
 }

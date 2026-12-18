@@ -51,10 +51,8 @@ abstract class Comment
 
     /**
      * Set content.
-     *
-     * @param string $content
      */
-    public function setContent($content): void
+    public function setContent(?string $content): void
     {
         $this->content = $content;
     }
@@ -101,10 +99,8 @@ abstract class Comment
 
     /**
      * Set active.
-     *
-     * @param bool $active
      */
-    public function setActive($active): void
+    public function setActive(?bool $active): void
     {
         $this->active = $active;
     }

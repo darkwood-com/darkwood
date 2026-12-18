@@ -39,10 +39,8 @@ class LevelUp
 
     /**
      * Set level.
-     *
-     * @param int $level
      */
-    public function setLevel($level): void
+    public function setLevel(?int $level): void
     {
         $this->level = $level;
     }
@@ -57,10 +55,8 @@ class LevelUp
 
     /**
      * Set xp.
-     *
-     * @param int $xp
      */
-    public function setXp($xp): void
+    public function setXp(?int $xp): void
     {
         $this->xp = $xp;
     }

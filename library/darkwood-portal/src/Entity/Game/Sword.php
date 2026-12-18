@@ -86,10 +86,8 @@ class Sword
 
     /**
      * Set price.
-     *
-     * @param int $price
      */
-    public function setPrice($price): void
+    public function setPrice(?int $price): void
     {
         $this->price = $price;
     }
@@ -104,10 +102,8 @@ class Sword
 
     /**
      * Set damageMin.
-     *
-     * @param int $damageMin
      */
-    public function setDamageMin($damageMin): void
+    public function setDamageMin(?int $damageMin): void
     {
         $this->damageMin = $damageMin;
     }
@@ -122,10 +118,8 @@ class Sword
 
     /**
      * Set damageMax.
-     *
-     * @param int $damageMax
      */
-    public function setDamageMax($damageMax): void
+    public function setDamageMax(?int $damageMax): void
     {
         $this->damageMax = $damageMax;
     }
@@ -140,10 +134,8 @@ class Sword
 
     /**
      * Set requiredStrength.
-     *
-     * @param int $requiredStrength
      */
-    public function setRequiredStrength($requiredStrength): void
+    public function setRequiredStrength(?int $requiredStrength): void
     {
         $this->requiredStrength = $requiredStrength;
     }
@@ -173,20 +165,15 @@ class Sword
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(?string $title): void
     {
         $this->title = $title;
     }

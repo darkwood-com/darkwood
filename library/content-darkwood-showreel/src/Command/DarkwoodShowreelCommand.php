@@ -19,7 +19,7 @@ final class DarkwoodShowreelCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('duration', null, InputOption::VALUE_REQUIRED, 'Playback duration in seconds. Defaults to the full soundtrack duration.', null)
+            ->addOption('duration', null, InputOption::VALUE_REQUIRED, 'Playback duration in seconds. Defaults to the full soundtrack duration.')
             ->addOption('loop', null, InputOption::VALUE_NONE, 'Restart automatically when the reel reaches the end.')
         ;
     }

@@ -25,6 +25,6 @@ class ApiKeyRepository extends ServiceEntityRepository
 
     public function findOneByKeyHash(string $keyHash): ?ApiKey
     {
-        return $this->findOneBy(['keyHash' => $keyHash], null);
+        return $this->findOneBy(['keyHash' => $keyHash]);
     }
 }

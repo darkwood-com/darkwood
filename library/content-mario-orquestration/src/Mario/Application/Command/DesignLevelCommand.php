@@ -67,7 +67,7 @@ final class DesignLevelCommand extends Command
             }
             $evidence = ['mode' => 'real_ai', 'agent' => $agent->getName(), 'sdk' => 'mcp/sdk', 'tool_calls' => $calls, 'summary' => $summary, 'duration_seconds' => round(microtime(true) - $started, 3), 'generated_at' => gmdate(DATE_ATOM)];
             $output->writeln('MCP tools/call: generate_original_level | mode: real_ai | geometry: valid');
-            $output->writeln((string) $summary);
+            $output->writeln($summary);
             $output->writeln('Geometry checks do not establish playability.');
             if ($input->getOption('approve-export')) {
                 $directory = (new LevelPreviewExporter())->write($calls[0]['result']['level'], $evidence, $this->projectDir.'/var/mario-design');

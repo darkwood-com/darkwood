@@ -214,10 +214,8 @@ class PageTranslation implements Stringable
 
     /**
      * Set description.
-     *
-     * @param string $description
      */
-    public function setDescription($description): void
+    public function setDescription(?string $description): void
     {
         $this->description = $description;
     }
@@ -257,10 +255,7 @@ class PageTranslation implements Stringable
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
@@ -282,10 +277,7 @@ class PageTranslation implements Stringable
         return $this->thumbnailImageName;
     }
 
-    /**
-     * @param string $thumbnailImageName
-     */
-    public function setThumbnailImageName($thumbnailImageName): void
+    public function setThumbnailImageName(?string $thumbnailImageName): void
     {
         $this->thumbnailImageName = $thumbnailImageName;
     }
@@ -397,10 +389,7 @@ class PageTranslation implements Stringable
         return $this->twitterImageName;
     }
 
-    /**
-     * @param string $twitterImageName
-     */
-    public function setTwitterImageName($twitterImageName): void
+    public function setTwitterImageName(?string $twitterImageName): void
     {
         $this->twitterImageName = $twitterImageName;
     }
@@ -455,20 +444,15 @@ class PageTranslation implements Stringable
         return $this->ogImageName;
     }
 
-    /**
-     * @param string $ogImageName
-     */
-    public function setOgImageName($ogImageName): void
+    public function setOgImageName(?string $ogImageName): void
     {
         $this->ogImageName = $ogImageName;
     }
 
     /**
      * Set active.
-     *
-     * @param bool $active
      */
-    public function setActive($active): void
+    public function setActive(?bool $active): void
     {
         $this->active = $active;
     }

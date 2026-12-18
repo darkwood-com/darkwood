@@ -151,7 +151,7 @@ final class Lexer
 
   private function isWhitespace(int $b): bool
   {
-    return $b === 0x20 || $b === 0x09 || $b === 0x0A || $b === 0x0D || $b === 0x0B || $b === 0x0C;
+    return in_array($b, [0x20, 0x09, 0x0A, 0x0D, 0x0B, 0x0C], true);
   }
 
   private function isDigit(int $b): bool
@@ -177,7 +177,7 @@ final class Lexer
   /** Check if byte is a literal prefix character: L, u, U (not u8 for now). */
   private function isLiteralPrefix(int $b): bool
   {
-    return $b === 0x4C || $b === 0x75 || $b === 0x55; // L u U
+    return in_array($b, [0x4C, 0x75, 0x55], true); // L u U
   }
 
   private function skipLineComment(): void

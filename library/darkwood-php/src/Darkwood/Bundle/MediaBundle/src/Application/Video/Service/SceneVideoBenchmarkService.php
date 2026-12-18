@@ -108,7 +108,7 @@ final readonly class SceneVideoBenchmarkService
      */
     private function generateVideo(Scene $scene, Asset $asset, string $prompt, string $targetPath, array $extraOptions = []): bool
     {
-        $asset->markProcessing(null);
+        $asset->markProcessing();
 
         try {
             $result = $this->videoProvider->generateVideo($prompt, array_merge([

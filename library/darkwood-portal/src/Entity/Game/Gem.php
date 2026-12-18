@@ -83,10 +83,8 @@ class Gem
 
     /**
      * Set power.
-     *
-     * @param int $power
      */
-    public function setPower($power): void
+    public function setPower(?int $power): void
     {
         $this->power = $power;
     }
@@ -116,10 +114,7 @@ class Gem
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }

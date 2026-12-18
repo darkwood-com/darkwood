@@ -101,7 +101,7 @@ final readonly class Controller
         $state = $query->getString('state');
         $refresh = !$state && !in_array($screen, ['settings', 'saved'], true)
             && (time() - $data['time'] > 900 || ($screen === 'article' && !$article) || ($screen === 'blog' && !isset($data['pages'][$page])));
-        $body = $this->twig->render('portal.html.twig', compact('data', 'locale', 'theme', 'screen', 'page', 'article', 'product', 'stories', 'stars', 'route', 'state', 'refresh') + [
+        $body = $this->twig->render('portal.html.twig', ['data' => $data, 'locale' => $locale, 'theme' => $theme, 'screen' => $screen, 'page' => $page, 'article' => $article, 'product' => $product, 'stories' => $stories, 'stars' => $stars, 'route' => $route, 'state' => $state, 'refresh' => $refresh] + [
             'target' => $this->sync->target, 'languages' => self::LANGS, 'themes' => self::THEMES,
             'blocks' => $article ? $this->blocks($article, $data['articles']) : [],
             'next' => count($ids) === Sync::PAGE && $page < 16000,

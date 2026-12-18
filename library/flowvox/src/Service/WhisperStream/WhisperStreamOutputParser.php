@@ -35,7 +35,7 @@ final class WhisperStreamOutputParser
         $chunk = preg_replace('/\x1b\[[0-9;?]*[ -\/]*[@-~]/', '', $chunk) ?? $chunk;
         if (!str_contains($chunk, "\n") && str_contains($chunk, "\r")) {
             $parts = explode("\r", $chunk);
-            $chunk = (string) end($parts);
+            $chunk = end($parts);
         }
 
         $newPartials = [];

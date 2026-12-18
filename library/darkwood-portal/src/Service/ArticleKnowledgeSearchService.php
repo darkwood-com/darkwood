@@ -43,7 +43,7 @@ final readonly class ArticleKnowledgeSearchService
             }
 
             $translation = $article->getOneTranslation($locale);
-            $title = (string) $translation->getTitle();
+            $title = $translation->getTitle();
             $content = in_array($article->getType(), [ArticleType::Watch, ArticleType::Creator], true)
                 ? ($article->isPremium() && !$canReadPremium ? '' : (string) ($translation->getPremiumContent() ?? $translation->getContent() ?? ''))
                 : (string) ($translation->getContent() ?? '');

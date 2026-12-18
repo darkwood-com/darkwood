@@ -56,7 +56,7 @@ final class SupervisionBudget
     public function clampConcurrency(int $requested): int
     {
         if (function_exists('clamp')) {
-            return (int) clamp($requested, 1, $this->max);
+            return clamp($requested, 1, $this->max);
         }
 
         return max(1, min($requested, $this->max));

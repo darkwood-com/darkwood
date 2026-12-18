@@ -39,7 +39,7 @@ final readonly class OidcUserClaimsSubscriber
 
         $event->setClaims([
             'email' => (string) $user->getEmail(),
-            'email_verified' => (bool) $user->isVerified(),
+            'email_verified' => $user->isVerified(),
             'preferred_username' => $user->getUsername(),
             'given_name' => $user->getFirstname(),
             'family_name' => $user->getLastname(),

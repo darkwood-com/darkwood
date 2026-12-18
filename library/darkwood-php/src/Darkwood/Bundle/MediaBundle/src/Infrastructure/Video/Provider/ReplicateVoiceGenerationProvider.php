@@ -93,8 +93,6 @@ final readonly class ReplicateVoiceGenerationProvider implements VoiceGeneration
                 $predictionId,
                 $model,
                 $status,
-                null,
-                null,
             );
         }
 
@@ -110,7 +108,6 @@ final readonly class ReplicateVoiceGenerationProvider implements VoiceGeneration
                 $model,
                 $status,
                 $remoteError,
-                null,
             );
         }
 
@@ -320,7 +317,6 @@ final readonly class ReplicateVoiceGenerationProvider implements VoiceGeneration
                     $model,
                     'poll_timeout',
                     sprintf('timeout_seconds=%d', $maxDuration),
-                    null,
                 );
             }
 
@@ -343,7 +339,6 @@ final readonly class ReplicateVoiceGenerationProvider implements VoiceGeneration
                     $model,
                     'poll_exhausted',
                     $status !== '' ? 'last_status=' . $status : null,
-                    null,
                 );
             }
 

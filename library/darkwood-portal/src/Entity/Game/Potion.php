@@ -80,10 +80,8 @@ class Potion
 
     /**
      * Set price.
-     *
-     * @param int $price
      */
-    public function setPrice($price): void
+    public function setPrice(?int $price): void
     {
         $this->price = $price;
     }
@@ -98,10 +96,8 @@ class Potion
 
     /**
      * Set life.
-     *
-     * @param int $life
      */
-    public function setLife($life): void
+    public function setLife(?int $life): void
     {
         $this->life = $life;
     }
@@ -131,20 +127,15 @@ class Potion
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(?string $title): void
     {
         $this->title = $title;
     }

@@ -99,10 +99,8 @@ class Contact
 
     /**
      * Set content.
-     *
-     * @param string $content
      */
-    public function setContent($content): void
+    public function setContent(?string $content): void
     {
         $this->content = $content;
     }

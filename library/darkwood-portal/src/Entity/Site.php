@@ -98,10 +98,8 @@ class Site implements Stringable
 
     /**
      * Set name.
-     *
-     * @param string $name
      */
-    public function setName($name): void
+    public function setName(?string $name): void
     {
         $this->name = $name;
     }
@@ -134,10 +132,8 @@ class Site implements Stringable
 
     /**
      * Set host.
-     *
-     * @param string $host
      */
-    public function setHost($host): void
+    public function setHost(?string $host): void
     {
         $this->host = $host;
     }
@@ -155,10 +151,7 @@ class Site implements Stringable
         return $this->position;
     }
 
-    /**
-     * @param int $position
-     */
-    public function setPosition($position): void
+    public function setPosition(?int $position): void
     {
         $this->position = $position;
     }
@@ -208,10 +201,7 @@ class Site implements Stringable
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }

@@ -56,7 +56,7 @@ final readonly class AgentRunner
         $this->audit($runId, $agentKey, $requester, $projectKey, AuditEventType::AgentRunRequested, null, 'Agent run requested.');
         $this->audit($runId, $agentKey, $requester, $projectKey, AuditEventType::PolicyCheckStarted, null, 'Pre-flight policy checks started.');
 
-        $preContext = new AuditContext($runId, $agentKey, $requester, $projectKey, null);
+        $preContext = new AuditContext($runId, $agentKey, $requester, $projectKey);
         $preDecision = $this->policyEngine->evaluate($preContext, $input);
         if ($preDecision->isRejected()) {
             $this->audit($runId, $agentKey, $requester, $projectKey, AuditEventType::PolicyCheckFailed, null, 'Pre-flight policy checks failed.', $this->violationMeta($preDecision));

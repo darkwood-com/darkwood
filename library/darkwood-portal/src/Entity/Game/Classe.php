@@ -77,10 +77,7 @@ class Classe
         return $this->strength;
     }
 
-    /**
-     * @param int $strength
-     */
-    public function setStrength($strength): void
+    public function setStrength(?int $strength): void
     {
         $this->strength = $strength;
     }
@@ -90,10 +87,7 @@ class Classe
         return $this->dexterity;
     }
 
-    /**
-     * @param int $dexterity
-     */
-    public function setDexterity($dexterity): void
+    public function setDexterity(?int $dexterity): void
     {
         $this->dexterity = $dexterity;
     }
@@ -103,10 +97,7 @@ class Classe
         return $this->vitality;
     }
 
-    /**
-     * @param int $vitality
-     */
-    public function setVitality($vitality): void
+    public function setVitality(?int $vitality): void
     {
         $this->vitality = $vitality;
     }
@@ -128,20 +119,15 @@ class Classe
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(?string $title): void
     {
         $this->title = $title;
     }

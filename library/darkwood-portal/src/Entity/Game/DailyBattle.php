@@ -50,10 +50,8 @@ class DailyBattle
 
     /**
      * Set status.
-     *
-     * @param int $status
      */
-    public function setStatus($status): void
+    public function setStatus(?int $status): void
     {
         $this->status = $status;
     }

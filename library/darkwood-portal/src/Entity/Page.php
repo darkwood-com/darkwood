@@ -116,7 +116,7 @@ class Page implements Stringable
     public function removeTranslation(PageTranslation $translations): void
     {
         $this->translations->removeElement($translations);
-        $translations->setPage(null);
+        $translations->setPage();
     }
 
     /**
@@ -189,7 +189,7 @@ class Page implements Stringable
     public function removeComment(Comment $comment): void
     {
         $this->comments->removeElement($comment);
-        $comment->setPage(null);
+        $comment->setPage();
     }
 
     /**

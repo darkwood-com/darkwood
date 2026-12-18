@@ -42,7 +42,7 @@ final class DarkwoodArchiveCreateCommand extends Command
 
     protected function configure(): void
     {
-        $this->addOption('date', null, InputOption::VALUE_REQUIRED, 'UTC date YYYY-MM-DD', null);
+        $this->addOption('date', null, InputOption::VALUE_REQUIRED, 'UTC date YYYY-MM-DD');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -70,7 +70,7 @@ final class DarkwoodArchiveCreateCommand extends Command
         }
 
         $request = new Request();
-        $result = $this->gameService->play($request, null, null);
+        $result = $this->gameService->play($request, null);
 
         if ($result instanceof Response) {
             $io->error('State endpoint returned a redirect/response; cannot snapshot.');

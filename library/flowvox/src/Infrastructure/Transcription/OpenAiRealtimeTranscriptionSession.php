@@ -190,9 +190,7 @@ final class OpenAiRealtimeTranscriptionSession implements RealtimeSessionInterfa
         }
 
         if (
-            $type === 'conversation.item.input_audio_transcription.completed'
-            || $type === 'conversation.item.input_audio_transcription.segment'
-            || $type === 'transcript.text.done'
+            in_array($type, ['conversation.item.input_audio_transcription.completed', 'conversation.item.input_audio_transcription.segment', 'transcript.text.done'], true)
         ) {
             $transcript = trim((string) ($data['transcript'] ?? $data['text'] ?? ''));
             if ($transcript === '') {

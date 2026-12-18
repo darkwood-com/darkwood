@@ -31,7 +31,7 @@ class DarkwoodArchiveRepository extends ServiceEntityRepository
             return null;
         }
 
-        return $this->findOneBy(['archiveDate' => $date], null);
+        return $this->findOneBy(['archiveDate' => $date]);
     }
 
     /** @return DarkwoodArchive[] */

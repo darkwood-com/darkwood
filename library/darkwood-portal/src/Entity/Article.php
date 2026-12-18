@@ -153,7 +153,7 @@ class Article implements Stringable
     public function removeTranslation(ArticleTranslation $translations): void
     {
         $this->translations->removeElement($translations);
-        $translations->setArticle(null);
+        $translations->setArticle();
     }
 
     /**
@@ -198,7 +198,7 @@ class Article implements Stringable
     public function removeComment(CommentArticle $comments): void
     {
         $this->comments->removeElement($comments);
-        $comments->setArticle(null);
+        $comments->setArticle();
     }
 
     /**

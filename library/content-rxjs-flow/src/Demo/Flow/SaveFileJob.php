@@ -62,7 +62,7 @@ final readonly class SaveFileJob implements JobInterface
     {
         $path = parse_url($url, PHP_URL_PATH);
         $base = is_string($path) ? basename($path) : '';
-        if ($base === '' || $base === '/' || $base === '.') {
+        if (in_array($base, ['', '/', '.'], true)) {
             $base = 'image.bin';
         }
 

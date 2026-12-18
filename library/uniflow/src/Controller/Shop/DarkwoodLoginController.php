@@ -94,8 +94,8 @@ final class DarkwoodLoginController extends AbstractController
                 $user = new ShopUser();
                 $user->setCustomer($customer);
                 $user->setDarkwoodUid($identity['id']);
-                $user->setUsername((string) $user->getUid());
-                $user->setUsernameCanonical((string) $user->getUid());
+                $user->setUsername($user->getUid());
+                $user->setUsernameCanonical($user->getUid());
                 $user->setEnabled(true);
                 $entityManager->persist($customer);
                 $entityManager->persist($user);

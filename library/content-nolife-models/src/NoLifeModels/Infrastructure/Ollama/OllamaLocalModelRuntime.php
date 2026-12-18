@@ -81,7 +81,6 @@ final readonly class OllamaLocalModelRuntime implements LocalModelRuntimeInterfa
                 '',
                 $e->getMessage(),
                 $metrics,
-                null,
             );
         }
     }

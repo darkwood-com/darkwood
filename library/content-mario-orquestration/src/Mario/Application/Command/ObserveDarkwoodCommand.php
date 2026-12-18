@@ -40,7 +40,7 @@ final class ObserveDarkwoodCommand extends Command
         $key = $env('OPENAI_API_KEY');
         $apiKey = $env('DARKWOOD_GAME_API_KEY');
         $jwt = $env('DARKWOOD_GAME_JWT');
-        if ('' === $key || '' === $apiKey || '' === $jwt) {
+        if (in_array('', [$key, $apiKey, $jwt], true)) {
             $output->writeln('<error>OPENAI_API_KEY, DARKWOOD_GAME_API_KEY and DARKWOOD_GAME_JWT must be provided through the environment.</error>');
 
             return Command::FAILURE;

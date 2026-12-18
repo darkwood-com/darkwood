@@ -141,6 +141,11 @@ Use --all in place of the card for the full inventory.
 | dead-code-private | Private method parameters and closure captures | Blocking, read-only |
 | strict-types | SafeDeclareStrictTypes where compatible | Blocking, read-only |
 | public-signatures | Selected return type rules, including narrowed object returns | Blocking, read-only |
+| casts | Remove redundant casts when types are known | Blocking, read-only |
+| comparisons | Group repeated equality checks with in_array | Blocking, read-only |
+| compact | Replace literal compact calls with explicit arrays | Blocking, read-only |
+| null-defaults | Omit redundant null arguments with a null default | Blocking, read-only |
+| property-parameters | Infer parameter types from typed properties | Blocking, read-only |
 | experimental | Code quality, dead code and type declarations | Advisory |
 | combined | Standard and experimental in one Rector run | Advisory. Compare interactions with a clean standard run before promoting a rule. |
 
@@ -151,6 +156,10 @@ Keep the lists disjoint. Check that the combined prepared sets still cover the
 standard list after a lock update with Rector's list-rules command.
 Review attribute argument order when using reflection, closure return paths
 and array types before accepting changes. Check return covariance, subclasses, scalar coercion and callback input types.
+For example, run `--profile=null-defaults` or `--rector-profile=property-parameters`
+to review a P8 group separately. Verify argument counts, named arguments,
+nullable setters, inherited methods and any consumers outside the repository.
+Check repeated expressions for side effects and preserve comparison strictness.
 Do not remove public parameters based solely on a local call graph.
 The Jev bridge enforces non-strict files through its own PHPStan extension.
 The Flow driver requires the timer identifier documented by

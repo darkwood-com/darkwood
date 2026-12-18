@@ -49,8 +49,8 @@ final readonly class SceneGenerationService
         $videoAsset = $this->findOrCreateVideoAsset($scene, $videoProviderOptions);
 
         if ($this->shouldParallelizeVoiceAndVideo($definition)) {
-            $voiceAsset->markProcessing(null);
-            $videoAsset->markProcessing(null);
+            $voiceAsset->markProcessing();
+            $videoAsset->markProcessing();
             [$voiceOut, $videoOut] = Fork::new()->run(
                 fn (): array => $this->forkExecuteVoice($definition->narration, $voicePath, $scene->id(), $scene->number()),
                 fn (): array => $this->forkExecuteVideo(
@@ -352,7 +352,7 @@ final readonly class SceneGenerationService
 
     private function generateVoice(Scene $scene, Asset $asset, string $narration, string $targetPath): bool
     {
-        $asset->markProcessing(null);
+        $asset->markProcessing();
 
         try {
             $result = $this->voiceProvider->generateVoice($narration, [
@@ -382,7 +382,7 @@ final readonly class SceneGenerationService
      */
     private function generateVideo(Scene $scene, Asset $asset, string $prompt, string $targetPath, array $extraOptions = []): bool
     {
-        $asset->markProcessing(null);
+        $asset->markProcessing();
 
         try {
             $result = $this->videoProvider->generateVideo($prompt, array_merge([

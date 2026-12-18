@@ -88,7 +88,7 @@ final class JsonOptimizer
                 }
 
                 if ($this->isNoiseKey($key)) {
-                    if ($item === null || $item === '' || $item === []) {
+                    if (in_array($item, [null, '', []], true)) {
                         continue;
                     }
                     $placeholder = '{{REF_' . count($omissions) . '}}';
@@ -103,12 +103,12 @@ final class JsonOptimizer
                 }
             }
 
-            if ($item === null || $item === '' || $item === []) {
+            if (in_array($item, [null, '', []], true)) {
                 continue;
             }
 
             $cleaned = $this->clean($item, $omissions, $paddingBucket);
-            if ($cleaned === null || $cleaned === '' || $cleaned === []) {
+            if (in_array($cleaned, [null, '', []], true)) {
                 continue;
             }
 

@@ -24,7 +24,7 @@ final class ReplicatePredictionFailedException extends RuntimeException
         private readonly ?string $remoteError = null,
         private readonly ?string $replicatePreset = null,
     ) {
-        parent::__construct($message, 0, null);
+        parent::__construct($message);
     }
 
     public function predictionId(): string

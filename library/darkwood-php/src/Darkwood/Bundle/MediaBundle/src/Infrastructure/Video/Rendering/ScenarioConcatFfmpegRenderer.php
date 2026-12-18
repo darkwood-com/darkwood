@@ -294,7 +294,7 @@ final readonly class ScenarioConcatFfmpegRenderer
             1 => ['pipe', 'w'],
             2 => ['pipe', 'w'],
         ];
-        $process = proc_open($command, $descriptorspec, $pipes, null, null);
+        $process = proc_open($command, $descriptorspec, $pipes);
         if (!is_resource($process)) {
             return false;
         }

@@ -76,7 +76,7 @@ class Tag implements Stringable
     public function removeTranslation(TagTranslation $translations): void
     {
         $this->translations->removeElement($translations);
-        $translations->setTag(null);
+        $translations->setTag();
     }
 
     /**

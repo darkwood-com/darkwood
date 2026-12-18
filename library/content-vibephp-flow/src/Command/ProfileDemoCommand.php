@@ -37,7 +37,7 @@ final class ProfileDemoCommand extends Command implements SignalableCommandInter
     protected function configure(): void
     {
         $this
-            ->addOption('limit', 'l', InputOption::VALUE_REQUIRED, 'Process N messages then exit', null)
+            ->addOption('limit', 'l', InputOption::VALUE_REQUIRED, 'Process N messages then exit')
             ->addOption('sleep', 's', InputOption::VALUE_REQUIRED, 'Idle seconds when queue is empty', '1');
     }
 

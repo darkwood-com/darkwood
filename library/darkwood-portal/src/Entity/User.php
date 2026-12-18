@@ -262,7 +262,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
         return (string) $this->username;
     }
 
-    public function setUsername($username): self
+    public function setUsername(?string $username): self
     {
         $this->username = $username;
 
@@ -489,10 +489,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
         return $this->imageName;
     }
 
-    /**
-     * @param string $imageName
-     */
-    public function setImageName($imageName): void
+    public function setImageName(?string $imageName): void
     {
         $this->imageName = $imageName;
     }
@@ -502,10 +499,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
         return $this->facebookId;
     }
 
-    /**
-     * @param string $facebookId
-     */
-    public function setFacebookId($facebookId): void
+    public function setFacebookId(?string $facebookId): void
     {
         $this->facebookId = $facebookId;
     }
@@ -535,7 +529,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     public function removeComment(Comment $comment): void
     {
         $this->comments->removeElement($comment);
-        $comment->setUser(null);
+        $comment->setUser();
     }
 
     /**
@@ -563,7 +557,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     public function removeContact(Contact $contact): void
     {
         $this->contacts->removeElement($contact);
-        $contact->setUser(null);
+        $contact->setUser();
     }
 
     /**

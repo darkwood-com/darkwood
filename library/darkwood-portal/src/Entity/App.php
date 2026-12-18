@@ -63,7 +63,7 @@ class App extends Page
     public function removeContent(AppContent $content): void
     {
         $this->contents->removeElement($content);
-        $content->setApp(null);
+        $content->setApp();
     }
 
     /**
@@ -93,10 +93,7 @@ class App extends Page
         return $this->bannerName;
     }
 
-    /**
-     * @param string $bannerName
-     */
-    public function setBannerName($bannerName): void
+    public function setBannerName(?string $bannerName): void
     {
         $this->bannerName = $bannerName;
     }
@@ -106,10 +103,7 @@ class App extends Page
         return $this->theme;
     }
 
-    /**
-     * @param string $theme
-     */
-    public function setTheme($theme): void
+    public function setTheme(?string $theme): void
     {
         $this->theme = $theme;
     }
