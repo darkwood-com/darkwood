@@ -6,6 +6,9 @@ namespace App\Commerce;
 
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
+use Symfony\Component\Uid\Uuid;
 use Twig\Attribute\AsTwigFunction;
 
 final readonly class WalletAccess
@@ -19,7 +22,25 @@ final readonly class WalletAccess
 
     public function eligible(): bool
     {
-        return self::enabled() && $this->security->isGranted(getenv('PORTAL_WALLET_ALL') === '1' ? 'ROLE_USER' : 'ROLE_SUPER_ADMIN');
+        $uid = getenv('PORTAL_WALLET_UID');
+        if (!self::enabled() || !$uid || !Uuid::isValid($uid) || !$this->security->isGranted('IS_AUTHENTICATED_FULLY') || !$this->security->isGranted('ROLE_SUPER_ADMIN')) {
+            return false;
+        }
+        $user = $this->security->getUser();
+
+        return $user instanceof User && $user->isEnabled() && hash_equals($uid, $user->getUuid());
+    }
+
+    #[AsEventListener(priority: -1024)]
+    public function protect(ResponseEvent $event): void
+    {
+        if (self::enabled() && $event->getRequest()->hasPreviousSession()) {
+            $response = $event->getResponse();
+            $response->setPrivate();
+            $response->headers->addCacheControlDirective('no-store');
+            $response->headers->removeCacheControlDirective('s-maxage');
+            $response->setVary('Cookie', false);
+        }
     }
 
     /** @return null|array{amount:int,label:string,symbol:string} */

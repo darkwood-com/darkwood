@@ -1,0 +1,29 @@
+{% extends 'darkwood/base.html.twig' %}
+{% block content %}
+    {% set labels = {
+        fr: ['Mon portefeuille', 'Disponibles', 'Réservés', 'Historique', 'Aucun mouvement', 'Contrôle du registre', 'Précédent', 'Suivant', 'Anomalies'],
+        en: ['My wallet', 'Available', 'Reserved', 'History', 'No transactions', 'Check ledger', 'Previous', 'Next', 'Issues'],
+        de: ['Meine Geldbörse', 'Verfügbar', 'Reserviert', 'Verlauf', 'Keine Buchungen', 'Register prüfen', 'Zurück', 'Weiter', 'Abweichungen']
+    }[app.request.locale] %}
+    <section class="container py-4">
+        <h1>{{ labels[0] }}</h1>
+        <div class="row g-3">
+            {% for i, amount in [balance.available, balance.reserved] %}
+                <div class="col-12 col-md-6"><div class="card p-3">{{ labels[i + 1] }}<strong class="fs-3">{{ symbol }} {{ amount }} {{ amount == 1 ? single : plural }}</strong></div></div>
+            {% endfor %}
+        </div>
+        <h2 class="mt-4">{{ labels[3] }}</h2>
+        {% for row in rows %}
+            <p>{{ row.created }} · {{ row.operation }} · {{ row.bucket }} · {{ row.units }}</p>
+        {% else %}
+            <p>{{ labels[4] }}</p>
+        {% endfor %}
+        {% if number > 1 %}<a href="?p={{ number - 1 }}">{{ labels[6] }}</a>{% endif %}
+        {% if next %}<a href="?p={{ number + 1 }}">{{ labels[7] }}</a>{% endif %}
+        <p><a href="?audit=1">{{ labels[5] }}</a></p>
+        {% if issues is not null %}
+            <h2>{{ labels[8] }}</h2>
+            {% for check, count in issues %}<p>{{ check }} · {{ count }}</p>{% endfor %}
+        {% endif %}
+    </section>
+{% endblock %}

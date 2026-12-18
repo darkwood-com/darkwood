@@ -51,11 +51,6 @@ class SecurityController extends AbstractController
             }
         }
 
-        if ('1' === getenv('PORTAL_FAKE_COMMERCE') && '127.0.0.1' === $request->getClientIp() && $request->isMethod('GET') && !$this->getUser()) {
-            $request->getSession()->set('_security.main.target_path', '/account/credits');
-
-            return $this->render('commerce/login.html.twig');
-        }
         if (($user = $this->getUser()) instanceof UserInterface) {
             $session = $request->getSession();
             $targetPath = $session->get('_security.main.target_path');

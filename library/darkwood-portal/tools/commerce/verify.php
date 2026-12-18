@@ -103,7 +103,7 @@ try {
 }
 
 $session = new Session(new MockArraySessionStorage());
-$preview = new WalletPreview($db, $ledger, $checkout, new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/templates'), ['strict_variables' => true]));
+$preview = new WalletPreview($db, $ledger, $checkout, new Environment(new FilesystemLoader(__DIR__ . '/templates'), ['strict_variables' => true]));
 $view = static function (array $params = []) use ($preview, $session, $id) {
     $request = Request::create('/account/credits', $params ? 'POST' : 'GET', $params);
     $request->setSession($session);

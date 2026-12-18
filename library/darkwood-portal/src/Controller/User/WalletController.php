@@ -4,42 +4,51 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
+use App\Commerce\CommerceAudit;
+use App\Commerce\CreditLedger;
 use App\Commerce\WalletAccess;
-use App\Commerce\WalletPreview;
+use App\Controller\CommonController;
 use App\Controller\PortalUser;
+use Darkwood\Bundle\DarkwoodBundle\Api\Credit\CreditBalance;
+use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Routing\Attribute\Route;
+
+use function array_slice;
+use function count;
 
 #[Route(host: '%darkwood_host%')]
 final class WalletController extends AbstractController
 {
     use PortalUser;
 
-    #[Route('/account/credits', name: 'portal_wallet_preview', methods: ['GET', 'POST'])]
-    public function wallet(Request $request, WalletPreview $preview, WalletAccess $access): Response
+    #[Route(path: ['fr' => '/fr/compte/portefeuille', 'de' => '/de/konto/guthaben', 'en' => '/account/credits'], name: 'portal_wallet', methods: ['GET'])]
+    public function wallet(Request $request, WalletAccess $access, CommonController $common, CreditLedger $ledger, Connection $db, CommerceAudit $audit): Response
     {
-        if (getenv('PORTAL_FAKE_COMMERCE') !== '1' || $request->getClientIp() !== '127.0.0.1') {
-            throw $this->createNotFoundException();
-        }
-        $this->denyAccessUnlessGranted('ROLE_USER');
         if (!$access->eligible()) {
             throw $this->createNotFoundException();
         }
-        $owner = $this->portalUser() ?? throw $this->createAccessDeniedException();
+        $user = $this->portalUser() ?? throw $this->createNotFoundException();
+        $owner = $user->getUuid();
+        $page = clamp($request->query->getInt('p', 1), 1, 1000000);
+        $rows = $db->fetchAllAssociative('SELECT created, operation, units, bucket FROM darkwood_portal_credit_movement WHERE owner=? ORDER BY created DESC,reference LIMIT 21 OFFSET ' . (($page - 1) * 20), [$owner]);
+        $response = $this->render('commerce/wallet.html.twig', [
+            'page' => $common->getPage($request, 'home'),
+            'balance' => new CreditBalance(...$ledger->balance($owner)),
+            'rows' => array_slice($rows, 0, 20),
+            'number' => $page,
+            'next' => count($rows) > 20,
+            'issues' => $request->query->getBoolean('audit') ? $audit->inspect() : null,
+            'symbol' => getenv('CREDIT_SYMBOL') ?: '◈',
+            'single' => getenv('CREDIT_NAME') ?: 'Dark',
+            'plural' => getenv('CREDIT_PLURAL') ?: 'Darks',
+        ]);
+        $response->setPrivate();
+        $response->headers->addCacheControlDirective('no-store');
+        $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
 
-        return $preview->render($request, $owner->getUuid(), $this->isGranted('ROLE_ADMIN'), $this->generateUrl('portal_wallet_tokens'));
-    }
-
-    #[Route('/account/credits/tokens.css', name: 'portal_wallet_tokens', methods: ['GET'])]
-    public function tokens(KernelInterface $kernel): Response
-    {
-        if (getenv('PORTAL_FAKE_COMMERCE') !== '1') {
-            throw $this->createNotFoundException();
-        }
-
-        return new Response((string) file_get_contents($kernel->getProjectDir() . '/vendor/darkwood/darkwood-bundle/assets/styles/tokens.css'), 200, ['Content-Type' => 'text/css']);
+        return $response;
     }
 }

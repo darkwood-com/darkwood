@@ -4,8 +4,8 @@
 
 <h1>{{ page.title }} {{ form.vars['value'].username }}</h1>
 
-{% if wallet_preview|default(false) and is_granted('ROLE_USER') %}
-    <p><a href="{{ url('portal_wallet_preview', {lang: app.request.locale}) }}">{{ {'fr': 'Mon portefeuille', 'en': 'My wallet', 'de': 'Meine Geldbörse'}[app.request.locale]|default('My wallet') }}</a></p>
+{% if wallet_access|default(false) and is_granted('ROLE_USER') %}
+    <p><a href="{{ url('portal_wallet', {_locale: app.request.locale}) }}">{{ {'fr': 'Mon portefeuille', 'en': 'My wallet', 'de': 'Meine Geldbörse'}[app.request.locale]|default('My wallet') }}</a></p>
 {% endif %}
 
 <p>{{ (app.user.verified ? 'email_verification.profile_verified' : 'email_verification.profile_unverified')|trans }}
