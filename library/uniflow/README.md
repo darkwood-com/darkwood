@@ -55,3 +55,10 @@ Use PHP 8.6, PostgreSQL and a dedicated database. Supply the standard Symfony, J
 For existing installations first restore a backup into an isolated PostgreSQL cluster. Freeze writers, compare the public schema to the supported snapshot, reconcile email conflicts and verify all customers and OAuth links before continuing. The conversion retains numeric IDs and moves the legacy store including its migration ledger into commerce_archive. Restrict its ownership to an archive role before resuming writes. Do not mount that schema in search_path. Restore the complete backup before any new writes for rollback.
 
 OIDC still uses the pilot and linked-account switches. A linked UID is not evidence that the remote login was tested. Expire old PHP sessions on cutover. Signed API tokens retain the original customer audience. See docs/program-api.md. The old storefront, admin, payments and commerce endpoints are intentionally retired.
+
+### Production icons
+
+Run `npm run build:prod` after installing the PHP dependencies. The prebuild step
+resolves the Twig icons with Symfony UX. Ship the generated `assets/icons/`
+directory alongside `public/build/` so rendering never requires an outbound
+request to Iconify. Check the home and login pages with outbound networking off.

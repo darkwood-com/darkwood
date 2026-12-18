@@ -2,6 +2,7 @@
   "license": "MIT",
   "scripts": {
     "build": "encore dev",
+    "prebuild:prod": "php bin/console ux:icons:lock --no-interaction",
     "build:prod": "encore production",
     "watch": "encore dev --watch"
   },
