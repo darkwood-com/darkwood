@@ -18,7 +18,8 @@ final class Kernel extends BaseKernel
     {
         parent::build($container);
 
-        $container->addCompilerPass(new SyliusDefaultUsernameListenerPass());
+        // Remove the listener before Doctrine registers its event manager at priority 0.
+        $container->addCompilerPass(new SyliusDefaultUsernameListenerPass(), priority: 1);
         $container->addCompilerPass(new ShopIdentityVerificationPass());
     }
 }
