@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Flow;
 
 use App\Application\Video\Port\VideoProjectRepositoryInterface;
+use App\Domain\Video\VideoProject;
 use App\Flow\Model\VideoGenerationPayload;
 use App\Infrastructure\Video\Persistence\JsonVideoProjectMapper;
 use App\Infrastructure\Video\Rendering\SceneClipRenderReport;
@@ -71,7 +72,7 @@ final class ProcessVideoScenesFlow extends Flow
     private function processScenes(VideoGenerationPayload $payload): VideoGenerationPayload
     {
         $project = $payload->project;
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             return $payload;
         }
 
@@ -91,7 +92,7 @@ final class ProcessVideoScenesFlow extends Flow
         $callables = [];
         for ($i = 0; $i < $count; $i++) {
             $callables[] = (function (int $sceneIndex) use ($payload): Closure {
-                return fn () => $this->sceneStep->processSceneForFork($payload, $sceneIndex);
+                return fn (): array => $this->sceneStep->processSceneForFork($payload, $sceneIndex);
             })($i);
         }
 
@@ -105,7 +106,7 @@ final class ProcessVideoScenesFlow extends Flow
         }
 
         $reloaded = $this->projectRepository->get($payload->projectId);
-        if ($reloaded !== null) {
+        if ($reloaded instanceof VideoProject) {
             $payload->project = $reloaded;
         }
 
@@ -118,7 +119,7 @@ final class ProcessVideoScenesFlow extends Flow
     private function mergeForkSceneResult(VideoGenerationPayload $payload, array $result): void
     {
         $project = $payload->project;
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             return;
         }
 

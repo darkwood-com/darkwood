@@ -75,7 +75,7 @@ final class LanguageBenchmarkCommand extends Command
         }
 
         $state = $this->pipelineFactory->run($languages);
-        if ($state->report === null) {
+        if (!$state->report instanceof \App\Language\BenchmarkReport) {
             $io->error('Pipeline did not produce a report. Flow may not have run.');
 
             return Command::FAILURE;
@@ -104,8 +104,6 @@ final class LanguageBenchmarkCommand extends Command
     }
 
     /**
-     * @param mixed $raw
-     *
      * @return list<string>
      */
     private function resolveLanguages(mixed $raw): array

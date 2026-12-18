@@ -37,7 +37,7 @@ class PublicationExportCommand extends Command
         }
         $manifest = ['id' => $deck['id'], 'slug' => $deck['source_slug'], 'title' => $deck['title'], 'revision' => $revision,
             'static_projection' => (bool) $this->option('static'), 'interactive_base' => $interactiveBase ? rtrim($interactiveBase, '/') : null, 'interactive_pending' => (bool) $this->option('interactive-pending'),
-            'slides' => array_map(fn ($slide) => ['id' => $slide->id, 'fragments' => $slide->fragments], $slides)];
+            'slides' => array_map(fn ($slide): array => ['id' => $slide->id, 'fragments' => $slide->fragments], $slides)];
         file_put_contents($directory.'/manifest.json', json_encode($manifest, JSON_THROW_ON_ERROR));
         $commands = [
             ['node', base_path('bin/publication-export.cjs'), $directory.'/manifest.json', $directory, $this->option('base')],

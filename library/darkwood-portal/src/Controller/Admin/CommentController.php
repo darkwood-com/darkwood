@@ -14,6 +14,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -38,7 +39,7 @@ class CommentController extends AbstractController
     }
 
     #[Route('/{_locale}/comments/create', name: 'admin_comment_create')]
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
         $entity = new CommentPage();
         $entity->setCreated(new DateTime());
@@ -47,7 +48,7 @@ class CommentController extends AbstractController
     }
 
     #[Route('/{_locale}/comments/edit/{id}', name: 'admin_comment_edit')]
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $id): Response
     {
         $entity = $this->commentService->findOneToEdit($id);
         if (!$entity) {
@@ -74,14 +75,14 @@ class CommentController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    private function createSearchForm()
+    private function createSearchForm(): FormInterface
     {
         $data = [];
 
         return $this->createFormBuilder($data)->setAction($this->generateUrl('admin_comment_list'))->setMethod(Request::METHOD_GET)->add('id', TextType::class, ['required' => false, 'label' => 'Id'])->add('submit', SubmitType::class, ['label' => 'Search'])->getForm();
     }
 
-    private function manage(Request $request, Comment $entity)
+    private function manage(Request $request, Comment $entity): RedirectResponse|Response
     {
         $mode = $entity->getId() !== 0 ? 'edit' : 'create';
         $form = $this->createForm(CommentType::class, $entity, ['locale' => $request->getLocale()]);

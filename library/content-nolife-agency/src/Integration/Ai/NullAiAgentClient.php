@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Integration\Ai;
 
 final class NullAiAgentClient implements AiAgentClient

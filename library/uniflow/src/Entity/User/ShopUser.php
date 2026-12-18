@@ -50,7 +50,7 @@ class ShopUser extends BaseShopUser implements PasswordAuthenticatedUserInterfac
         $this->folders = new ArrayCollection();
     }
 
-    public function getSalt()
+    public function getSalt(): null
     {
         return null;
     }
@@ -104,9 +104,6 @@ class ShopUser extends BaseShopUser implements PasswordAuthenticatedUserInterfac
         return $this;
     }
 
-    /**
-     * @return Collection|Program[]
-     */
     public function getPrograms(): Collection
     {
         return $this->programs;
@@ -127,9 +124,6 @@ class ShopUser extends BaseShopUser implements PasswordAuthenticatedUserInterfac
         return $this;
     }
 
-    /**
-     * @return Collection|Folder[]
-     */
     public function getFolders(): Collection
     {
         return $this->folders;
@@ -153,7 +147,7 @@ class ShopUser extends BaseShopUser implements PasswordAuthenticatedUserInterfac
         return $this;
     }
 
-    public function serialize()
+    public function serialize(): string
     {
         return serialize([
             $this->id,
@@ -173,7 +167,7 @@ class ShopUser extends BaseShopUser implements PasswordAuthenticatedUserInterfac
         ] = unserialize($serialized, ['allowed_classes' => false]);
     }
 
-    public function getJwtUsername()
+    public function getJwtUsername(): string
     {
         return $this->getUsername() ?? $this->getUid();
     }

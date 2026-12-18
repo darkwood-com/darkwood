@@ -21,21 +21,21 @@ class SwordRepository extends ServiceEntityRepository
         parent::__construct($registry, Sword::class);
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('s')->select('s')->addOrderBy('s.price')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findNext(Sword $sword)
+    public function findNext(Sword $sword): mixed
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price')->andWhere('a.price > :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findPrevious(Sword $sword)
+    public function findPrevious(Sword $sword): mixed
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price', SortDirection::Descending)->andWhere('a.price < :price')->setParameter('price', $sword->getPrice())->setMaxResults(1);
 

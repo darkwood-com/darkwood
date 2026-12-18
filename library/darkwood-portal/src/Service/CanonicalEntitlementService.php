@@ -6,6 +6,7 @@ namespace App\Service;
 
 use App\Entity\EntitlementDefinition;
 use App\Entity\ExternalPurchase;
+use App\Entity\User;
 use App\Entity\UserEntitlement;
 use App\Enum\CommercialState;
 use App\Enum\EntitlementStatus;
@@ -22,7 +23,7 @@ final readonly class CanonicalEntitlementService
 
     public function synchronize(ExternalPurchase $purchase): void
     {
-        if (null === $purchase->getUser()) {
+        if (!$purchase->getUser() instanceof User) {
             return;
         }
 

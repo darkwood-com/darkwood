@@ -28,7 +28,7 @@ final readonly class AccountService
         }
 
         $provider = $this->catalog->find($providerKey);
-        if (null === $provider) {
+        if (!$provider instanceof \App\Provider\ProviderDefinition) {
             throw new AccountOperationException(sprintf('Provider "%s" was not found.', $providerKey), ExitCode::NotFound);
         }
         $method = AuthenticationMethod::tryFrom($authenticationMethod);
@@ -65,13 +65,13 @@ final readonly class AccountService
      */
     public function all(?string $provider = null, ?string $product = null, ?bool $enabled = null): array
     {
-        if (null !== $provider && null === $this->catalog->find($provider)) {
+        if (null !== $provider && !$this->catalog->find($provider) instanceof \App\Provider\ProviderDefinition) {
             throw new AccountOperationException(sprintf('Provider "%s" was not found.', $provider), ExitCode::NotFound);
         }
         if (null !== $product && null === $provider) {
             throw new AccountOperationException('The --product filter requires --provider.', ExitCode::InvalidInput);
         }
-        if (null !== $product && null === $this->catalog->product((string) $provider, $product)) {
+        if (null !== $product && !$this->catalog->product((string) $provider, $product) instanceof \App\Provider\ProductDefinition) {
             throw new AccountOperationException(sprintf('Product "%s" was not found for provider "%s".', $product, $provider), ExitCode::NotFound);
         }
 
@@ -81,7 +81,7 @@ final readonly class AccountService
     public function get(string $id): Account
     {
         $account = $this->store->find($id);
-        if (null === $account) {
+        if (!$account instanceof \App\Account\Account) {
             throw new AccountOperationException(sprintf('Account "%s" was not found.', $id), ExitCode::NotFound);
         }
 

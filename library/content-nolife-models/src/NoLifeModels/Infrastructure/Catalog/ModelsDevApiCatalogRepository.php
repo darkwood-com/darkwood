@@ -240,8 +240,6 @@ final readonly class ModelsDevApiCatalogRepository implements ModelCatalogReposi
     }
 
     /**
-     * @param mixed $data
-     *
      * @return list<ModelCatalogEntry>
      */
     public static function parseDecodedApi(mixed $data): array
@@ -329,8 +327,6 @@ final readonly class ModelsDevApiCatalogRepository implements ModelCatalogReposi
     }
 
     /**
-     * @param mixed $value
-     *
      * @return list<string>
      */
     private static function stringList(mixed $value): array

@@ -78,6 +78,6 @@ class UserEntitlement
     {
         return EntitlementStatus::Active === $this->status
             && $this->validFrom <= $at
-            && (null === $this->validUntil || $this->validUntil > $at);
+            && (!$this->validUntil instanceof DateTimeImmutable || $this->validUntil > $at);
     }
 }

@@ -24,7 +24,7 @@ class IpPool
         $this->ips[] = $ip;
 
         return function () use ($ip): void {
-            $this->ips = array_filter($this->ips, static function ($iteratorIp) use ($ip): bool {
+            $this->ips = array_filter($this->ips, static function (Ip $iteratorIp) use ($ip): bool {
                 return $iteratorIp !== $ip;
             });
         };

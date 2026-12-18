@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Entity\User\ShopUser;
 use App\Entity\User\ShopUser as User;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -26,7 +27,7 @@ class AuthService
     {
         $user = $this->userService->findOneByEmailOrUsername($username);
 
-        if (!$user || !$this->passwordHasher->isPasswordValid($user, $password)) {
+        if (!$user instanceof ShopUser || !$this->passwordHasher->isPasswordValid($user, $password)) {
             throw new AuthenticationException('Bad credentials');
         }
 

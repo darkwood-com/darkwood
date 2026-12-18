@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Mario\Infrastructure\AI\Agent;
 
 use App\Mario\Domain\Level\Level;

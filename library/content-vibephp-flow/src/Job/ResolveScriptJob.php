@@ -27,7 +27,7 @@ final readonly class ResolveScriptJob implements JobInterface
         $candidates = '' === $path
             ? ['index.php']
             : [$path, "{$path}.php", "{$path}/index.php", 'index.php'];
-        $script = array_find($candidates, fn($candidate) => is_file($this->docroot.DIRECTORY_SEPARATOR.$candidate));
+        $script = array_find($candidates, fn($candidate): bool => is_file($this->docroot.DIRECTORY_SEPARATOR.$candidate));
 
         $this->io->writeln(sprintf(
             '  resolved to %s in %.2f ms',

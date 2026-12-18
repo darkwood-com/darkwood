@@ -13,6 +13,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +38,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/{_locale}/users/create', name: 'admin_user_create')]
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
         $entity = new User();
         $entity->setPassword('password');
@@ -47,7 +48,7 @@ class UserController extends AbstractController
     }
 
     #[Route('/{_locale}/users/edit/{id}', name: 'admin_user_edit')]
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $id): Response
     {
         $entity = $this->userService->findOneToEdit($id);
         if (!$entity) {
@@ -74,14 +75,14 @@ class UserController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    private function createSearchForm()
+    private function createSearchForm(): FormInterface
     {
         $data = [];
 
         return $this->createFormBuilder($data)->setAction($this->generateUrl('admin_user_list'))->setMethod(Request::METHOD_GET)->add('id', TextType::class, ['required' => false, 'label' => 'Id'])->add('firstname', TextType::class, ['required' => false, 'label' => 'Prénom'])->add('lastname', TextType::class, ['required' => false, 'label' => 'Nom'])->add('email', TextType::class, ['required' => false, 'label' => 'Email'])->add('submit', SubmitType::class, ['label' => 'Search'])->getForm();
     }
 
-    private function manage(Request $request, User $entity)
+    private function manage(Request $request, User $entity): RedirectResponse|Response
     {
         $mode = $entity->getId() ? 'edit' : 'create';
         $form = $this->createForm(UserType::class, $entity);

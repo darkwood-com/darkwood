@@ -25,7 +25,7 @@ class AppContentRepository extends ServiceEntityRepository
         parent::__construct($registry, AppContent::class);
     }
 
-    public function findByAppAndLocale(App $app, $locale)
+    public function findByAppAndLocale(App $app, $locale): mixed
     {
         return $this->createQueryBuilder('ac')->andWhere('ac.app = :app')->setParameter('app', $app)->andWhere('ac.locale = :locale')->setParameter('locale', $locale)->getQuery()->getResult();
     }

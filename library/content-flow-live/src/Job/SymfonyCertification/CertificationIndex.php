@@ -48,7 +48,7 @@ final readonly class CertificationIndex
             }
 
             $hash = hash('sha256', $this->embeddingModel . "\0" . $text);
-            $vector = $this->cache->get('cert_ai_' . $hash, fn () => $this->vectorizer->vectorize($text)->getData());
+            $vector = $this->cache->get('cert_ai_' . $hash, fn (): array => $this->vectorizer->vectorize($text)->getData());
             $rows[$hash] = [$chunk->getMetadata()->getSource(), $text, $vector];
         }
 

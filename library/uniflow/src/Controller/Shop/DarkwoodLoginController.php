@@ -16,6 +16,7 @@ use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -37,7 +38,7 @@ final class DarkwoodLoginController extends AbstractController
     ) {}
 
     #[Route('/auth/darkwood', name: 'app_shop_darkwood_login', methods: ['GET'])]
-    public function begin(Request $request, LoggerInterface $logger): Response
+    public function begin(Request $request, LoggerInterface $logger): RedirectResponse
     {
         $this->requireEnabled();
 
@@ -122,7 +123,7 @@ final class DarkwoodLoginController extends AbstractController
         return $this->loginError('Darkwood sign-in could not complete. Please try again from Uniflow.');
     }
 
-    private function loginError(string $message): Response
+    private function loginError(string $message): RedirectResponse
     {
         $this->addFlash('darkwood_login_error', $message);
 

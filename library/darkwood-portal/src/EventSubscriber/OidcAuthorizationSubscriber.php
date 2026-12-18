@@ -11,6 +11,7 @@ use League\Bundle\OAuth2ServerBundle\Event\ScopeResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
 use League\OAuth2\Server\Exception\OAuthServerException;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -46,7 +47,7 @@ final readonly class OidcAuthorizationSubscriber
         }
 
         $request = $this->requests->getCurrentRequest();
-        if ($request === null || $event->getCodeChallengeMethod() !== 'S256'
+        if (!$request instanceof Request || $event->getCodeChallengeMethod() !== 'S256'
             || !preg_match('/\A[a-f0-9]{64}\z/', $event->getState() ?? '')) {
             $event->resolveAuthorization(false);
 

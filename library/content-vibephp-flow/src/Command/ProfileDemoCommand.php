@@ -59,7 +59,7 @@ final class ProfileDemoCommand extends Command implements SignalableCommandInter
             }
 
             $request = $queue->next();
-            if (null === $request) {
+            if (!$request instanceof \App\Model\VibeRequest) {
                 $io->writeln(sprintf('<comment>Queue empty, sleeping %ds…</comment>', $sleep));
                 sleep($sleep);
                 continue;

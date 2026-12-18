@@ -89,7 +89,7 @@ class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         return $passport;
     }
 
-    public function getCredentials(Request $request)
+    public function getCredentials(Request $request): array
     {
         $credentials = ['username' => $request->request->getString('username'), 'password' => $request->request->getString('password'), 'csrf_token' => $request->request->getString('_csrf_token')];
         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $credentials['username']);

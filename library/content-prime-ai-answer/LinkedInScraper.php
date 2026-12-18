@@ -98,7 +98,7 @@ final class LinkedInScraper
                 throw new DomainException('No posts found on the LinkedIn profile');
             }
 
-            return array_map(static fn ($post): string => $post->getText(), $browser->findElements($selector));
+            return array_map(static fn (\Facebook\WebDriver\Remote\RemoteWebElement $post): string => $post->getText(), $browser->findElements($selector));
         } finally {
             $browser->quit();
         }

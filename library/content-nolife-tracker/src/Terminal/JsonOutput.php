@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Terminal;
 
 use Symfony\Component\Console\Output\OutputInterface;

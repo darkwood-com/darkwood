@@ -41,7 +41,7 @@ class RsaUtil
     /*
      * 创建密钥对
      */
-    public static function createKeys($key_size = 1024)
+    public static function createKeys($key_size = 1024): array
     {
         $config = [
             "private_key_bits" => $key_size,
@@ -61,7 +61,7 @@ class RsaUtil
     /*
      * 公钥加密
      */
-    public function publicEncrypt($data)
+    public function publicEncrypt($data): string
     {
         $encrypted = '';
         $part_len = $this->key_len / 8 - 11;
@@ -79,7 +79,7 @@ class RsaUtil
     /*
      * 私钥解密
      */
-    public function privateDecrypt($encrypted)
+    public function privateDecrypt($encrypted): string
     {
         $decrypted = "";
         $part_len = $this->key_len / 8;
@@ -99,7 +99,7 @@ class RsaUtil
     /*
      * 私钥加密
      */
-    public function privateEncrypt($data)
+    public function privateEncrypt($data): string
     {
         $encrypted = '';
         $part_len = $this->key_len / 8 - 11;
@@ -116,7 +116,7 @@ class RsaUtil
     /*
      * 公钥解密
      */
-    public function publicDecrypt($encrypted)
+    public function publicDecrypt($encrypted): string
     {
         $decrypted = "";
         $part_len = $this->key_len / 8;
@@ -134,7 +134,7 @@ class RsaUtil
     /*
      * 数据加签
      */
-    public function sign($data)
+    public function sign($data): string
     {
 //        print_r("hehe  ".$this->private_key);
         openssl_sign($data, $sign, $this->private_key, self::RSA_ALGORITHM_SIGN);
@@ -144,7 +144,7 @@ class RsaUtil
     /*
      * 数据签名验证
      */
-    public function verify($data, $sign)
+    public function verify($data, $sign): int|false
     {
         $pub_id = openssl_get_publickey($this->public_key);
         $res = openssl_verify($data, base64_decode($sign), $pub_id, self::RSA_ALGORITHM_SIGN);

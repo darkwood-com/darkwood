@@ -210,7 +210,7 @@ final readonly class ReplicateClient
             $seconds = min(120, 2 ** min($attempt, 6));
         }
 
-        if ($this->sleeper !== null) {
+        if ($this->sleeper instanceof Closure) {
             ($this->sleeper)($seconds);
         } else {
             sleep($seconds);

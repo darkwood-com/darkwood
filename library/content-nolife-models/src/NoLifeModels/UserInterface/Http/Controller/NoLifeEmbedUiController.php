@@ -79,7 +79,7 @@ final class NoLifeEmbedUiController extends AbstractController
     public function compareResult(string $id, Request $request): Response
     {
         $comparison = $this->sessionStore->load($id);
-        if (null === $comparison) {
+        if (!$comparison instanceof \App\NoLifeModels\Domain\Model\PromptComparisonResult) {
             throw $this->createNotFoundException();
         }
 
@@ -133,7 +133,7 @@ final class NoLifeEmbedUiController extends AbstractController
     public function benchmarkResult(string $id): Response
     {
         $report = $this->sessionStore->loadBenchmarkReport($id);
-        if (null === $report) {
+        if (!$report instanceof \App\NoLifeModels\Domain\Benchmark\BenchmarkRunReport) {
             throw $this->createNotFoundException();
         }
 

@@ -35,13 +35,13 @@ final class YamlVideoDefinitionLoader implements VideoDefinitionLoaderInterface
             throw InvalidVideoDefinitionException::parseError($path, 'Root must be a YAML mapping (associative array).');
         }
 
-        return $this->buildVideoDefinition($path, $data);
+        return $this->buildVideoDefinition($data);
     }
 
     /**
      * @param array<string, mixed> $data
      */
-    private function buildVideoDefinition(string $path, array $data): VideoDefinition
+    private function buildVideoDefinition(array $data): VideoDefinition
     {
         if (!array_key_exists('title', $data)) {
             throw InvalidVideoDefinitionException::missingKey('title');

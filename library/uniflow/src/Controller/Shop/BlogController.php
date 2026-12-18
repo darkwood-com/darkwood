@@ -73,7 +73,7 @@ class BlogController extends AbstractController
     public function tag(string $slug, Request $request): Response
     {
         $articles = $this->getBlogArticles();
-        $articles = array_filter($articles, static fn ($article) => in_array($slug, $article['data']['tags'], true));
+        $articles = array_filter($articles, static fn (array $article): bool => in_array($slug, $article['data']['tags'], true));
 
         return $this->render('shop/blog/tag.html.twig', [
             'page' => new Page(
@@ -134,7 +134,7 @@ class BlogController extends AbstractController
         }
 
         $articles = $this->getBlogArticles();
-        $articles = array_filter($articles, static fn ($article) => $article['data']['author']['slug'] === $slug);
+        $articles = array_filter($articles, static fn (array $article): bool => $article['data']['author']['slug'] === $slug);
 
         return $this->render('shop/blog/contributor.html.twig', [
             'page' => new Page(
@@ -207,7 +207,7 @@ class BlogController extends AbstractController
         }
 
         // Sort by date in descending order (newest first)
-        usort($articles, static fn ($a, $b) => $b['data']['date'] - $a['data']['date']);
+        usort($articles, static fn (array $a, array $b): float|int => $b['data']['date'] - $a['data']['date']);
 
         return $articles;
     }
@@ -215,7 +215,7 @@ class BlogController extends AbstractController
     private function getPreviousArticle(array $article): ?array
     {
         $articles = $this->getBlogArticles();
-        $index = array_search($article['data']['slug'], array_map(static fn ($article) => $article['data']['slug'], $articles), true);
+        $index = array_search($article['data']['slug'], array_map(static fn (array $article) => $article['data']['slug'], $articles), true);
         if ($index === false || $index === 0) {
             return null;
         }
@@ -226,7 +226,7 @@ class BlogController extends AbstractController
     private function getNextArticle(array $article): ?array
     {
         $articles = $this->getBlogArticles();
-        $index = array_search($article['data']['slug'], array_map(static fn ($article) => $article['data']['slug'], $articles), true);
+        $index = array_search($article['data']['slug'], array_map(static fn (array $article) => $article['data']['slug'], $articles), true);
         if ($index === false || $index === count($articles) - 1) {
             return null;
         }

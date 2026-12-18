@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Mario\Application\Orchestration;
 
 use App\Mario\Domain\Level\Level;

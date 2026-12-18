@@ -42,7 +42,7 @@ final class ProvidersListCommand extends Command
         $providers = $this->catalog->all();
         if ('json' === $format) {
             JsonOutput::write($output, [
-                'providers' => array_map(static fn ($provider): array => $provider->toArray(), $providers),
+                'providers' => array_map(static fn (\App\Provider\ProviderDefinition $provider): array => $provider->toArray(), $providers),
                 'capabilityStates' => array_combine(
                     array_map(static fn (CapabilityState $state): string => $state->value, CapabilityState::cases()),
                     array_map(static fn (CapabilityState $state): string => $state->label(), CapabilityState::cases()),
@@ -56,7 +56,7 @@ final class ProvidersListCommand extends Command
         $io->title('Nolife Tracker providers');
         $io->table(
             ['Provider ID', 'Provider', 'Products', 'Capability summary'],
-            array_map(static fn ($provider): array => [
+            array_map(static fn (\App\Provider\ProviderDefinition $provider): array => [
                 $provider->key,
                 $provider->displayName,
                 implode(', ', array_map(static fn (ProductDefinition $product): string => sprintf('%s (%s)', $product->displayName, $product->key), $provider->products)),

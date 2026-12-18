@@ -18,7 +18,7 @@ final class TextFlow
     public ?string $text = null;
 
     #[PreMount]
-    public function preMount(array $data)
+    public function preMount(array $data): array
     {
         $decodedData = $this->onDeserialize($data['data']);
         $this->variable = $decodedData['variable'];

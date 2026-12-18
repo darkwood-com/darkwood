@@ -27,13 +27,13 @@ final class McpLevelTool implements ToolFactoryInterface
     /** @return list<string> */
     public function discover(): array
     {
-        if (null === $this->client) {
+        if (!$this->client instanceof \Mcp\Client\Client) {
             $client = Client::builder()->setClientInfo('darkwood-level-designer', '1.1.0')->setMaxRetries(0)->build();
             $client->connect(new StdioTransport(PHP_BINARY, [$this->projectDir.'/bin/mcp.php', ...($this->fixture ? ['--fixture'] : [])], $this->projectDir));
             $this->client = $client;
         }
 
-        return array_map(static fn ($tool): string => $tool->name, $this->client->listTools()->tools);
+        return array_map(static fn (\Mcp\Schema\Tool $tool): string => $tool->name, $this->client->listTools()->tools);
     }
 
     /** Preserve the actual SDK schema, including its input length bounds. */
@@ -66,7 +66,7 @@ final class McpLevelTool implements ToolFactoryInterface
         $result = $this->client->callTool('generate_original_level', ['prompt' => $prompt]);
         $content = $result->structuredContent;
         if ($result->isError) {
-            $details = implode(' ', array_map(static fn ($item): string => $item->text ?? 'Non-text MCP error', $result->content));
+            $details = implode(' ', array_map(static fn (\Mcp\Schema\Content\Content $item): string => $item->text ?? 'Non-text MCP error', $result->content));
             throw new \RuntimeException('MCP tool error: '.substr($details, 0, 1000));
         }
         if (!\is_array($content) || ($content['mode'] ?? null) !== ($this->fixture ? 'fixture' : 'real_ai')) {

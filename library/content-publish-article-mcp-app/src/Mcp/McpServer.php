@@ -48,7 +48,7 @@ final class McpServer
         $this->log($method, $params);
 
         $result = match ($method) {
-            'initialize' => $this->initialize($params),
+            'initialize' => $this->initialize(),
             'tools/list' => $this->toolsList(),
             'tools/call' => $this->toolsCall($params),
             'resources/list' => $this->resourcesList(),
@@ -67,7 +67,7 @@ final class McpServer
         ];
     }
 
-    private function initialize(array $params): array
+    private function initialize(): array
     {
         return [
             'protocolVersion' => self::PROTOCOL_VERSION,

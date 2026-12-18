@@ -7,6 +7,7 @@ namespace Navi\Command;
 use Navi\Application\Workflow\WorkflowRunner;
 use Navi\Domain\Execution\ActionName;
 use Navi\Domain\Execution\Context;
+use Navi\Domain\Execution\Event;
 use Navi\Infrastructure\Action\MergeContextAction;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -42,7 +43,7 @@ final class RunWorkflowCommand extends Command
         $payload = [
             'context' => $result->state()->context()->toArray(),
             'events' => array_map(
-                static fn ($event) => [
+                static fn (Event $event): array => [
                     'name' => $event->name(),
                     'payload' => $event->payload(),
                 ],

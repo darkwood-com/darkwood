@@ -60,7 +60,7 @@ final readonly class SceneAwareVoiceGenerationProvider implements VoiceGeneratio
      */
     private function selectProvider(?int $sceneNumber): VoiceGenerationProviderInterface
     {
-        if ($this->realProvider === null) {
+        if (!$this->realProvider instanceof VoiceGenerationProviderInterface) {
             return $this->fakeProvider;
         }
 

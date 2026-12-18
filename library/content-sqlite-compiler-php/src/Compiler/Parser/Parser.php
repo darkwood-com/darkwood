@@ -145,7 +145,7 @@ final class Parser
     public function addTypedefName(string $name, ?CType $type = null): void
     {
         $this->typedefNames[$name] = true;
-        if ($type !== null) {
+        if ($type instanceof \App\Compiler\Common\CType) {
             $this->typedefTypes[$name] = $type;
         }
     }
@@ -159,7 +159,7 @@ final class Parser
         while (!$this->isAtEnd()) {
             try {
                 $decl = $this->parseExternalDecl();
-                if ($decl !== null) {
+                if ($decl instanceof \App\Compiler\Common\Decl) {
                     $decls[] = $decl;
                 }
             } catch (ParseError $error) {
@@ -431,7 +431,7 @@ final class Parser
             $initExpr = null;
             $actualType = $type;
             if ($this->match(TokenKind::Punct, '=')) {
-                $initExpr = $this->parseInitializer($type);
+                $initExpr = $this->parseInitializer();
                 $actualType = $this->inferArrayTypeFromInitializer($type, $initExpr) ?? $type;
             }
 
@@ -696,13 +696,13 @@ final class Parser
             }
         }
 
-        if ($structType !== null) {
+        if ($structType instanceof \App\Compiler\Common\CType) {
             $baseType = $structType;
-        } elseif ($unionType !== null) {
+        } elseif ($unionType instanceof \App\Compiler\Common\CType) {
             $baseType = $unionType;
-        } elseif ($enumType !== null) {
+        } elseif ($enumType instanceof \App\Compiler\Common\CType) {
             $baseType = $enumType;
-        } elseif ($typedefBase !== null) {
+        } elseif ($typedefBase instanceof \App\Compiler\Common\TypedefCType) {
             $baseType = $typedefBase;
         } elseif ($typeSpecifiers === []) {
             $baseType = IntCType::$instance;
@@ -875,7 +875,7 @@ final class Parser
     /**
      * @throws ParseError
      */
-    private function parseEnumSpec(): CType
+    private function parseEnumSpec(): \App\Compiler\Common\EnumCType
     {
         $this->advance();
 
@@ -1168,12 +1168,11 @@ final class Parser
     /**
      * @throws ParseError
      */
-    private function parseInitializer(CType $type): Expr
+    private function parseInitializer(): Expr
     {
         if ($this->isPunct('{')) {
             return $this->parseInitList();
         }
-
         return $this->parseAssignmentExpr();
     }
 
@@ -1377,7 +1376,7 @@ final class Parser
             $initExpr = null;
             $actualType = $type;
             if ($this->match(TokenKind::Punct, '=')) {
-                $initExpr = $this->parseInitializer($type);
+                $initExpr = $this->parseInitializer();
                 $actualType = $this->inferArrayTypeFromInitializer($type, $initExpr) ?? $type;
             }
             $decls[] = new VarDecl(
@@ -2127,7 +2126,7 @@ final class Parser
             return $this->evalIntConst($expr->expr);
         }
         if ($expr instanceof SizeofExpr) {
-            if ($expr->typeName !== null) {
+            if ($expr->typeName instanceof \App\Compiler\Common\CType) {
                 return $expr->typeName->sizeInBytes() ?? 0;
             }
 

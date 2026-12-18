@@ -167,7 +167,7 @@ final readonly class MacroExpander
      */
     $parseFunctionCallArgs = function () use ($nextToken): ?array {
       $first = $nextToken();
-      if ($first === null || $first->kind !== TokenKind::Punct || $first->spelling !== '(') {
+      if (!$first instanceof \App\Compiler\Common\Token || $first->kind !== TokenKind::Punct || $first->spelling !== '(') {
         return null;
       }
 
@@ -175,7 +175,7 @@ final readonly class MacroExpander
       $current = [];
       $depth = 0;
 
-      while (($t = $nextToken()) !== null) {
+      while (($t = $nextToken()) instanceof \App\Compiler\Common\Token) {
         if ($t->kind === TokenKind::Eof) {
           continue;
         }
@@ -206,7 +206,7 @@ final readonly class MacroExpander
       return null;
     };
 
-    while (($token = $nextToken()) !== null) {
+    while (($token = $nextToken()) instanceof \App\Compiler\Common\Token) {
       if ($token->kind !== TokenKind::Identifier) {
         $output[] = $token;
         continue;
@@ -214,7 +214,7 @@ final readonly class MacroExpander
 
       if ($token->spelling === '__LINE__') {
         $line = 0;
-        if ($this->sm !== null) {
+        if ($this->sm instanceof \App\Compiler\Common\SourceManager) {
           $line = $this->sm->lineCol($token->loc)['line'];
         }
         $output[] = new Token(
@@ -227,7 +227,7 @@ final readonly class MacroExpander
 
       if ($token->spelling === '__FILE__') {
         $fname = '';
-        if ($this->sm !== null && $token->loc->fileId >= 0) {
+        if ($this->sm instanceof \App\Compiler\Common\SourceManager && $token->loc->fileId >= 0) {
           $fname = $this->sm->name($token->loc->fileId);
         }
         $output[] = new Token(
@@ -244,14 +244,14 @@ final readonly class MacroExpander
       }
 
       $macro = $this->table->lookup($token->spelling);
-      if ($macro === null) {
+      if (!$macro instanceof \App\Compiler\Preproc\Macro) {
         $output[] = $token;
         continue;
       }
 
       if ($macro->isFunctionLike) {
         $peek = $peekToken();
-        if ($peek === null || $peek->kind !== TokenKind::Punct || $peek->spelling !== '(') {
+        if (!$peek instanceof \App\Compiler\Common\Token || $peek->kind !== TokenKind::Punct || $peek->spelling !== '(') {
           $output[] = $token;
           continue;
         }

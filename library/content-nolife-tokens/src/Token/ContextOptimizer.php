@@ -24,7 +24,7 @@ final readonly class ContextOptimizer
 
     public function optimize(ContextPacket $packet): void
     {
-        assert($packet->type !== null);
+        assert($packet->type instanceof \App\Token\ContentType);
 
         $result = match ($packet->type) {
             ContentType::Log => $this->logOptimizer->optimize($packet->raw, $packet->granularity),

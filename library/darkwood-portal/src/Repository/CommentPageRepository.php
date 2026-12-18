@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\CommentPage;
 use App\Entity\Page;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use SortDirection;
 
@@ -22,7 +23,7 @@ class CommentPageRepository extends ServiceEntityRepository
         parent::__construct($registry, CommentPage::class);
     }
 
-    public function findActiveCommentByPageQuery(Page $page)
+    public function findActiveCommentByPageQuery(Page $page): Query
     {
         $qb = $this->createQueryBuilder('c')->select('c')->andWhere('c.active = true')->andWhere('c.page = :page')->setParameter('page', $page)->addOrderBy('c.created', SortDirection::Descending);
 

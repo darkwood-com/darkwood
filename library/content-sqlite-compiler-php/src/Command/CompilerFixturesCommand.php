@@ -111,7 +111,7 @@ final class CompilerFixturesCommand extends Command
             }
 
             $output->writeln("<info>PASS {$base}</info>");
-            if ($state->compilation !== null) {
+            if ($state->compilation instanceof \App\Compiler\Driver\CompilationResult) {
                 foreach ($state->compilation->metrics as $name => $value) {
                     $output->writeln(sprintf('  %s: %s', $name, $value));
                 }

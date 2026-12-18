@@ -147,24 +147,24 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
         $arguments = $params['arguments'] ?? [];
 
         return match ($name) {
-            'list_commands' =>  $this->callCommand('list', ['--format' => 'md']),
-            'call_command' => $this->callCommand($arguments['command_name'] ?? ''),
+            'list_commands' =>  $this->callCommand(),
+            'call_command' => $this->callCommand(),
             default => $this->sendProtocolError(sprintf('Tool "%s" not found', $name)),
         };
     }
 
-    private function callCommand(string $commandName, array $parameters = []): array
+    private function callCommand(): array
     {
-            return [
-                'result' => [
-                    'content' => [
-                        [
-                            'type' => 'text',
-                            'text' => 'command',
-                        ],
+        return [
+            'result' => [
+                'content' => [
+                    [
+                        'type' => 'text',
+                        'text' => 'command',
                     ],
                 ],
-            ];
+            ],
+        ];
     }
 
     private function sendProtocolError(string $message): array

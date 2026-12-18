@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Entity\Program;
+use App\Entity\User\ShopUser;
 use App\Entity\User\ShopUser as User;
 use App\Form\ProgramType;
 use App\Repository\ProgramRepository;
@@ -49,7 +50,7 @@ class ProgramController extends AbstractController
             $fetchUser = $user;
         } else {
             $fetchUser = $this->shopUserRepository->findOneByUidOrUsername($username);
-            if (null === $fetchUser) {
+            if (!$fetchUser instanceof ShopUser) {
                 throw new NotFoundHttpException();
             }
         }
@@ -78,7 +79,7 @@ class ProgramController extends AbstractController
         $programs = $this->programService->findLastPublic(15);
 
         return new JsonResponse([
-            'data' => array_map(fn (Program $program) => [
+            'data' => array_map(fn (Program $program): array => [
                 $this->programService->getJsonProgram($program),
             ], $programs),
             'total' => count($programs),

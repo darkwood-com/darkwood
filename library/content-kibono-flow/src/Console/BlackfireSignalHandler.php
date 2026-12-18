@@ -43,7 +43,7 @@ final class BlackfireSignalHandler
                 $_SERVER['BLACKFIRE_CLIENT_TOKEN'] ?? $_ENV['BLACKFIRE_CLIENT_TOKEN'] ?? '',
             ));
 
-            if (null === self::$probe) {
+            if (!self::$probe instanceof \Blackfire\Probe) {
                 $this->logger->notice('Blackfire profile started.');
                 self::$probe = $client->createProbe();
             } else {

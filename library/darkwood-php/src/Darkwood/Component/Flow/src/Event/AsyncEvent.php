@@ -99,7 +99,7 @@ final class AsyncEvent extends Event
         $this->stopPropagation();
         $this->release();
 
-        if ($this->failure !== null) {
+        if ($this->failure instanceof Closure) {
             ($this->failure)($exception, $settled);
 
             return;
@@ -113,7 +113,7 @@ final class AsyncEvent extends Event
         $release = $this->release;
         $this->release = null;
 
-        if ($release !== null) {
+        if ($release instanceof Closure) {
             $release();
         }
     }

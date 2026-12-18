@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use League\Bundle\OAuth2ServerBundle\Manager\ClientManagerInterface;
+use League\Bundle\OAuth2ServerBundle\Model\ClientInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -53,7 +54,7 @@ final readonly class OidcLoginThemeResolver
         }
 
         $client = $this->clientManager->find($clientId);
-        if (null === $client || !$client->isActive()) {
+        if (!$client instanceof ClientInterface || !$client->isActive()) {
             return $this->fallbackOrDefault($request);
         }
 

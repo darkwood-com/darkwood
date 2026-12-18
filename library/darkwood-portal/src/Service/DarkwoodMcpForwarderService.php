@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Entity\Game\Player;
 use App\Entity\User;
 use JsonException;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,7 +44,7 @@ final readonly class DarkwoodMcpForwarderService
         }
         $user = $this->tokenStorage->getToken()?->getUser();
         // Even the legacy GET can initialize a player's persistent data. MCP observation must not do so.
-        if ('api_darkwood_get_state' === $routeName && $user instanceof User && null === $user->getPlayer()) {
+        if ('api_darkwood_get_state' === $routeName && $user instanceof User && !$user->getPlayer() instanceof Player) {
             throw new HttpException(409, 'Initialize your player through the normal game interface before MCP observation.');
         }
         if ('POST' === $method) {

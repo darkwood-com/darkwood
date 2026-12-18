@@ -21,28 +21,28 @@ class EnemyRepository extends ServiceEntityRepository
         parent::__construct($registry, Enemy::class);
     }
 
-    public function findOrdered()
+    public function findOrdered(): mixed
     {
         $qb = $this->createQueryBuilder('e')->select('e')->addOrderBy('e.xp');
 
         return $qb->getQuery()->getResult();
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('e')->select('e')->addOrderBy('e.xp')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findNext(Enemy $enemy)
+    public function findNext(Enemy $enemy): mixed
     {
         $qb = $this->createQueryBuilder('e')->select('e')->addOrderBy('e.xp')->andWhere('e.xp > :xp')->setParameter('xp', $enemy->getXp())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findPrevious(Enemy $enemy)
+    public function findPrevious(Enemy $enemy): mixed
     {
         $qb = $this->createQueryBuilder('e')->select('e')->addOrderBy('e.xp', SortDirection::Descending)->andWhere('e.xp < :xp')->setParameter('xp', $enemy->getXp())->setMaxResults(1);
 

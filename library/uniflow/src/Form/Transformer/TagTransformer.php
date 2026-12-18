@@ -45,7 +45,7 @@ class TagTransformer implements DataTransformerInterface
         foreach ($arrayTags as $tagName) {
             $tag = $this->tagService->findOneByTag($tagName);
 
-            if (!$tag) {
+            if (!$tag instanceof Tag) {
                 $tag = new Tag();
                 $tag->setUid(Uuid::v7()->toString());
                 $tag->setName($tagName);

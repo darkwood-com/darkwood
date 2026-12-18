@@ -34,7 +34,7 @@ final readonly class ContextStore
         $path = $this->pathFor($reference->id);
         if (is_file($path)) {
             $existing = $this->get($reference->id);
-            if ($existing !== null && $existing->content !== $reference->content) {
+            if ($existing instanceof \App\Token\ContextReference && $existing->content !== $reference->content) {
                 throw new RuntimeException(sprintf('Reference id collision for %s', $reference->id));
             }
         }
@@ -86,7 +86,7 @@ final readonly class ContextStore
         foreach ([6, 8, 10, 12, 16] as $len) {
             $id = 'ctx_' . substr($hash, 0, $len);
             $existing = $this->get($id);
-            if ($existing === null || $existing->content === $content) {
+            if (!$existing instanceof \App\Token\ContextReference || $existing->content === $content) {
                 return $id;
             }
         }

@@ -89,7 +89,7 @@ class SiteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function findActives()
+    public function findActives(): mixed
     {
         $qb = $this->createQueryBuilder('s')->select('s')->andWhere('s.active = true')->orderBy('s.position');
 

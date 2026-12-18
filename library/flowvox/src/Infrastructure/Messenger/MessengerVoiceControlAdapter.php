@@ -24,7 +24,7 @@ final readonly class MessengerVoiceControlAdapter implements VoiceControlPort
         $sessions = $sessionId !== null
             ? [['id' => $sessionId]]
             : array_map(
-                static fn ($s): array => ['id' => $s->getId()],
+                static fn (\App\Entity\VoiceWorkerSession $s): array => ['id' => $s->getId()],
                 $this->sessionRepository->findActiveSessions(new \DateTimeImmutable('-30 seconds')),
             );
 

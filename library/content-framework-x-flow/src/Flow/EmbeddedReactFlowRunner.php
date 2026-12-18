@@ -32,6 +32,6 @@ final readonly class EmbeddedReactFlowRunner
         $flow($ip);
         $flow->await();
 
-        return $done->then(static fn () => $data);
+        return $done->then(static fn (): mixed => $data);
     }
 }

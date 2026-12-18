@@ -26,7 +26,7 @@ class SeoService
         protected PageService $pageService,
     ) {}
 
-    public function getSeo($context, $force = false)
+    public function getSeo($context, $force = false): mixed
     {
         /** @var PageTranslation $pageTranslation */
         $pageTranslation = $context['page'];

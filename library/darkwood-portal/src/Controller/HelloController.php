@@ -11,6 +11,7 @@ use App\Service\ContactService;
 use App\Service\ContactSubmissionNotifier;
 use App\Service\HelloHomepageDataFactoryService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -40,7 +41,7 @@ class HelloController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'hello_home', defaults: ['ref' => 'home'])]
-    public function home(Request $request, $ref)
+    public function home(Request $request, $ref): RedirectResponse|Response
     {
         $page = $this->commonController->getPage($request, $ref);
         $contact = new Contact();
@@ -91,44 +92,39 @@ class HelloController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/mentions-legales', 'en' => '/legal-mentions', 'de' => '/de/impressum'], name: 'hello_legal_mention', defaults: ['ref' => 'legal_mention'])]
-    public function legalMention(Request $request, $ref)
+    public function legalMention(Request $request, $ref): Response
     {
         return $this->commonController->legalMention($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/plan-du-site', 'en' => '/sitemap', 'de' => '/de/sitemap'], name: 'hello_sitemap', defaults: ['ref' => 'sitemap'])]
-    public function sitemap(Request $request, $ref)
+    public function sitemap(Request $request, $ref): Response
     {
         return $this->commonController->sitemap($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'hello_sitemap_xml')]
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         return $this->commonController->sitemapXml($request);
     }
 
     #[Route(path: ['fr' => '/fr/rss', 'en' => '/rss', 'de' => '/de/rss'], name: 'hello_rss')]
-    public function rss(Request $request)
+    public function rss(Request $request): Response
     {
         return $this->commonController->rss($request);
     }
 
     #[Route(path: ['fr' => '/fr/contact', 'en' => '/contact', 'de' => '/de/kontakt'], name: 'hello_contact', defaults: ['ref' => 'contact'])]
-    public function contact(Request $request, $ref)
+    public function contact(Request $request, $ref): Response
     {
         return $this->commonController->contact($request, $ref);
     }
 
     /**
-     * @param string $templateName
-     * @param array  $context
-     * @param string $fromEmail
-     * @param string $toEmail
-     *
      * @throws Throwable
      */
-    private function sendMail($templateName, $context, $fromEmail, $toEmail): void
+    private function sendMail(string $templateName, array $context, string $fromEmail, string $toEmail): void
     {
         $template = $this->twig->load($templateName);
         $subject = $template->renderBlock('subject', $context);

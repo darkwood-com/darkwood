@@ -246,7 +246,10 @@ class Article implements Stringable
         return $this->tags;
     }
 
-    public function getAllTagTitles()
+    /**
+     * @return mixed[]
+     */
+    public function getAllTagTitles(): array
     {
         $tagTitles = [];
         foreach ($this->tags as $tag) {

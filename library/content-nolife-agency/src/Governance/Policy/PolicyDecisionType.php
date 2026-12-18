@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Governance\Policy;
 
 enum PolicyDecisionType: string

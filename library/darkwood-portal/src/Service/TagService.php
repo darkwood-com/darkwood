@@ -82,7 +82,7 @@ class TagService
     /**
      * Find all.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return $this->tagRepository->findAll();
     }
@@ -90,7 +90,7 @@ class TagService
     /**
      * Find all.
      */
-    public function findAllAsArray($locale = null)
+    public function findAllAsArray($locale = null): mixed
     {
         return $this->tagRepository->findAllAsArray($locale);
     }
@@ -98,7 +98,7 @@ class TagService
     /**
      * Find all.
      */
-    public function findOneByTitle($title, $locale = null)
+    public function findOneByTitle($title, $locale = null): mixed
     {
         return $this->tagRepository->findOneByTitle($title, $locale);
     }

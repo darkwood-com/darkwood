@@ -8,9 +8,11 @@ use App\Entity\User;
 use League\Bundle\OAuth2ServerBundle\Event\AccessTokenExtraClaimsResolveEvent;
 use League\Bundle\OAuth2ServerBundle\Event\AuthorizationRequestResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
+use League\OAuth2\Server\Entities\ScopeEntityInterface;
 use League\OAuth2\Server\Exception\OAuthServerException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 use function in_array;
@@ -46,7 +48,7 @@ final readonly class NaviMemoryAudience
             && $this->allows($client, $user->getUuid(), $scopes)
             && $event->getGrantTypeId() === 'authorization_code'
             && $event->getCodeChallengeMethod() === 'S256'
-            && null !== $request && $this->allowsResource($request->query->getString('resource')),
+            && $request instanceof Request && $this->allowsResource($request->query->getString('resource')),
         );
     }
 
@@ -54,7 +56,7 @@ final readonly class NaviMemoryAudience
     public function bind(AccessTokenExtraClaimsResolveEvent $event): void
     {
         $client = $event->getClient()->getIdentifier();
-        $scopes = array_map(static fn ($scope): string => $scope->getIdentifier(), $event->getScopes());
+        $scopes = array_map(static fn (ScopeEntityInterface $scope): string => $scope->getIdentifier(), $event->getScopes());
         if (!$this->handles($client, $scopes)) {
             return;
         }

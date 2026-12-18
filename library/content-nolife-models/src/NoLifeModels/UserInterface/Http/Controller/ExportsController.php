@@ -35,7 +35,7 @@ final class ExportsController extends AbstractController
     {
         $format = ExportFormat::tryFrom((string) $request->query->get('format', 'json')) ?? ExportFormat::Json;
         $comparison = $this->sessionStore->load($id);
-        if (null === $comparison) {
+        if (!$comparison instanceof \App\NoLifeModels\Domain\Model\PromptComparisonResult) {
             throw $this->createNotFoundException();
         }
         $body = $this->exporter->exportPromptComparison($comparison, $format);
@@ -49,7 +49,7 @@ final class ExportsController extends AbstractController
     {
         $format = ExportFormat::tryFrom((string) $request->query->get('format', 'json')) ?? ExportFormat::Json;
         $report = $this->sessionStore->loadBenchmarkReport($id);
-        if (null === $report) {
+        if (!$report instanceof \App\NoLifeModels\Domain\Benchmark\BenchmarkRunReport) {
             throw $this->createNotFoundException();
         }
         $body = $this->exporter->exportBenchmarkReport($report, $format);

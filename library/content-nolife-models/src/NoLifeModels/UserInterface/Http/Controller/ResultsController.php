@@ -21,7 +21,7 @@ final class ResultsController extends AbstractController
     public function __invoke(string $id): Response
     {
         $comparison = $this->sessionStore->load($id);
-        if (null === $comparison) {
+        if (!$comparison instanceof \App\NoLifeModels\Domain\Model\PromptComparisonResult) {
             throw $this->createNotFoundException();
         }
 

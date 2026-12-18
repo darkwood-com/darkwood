@@ -80,7 +80,7 @@ final class RecaptchaValidator extends ConstraintValidator
 
     private function verifyTurnstile(?Request $request, string $action): bool
     {
-        if ($request === null || $action === '' || $this->turnstileSecret === '' || $this->httpClient === null) {
+        if (!$request instanceof Request || $action === '' || $this->turnstileSecret === '' || !$this->httpClient instanceof HttpClientInterface) {
             return false;
         }
         $token = $request->request->all()['cf-turnstile-response'] ?? '';

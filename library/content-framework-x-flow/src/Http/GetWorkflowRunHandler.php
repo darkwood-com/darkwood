@@ -19,7 +19,7 @@ final readonly class GetWorkflowRunHandler
     {
         $runId = (string) $request->getAttribute('runId', '');
         $run = $this->store->get($runId);
-        if ($run === null) {
+        if (!$run instanceof \App\Workflow\WorkflowRun) {
             return JsonResponse::error(404, 'run_not_found', 'No run found for the given runId.');
         }
 

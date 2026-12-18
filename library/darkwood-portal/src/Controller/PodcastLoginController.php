@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -37,7 +38,7 @@ final class PodcastLoginController extends AbstractController
     // presenting the existing login and optional two-factor challenge.
     #[Route(path: ['fr' => '/fr/auth/podcast/{destination}', 'de' => '/de/auth/podcast/{destination}', 'en' => '/auth/podcast/{destination}'], name: 'podcasts_identity', requirements: self::REQUIREMENTS, host: '%darkwood_host%', methods: ['GET'])]
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
-    public function identity(Request $request, ?string $destination = null): Response
+    public function identity(Request $request, ?string $destination = null): RedirectResponse
     {
         if ($request->getUri() === $this->getTargetPath($request->getSession(), 'main')) {
             $this->removeTargetPath($request->getSession(), 'main');
@@ -46,7 +47,7 @@ final class PodcastLoginController extends AbstractController
         return $this->backToPodcast($destination);
     }
 
-    private function backToPodcast(?string $destination): Response
+    private function backToPodcast(?string $destination): RedirectResponse
     {
         $url = 'podcasts' === $destination
             ? $this->generateUrl('podcasts_index', [], UrlGeneratorInterface::ABSOLUTE_URL)

@@ -22,7 +22,7 @@ class PublicationDiagnoseCommand extends Command
 
         $entries = $catalog->entries();
         $data = $manifest->snapshot();
-        $pairs = collect($data['publications'])->map(fn ($p) => $p['slide_id'].':'.$p['provider'])->all();
+        $pairs = collect($data['publications'])->map(fn ($p): string => $p['slide_id'].':'.$p['provider'])->all();
         $missing = [];
         foreach ($entries as $entry) {
             foreach (['speakerdeck', 'slideshare'] as $provider) {

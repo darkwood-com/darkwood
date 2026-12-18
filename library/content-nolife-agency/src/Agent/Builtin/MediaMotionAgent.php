@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Agent\Builtin;
 
 use App\Agent\Definition\AgentCapability;

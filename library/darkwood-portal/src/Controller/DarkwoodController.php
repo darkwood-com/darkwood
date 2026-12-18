@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\Article;
 use App\Entity\CommentPage;
+use App\Entity\User;
 use App\Form\CommentType;
 use App\Http\PageNumber;
 use App\Service\ArticleReactionService;
@@ -16,6 +17,7 @@ use App\Service\UserService;
 use App\Validator\Constraints\PaginationDTO;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -69,31 +71,31 @@ class DarkwoodController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/mentions-legales', 'en' => '/legal-mentions', 'de' => '/de/impressum'], name: 'darkwood_legal_mention', defaults: ['ref' => 'legal_mention'])]
-    public function legalMention(Request $request, $ref)
+    public function legalMention(Request $request, $ref): Response
     {
         return $this->commonController->legalMention($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/plan-du-site', 'en' => '/sitemap', 'de' => '/de/sitemap'], name: 'darkwood_sitemap', defaults: ['ref' => 'sitemap'])]
-    public function sitemap(Request $request, $ref)
+    public function sitemap(Request $request, $ref): Response
     {
         return $this->commonController->sitemap($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'darkwood_sitemap_xml')]
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         return $this->commonController->sitemapXml($request);
     }
 
     #[Route(path: ['fr' => '/fr/rss', 'en' => '/rss', 'de' => '/de/rss'], name: 'darkwood_rss')]
-    public function rss(Request $request)
+    public function rss(Request $request): Response
     {
         return $this->commonController->rss($request);
     }
 
     #[Route(path: ['fr' => '/fr/contact', 'en' => '/contact', 'de' => '/de/kontakt'], name: 'darkwood_contact', defaults: ['ref' => 'contact'])]
-    public function contact(Request $request, $ref)
+    public function contact(Request $request, $ref): Response
     {
         return $this->commonController->contact($request, $ref);
     }
@@ -130,7 +132,7 @@ class DarkwoodController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/chat', 'en' => '/chat', 'de' => '/de/chat'], name: 'darkwood_chat', defaults: ['ref' => 'chat'])]
-    public function chat(Request $request, $ref)
+    public function chat(Request $request, $ref): RedirectResponse|Response
     {
         if ($request->query->get('sort') && $request->query->get('sort') !== 'c.created') {
             throw $this->createNotFoundException('Sort query is not allowed');
@@ -182,7 +184,7 @@ class DarkwoodController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/livre-d-or', 'en' => '/guestbook', 'de' => '/de/gastebuch'], name: 'darkwood_guestbook', defaults: ['ref' => 'guestbook'])]
-    public function guestbook(Request $request, $ref)
+    public function guestbook(Request $request, $ref): RedirectResponse|Response
     {
         if ($request->query->get('sort') && $request->query->get('sort') !== 'c.created') {
             throw $this->createNotFoundException('Sort query is not allowed');
@@ -251,7 +253,7 @@ class DarkwoodController extends AbstractController
         $hasPrivateContext = $request->headers->has('Authorization')
             || $request->cookies->has($sessionCookieName)
             || $request->cookies->has('REMEMBERME')
-            || $this->portalUser();
+            || $this->portalUser() instanceof User;
 
         if ($hasPrivateContext) {
             $response->headers->set('Cache-Control', 'private, max-age=0, must-revalidate');

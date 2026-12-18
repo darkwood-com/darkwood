@@ -105,7 +105,7 @@ class DocController extends AbstractController
             return null;
         }
 
-        usort($docDatas, static fn ($a, $b) => $a['data']['index'] <=> $b['data']['index']);
+        usort($docDatas, static fn (array $a, array $b): int => $a['data']['index'] <=> $b['data']['index']);
 
         return $docDatas;
     }
@@ -113,7 +113,7 @@ class DocController extends AbstractController
     private function getPreviousDoc(array $doc): ?array
     {
         $docs = $this->getDoc();
-        $index = array_search($doc['data']['slug'], array_map(static fn ($doc) => $doc['data']['slug'], $docs), true);
+        $index = array_search($doc['data']['slug'], array_map(static fn (array $doc) => $doc['data']['slug'], $docs), true);
         if ($index === false || $index === 0) {
             return null;
         }
@@ -124,7 +124,7 @@ class DocController extends AbstractController
     private function getNextDoc(array $doc): ?array
     {
         $docs = $this->getDoc();
-        $index = array_search($doc['data']['slug'], array_map(static fn ($doc) => $doc['data']['slug'], $docs), true);
+        $index = array_search($doc['data']['slug'], array_map(static fn (array $doc) => $doc['data']['slug'], $docs), true);
         if ($index === false || $index === count($docs) - 1) {
             return null;
         }

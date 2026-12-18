@@ -46,7 +46,7 @@ final readonly class AtomicLoginLinkHandler implements LoginLinkHandlerInterface
             throw new LogicException('Passwordless sign-in is disabled.');
         }
 
-        $parameters['flow'] = $request !== null ? $this->binding($request) : 'none';
+        $parameters['flow'] = $request instanceof Request ? $this->binding($request) : 'none';
 
         // Symfony 8.2 documents this named argument on the concrete native linker.
         // @phpstan-ignore arguments.count (The interface keeps the original signature for BC.)

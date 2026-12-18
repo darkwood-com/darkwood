@@ -8,6 +8,7 @@ use App\Entity\User;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Customers;
 use Darkwood\Bundle\DarkwoodBundle\Customer\Entity\Customer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use SortDirection;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
@@ -116,7 +117,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $query->getOneOrNullResult();
     }
 
-    public function findActiveQuery()
+    public function findActiveQuery(): Query
     {
         $qb = $this->createQueryBuilder('u')->select('u')->addOrderBy('u.created', SortDirection::Descending);
 

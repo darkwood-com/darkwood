@@ -8,6 +8,7 @@ use App\Application\Video\DTO\VideoGenerationResult;
 use App\Application\Video\Port\VideoProjectRepositoryInterface;
 use App\Application\Video\Port\VideoProjectSetupInterface;
 use App\Application\Video\Port\VideoRendererInterface;
+use App\Domain\Video\VideoProject;
 use App\Flow\Model\VideoGenerationPayload;
 use App\Infrastructure\Video\Rendering\RenderingSummaryJsonWriter;
 use App\Infrastructure\Video\Rendering\ScenarioConcatFfmpegRenderer;
@@ -58,7 +59,7 @@ final class FinalizeVideoProjectFlow extends Flow
     private function finalize(VideoGenerationPayload $payload): VideoGenerationPayload
     {
         $project = $payload->project;
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             return $payload;
         }
 

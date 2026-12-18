@@ -86,12 +86,12 @@ class CommentService
         return $this->commentRepository->findOneToEdit($id);
     }
 
-    public function findActiveCommentByPageQuery(Page $page)
+    public function findActiveCommentByPageQuery(Page $page): Query
     {
         return $this->commentPageRepository->findActiveCommentByPageQuery($page);
     }
 
-    public function findActiveCommentByArticleQuery(Article $article)
+    public function findActiveCommentByArticleQuery(Article $article): Query
     {
         return $this->commentArticleRepository->findActiveCommentByArticleQuery($article);
     }

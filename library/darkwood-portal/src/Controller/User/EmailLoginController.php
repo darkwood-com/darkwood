@@ -12,6 +12,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -39,7 +40,7 @@ final class EmailLoginController extends AbstractController
     ) {}
 
     #[Route(path: ['en' => '/login/email', 'fr' => '/fr/login/email', 'de' => '/de/login/email'], name: 'security_email_login_request', host: '%darkwood_host%', methods: ['POST'], schemes: ['https'])]
-    public function requestLink(Request $request): Response
+    public function requestLink(Request $request): RedirectResponse
     {
         $email = trim($request->request->getString('email'));
         if ($this->enabled

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use Ajgarlag\Bundle\OpenIDConnectProviderBundle\Event\UserClaimsResolveEvent;
+use App\Entity\User;
 use App\Repository\UserRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Uid\Uuid;
@@ -32,7 +33,7 @@ final readonly class OidcUserClaimsSubscriber
         }
 
         $user = $this->users->findOneByUuid($identifier);
-        if (null === $user) {
+        if (!$user instanceof User) {
             return;
         }
 

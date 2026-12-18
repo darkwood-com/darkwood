@@ -22,7 +22,7 @@ class PodcastsController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'podcasts_sitemap_xml')]
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         return $this->commonController->sitemapXml($request);
     }

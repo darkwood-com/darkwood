@@ -96,8 +96,6 @@ final readonly class JsonModelCatalogRepository implements ModelCatalogRepositor
     }
 
     /**
-     * @param mixed $value
-     *
      * @return list<string>
      */
     private static function stringList(mixed $value): array

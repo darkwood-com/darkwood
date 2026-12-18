@@ -16,7 +16,7 @@ class RedactSensitiveData
         if (!$handler instanceof \Monolog\Logger) {
             throw new \LogicException('Redaction requires Monolog.');
         }
-        $handler->pushProcessor(fn (LogRecord $record) => $record->with(
+        $handler->pushProcessor(fn (LogRecord $record): \Monolog\LogRecord => $record->with(
             message: $this->text($record->message),
             context: $this->values($record->context),
             extra: $this->values($record->extra),

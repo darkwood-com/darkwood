@@ -140,7 +140,7 @@ class BlogArticleService
     /** @return array{id: ?int, youtube_short_id: string} */
     public function updateEditorialVideo(?Article $article, ArticleType $type, mixed $videoId): array
     {
-        if (null === $article || $type !== $article->getType()) {
+        if (!$article instanceof Article || $type !== $article->getType()) {
             throw new NotFoundHttpException('Published article not found.');
         }
         if (!DarkwoodEmbedExtension::isYouTubeVideoId($videoId)) {
@@ -160,7 +160,7 @@ class BlogArticleService
     /** @param array<string, mixed> $payload */
     public function updateEditorialCover(?Article $article, ArticleType $type, array $payload): array
     {
-        if (null === $article || $type !== $article->getType()) {
+        if (!$article instanceof Article || $type !== $article->getType()) {
             throw new NotFoundHttpException('Published article not found.');
         }
 
@@ -366,7 +366,7 @@ class BlogArticleService
     /**
      * Find all.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return $this->articleRepository->findAll();
     }

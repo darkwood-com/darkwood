@@ -27,7 +27,7 @@ final readonly class MercureSubscribeUrlFactory
     {
         $hubInstance = $this->hubRegistry->getHub($hub);
         $factory = $hubInstance->getFactory();
-        if (null === $factory) {
+        if (!$factory instanceof \Symfony\Component\Mercure\Jwt\TokenFactoryInterface) {
             throw new \RuntimeException('Mercure hub has no JWT factory.');
         }
 

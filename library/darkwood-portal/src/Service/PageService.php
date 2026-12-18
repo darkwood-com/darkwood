@@ -213,7 +213,6 @@ class PageService
     /**
      * @param string $ref
      * @param string $host
-     * @param null   $locale
      */
     public function findOneActiveByRefAndHost($ref, $host, $locale = null): ?Page
     {
@@ -222,7 +221,6 @@ class PageService
 
     /**
      * @param string $ref
-     * @param null   $locale
      */
     public function findOneByRef($ref, $locale = null): ?Page
     {
@@ -251,7 +249,7 @@ class PageService
     /**
      * Find all.
      */
-    public function findAllBySite(?Site $site = null)
+    public function findAllBySite(?Site $site = null): mixed
     {
         return $this->pageRepository->findAllBySite($site);
     }
@@ -344,7 +342,10 @@ class PageService
         return null;
     }
 
-    public function getPageLinks($ref, $entity, $host, $locale = null, $referenceType = UrlGeneratorInterface::NETWORK_PATH)
+    /**
+     * @return mixed[]
+     */
+    public function getPageLinks($ref, $entity, $host, $locale = null, $referenceType = UrlGeneratorInterface::NETWORK_PATH): array
     {
         $pageLinks = [];
         if ($entity instanceof ArticleTranslation) {

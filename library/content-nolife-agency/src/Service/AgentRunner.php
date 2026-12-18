@@ -114,7 +114,7 @@ final readonly class AgentRunner
             payload: $inputs,
             context: $runContext,
             workflowSteps: array_map(
-                static fn ($step): array => [
+                static fn (\App\Workflow\WorkflowStep $step): array => [
                     'key' => $step->key,
                     'agent' => $step->agentKey,
                     'from' => $step->fromState,
@@ -132,7 +132,7 @@ final readonly class AgentRunner
         foreach ($workflow->steps as $step) {
             $stepInput = $inputs;
             $runContext['metadata']['workflow_state'] = $step->toState;
-            $runContext['metadata']['known_workflow_states'] = array_map(static fn ($state): string => $state->name, $workflow->states);
+            $runContext['metadata']['known_workflow_states'] = array_map(static fn (\App\Workflow\WorkflowState $state): string => $state->name, $workflow->states);
             $results[$step->key] = $this->runSingle($step->agentKey, $stepInput, $runContext);
             $this->audit($runId, $step->agentKey, (string) ($runContext['requester'] ?? 'system'), $runContext['project_key'] ?? null, AuditEventType::WorkflowStateChanged, null, 'Workflow state changed.', ['to_state' => $step->toState, 'step' => $step->key]);
         }

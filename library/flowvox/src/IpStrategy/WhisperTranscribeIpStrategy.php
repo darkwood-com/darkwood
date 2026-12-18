@@ -63,7 +63,7 @@ final class WhisperTranscribeIpStrategy implements IpStrategyInterface
 
     public function pull(PullEvent $event): void
     {
-        if ($this->outputInputIp === null) {
+        if (!$this->outputInputIp instanceof \Flow\Ip) {
             return;
         }
         $event->addIp($this->outputInputIp);
@@ -72,7 +72,7 @@ final class WhisperTranscribeIpStrategy implements IpStrategyInterface
 
     public function pool(PoolEvent $event): void
     {
-        if ($this->pending !== null) {
+        if ($this->pending instanceof \Flow\Ip) {
             $event->addIps([$this->pending]);
 
             $data = $this->pending->data;
@@ -152,14 +152,14 @@ final class WhisperTranscribeIpStrategy implements IpStrategyInterface
             $this->logger->info('Transcribe done: {preview}', ['preview' => $preview]);
         }
 
-        if ($this->outputInputIp !== null) {
+        if ($this->outputInputIp instanceof \Flow\Ip) {
             $event->addIps([$this->outputInputIp]);
         }
     }
 
     public function getTranscriptionChunk(): TranscriptionChunk
     {
-        if ($this->outputChunk === null) {
+        if (!$this->outputChunk instanceof \App\Model\TranscriptionChunk) {
             throw new \LogicException('No TranscriptionChunk available');
         }
         $chunk = $this->outputChunk;

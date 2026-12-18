@@ -99,7 +99,7 @@ final class TokensBenchmarkCommand extends Command
                 $packet->granularity = $granularity;
                 $packet = $this->pipelineFactory->run($packet);
 
-                assert($packet->rawMetrics !== null && $packet->optimizedMetrics !== null && $packet->type !== null);
+                assert($packet->rawMetrics instanceof \App\Token\ContextMetrics && $packet->optimizedMetrics instanceof \App\Token\ContextMetrics && $packet->type instanceof \App\Token\ContentType);
 
                 $saved = $packet->rawMetrics->reductionPercent($packet->optimizedMetrics);
                 $signal = $packet->signalPass ? 'PASS' : 'FAIL';

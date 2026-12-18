@@ -79,7 +79,7 @@ PROMPT;
             return null;
         }
 
-        if ($analysis !== null && $this->cacheTtl > 0) {
+        if ($analysis instanceof ExceptionAiAnalysis && $this->cacheTtl > 0) {
             $item = $this->cache->getItem($fingerprint);
             $item->set($analysis->toArray());
             $item->expiresAfter($this->cacheTtl);

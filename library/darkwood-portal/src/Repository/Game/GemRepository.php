@@ -20,14 +20,14 @@ class GemRepository extends ServiceEntityRepository
         parent::__construct($registry, Gem::class);
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findOrdered()
+    public function findOrdered(): mixed
     {
         $qb = $this->createQueryBuilder('g')->select('g')->addOrderBy('g.power');
         $default = $this->findDefault();

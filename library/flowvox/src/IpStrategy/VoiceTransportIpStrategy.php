@@ -79,7 +79,7 @@ class VoiceTransportIpStrategy implements IpStrategyInterface
 
     public function pool(PoolEvent $event): void
     {
-        if($this->ip !== null) {
+        if($this->ip instanceof \Flow\Ip) {
             $event->addIps([$this->ip]);
         }
     }

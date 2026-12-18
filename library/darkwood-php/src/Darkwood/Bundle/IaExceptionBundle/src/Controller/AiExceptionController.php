@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Darkwood\IaExceptionBundle\Controller;
 
+use Darkwood\IaExceptionBundle\Model\ExceptionAiAnalysis;
+use Darkwood\IaExceptionBundle\Model\ExceptionContext;
 use Darkwood\IaExceptionBundle\Service\ExceptionAiAnalyzer;
 use Darkwood\IaExceptionBundle\Service\ExceptionContextStore;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -31,12 +33,12 @@ final readonly class AiExceptionController
         }
 
         $context = $this->contextStore->get($error_id);
-        if ($context === null) {
+        if (!$context instanceof ExceptionContext) {
             return new JsonResponse(['error' => 'Unknown or expired error context.'], Response::HTTP_NOT_FOUND);
         }
 
         $analysis = $this->analyzer->analyzeFromContext($context);
-        if ($analysis === null) {
+        if (!$analysis instanceof ExceptionAiAnalysis) {
             $html = $this->renderFallbackHtml($error_id);
 
             return new Response($html, Response::HTTP_OK, [

@@ -40,31 +40,31 @@ class ApiController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/mentions-legales', 'en' => '/legal-mentions', 'de' => '/de/impressum'], name: 'api_legal_mention', defaults: ['ref' => 'legal_mention'])]
-    public function legalMention(Request $request, $ref)
+    public function legalMention(Request $request, $ref): Response
     {
         return $this->commonController->legalMention($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/plan-du-site', 'en' => '/sitemap', 'de' => '/de/sitemap'], name: 'api_sitemap', defaults: ['ref' => 'sitemap'])]
-    public function sitemap(Request $request, $ref)
+    public function sitemap(Request $request, $ref): Response
     {
         return $this->commonController->sitemap($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'api_sitemap_xml')]
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         return $this->commonController->sitemapXml($request);
     }
 
     #[Route(path: ['fr' => '/fr/rss', 'en' => '/rss', 'de' => '/de/rss'], name: 'api_rss')]
-    public function rss(Request $request)
+    public function rss(Request $request): Response
     {
         return $this->commonController->rss($request);
     }
 
     #[Route(path: ['fr' => '/fr/contact', 'en' => '/contact', 'de' => '/de/kontakt'], name: 'api_contact', defaults: ['ref' => 'contact'])]
-    public function contact(Request $request, $ref)
+    public function contact(Request $request, $ref): Response
     {
         return $this->commonController->contact($request, $ref);
     }

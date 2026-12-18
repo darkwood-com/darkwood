@@ -65,7 +65,7 @@ final readonly class ProviderCatalog
     public function authenticationMethods(string $providerKey): array
     {
         $provider = $this->find($providerKey);
-        if (null === $provider) {
+        if (!$provider instanceof \App\Provider\ProviderDefinition) {
             return [];
         }
         $methods = [];

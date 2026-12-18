@@ -55,7 +55,7 @@ final class JsonErrorHandler extends ErrorHandler
 
                     return $this->jsonError(500, 'invalid_handler_response', 'Request handler returned an invalid response.');
                 },
-                fn (\Throwable $e) => $this->jsonFromThrowable($e)
+                fn (\Throwable $e): \Psr\Http\Message\ResponseInterface => $this->jsonFromThrowable($e)
             );
         }
 

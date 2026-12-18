@@ -11,7 +11,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[Vich\Uploadable]
@@ -82,9 +81,6 @@ class App extends Page
         return $this->banner;
     }
 
-    /**
-     * @param File|UploadedFile $banner
-     */
     public function setBanner(File $banner): void
     {
         $this->banner = $banner;

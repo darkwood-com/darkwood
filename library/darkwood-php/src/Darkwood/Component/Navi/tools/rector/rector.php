@@ -3,13 +3,24 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 $composer = json_decode(file_get_contents('composer.json'), true, flags: JSON_THROW_ON_ERROR);
 $profiles = require __DIR__ . '/profiles.php';
 $profile = getenv('NAVI_RECTOR_PROFILE') ?: 'standard';
+$skip = ['*/vendor/*', '*/fixtures/*'];
+if ('darkwood/ai-jev-platform' === ($composer['name'] ?? null)) {
+    // The bridge follows Symfony AI's enforced non-strict coding standard.
+    $skip[] = SafeDeclareStrictTypesRector::class;
+}
+if ('darkwood/flow' === ($composer['name'] ?? null)) {
+    // OpenSwoole requires the timer ID, even when extension reflection reports zero arguments.
+    $skip[RemoveExtraParametersRector::class] = ['*/src/Driver/SwooleDriver.php'];
+}
 $config = RectorConfig::configure()
     ->withCache(cacheDirectory: sys_get_temp_dir() . '/navi-rector-' . hash('sha256', $profile . ':' . getcwd()))
-    ->withSkip(['*/vendor/*', '*/fixtures/*'])
+    ->withSkip($skip)
     ->withoutParallel()
 ;
 

@@ -42,10 +42,8 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
      *
      * @param Request                 $request       The request that resulted in an AuthenticationException
      * @param AuthenticationException $authException The exception that started the authentication process
-     *
-     * @return Response
      */
-    public function start(Request $request, ?AuthenticationException $authException = null)
+    public function start(Request $request, ?AuthenticationException $authException = null): JsonResponse
     {
         $data = [
             'message' => 'Authentication Required',
@@ -91,7 +89,7 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
         }
 
         return new SelfValidatingPassport(
-            new UserBadge($apiKey, fn (string $apiKey) => $this->userProvider->loadUserByApiKey($apiKey))
+            new UserBadge($apiKey, fn (string $apiKey): UserInterface => $this->userProvider->loadUserByApiKey($apiKey))
         );
     }
 
@@ -103,11 +101,9 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
      * You may throw an AuthenticationException if you wish. If you return
      * null, then a UsernameNotFoundException is thrown for you.
      *
-     * @return null|UserInterface
-     *
      * @throws AuthenticationException
      */
-    public function getUser(mixed $credentials, UserProviderInterface $userProvider)
+    public function getUser(mixed $credentials, UserProviderInterface $userProvider): UserInterface
     {
         if (!$userProvider instanceof ApiKeyUserProvider) {
             throw new InvalidArgumentException(
@@ -132,11 +128,9 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
      *
      * The *credentials* are the return value from getCredentials()
      *
-     * @return bool
-     *
      * @throws AuthenticationException
      */
-    public function checkCredentials(mixed $credentials, UserInterface $user)
+    public function checkCredentials(mixed $credentials, UserInterface $user): bool
     {
         return true;
     }
@@ -185,10 +179,8 @@ class ApiKeyAuthenticator extends AbstractAuthenticator
      *      can be configured by the "always_remember_me" and "remember_me_parameter"
      *      parameters under the "remember_me" firewall key
      *  D) The onAuthenticationSuccess method returns a Response object
-     *
-     * @return bool
      */
-    public function supportsRememberMe()
+    public function supportsRememberMe(): bool
     {
         return false;
     }

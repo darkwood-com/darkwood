@@ -14,6 +14,7 @@ use App\Entity\Game\LevelUp;
 use App\Entity\Game\Player;
 use App\Entity\Game\Potion;
 use App\Entity\Game\Sword;
+use App\Entity\Page;
 use App\Entity\User;
 use App\Form\CommentType;
 use App\Http\PageNumber;
@@ -29,6 +30,7 @@ use App\Repository\Game\SwordRepository;
 use App\Validator\Constraints\PaginationDTO;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query;
 use Knp\Component\Pager\PaginatorInterface;
 use LogicException;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -170,7 +172,7 @@ class DarkwoodGameService
         return $player;
     }
 
-    public function getInfo(User $user)
+    public function getInfo(User $user): array
     {
         $player = $this->getOrCreate($user);
         $level = $this->levelUpRepository->findByXp($player->getXp());
@@ -232,32 +234,35 @@ class DarkwoodGameService
         ];
     }
 
-    public function getArmorInfo(Armor $armor)
+    public function getArmorInfo(Armor $armor): array
     {
         return ['armor' => $armor, 'sellPrice' => intval($armor->getPrice() / 2), 'next' => $this->armorRepository->findNext($armor), 'previous' => $this->armorRepository->findPrevious($armor)];
     }
 
-    public function getPotionInfo(Potion $potion)
+    public function getPotionInfo(Potion $potion): array
     {
         return ['potion' => $potion, 'next' => $this->potionRepository->findNext($potion), 'previous' => $this->potionRepository->findPrevious($potion)];
     }
 
-    public function getSwordInfo(Sword $sword)
+    public function getSwordInfo(Sword $sword): array
     {
         return ['sword' => $sword, 'sellPrice' => intval($sword->getPrice() / 2), 'next' => $this->swordRepository->findNext($sword), 'previous' => $this->swordRepository->findPrevious($sword)];
     }
 
-    public function getEnemyInfo(Enemy $enemy)
+    public function getEnemyInfo(Enemy $enemy): array
     {
         return ['enemy' => $enemy, 'next' => $this->enemyRepository->findNext($enemy), 'previous' => $this->enemyRepository->findPrevious($enemy)];
     }
 
-    public function getClasses()
+    public function getClasses(): array
     {
         return ['default' => $this->classeRepository->findDefault(), 'list' => $this->classeRepository->findList()];
     }
 
-    public function getRegenerations(User $user)
+    /**
+     * @return mixed[]
+     */
+    public function getRegenerations(User $user): array
     {
         $player = $this->getOrCreate($user);
         $regeneration = [];
@@ -297,7 +302,7 @@ class DarkwoodGameService
     {
         $classeId = (int) $classeId;
         $classe = $this->getClasses();
-        $classe = current(array_filter($classe['list'], static fn ($c) => $c->getId() === $classeId));
+        $classe = current(array_filter($classe['list'], static fn ($c): bool => $c->getId() === $classeId));
         if (!$classe) {
             return;
         }
@@ -342,11 +347,11 @@ class DarkwoodGameService
     {
         $index = (int) $index;
         $player = $this->getOrCreate($user);
-        if ($index === 1 && $player->getEquipment1()) {
+        if ($index === 1 && $player->getEquipment1() instanceof Gem) {
             $player->setEquipment1IsUse(true);
-        } elseif ($index === 2 && $player->getEquipment2()) {
+        } elseif ($index === 2 && $player->getEquipment2() instanceof Gem) {
             $player->setEquipment2IsUse(true);
-        } elseif ($index === 3 && $player->getEquipment3()) {
+        } elseif ($index === 3 && $player->getEquipment3() instanceof Gem) {
             $player->setEquipment3IsUse(true);
         }
 
@@ -597,7 +602,7 @@ class DarkwoodGameService
         $sessionKey = 'fight:' . $player->getId();
         $session = $this->getActiveSession()->get($sessionKey);
         $enemy = $player->getLastFight();
-        if (!is_array($session) && $enemy) {
+        if (!is_array($session) && $enemy instanceof Enemy) {
             $session = ['player_life_lose' => 0, 'enemy_current_life' => $enemy->getLife(), 'enemy_life_lose' => 0];
         }
 
@@ -656,7 +661,7 @@ class DarkwoodGameService
         $this->setSession($user, $session);
     }
 
-    public function endFight(User $user)
+    public function endFight(User $user): array
     {
         $player = $this->getOrCreate($user);
         $playerInfo = $this->getInfo($user);
@@ -767,12 +772,12 @@ class DarkwoodGameService
         return $player->getUser();
     }
 
-    public function getDailyBattles()
+    public function getDailyBattles(): array
     {
         $now = new DateTime();
         $dailyBattles = $this->dailyBattleRepository->findDailyBattles($now);
 
-        return array_map(fn ($dailyBattle) => ['info' => $this->getInfo($dailyBattle->getPlayer()->getUser()), 'dailyBattle' => $dailyBattle], $dailyBattles);
+        return array_map(fn ($dailyBattle): array => ['info' => $this->getInfo($dailyBattle->getPlayer()->getUser()), 'dailyBattle' => $dailyBattle], $dailyBattles);
     }
 
     public function getSessionDaily(User $user)
@@ -824,7 +829,7 @@ class DarkwoodGameService
         $this->setSessionDaily($user, $sessionDaily);
     }
 
-    public function endFightDaily(User $user)
+    public function endFightDaily(User $user): array
     {
         $player = $this->getOrCreate($user);
         $enemy = $this->getOrCreateDailyEnemy();
@@ -989,7 +994,7 @@ class DarkwoodGameService
             $comment->setUser($user);
             $comment->setPage($page);
             $form = $this->formFactory->create(CommentType::class, $comment);
-            if ($page && 'POST' === $request->getMethod()) {
+            if ($page instanceof Page && 'POST' === $request->getMethod()) {
                 $form->handleRequest($request);
                 if ($form->isValid()) {
                     $this->commentService->save($comment);
@@ -1010,11 +1015,11 @@ class DarkwoodGameService
 
         if ($user instanceof User) {
             $player = $this->getOrCreate($user);
-            if ($player->getLastFight() && $parameters['state'] !== 'combat' && $parameters['mode'] !== 'combat') {
+            if ($player->getLastFight() instanceof Enemy && $parameters['state'] !== 'combat' && $parameters['mode'] !== 'combat') {
                 $parameters['state'] = 'combat';
                 $parameters['mode'] = 'fight_not_ended';
             } elseif ($parameters['state'] === 'combat') {
-                if ($parameters['mode'] === 'combat' && $player->getLastFight()) {
+                if ($parameters['mode'] === 'combat' && $player->getLastFight() instanceof Enemy) {
                     if ($this->getRequestInput($request, 'actionFight')) {
                         $this->fight($user, 'fight');
                     } elseif ($this->getRequestInput($request, 'actionUsePotion')) {
@@ -1031,7 +1036,7 @@ class DarkwoodGameService
 
                     $parameters['data']['info'] = $this->getInfo($user);
                     $parameters['data']['session'] = $this->getSession($user);
-                } elseif (($parameters['mode'] === 'fight_not_ended' || $parameters['mode'] === null) && $player->getLastFight()) {
+                } elseif (($parameters['mode'] === 'fight_not_ended' || $parameters['mode'] === null) && $player->getLastFight() instanceof Enemy) {
                     // Unfinished fight (e.g. forced redirect from another screen, or web opened after API started fight): show combat, not enemy selection
                     $parameters['mode'] = 'combat';
                     $parameters['data']['info'] = $this->getInfo($user);
@@ -1052,14 +1057,14 @@ class DarkwoodGameService
                             $defaultEnemy = $this->enemyRepository->findDefault();
                             $enemy = $player->getCurrentEnemy() ?: $defaultEnemy;
                             $enemyInfo = $this->getEnemyInfo($enemy);
-                            $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() || $enemy->getId() === $defaultEnemy->getId());
+                            $enemyAllowed = !($player->getMaxFight() instanceof Enemy && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() instanceof Enemy || $enemy->getId() === $defaultEnemy->getId());
                             // If chosen enemy not allowed (e.g. no maxFight but currentEnemy was set from another session), try default so fight can start (API / first load)
                             if (!$enemyAllowed && $enemy->getId() !== $defaultEnemy->getId()) {
                                 $enemy = $defaultEnemy;
                                 $enemyInfo = $this->getEnemyInfo($enemy);
                                 $player->setCurrentEnemy($defaultEnemy);
                                 $this->em->flush();
-                                $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() || $enemy->getId() === $defaultEnemy->getId());
+                                $enemyAllowed = !($player->getMaxFight() instanceof Enemy && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() instanceof Enemy || $enemy->getId() === $defaultEnemy->getId());
                             }
 
                             if (!$enemyAllowed) {
@@ -1177,7 +1182,7 @@ class DarkwoodGameService
         return $parameters;
     }
 
-    public function findActiveQuery($mode = null)
+    public function findActiveQuery($mode = null): Query
     {
         return $this->playerRepository->findActiveQuery($mode);
     }

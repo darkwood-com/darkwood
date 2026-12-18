@@ -47,7 +47,7 @@ final readonly class SubscriptionService
     /** @return list<Subscription> */
     public function all(?string $provider = null, ?string $accountId = null): array
     {
-        if (null !== $provider && null === $this->catalog->find($provider)) {
+        if (null !== $provider && !$this->catalog->find($provider) instanceof \App\Provider\ProviderDefinition) {
             throw new SubscriptionOperationException(sprintf('Provider "%s" was not found.', $provider), ExitCode::NotFound);
         }
         if (null !== $accountId) {
@@ -63,7 +63,7 @@ final readonly class SubscriptionService
     public function get(string $id): Subscription
     {
         $subscription = $this->store->findSubscription($id);
-        if (null === $subscription) {
+        if (!$subscription instanceof \App\Subscription\Subscription) {
             throw new SubscriptionOperationException(sprintf('Subscription "%s" was not found.', $id), ExitCode::NotFound);
         }
 
@@ -114,7 +114,7 @@ final readonly class SubscriptionService
     {
         $subscription = $this->get($subscriptionId);
         $account = $this->account($subscription->accountId);
-        if (null === $this->catalog->product($account->providerKey, $productKey)) {
+        if (!$this->catalog->product($account->providerKey, $productKey) instanceof \App\Provider\ProductDefinition) {
             throw new SubscriptionOperationException(sprintf('Product "%s" does not belong to provider "%s".', $productKey, $account->providerKey), ExitCode::InvalidInput);
         }
         $access = EntitlementAccess::tryFrom($accessStatus);

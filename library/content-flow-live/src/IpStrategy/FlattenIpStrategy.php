@@ -59,7 +59,7 @@ class FlattenIpStrategy implements IpStrategyInterface
     public function pull(PullEvent $event): void
     {
         $ip = $this->ipPool->shiftIp();
-        if ($ip !== null) {
+        if ($ip instanceof Ip) {
             $event->addIp($ip);
         }
     }

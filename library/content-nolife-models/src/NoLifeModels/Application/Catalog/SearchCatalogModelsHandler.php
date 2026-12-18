@@ -32,7 +32,7 @@ final readonly class SearchCatalogModelsHandler
             if ($criteria->maxContext !== null && ($entry->contextLength === null || $entry->contextLength > $criteria->maxContext)) {
                 return false;
             }
-            if ($criteria->modality !== null) {
+            if ($criteria->modality instanceof \App\NoLifeModels\Domain\Model\ModelModality) {
                 $needle = $criteria->modality->value;
                 $modalities = [...$entry->inputModalities, ...$entry->outputModalities];
                 if (!\in_array($needle, $modalities, true)) {

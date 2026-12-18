@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\Bonzai\BonzaiNotificationHandler;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -50,7 +51,7 @@ final class BonzaiAssociateCommand extends Command
         $orderId = (string) $input->getArgument('order-id');
         $uid = (string) $input->getArgument('darkwood-uid');
         $user = $this->users->findOneByUuid($uid);
-        if (null === $user) {
+        if (!$user instanceof User) {
             $io->error('Darkwood user not found.');
 
             return Command::FAILURE;

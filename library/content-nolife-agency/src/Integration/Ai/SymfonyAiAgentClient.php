@@ -87,7 +87,7 @@ final readonly class SymfonyAiAgentClient implements AiAgentClient
         $service = $this->agentServices[$agentKey] ?? $this->agentServices['default'] ?? null;
         if (!is_object($service)) {
             $serviceId = $this->agentServiceIds[$agentKey] ?? $this->agentServiceIds['default'] ?? null;
-            if (is_string($serviceId) && $this->container !== null && $this->container->has($serviceId)) {
+            if (is_string($serviceId) && $this->container instanceof \Psr\Container\ContainerInterface && $this->container->has($serviceId)) {
                 $candidate = $this->container->get($serviceId);
                 if (is_object($candidate)) {
                     return $candidate;

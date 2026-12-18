@@ -41,7 +41,7 @@ final readonly class RunReport
             'usefulWorkCount' => $this->usefulWorkCount,
             'costPerValue' => $this->totalValue > 0 ? round($this->totalCost / $this->totalValue, 6) : null,
             'flowMetrics' => $this->flowMetrics,
-            'results' => array_map(static fn (AgentResult $r) => $r->toArray(), $this->results),
+            'results' => array_map(static fn (AgentResult $r): array => $r->toArray(), $this->results),
             'verdict' => $this->withThanks
                 ? 'The sixth agent adds no value; it still consumes scheduling, context, logging, and observability.'
                 : 'Five useful agents produced measurable value.',

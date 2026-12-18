@@ -27,7 +27,7 @@ final readonly class ArticleMarkdown implements RuntimeExtensionInterface
         $converter->getEnvironment()->addExtension(new MermaidExtension());
         $converter->getEnvironment()->addExtension($this->embeds);
 
-        if ($this->cards && str_contains($source, 'blog-article')) {
+        if ($this->cards instanceof BlogArticleCards && str_contains($source, 'blog-article')) {
             $env = $converter->getEnvironment();
             $env->addEventListener(DocumentParsedEvent::class, $this->cards->resolve(...));
             $env->addRenderer(FencedCode::class, $this->cards, 30);

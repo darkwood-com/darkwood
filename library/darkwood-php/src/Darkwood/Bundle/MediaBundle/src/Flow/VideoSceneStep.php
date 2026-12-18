@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Flow;
 
 use App\Application\Video\DTO\SceneDefinition;
+use App\Application\Video\DTO\VideoDefinition;
 use App\Application\Video\Port\VideoProjectRepositoryInterface;
 use App\Application\Video\Service\SceneGenerationService;
 use App\Domain\Video\Enum\SceneStatus;
 use App\Domain\Video\Scene;
+use App\Domain\Video\VideoProject;
 use App\Flow\Model\VideoGenerationPayload;
 use App\Flow\Model\VideoScenePayload;
 use App\Infrastructure\Video\Persistence\JsonVideoProjectMapper;
@@ -44,7 +46,7 @@ class VideoSceneStep
         $generation = $payload->generation;
         $project = $generation->project;
         $index = $payload->sceneIndex;
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             return $payload;
         }
 
@@ -78,7 +80,7 @@ class VideoSceneStep
         $this->runSceneGeneration($payload);
 
         $project = $generation->project;
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             throw new LogicException('VideoGenerationPayload has no project during fork merge.');
         }
 
@@ -119,7 +121,7 @@ class VideoSceneStep
         $generation = $payload->generation;
         $project = $generation->project;
         $definition = $generation->definition;
-        if ($project === null || $definition === null) {
+        if (!$project instanceof VideoProject || !$definition instanceof VideoDefinition) {
             return;
         }
 

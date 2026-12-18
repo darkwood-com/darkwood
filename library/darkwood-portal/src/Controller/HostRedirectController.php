@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 use function filter_var;
 use function str_starts_with;
@@ -57,7 +58,7 @@ final class HostRedirectController extends AbstractController
     #[Route(path: '/', name: 'admin_entrypoint', host: '%admin_host%', priority: 1000)]
     public function adminEntrypoint(Request $request): RedirectResponse
     {
-        $route = null === $this->getUser() ? 'security_login' : 'admin_home';
+        $route = $this->getUser() instanceof UserInterface ? 'admin_home' : 'security_login';
 
         return $this->redirectToRoute($route, ['_locale' => $request->getLocale()], Response::HTTP_FOUND);
     }

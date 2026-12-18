@@ -111,7 +111,7 @@ final readonly class TestAiConnectionAction implements Action
      */
     private function tokensFrom(?TokenUsageInterface $usage): array
     {
-        if ($usage === null) {
+        if (!$usage instanceof \Symfony\AI\Platform\TokenUsage\TokenUsageInterface) {
             return [
                 'input' => null,
                 'output' => null,

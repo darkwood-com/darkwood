@@ -107,7 +107,7 @@ final readonly class LambdaEvaluationService
             return [];
         }
 
-        if ($this->invoker === null) {
+        if (!$this->invoker instanceof \App\Domain\Primitive\PrimitiveInvokerInterface) {
             throw new \RuntimeException('Primitive bindings are configured but no primitive invoker is available.');
         }
 

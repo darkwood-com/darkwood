@@ -14,7 +14,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Stringable;
 use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
@@ -197,9 +196,6 @@ class Site implements Stringable
         return $this->image;
     }
 
-    /**
-     * @param File|UploadedFile $image
-     */
     public function setImage(File $image): void
     {
         $this->image = $image;

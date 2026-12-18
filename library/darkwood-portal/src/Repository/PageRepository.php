@@ -144,7 +144,6 @@ class PageRepository extends ServiceEntityRepository
      * @param string      $ref
      * @param string      $host
      * @param null|string $locale
-     * @param null        $ttl
      *
      * @throws NonUniqueResultException
      */
@@ -180,7 +179,7 @@ class PageRepository extends ServiceEntityRepository
      * @param string   $locale
      * @param null|int $ttl
      */
-    public function findOneByRef($ref, $locale = null, $ttl = null)
+    public function findOneByRef($ref, $locale = null, $ttl = null): mixed
     {
         $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->andWhere('pts.active = TRUE')->andWhere('p.ref = :ref')->setParameter('ref', $ref);
         if (null !== $locale) {
@@ -193,7 +192,7 @@ class PageRepository extends ServiceEntityRepository
         return $query->getOneOrNullResult();
     }
 
-    public function findActives($locale = null, $type = null, $host = null)
+    public function findActives($locale = null, $type = null, $host = null): mixed
     {
         $qb = $this->createQueryBuilder('p')->select('p', 'pts')->leftJoin('p.translations', 'pts')->addOrderBy('p.created', SortDirection::Descending)->andWhere('pts.active = TRUE');
         if (null !== $locale) {

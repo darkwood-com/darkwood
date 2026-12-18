@@ -135,7 +135,7 @@ final class EmbeddedReactDriver implements DriverInterface
 
             if ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0) {
                 $this->eventLoop->futureTick($loop);
-            } elseif ($this->completion !== null) {
+            } elseif ($this->completion instanceof \React\Promise\Deferred) {
                 $completion = $this->completion;
                 $this->completion = null;
                 $completion->resolve(null);

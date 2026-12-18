@@ -9,6 +9,7 @@ use App\Entity\Site;
 use App\Repository\SiteRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -56,7 +57,7 @@ class SiteService
         $this->em->flush();
     }
 
-    public function searchQuery($filters = [])
+    public function searchQuery($filters = []): QueryBuilder
     {
         return $this->siteRepository->createQueryBuilder('s');
     }
@@ -117,7 +118,7 @@ class SiteService
         return $this->siteRepository->findActives();
     }
 
-    public function getSitemap($host, $locale, $force = false)
+    public function getSitemap($host, $locale, $force = false): mixed
     {
         $cacheId = 'sitemap-' . md5((string) $host) . '-' . md5((string) $locale);
 
@@ -190,7 +191,7 @@ class SiteService
         }, $force ? INF : null);
     }
 
-    public function getSitemapXml($host, $locale)
+    public function getSitemapXml($host, $locale): string
     {
         $pages = $this->pageService->findActives($locale, null, $host);
         $urls = [];
@@ -211,7 +212,7 @@ class SiteService
         return $this->templating->render('common/partials/sitemapXml.html.twig', ['urls' => $urls]);
     }
 
-    public function getFeed($host, $locale)
+    public function getFeed($host, $locale): array
     {
         $feed = [];
         $articles = $this->articleService->findActives($locale);
@@ -220,12 +221,12 @@ class SiteService
         }
 
         // Newest first for feed readers and channel pubDate.
-        usort($feed, static fn ($item1, $item2) => $item2['date'] <=> $item1['date']);
+        usort($feed, static fn (array $item1, array $item2): int => $item2['date'] <=> $item1['date']);
 
         return array_slice($feed, 0, 5);
     }
 
-    public function getRssXml($host, $locale)
+    public function getRssXml($host, $locale): string
     {
         $feed = $this->getFeed($host, $locale);
         $siteName = 'Darkwood Blog';

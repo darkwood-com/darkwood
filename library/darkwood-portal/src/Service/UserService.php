@@ -7,6 +7,8 @@ namespace App\Service;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query;
+use Doctrine\ORM\QueryBuilder;
 use SortDirection;
 
 /**
@@ -46,7 +48,7 @@ class UserService
         $this->em->flush();
     }
 
-    public function searchQuery($filters = [])
+    public function searchQuery($filters = []): QueryBuilder
     {
         return $this->userRepository->createQueryBuilder('u')->addOrderBy('u.created', SortDirection::Descending);
     }
@@ -94,7 +96,7 @@ class UserService
         return $this->userRepository->findAll();
     }
 
-    public function findActiveQuery()
+    public function findActiveQuery(): Query
     {
         return $this->userRepository->findActiveQuery();
     }

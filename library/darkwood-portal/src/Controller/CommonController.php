@@ -97,7 +97,7 @@ class CommonController extends AbstractController
         return $response;
     }
 
-    public function seo(?int $pageId, ?int $articleId = null)
+    public function seo(?int $pageId, ?int $articleId = null): Response
     {
         if ($pageId === null) {
             $empty = [
@@ -135,7 +135,7 @@ class CommonController extends AbstractController
         return $this->render('common/partials/seo.html.twig', ['data' => $this->seoService->getSeo($context)]);
     }
 
-    public function hreflangs(Request $request, $ref, $entity)
+    public function hreflangs(Request $request, $ref, $entity): Response
     {
         $canonical = $this->pageService->getPageCanonical($ref, $entity, $request->getHost(), $request->getLocale());
         $pageLinks = $this->pageService->getPageLinks($ref, $entity, $request->getHost(), $request->getLocale(), UrlGeneratorInterface::ABSOLUTE_URL);
@@ -156,7 +156,7 @@ class CommonController extends AbstractController
         return $page->getOneTranslation($request->getLocale());
     }
 
-    public function legalMention(Request $request, $ref)
+    public function legalMention(Request $request, $ref): Response
     {
         $page = $this->getPage($request, $ref);
         $siteRef = $page->getPage()->getSite()->getRef();
@@ -164,7 +164,7 @@ class CommonController extends AbstractController
         return $this->render('common/pages/legalMention.html.twig', ['page' => $page, 'site_ref' => $siteRef]);
     }
 
-    public function sitemap(Request $request, $ref)
+    public function sitemap(Request $request, $ref): Response
     {
         $page = $this->getPage($request, $ref);
         $siteRef = $page->getPage()->getSite()->getRef();
@@ -173,7 +173,7 @@ class CommonController extends AbstractController
         return $this->render('common/pages/sitemap.html.twig', ['page' => $page, 'sitemap' => $sitemap, 'site_ref' => $siteRef]);
     }
 
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         $sitemapXml = $this->siteService->getSitemapXml($request->getHost(), $request->getLocale());
         $response = new Response($sitemapXml);
@@ -182,7 +182,7 @@ class CommonController extends AbstractController
         return $response;
     }
 
-    public function rss(Request $request)
+    public function rss(Request $request): Response
     {
         $rssXml = $this->siteService->getRssXml($request->getHost(), $request->getLocale());
         $response = new Response($rssXml);
@@ -196,7 +196,7 @@ class CommonController extends AbstractController
         return $response;
     }
 
-    public function contact(Request $request, $ref)
+    public function contact(Request $request, $ref): RedirectResponse|Response
     {
         $page = $this->getPage($request, $ref);
         $siteRef = $page->getPage()->getSite()->getRef();
@@ -227,14 +227,9 @@ class CommonController extends AbstractController
     }
 
     /**
-     * @param string $templateName
-     * @param array  $context
-     * @param string $fromEmail
-     * @param string $toEmail
-     *
      * @throws Throwable
      */
-    private function sendMail($templateName, $context, $fromEmail, $toEmail): void
+    private function sendMail(string $templateName, array $context, string $fromEmail, string $toEmail): void
     {
         $template = $this->twig->load($templateName);
         $subject = $template->renderBlock('subject', $context);

@@ -174,10 +174,8 @@ class PageTranslation implements Stringable
 
     /**
      * Set locale.
-     *
-     * @param string $locale
      */
-    public function setLocale($locale): void
+    public function setLocale(string $locale): void
     {
         $this->locale = $locale;
     }
@@ -200,10 +198,8 @@ class PageTranslation implements Stringable
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(string $title): void
     {
         $this->title = $title;
     }
@@ -249,9 +245,6 @@ class PageTranslation implements Stringable
         return $this->image;
     }
 
-    /**
-     * @param File|UploadedFile $image
-     */
     public function setImage(File $image): void
     {
         $this->image = $image;
@@ -277,9 +270,6 @@ class PageTranslation implements Stringable
         return $this->thumbnailImage;
     }
 
-    /**
-     * @param File|UploadedFile $thumbnailImage
-     */
     public function setThumbnailImage(File $thumbnailImage): void
     {
         $this->thumbnailImage = $thumbnailImage;
@@ -395,9 +385,6 @@ class PageTranslation implements Stringable
         return $this->twitterImage;
     }
 
-    /**
-     * @param File|UploadedFile $twitterImage
-     */
     public function setTwitterImage(File $twitterImage): void
     {
         $this->twitterImage = $twitterImage;

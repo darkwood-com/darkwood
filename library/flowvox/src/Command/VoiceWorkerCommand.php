@@ -181,7 +181,7 @@ final class VoiceWorkerCommand extends Command
         }
 
         $onStop = function () use ($cleanupInputProvider, $cleanupHeartbeat, $cleanupStreamPoll, $sessionId, $io): void {
-            if ($cleanupStreamPoll !== null) {
+            if ($cleanupStreamPoll instanceof \Closure) {
                 $cleanupStreamPoll();
             }
             $cleanupHeartbeat();

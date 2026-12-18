@@ -18,7 +18,7 @@ final class OrderBatchExtractor implements Extractor
 {
     public function extract(FlowContext $context): Generator
     {
-        if (null === $context->batch) {
+        if (!$context->batch instanceof \App\Model\OrderBatch) {
             yield new Rows();
 
             return;

@@ -48,12 +48,12 @@ final readonly class SceneRerunService
     public function rerunScene(string $projectId, string $sceneId): VideoGenerationResult
     {
         $project = $this->projectRepository->get($projectId);
-        if ($project === null) {
+        if (!$project instanceof VideoProject) {
             throw new ProjectNotFoundException($projectId);
         }
 
         $scene = $this->findScene($project, $sceneId);
-        if ($scene === null) {
+        if (!$scene instanceof Scene) {
             throw new SceneNotFoundException($projectId, $sceneId);
         }
 

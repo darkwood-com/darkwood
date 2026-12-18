@@ -15,6 +15,7 @@ use League\CommonMark\Node\Node;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
@@ -46,7 +47,7 @@ final readonly class BlogArticleCards implements NodeRendererInterface
             }
         }
         $request = $this->requests->getCurrentRequest();
-        if (!$targets || !$request) {
+        if (!$targets || !$request instanceof Request) {
             return;
         }
         $request->attributes->set('_blog_cards', true);

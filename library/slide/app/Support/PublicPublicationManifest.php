@@ -24,7 +24,7 @@ class PublicPublicationManifest
             throw new InvalidArgumentException('Invalid public manifest schema.');
         }
         $data = (array) $decoded;
-        $data['publications'] = array_map(static fn ($row) => $row instanceof \stdClass ? (array) $row : $row, $decoded->publications);
+        $data['publications'] = array_map(static fn ($row): mixed => $row instanceof \stdClass ? (array) $row : $row, $decoded->publications);
         $this->validate($data);
 
         return $data;

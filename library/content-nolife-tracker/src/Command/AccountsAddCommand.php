@@ -92,10 +92,10 @@ final class AccountsAddCommand extends Command
     {
         $interactive = $input->isInteractive();
         $providerKey = $this->required($input->getOption('provider'), 'The --provider option is required in non-interactive mode.', $interactive
-            ? fn (): string => (string) $io->choice('Provider', array_map(static fn ($provider): string => $provider->key, $this->catalog->all()))
+            ? fn (): string => (string) $io->choice('Provider', array_map(static fn (\App\Provider\ProviderDefinition $provider): string => $provider->key, $this->catalog->all()))
             : null);
         $provider = $this->catalog->find($providerKey);
-        if (null === $provider) {
+        if (!$provider instanceof \App\Provider\ProviderDefinition) {
             throw new AccountOperationException(sprintf('Provider "%s" was not found.', $providerKey), ExitCode::NotFound);
         }
 

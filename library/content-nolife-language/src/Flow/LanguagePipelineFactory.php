@@ -318,7 +318,7 @@ final readonly class LanguagePipelineFactory
         foreach ($state->aggregates as $aggregate) {
             $subjects[] = $aggregate;
         }
-        if ($state->total !== null) {
+        if ($state->total instanceof \App\Language\LanguageAggregate) {
             $subjects[] = $state->total;
         }
 

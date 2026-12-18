@@ -45,7 +45,7 @@ class FactorialYMemoJob implements JobInterface
 
     private function yMemo(callable $f): Closure
     {
-        return $this->yWrap($f, fn ($f) => $this->memoWrapperGenerator($f));
+        return $this->yWrap($f, fn ($f): Closure => $this->memoWrapperGenerator($f));
     }
 
     private function factorialGen(callable $func): Closure
@@ -57,6 +57,6 @@ class FactorialYMemoJob implements JobInterface
 
     private function factorialYMemo(int $n): int
     {
-        return $this->yMemo(fn ($recurse) => $this->factorialGen($recurse))($n);
+        return $this->yMemo(fn ($recurse): Closure => $this->factorialGen($recurse))($n);
     }
 }

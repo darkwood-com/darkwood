@@ -13,6 +13,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +38,7 @@ class ContactController extends AbstractController
     }
 
     #[Route('/{_locale}/contacts/create', name: 'admin_contact_create')]
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
         $entity = new Contact();
         $entity->setCreated(new DateTime());
@@ -46,7 +47,7 @@ class ContactController extends AbstractController
     }
 
     #[Route('/{_locale}/contacts/edit/{id}', name: 'admin_contact_edit')]
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $id): Response
     {
         $entity = $this->contactService->findOneToEdit($id);
         if (!$entity) {
@@ -73,14 +74,14 @@ class ContactController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    private function createSearchForm()
+    private function createSearchForm(): FormInterface
     {
         $data = [];
 
         return $this->createFormBuilder($data)->setAction($this->generateUrl('admin_contact_list'))->setMethod(Request::METHOD_GET)->add('id', TextType::class, ['required' => false, 'label' => 'Id'])->add('submit', SubmitType::class, ['label' => 'Search'])->getForm();
     }
 
-    private function manage(Request $request, Contact $entity)
+    private function manage(Request $request, Contact $entity): RedirectResponse|Response
     {
         $mode = $entity->getId() !== 0 ? 'edit' : 'create';
         $form = $this->createForm(ContactType::class, $entity, ['locale' => $request->getLocale()]);

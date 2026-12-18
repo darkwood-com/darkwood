@@ -7,9 +7,11 @@ namespace App\Service;
 use App\Entity\AppContent;
 use App\Entity\AppTranslation;
 use App\Repository\AppContentRepository;
+use Countable;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
+use IteratorAggregate;
 
 /**
  * Class AppContentService.
@@ -90,12 +92,12 @@ class AppContentService
     /**
      * Find all.
      */
-    public function findAll()
+    public function findAll(): array
     {
         return $this->appContentRepository->findAll();
     }
 
-    public function findActives($limit = null)
+    public function findActives($limit = null): Countable&IteratorAggregate
     {
         return $this->appContentRepository->findActives($limit);
     }

@@ -68,7 +68,7 @@ final readonly class SceneAwareVideoGenerationProvider implements VideoGeneratio
      */
     private function selectProvider(?int $sceneNumber): VideoGenerationProviderInterface
     {
-        if ($this->realProvider === null) {
+        if (!$this->realProvider instanceof VideoGenerationProviderInterface) {
             return $this->fakeProvider;
         }
 

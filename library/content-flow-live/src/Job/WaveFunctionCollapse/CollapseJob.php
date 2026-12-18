@@ -19,13 +19,13 @@ class CollapseJob implements JobInterface
     public function __invoke($board): mixed
     {
         // Pick cell with least entropy
-        $gridNoOptions = array_filter($board->grid, static fn (Cell $a) => empty($a->getOptions()));
-        $gridCopy = array_filter($board->grid, static fn (Cell $a) => !$a->isCollapsed());
+        $gridNoOptions = array_filter($board->grid, static fn (Cell $a): bool => empty($a->getOptions()));
+        $gridCopy = array_filter($board->grid, static fn (Cell $a): bool => !$a->isCollapsed());
         if (!empty($gridNoOptions) || empty($gridCopy)) {
             return null;
         }
 
-        usort($gridCopy, static fn ($a, $b) => count($a->getOptions()) - count($b->getOptions()));
+        usort($gridCopy, static fn ($a, $b): int => count($a->getOptions()) - count($b->getOptions()));
 
         $len = count($gridCopy[0]->getOptions());
         $stopIndex = 0;

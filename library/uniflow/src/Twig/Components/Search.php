@@ -12,7 +12,7 @@ final class Search
 {
     use DefaultActionTrait;
 
-    public function getFlowItems()
+    public function getFlowItems(): array
     {
         return [
             /*[

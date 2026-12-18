@@ -156,7 +156,7 @@ final class VoiceRecorderIpStrategy implements IpStrategyInterface
     public function pool(PoolEvent $event): void
     {
         if ($this->state === self::STATE_RECORDING) {
-            if ($this->useOpenAiRealtime && $this->realtimeSession !== null) {
+            if ($this->useOpenAiRealtime && $this->realtimeSession instanceof \App\Application\Transcription\RealtimeSessionInterface) {
                 $this->streamPcmToOpenAi();
                 $this->realtimeSession->poll();
             } elseif ($this->useWhisperStream) {
@@ -204,7 +204,7 @@ final class VoiceRecorderIpStrategy implements IpStrategyInterface
             }
         }
 
-        if ($this->state !== self::STATE_IDLE && $this->activeStartIp !== null) {
+        if ($this->state !== self::STATE_IDLE && $this->activeStartIp instanceof \Flow\Ip) {
             $event->addIps([$this->activeStartIp]);
         }
         $event->addIps($this->outputQueueStartIps);
@@ -241,7 +241,7 @@ final class VoiceRecorderIpStrategy implements IpStrategyInterface
         $this->outputQueueStartIps[] = $this->activeStartIp;
         $this->activeStartIp = null;
 
-        if ($this->queuedStartIp !== null) {
+        if ($this->queuedStartIp instanceof \Flow\Ip) {
             if ($this->useOpenAiRealtime) {
                 $this->realtimeSession = $this->openAiRealtimeProvider->openRealtimeSession(
                     new RealtimeSessionConfig(

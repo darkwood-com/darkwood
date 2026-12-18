@@ -15,10 +15,6 @@ final readonly class ThumbnailTool
     ) {
     }
     
-    /**
-     * @param string  $prompt
-     * @return string
-     */
     #[McpTool(name: 'generate_thumbnail_image', description: 'Generate a thumbnail image')]
     public function generateThumbnailImage(string $prompt): string
     {

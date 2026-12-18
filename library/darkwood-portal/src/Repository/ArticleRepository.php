@@ -77,7 +77,7 @@ class ArticleRepository extends ServiceEntityRepository
         return $query->getOneOrNullResult();
     }
 
-    public function findOneBySlug($slug, $locale)
+    public function findOneBySlug($slug, $locale): mixed
     {
         $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->andWhere('nts.slug = :slug')->setParameter('slug', $slug)->andWhere('nts.locale = :locale')->setParameter('locale', $locale);
         // $qb->getQuery()->useResultCache(true, 120, 'ArticleRepository::findOneToEdit'.($id ? 'id' : ''));
@@ -109,7 +109,7 @@ class ArticleRepository extends ServiceEntityRepository
             ->addOrderBy('n.created', SortDirection::Descending)
             ->andWhere('nts.active = true')
             ->andWhere('n.type IN (:articleTypes)')
-            ->setParameter('articleTypes', $type === null ? [ArticleType::Manual] : [$type])
+            ->setParameter('articleTypes', $type instanceof ArticleType ? [$type] : [ArticleType::Manual])
         ;
         if ($locale) {
             $qb->andWhere('nts.locale = :locale')->setParameter('locale', $locale);

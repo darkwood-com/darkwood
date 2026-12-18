@@ -6,6 +6,7 @@ namespace App\Repository\Game;
 
 use App\Entity\Game\Player;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use SortDirection;
 
@@ -46,7 +47,7 @@ class PlayerRepository extends ServiceEntityRepository
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findActiveQuery($mode = null)
+    public function findActiveQuery($mode = null): Query
     {
         $qb = $this->createQueryBuilder('p')->select('p')->andWhere('p.user IS NOT NULL');
         if (in_array($mode, ['by_class_human', 'by_class_lucky_lucke', 'by_class_panoramix', 'by_class_popeye'], true)) {

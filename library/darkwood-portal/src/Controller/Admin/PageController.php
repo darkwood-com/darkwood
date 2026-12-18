@@ -14,6 +14,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -43,7 +44,7 @@ class PageController extends AbstractController
     }
 
     #[Route('/{_locale}/pages/create', name: 'admin_page_create')]
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
         $entity = new Page();
         $entity->setCreated(new DateTime());
@@ -59,7 +60,7 @@ class PageController extends AbstractController
     }
 
     #[Route('/{_locale}/pages/edit/{id}', name: 'admin_page_edit')]
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $id): Response
     {
         $entity = $this->pageService->findOneToEdit($id);
         if (!$entity instanceof Page) {
@@ -83,7 +84,7 @@ class PageController extends AbstractController
     public function delete(Request $request, $id): RedirectResponse
     {
         $page = $this->pageService->findOneToEdit($id);
-        if (!$page) {
+        if (!$page instanceof Page) {
             throw $this->createNotFoundException('Page not found');
         }
 
@@ -94,14 +95,14 @@ class PageController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    private function createSearchForm()
+    private function createSearchForm(): FormInterface
     {
         $data = [];
 
         return $this->createFormBuilder($data)->setAction($this->generateUrl('admin_page_list'))->setMethod(Request::METHOD_GET)->add('id', TextType::class, ['required' => false, 'label' => 'Id'])->add('submit', SubmitType::class, ['label' => 'Search'])->getForm();
     }
 
-    private function manage(Request $request, PageTranslation $entityTranslation)
+    private function manage(Request $request, PageTranslation $entityTranslation): RedirectResponse|Response
     {
         $mode = $entityTranslation->getId() !== 0 ? 'edit' : 'create';
         $form = $this->createForm(PageTranslationType::class, $entityTranslation, ['locale' => $request->getLocale()]);

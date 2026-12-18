@@ -56,7 +56,7 @@ final readonly class BonzaiNotificationHandler
         $this->entityManager->flush();
         $this->entitlements->synchronize($purchase);
 
-        return ['status' => null === $purchase->getUser() ? 'pending_association' : 'synchronized'];
+        return ['status' => $purchase->getUser() instanceof User ? 'synchronized' : 'pending_association'];
     }
 
     public function associateVerifiedOrder(string $orderId, User $user): ExternalPurchase

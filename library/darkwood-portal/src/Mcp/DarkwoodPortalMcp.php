@@ -38,7 +38,7 @@ final readonly class DarkwoodPortalMcp
         $limit = clamp($limit, 1, 20);
         $items = $this->products->all();
         foreach ($this->apps->findAll() as $app) {
-            if (null === ($translation = $this->activePageTranslation($app))) {
+            if (!($translation = $this->activePageTranslation($app)) instanceof PageTranslation) {
                 continue;
             }
             $items[] = [
@@ -81,7 +81,7 @@ final readonly class DarkwoodPortalMcp
             return ['app' => $product, 'readOnly' => true];
         }
         foreach ($this->apps->findAll() as $app) {
-            if (((string) $app->getRef() !== $reference) || (null === ($translation = $this->activePageTranslation($app, $locale)))) {
+            if (((string) $app->getRef() !== $reference) || (!($translation = $this->activePageTranslation($app, $locale)) instanceof PageTranslation)) {
                 continue;
             }
             $features = [];

@@ -28,7 +28,7 @@ final class UniqueAccountEmailValidator extends ConstraintValidator
         }
 
         $existing = $this->users->findOneByEmail($value);
-        if (null !== $existing && $existing->getId() !== $user->getId()) {
+        if ($existing instanceof User && $existing->getId() !== $user->getId()) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $value)
                 ->addViolation()

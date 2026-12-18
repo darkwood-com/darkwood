@@ -27,6 +27,6 @@ final readonly class ExperimentHandler
         $runner = new EmbeddedReactFlowRunner($driver);
 
         return $this->experiment->runAsync($driver, $runner, 0.05, 3)
-            ->then(static fn (array $result) => JsonResponse::ok($result));
+            ->then(static fn (array $result): \Psr\Http\Message\ResponseInterface => JsonResponse::ok($result));
     }
 }

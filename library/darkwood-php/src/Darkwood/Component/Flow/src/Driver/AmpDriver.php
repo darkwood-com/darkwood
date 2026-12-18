@@ -39,7 +39,7 @@ class AmpDriver implements DriverInterface
             throw new NativeRuntimeException('Amp is not loaded. Suggest install it with composer require amphp/amp.');
         }
 
-        if ($driver !== null) {
+        if ($driver instanceof Driver) {
             EventLoop::setDriver($driver);
         }
     }

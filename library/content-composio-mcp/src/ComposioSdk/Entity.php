@@ -99,7 +99,7 @@ class Entity
         foreach ($connectedAccounts['items'] as $connectedAccount) {
             if ($app === $connectedAccount['appName']) {
                 $creationDate = new \DateTime($connectedAccount['createdAt']);
-                if ((!$latestAccount || ($latestCreationDate && $creationDate > $latestCreationDate))
+                if ((!$latestAccount || ($latestCreationDate instanceof \DateTime && $creationDate > $latestCreationDate))
                     && $connectedAccount['status'] === "ACTIVE") {
                     $latestCreationDate = $creationDate;
                     $latestAccount = $connectedAccount;

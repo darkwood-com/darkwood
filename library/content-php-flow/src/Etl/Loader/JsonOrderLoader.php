@@ -16,7 +16,7 @@ final class JsonOrderLoader implements Loader
     public function load(Rows $rows, FlowContext $context): void
     {
         $payload = array_map(
-            static fn ($row) => $row->entries,
+            static fn (\App\Etl\Row $row): array => $row->entries,
             $rows->all()
         );
 

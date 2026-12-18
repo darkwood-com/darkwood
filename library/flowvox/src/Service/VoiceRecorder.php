@@ -134,7 +134,7 @@ final class VoiceRecorder
      */
     public function readPcmChunk(): string
     {
-        if (!$this->recording || !$this->pcmStreamMode || $this->process === null) {
+        if (!$this->recording || !$this->pcmStreamMode || !$this->process instanceof \Symfony\Component\Process\Process) {
             return '';
         }
 
@@ -160,7 +160,7 @@ final class VoiceRecorder
             return;
         }
         $proc = $this->process;
-        if ($proc !== null && $proc->isRunning()) {
+        if ($proc instanceof \Symfony\Component\Process\Process && $proc->isRunning()) {
             $proc->signal(\SIGINT);
             $this->stopRequested = true;
             $this->stopDeadline = microtime(true) + self::GRACEFUL_WAIT_SECONDS;
@@ -182,7 +182,7 @@ final class VoiceRecorder
         $proc = $this->process;
         $path = $this->currentFilePath;
 
-        if ($proc === null) {
+        if (!$proc instanceof \Symfony\Component\Process\Process) {
             $this->recording = false;
             $this->resetStopState();
 

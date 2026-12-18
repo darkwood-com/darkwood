@@ -25,7 +25,6 @@ final readonly class AiAgentResponse
     }
 
     /**
-     * @param mixed $content
      * @param array<string, mixed> $metadata
      */
     public static function fromSymfonyAiContent(string $agentKey, AgentContext $context, mixed $content, array $metadata = []): self

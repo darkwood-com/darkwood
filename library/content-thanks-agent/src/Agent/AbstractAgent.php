@@ -184,7 +184,7 @@ abstract class AbstractAgent implements JobInterface
     protected function simulateIoDelay(float $seconds): void
     {
         $seconds = max(0.01, $seconds);
-        if (null !== \Fiber::getCurrent()) {
+        if (\Fiber::getCurrent() instanceof \Fiber) {
             $this->driver->delay($seconds);
 
             return;

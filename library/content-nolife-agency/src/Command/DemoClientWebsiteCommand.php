@@ -145,7 +145,7 @@ final class DemoClientWebsiteCommand extends Command
             rtrim($this->runRootDir, '/').'/audit/agent-runs/'.$runId.'.jsonl',
             dirname(rtrim($this->runRootDir, '/'), 2).'/audit/agent-runs/'.$runId.'.jsonl',
         ];
-        $auditSource = array_find($candidateAuditSources, fn($candidate) => is_file($candidate));
+        $auditSource = array_find($candidateAuditSources, fn($candidate): bool => is_file($candidate));
         if ($auditSource === null) {
             throw new \RuntimeException(sprintf('Audit source file not found for run "%s".', $runId));
         }

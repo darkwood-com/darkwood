@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Darkwood\IaExceptionBundle\EventSubscriber;
 
+use Darkwood\IaExceptionBundle\Model\ExceptionAiAnalysis;
 use Darkwood\IaExceptionBundle\Model\ExceptionContext;
 use Darkwood\IaExceptionBundle\Service\ExceptionAiAnalyzer;
 use Darkwood\IaExceptionBundle\Service\ExceptionContextStore;
@@ -71,7 +72,7 @@ final readonly class IaExceptionSubscriber implements EventSubscriberInterface
                 $panel = $this->twig->render('@DarkwoodIaException/_ai_analysis_action.html.twig', ['url' => $url]);
             } else {
                 $analysis = $this->analyzer->analyzeFromContext($context);
-                if ($analysis === null) {
+                if (!$analysis instanceof ExceptionAiAnalysis) {
                     return;
                 }
 

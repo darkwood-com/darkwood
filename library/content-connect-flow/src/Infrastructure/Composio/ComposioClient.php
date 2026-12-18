@@ -118,7 +118,7 @@ final readonly class ComposioClient
     /**
      * @param array<string, mixed> $arguments
      */
-    private function argumentsAsJsonObject(array $arguments): object
+    private function argumentsAsJsonObject(array $arguments): \stdClass
     {
         if ($arguments === []) {
             return new \stdClass();

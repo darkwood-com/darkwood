@@ -48,7 +48,7 @@ class Client {
         return $this->boards[$player];
     }
 
-    public function displayBoard(string $player = 'my', string $mode = 'raw')
+    public function displayBoard(string $player = 'my', string $mode = 'raw'): string
     {
         $display = "";
         for($i = 0; $i < 10; $i++) {
@@ -70,7 +70,7 @@ class Client {
         }
         $display .= "\n";
 
-        if($this->logger) {
+        if($this->logger instanceof \Psr\Log\LoggerInterface) {
             $this->logger->info("board $player :\n" . $display);
         }
 
@@ -137,7 +137,7 @@ class Client {
         return true;
     }
 
-    public function placeBoat(int $x, int $y, int $length, bool $isHorizontal) {
+    public function placeBoat(int $x, int $y, int $length, bool $isHorizontal): void {
         for($i = 0; $i < $length; $i++) {
             $coord = $isHorizontal ? static::getCoord($x, $y + $i) : static::getCoord($x + $i, $y);
             $this->boards['my'][$coord] = self::BOARD_BOAT;

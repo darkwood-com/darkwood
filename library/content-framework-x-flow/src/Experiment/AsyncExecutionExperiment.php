@@ -44,10 +44,10 @@ final class AsyncExecutionExperiment
      */
     public function runAsync(EmbeddedReactDriver $driver, EmbeddedReactFlowRunner $runner, float $delaySeconds = 0.05, int $items = 3): PromiseInterface
     {
-        return $this->measureAsync($driver, $runner, 'sequential', new MaxIpStrategy(1), $delaySeconds, $items)
-            ->then(function (array $sequential) use ($driver, $runner, $delaySeconds, $items): \React\Promise\PromiseInterface {
-                return $this->measureAsync($driver, $runner, 'concurrent', new MaxIpStrategy($items), $delaySeconds, $items)
-                    ->then(fn (array $concurrent) => $this->summarize(
+        return $this->measureAsync($driver, 'sequential', new MaxIpStrategy(1), $delaySeconds, $items)
+            ->then(function (array $sequential) use ($driver, $delaySeconds, $items): \React\Promise\PromiseInterface {
+                return $this->measureAsync($driver, 'concurrent', new MaxIpStrategy($items), $delaySeconds, $items)
+                    ->then(fn (array $concurrent): array => $this->summarize(
                         $sequential,
                         $concurrent,
                         $delaySeconds,
@@ -123,7 +123,6 @@ final class AsyncExecutionExperiment
      */
     private function measureAsync(
         EmbeddedReactDriver $driver,
-        EmbeddedReactFlowRunner $runner,
         string $label,
         IpStrategyInterface $strategy,
         float $delaySeconds,

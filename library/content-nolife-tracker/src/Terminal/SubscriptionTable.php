@@ -20,7 +20,7 @@ final class SubscriptionTable
                 $account = $accounts[$subscription->accountId];
                 $amount = null === $subscription->billingAmountMinor
                     ? $subscription->billingType->value
-                    : sprintf('%.2f %s%s', $subscription->billingAmountMinor / 100, $subscription->currency, null === $subscription->billingInterval ? '' : '/'.$subscription->billingInterval->value);
+                    : sprintf('%.2f %s%s', $subscription->billingAmountMinor / 100, $subscription->currency, $subscription->billingInterval instanceof \App\Subscription\BillingInterval ? '/'.$subscription->billingInterval->value : '');
 
                 return [
                     $subscription->id,

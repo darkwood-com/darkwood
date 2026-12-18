@@ -82,7 +82,7 @@ final class CompilerBuildCommand extends Command
             $output->writeln(sprintf('  %s: %.2f ms', $name, $ms));
         }
 
-        if ($state->compilation !== null) {
+        if ($state->compilation instanceof \App\Compiler\Driver\CompilationResult) {
             foreach ($state->compilation->metrics as $name => $value) {
                 $output->writeln(sprintf('  %s: %s', $name, $value));
             }

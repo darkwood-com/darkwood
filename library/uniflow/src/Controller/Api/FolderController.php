@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Entity\Folder;
+use App\Entity\User\ShopUser;
 use App\Entity\User\ShopUser as User;
 use App\Form\FolderType;
 use App\Service\FolderService;
@@ -39,7 +40,7 @@ class FolderController extends AbstractController
 
         if ($username !== 'me') {
             $user = $this->userService->findOneByUsername($username);
-            if ($user === null) {
+            if (!$user instanceof ShopUser) {
                 throw new NotFoundHttpException();
             }
         }
@@ -50,7 +51,7 @@ class FolderController extends AbstractController
             $data[] = $this->folderService->toPath($folder);
         }
 
-        usort($data, static fn ($path1, $path2) => strcmp(implode('/', $path1), implode('/', $path2)));
+        usort($data, static fn ($path1, $path2): int => strcmp(implode('/', $path1), implode('/', $path2)));
 
         return new JsonResponse($data);
     }

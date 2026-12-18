@@ -13,6 +13,7 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +38,7 @@ class SiteController extends AbstractController
     }
 
     #[Route('/{_locale}/sites/create', name: 'admin_site_create')]
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
         $entity = new Site();
         $entity->setCreated(new DateTime());
@@ -46,7 +47,7 @@ class SiteController extends AbstractController
     }
 
     #[Route('/{_locale}/sites/edit/{id}', name: 'admin_site_edit')]
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $id): Response
     {
         $entity = $this->siteService->findOneToEdit($id);
         if (!$entity) {
@@ -73,21 +74,21 @@ class SiteController extends AbstractController
         return $this->redirect($request->headers->get('referer'));
     }
 
-    public function listNavBar($route, $params)
+    public function listNavBar($route, $params): Response
     {
         $sites = $this->siteService->findAll();
 
         return $this->render('admin/site/partials/navbar.html.twig', ['route' => $route, 'params' => $params, 'sites' => $sites]);
     }
 
-    private function createSearchForm()
+    private function createSearchForm(): FormInterface
     {
         $data = [];
 
         return $this->createFormBuilder($data)->setAction($this->generateUrl('admin_site_list'))->setMethod(Request::METHOD_GET)->add('id', TextType::class, ['required' => false, 'label' => 'Id'])->add('submit', SubmitType::class, ['label' => 'Search'])->getForm();
     }
 
-    private function manage(Request $request, Site $entity)
+    private function manage(Request $request, Site $entity): RedirectResponse|Response
     {
         $mode = $entity->getId() !== 0 ? 'edit' : 'create';
         $form = $this->createForm(SiteType::class, $entity);

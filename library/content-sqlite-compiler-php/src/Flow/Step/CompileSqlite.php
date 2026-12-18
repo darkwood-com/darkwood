@@ -36,7 +36,7 @@ final readonly class CompileSqlite implements JobInterface
         }
         if (!$result->success) {
             $sm = $this->compiler->sourceManager();
-            $msgs = array_map(static fn ($d) => $d->format($sm), $result->diagnostics);
+            $msgs = array_map(static fn (\App\Compiler\Common\Diagnostic $d): string => $d->format($sm), $result->diagnostics);
             throw new \RuntimeException("SQLite compile failed:\n".implode("\n", array_slice($msgs, 0, 5)));
         }
 

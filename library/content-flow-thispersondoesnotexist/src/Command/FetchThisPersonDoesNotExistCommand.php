@@ -80,8 +80,8 @@ class FetchThisPersonDoesNotExistCommand extends Command
 
         $flow = (new FlowFactory())->create(function () use ($file, &$savedFiles, $driver) {
             yield [
-                fn (int $index) => $this->fetchImage($index, $driver),
-                fn (ExceptionInterface $exception) => throw new \RuntimeException($exception->getMessage()),
+                fn (int $index): string => $this->fetchImage($index, $driver),
+                fn (ExceptionInterface $exception): never => throw new \RuntimeException($exception->getMessage()),
             ];
             yield function (string $image) use ($file, &$savedFiles): string {
                 $outputPath = $this->saveAndReport($image, $file);

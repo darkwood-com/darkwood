@@ -52,7 +52,7 @@ class TagService
         }
     }
 
-    public function findOneByTag($tag)
+    public function findOneByTag($tag): ?Tag
     {
         return $this->tagRepository->findOneByTag($tag);
     }

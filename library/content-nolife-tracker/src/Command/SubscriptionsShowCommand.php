@@ -55,7 +55,7 @@ final class SubscriptionsShowCommand extends Command
         $io->title($subscription->displayName ?? $subscription->id);
         $billing = null === $subscription->billingAmountMinor
             ? $subscription->billingType->value
-            : sprintf('%.2f %s%s (user declared)', $subscription->billingAmountMinor / 100, $subscription->currency, null === $subscription->billingInterval ? '' : '/'.$subscription->billingInterval->value);
+            : sprintf('%.2f %s%s (user declared)', $subscription->billingAmountMinor / 100, $subscription->currency, $subscription->billingInterval instanceof \App\Subscription\BillingInterval ? '/'.$subscription->billingInterval->value : '');
         $io->definitionList(
             ['Provider / account' => $account->providerKey.' / '.$account->id],
             ['Plan' => $subscription->planName ?? 'unknown'],

@@ -110,7 +110,7 @@ class ScrapCommand extends Command
                 $io->writeln(sprintf('ScrapUrlJob    : Finished scrapping %s', $urlData->url));
             };
 
-            yield static fn () => [null, []];
+            yield static fn (): array => [null, []];
             yield new YJob(function ($rec): Closure {
                 return function ($data) use ($rec) {
                     [$i, $users] = $data;
@@ -134,7 +134,7 @@ class ScrapCommand extends Command
                 $io->writeln(sprintf('ScrapYJob      : Finished scrapping %d', count($users)));
             };
 
-            yield static fn () => [null, []];
+            yield static fn (): array => [null, []];
             yield [new YJob(function ($rec): Closure {
                 return function ($args) use ($rec) {
                     [$data, $defer] = $args;
@@ -211,7 +211,7 @@ class ScrapCommand extends Command
             ['https://zapier.com', 'Zapier'],
         ];
 
-        $datas = array_map(static function ($data): UrlContent {
+        $datas = array_map(static function (array $data): UrlContent {
             [$url, $title] = $data;
 
             return new UrlContent($url, $title);

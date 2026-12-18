@@ -125,7 +125,7 @@ final class CompilerAstCommand extends Command
             $decl instanceof FuncDecl => $pad.'FuncDecl '.$decl->name
                 .' params='.count($decl->params)
                 .($decl->variadic ? ' ...' : '')
-                .($decl->body !== null ? ' body' : ' proto'),
+                .($decl->body instanceof \App\Compiler\Common\CompoundStmt ? ' body' : ' proto'),
             $decl instanceof VarDecl => $pad.'VarDecl '.$decl->name.($decl->isGlobal ? ' global' : ' local'),
             $decl instanceof StructDecl => $pad.'StructDecl '.($decl->name ?? '<anon>'),
             $decl instanceof UnionDecl => $pad.'UnionDecl '.($decl->name ?? '<anon>'),

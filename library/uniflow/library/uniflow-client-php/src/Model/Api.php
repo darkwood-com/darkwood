@@ -10,7 +10,7 @@ class Api {
     {
     }
 
-    public function endpoint($endpoint, $params = []) {
+    public function endpoint($endpoint, $params = []): string|false {
         $httpHost = 'https://api.uniflow.io';
         if ($this->env === 'dev') {
             $httpHost = 'http://127.0.0.1:8017';

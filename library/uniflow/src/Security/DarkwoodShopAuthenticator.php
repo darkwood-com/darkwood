@@ -19,7 +19,7 @@ final class DarkwoodShopAuthenticator extends AbstractAuthenticator implements A
 {
     public function __construct(private readonly UrlGeneratorInterface $urls) {}
 
-    public function start(Request $request, ?AuthenticationException $authException = null): Response
+    public function start(Request $request, ?AuthenticationException $authException = null): RedirectResponse
     {
         return new RedirectResponse($this->urls->generate('app_shop_login'));
     }

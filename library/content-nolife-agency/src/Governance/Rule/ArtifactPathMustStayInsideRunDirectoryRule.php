@@ -16,7 +16,7 @@ final class ArtifactPathMustStayInsideRunDirectoryRule implements GovernanceRule
 
     public function check(AuditContext $context, AgentInput $input, ?AgentOutput $output = null): array
     {
-        if (null === $output) {
+        if (!$output instanceof \App\Agent\Runtime\AgentOutput) {
             return [];
         }
 

@@ -43,7 +43,7 @@ final class LandingSubscription
     {
         // The initial request creates the row. A resend renews the token without changing created.
         $lastRequest = $this->updated ?? $this->created;
-        if ($this->isActive() || ($lastRequest !== null && $lastRequest > $now->modify('-10 minutes'))) {
+        if ($this->isActive() || ($lastRequest instanceof \DateTimeInterface && $lastRequest > $now->modify('-10 minutes'))) {
             return false;
         }
 
@@ -70,7 +70,7 @@ final class LandingSubscription
 
     public function unsubscribe(DateTimeImmutable $now): void
     {
-        if ($this->confirmedAt === null && $this->confirmationHash === null) {
+        if (!$this->confirmedAt instanceof \DateTimeImmutable && $this->confirmationHash === null) {
             return;
         }
 
@@ -81,7 +81,7 @@ final class LandingSubscription
 
     public function isActive(): bool
     {
-        return $this->confirmedAt !== null;
+        return $this->confirmedAt instanceof \DateTimeImmutable;
     }
 
     public function unsubscribeNonce(): string

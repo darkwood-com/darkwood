@@ -33,7 +33,7 @@ final readonly class OAuthRedirectFilteringClientManager implements ClientManage
 
     public function list(?ClientFilter $clientFilter): array
     {
-        if (null === $clientFilter || [] === $clientFilter->getRedirectUris()) {
+        if (!$clientFilter instanceof ClientFilter || [] === $clientFilter->getRedirectUris()) {
             return $this->inner->list($clientFilter);
         }
 

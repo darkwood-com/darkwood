@@ -43,7 +43,7 @@ final class WhisperStreamRunner
 
     public function isRunning(): bool
     {
-        return $this->process !== null && $this->process->isRunning();
+        return $this->process instanceof \Symfony\Component\Process\Process && $this->process->isRunning();
     }
 
     public function start(string $sessionId): void

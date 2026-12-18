@@ -62,6 +62,6 @@ final class CatalogExplorerComponent
 
     public function getShowOver200kCostColumns(): bool
     {
-        return array_any($this->getRows(), fn($entry) => null !== $entry->costPerMillionOver200kInput || null !== $entry->costPerMillionOver200kOutput);
+        return array_any($this->getRows(), fn(\App\NoLifeModels\Domain\Model\ModelCatalogEntry $entry): bool => null !== $entry->costPerMillionOver200kInput || null !== $entry->costPerMillionOver200kOutput);
     }
 }

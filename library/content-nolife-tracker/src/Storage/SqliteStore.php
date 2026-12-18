@@ -271,7 +271,7 @@ final class SqliteStore
 
     private function pdo(): \PDO
     {
-        if (null !== $this->pdo) {
+        if ($this->pdo instanceof \PDO) {
             return $this->pdo;
         }
         $databasePath = $this->dataDirectory->databasePath();

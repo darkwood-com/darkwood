@@ -87,7 +87,7 @@ class Entitlement
 
     public function setValidUntil(?DateTimeInterface $validUntil): static
     {
-        $this->validUntil = $validUntil === null ? null : DateTimeImmutable::createFromInterface($validUntil);
+        $this->validUntil = $validUntil instanceof DateTimeInterface ? DateTimeImmutable::createFromInterface($validUntil) : null;
 
         return $this;
     }

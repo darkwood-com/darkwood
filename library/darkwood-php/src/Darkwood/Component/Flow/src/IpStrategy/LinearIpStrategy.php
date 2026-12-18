@@ -8,6 +8,7 @@ use Flow\Event;
 use Flow\Event\PoolEvent;
 use Flow\Event\PullEvent;
 use Flow\Event\PushEvent;
+use Flow\Ip;
 use Flow\IpPool;
 use Flow\IpStrategyInterface;
 
@@ -51,7 +52,7 @@ class LinearIpStrategy implements IpStrategyInterface
     public function pull(PullEvent $event): void
     {
         $ip = $this->ipPool->shiftIp();
-        if ($ip !== null) {
+        if ($ip instanceof Ip) {
             $event->addIp($ip);
         }
     }

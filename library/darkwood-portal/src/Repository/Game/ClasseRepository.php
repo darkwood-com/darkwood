@@ -20,14 +20,14 @@ class ClasseRepository extends ServiceEntityRepository
         parent::__construct($registry, Classe::class);
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('c')->select('c')->addOrderBy('c.strength')->addOrderBy('c.dexterity')->addOrderBy('c.vitality')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findList()
+    public function findList(): mixed
     {
         $qb = $this->createQueryBuilder('c')->select('c');
         $default = $this->findDefault();

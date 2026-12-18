@@ -22,7 +22,7 @@ final readonly class ListActiveSessions
         $sessions = $this->repository->findActiveSessions($since);
 
         return array_map(
-            static fn ($s): array => [
+            static fn (\App\Entity\VoiceWorkerSession $s): array => [
                 'id' => $s->getId(),
                 'pid' => $s->getPid(),
                 'startedAt' => $s->getStartedAt(),

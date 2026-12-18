@@ -64,7 +64,7 @@ class SlackController
 
                 $data = json_decode($response, true);
 
-                $channel = array_filter($data['channels'], function($item): bool {
+                $channel = array_filter($data['channels'], function(array $item): bool {
                     return ($item['name'] ?? '') === 'social';
                 });
                 $channel = array_shift($channel);
@@ -83,7 +83,7 @@ class SlackController
 
                 $data = json_decode($response, true);
 
-                $member = array_filter($data['members'], function($item): bool {
+                $member = array_filter($data['members'], function(array $item): bool {
                     return ($item['name'] ?? '') === 'cursor';
                 });
                 $member = array_shift($member);

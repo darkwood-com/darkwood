@@ -51,7 +51,7 @@ final class BenchmarkController extends AbstractController
     public function result(string $id, Request $request): Response
     {
         $report = $this->sessionStore->loadBenchmarkReport($id);
-        if (null === $report) {
+        if (!$report instanceof \App\NoLifeModels\Domain\Benchmark\BenchmarkRunReport) {
             throw $this->createNotFoundException();
         }
 

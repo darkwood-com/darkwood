@@ -177,7 +177,7 @@ final class MultiFormatResultExporter implements ResultExporterInterface
             'id' => $report->id,
             'startedAt' => $report->startedAt->format(\DATE_ATOM),
             'finishedAt' => $report->finishedAt->format(\DATE_ATOM),
-            'cells' => array_map(fn ($c) => [
+            'cells' => array_map(fn ($c): array => [
                 'caseId' => $c->caseId,
                 'model' => $c->modelName,
                 'response' => $c->responseText,

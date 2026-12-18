@@ -35,7 +35,7 @@ final class TokensShowRefCommand extends Command
         $id = (string) $input->getArgument('id');
         $ref = $this->store->get($id);
 
-        if ($ref === null) {
+        if (!$ref instanceof \App\Token\ContextReference) {
             $io->error(sprintf('Reference not found: %s', $id));
 
             return Command::FAILURE;

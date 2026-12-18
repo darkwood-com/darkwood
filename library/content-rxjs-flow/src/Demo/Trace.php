@@ -28,7 +28,7 @@ final readonly class Trace
 
         $line = sprintf('[%s]%s', $event, $parts === [] ? '' : ' '.implode(' ', $parts));
 
-        if ($this->output !== null) {
+        if ($this->output instanceof \Symfony\Component\Console\Output\OutputInterface) {
             $this->output->writeln($line);
 
             return;

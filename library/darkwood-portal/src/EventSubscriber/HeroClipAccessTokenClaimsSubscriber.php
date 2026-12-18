@@ -8,6 +8,7 @@ use League\Bundle\OAuth2ServerBundle\Event\AccessTokenExtraClaimsResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /** Binds tokens from the dedicated HeroClip client to the HeroClip MCP resource. */
@@ -26,7 +27,7 @@ final readonly class HeroClipAccessTokenClaimsSubscriber
     {
         $request = $this->requests->getCurrentRequest();
         $resource = $request?->request->getString('resource') ?? '';
-        if (null === $request || '' === $this->heroClipResource || '' === $this->heroClipClientId
+        if (!$request instanceof Request || '' === $this->heroClipResource || '' === $this->heroClipClientId
             || !hash_equals($this->heroClipResource, $resource)
             || !hash_equals($this->heroClipClientId, $event->getClient()->getIdentifier())) {
             return;

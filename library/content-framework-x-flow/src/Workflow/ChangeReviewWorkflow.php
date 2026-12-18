@@ -140,20 +140,20 @@ final class ChangeReviewWorkflow
             $qualityMode,
             $errorJob,
         ) {
-            yield [static fn (ChangeReviewContext $ctx) => $validate($ctx), $errorJob];
-            yield [static fn (ChangeReviewContext $ctx) => $analyse($ctx), $errorJob];
+            yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $validate($ctx), $errorJob];
+            yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $analyse($ctx), $errorJob];
 
             if ($qualityMode === 'concurrent') {
-                yield [static fn (ChangeReviewContext $ctx) => $concurrent($ctx), $errorJob];
+                yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $concurrent($ctx), $errorJob];
             } else {
-                yield [static fn (ChangeReviewContext $ctx) => $tests($ctx), $errorJob];
-                yield [static fn (ChangeReviewContext $ctx) => $static($ctx), $errorJob];
-                yield [static fn (ChangeReviewContext $ctx) => $security($ctx), $errorJob];
+                yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $tests($ctx), $errorJob];
+                yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $static($ctx), $errorJob];
+                yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $security($ctx), $errorJob];
             }
 
-            yield [static fn (ChangeReviewContext $ctx) => $docs($ctx), $errorJob];
-            yield [static fn (ChangeReviewContext $ctx) => $final($ctx), $errorJob];
-            yield [static fn (ChangeReviewContext $ctx) => $retro($ctx), $errorJob];
+            yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $docs($ctx), $errorJob];
+            yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $final($ctx), $errorJob];
+            yield [static fn (ChangeReviewContext $ctx): \App\Workflow\ChangeReviewContext => $retro($ctx), $errorJob];
         }, ['driver' => $driver]);
     }
 }

@@ -19,6 +19,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 use function is_string;
@@ -50,7 +51,7 @@ class SecurityController extends AbstractController
             }
         }
 
-        if ($user = $this->getUser()) {
+        if (($user = $this->getUser()) instanceof UserInterface) {
             $session = $request->getSession();
             $targetPath = $session->get('_security.main.target_path');
             if (is_string($targetPath) && '' !== $targetPath) {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Mario\Infrastructure\AI;
 
 use Symfony\AI\Agent\Agent;

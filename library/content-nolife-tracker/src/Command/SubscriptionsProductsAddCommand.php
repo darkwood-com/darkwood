@@ -45,14 +45,14 @@ final class SubscriptionsProductsAddCommand extends Command
             $subscription = $this->subscriptions->get((string) $input->getArgument('id'));
             $account = $this->subscriptions->accountFor($subscription);
             $provider = $this->catalog->find($account->providerKey);
-            if (null === $provider) {
+            if (!$provider instanceof \App\Provider\ProviderDefinition) {
                 throw new SubscriptionOperationException('The account provider is no longer in the catalog.', ExitCode::Failure);
             }
             $product = $input->getOption('product');
             $access = (string) $input->getOption('access');
             $evidence = $input->getOption('evidence');
             if ($input->isInteractive()) {
-                $product ??= $io->choice('Product', array_map(static fn ($item): string => $item->key, $provider->products));
+                $product ??= $io->choice('Product', array_map(static fn (\App\Provider\ProductDefinition $item): string => $item->key, $provider->products));
                 $access = (string) $io->choice('Access status', [EntitlementAccess::Declared->value, EntitlementAccess::Unknown->value], $access);
                 $evidence ??= $io->ask('Evidence note (optional)');
             }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Bridge;
 
 class ConsoleBridge {
@@ -22,7 +24,7 @@ class ConsoleBridge {
         ];
     }
 
-    public function getBridge() {
+    public function getBridge(): array {
         return $this->bridge;
     }
 }

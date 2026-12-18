@@ -59,7 +59,7 @@ final class ProfileDemoCommand extends Command implements SignalableCommandInter
             }
 
             $batch = $queue->next();
-            if (null === $batch) {
+            if (!$batch instanceof \App\Model\ProductBatch) {
                 $io->writeln(sprintf('<comment>Queue empty, sleeping %ds…</comment>', $sleep));
                 sleep($sleep);
                 continue;

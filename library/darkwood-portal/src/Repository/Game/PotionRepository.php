@@ -21,21 +21,21 @@ class PotionRepository extends ServiceEntityRepository
         parent::__construct($registry, Potion::class);
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findNext(Potion $potion)
+    public function findNext(Potion $potion): mixed
     {
         $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price')->andWhere('p.price > :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findPrevious(Potion $potion)
+    public function findPrevious(Potion $potion): mixed
     {
         $qb = $this->createQueryBuilder('p')->select('p')->addOrderBy('p.price', SortDirection::Descending)->andWhere('p.price < :price')->setParameter('price', $potion->getPrice())->setMaxResults(1);
 

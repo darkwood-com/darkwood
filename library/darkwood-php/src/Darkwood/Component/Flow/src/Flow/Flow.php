@@ -95,7 +95,7 @@ class Flow implements FlowInterface
         $this->stream['complete'] = $this->completeIp(...);
         $this->stream['failIp'] = $this->failIp(...);
         $this->stream['reportFailure'] = $this->reportFailure(...);
-        $this->stream['hasFailure'] = fn (): bool => $this->failure !== null;
+        $this->stream['hasFailure'] = fn (): bool => $this->failure instanceof Throwable;
         $this->driver = $driver ?? new FiberDriver();
     }
 
@@ -126,7 +126,7 @@ class Flow implements FlowInterface
             $this->reportFailure($exception);
         }
 
-        if ($this->failure !== null) {
+        if ($this->failure instanceof Throwable) {
             $failure = $this->failure;
             $this->failure = null;
 
@@ -139,7 +139,7 @@ class Flow implements FlowInterface
      */
     private function completeIp(int $index, Ip $ip, mixed $data): void
     {
-        if ($this->failure === null) {
+        if (!$this->failure instanceof Throwable) {
             try {
                 if ($data instanceof RuntimeException && $this->stream['fnFlows'][$index]['errorJob'] !== null) {
                     $this->stream['fnFlows'][$index]['errorJob']($data);

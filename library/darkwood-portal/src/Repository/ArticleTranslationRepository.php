@@ -21,12 +21,12 @@ class ArticleTranslationRepository extends ServiceEntityRepository
         parent::__construct($registry, ArticleTranslation::class);
     }
 
-    public function findByArticle(Article $article)
+    public function findByArticle(Article $article): mixed
     {
         return $this->createQueryBuilder('pt')->andWhere('pt.article = :article')->setParameter('article', $article)->getQuery()->getResult();
     }
 
-    public function findOneByArticleAndLocale(Article $article, $locale)
+    public function findOneByArticleAndLocale(Article $article, $locale): mixed
     {
         return $this->createQueryBuilder('pt')->andWhere('pt.article = :article')->setParameter('article', $article)->andWhere('pt.locale = :locale')->setParameter('locale', $locale)->setMaxResults(1)->getQuery()->getOneOrNullResult();
     }

@@ -57,7 +57,7 @@ class AstraService
         $embedding = $data['data'][0]['embedding'];
 
         // Log to Arize if service is available
-        if ($this->arizeService) {
+        if ($this->arizeService instanceof \App\Service\ArizeService) {
             $this->arizeService->logPrediction(
                 ['text' => $textToEmbed],
                 ['embedding_dimensions' => count($embedding)],

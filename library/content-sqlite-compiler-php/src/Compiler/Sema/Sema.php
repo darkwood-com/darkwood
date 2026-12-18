@@ -160,7 +160,7 @@ final class Sema
         type: $funcType,
         params: $params,
         variadic: $decl->variadic,
-        defined: $decl->body !== null,
+        defined: $decl->body instanceof \App\Compiler\Common\CompoundStmt,
       ));
 
       return;
@@ -237,7 +237,7 @@ final class Sema
   private function analyzeDecl(Decl $decl): void
   {
     if ($decl instanceof FuncDecl) {
-      if ($decl->body !== null) {
+      if ($decl->body instanceof \App\Compiler\Common\CompoundStmt) {
         $this->analyzeFunctionBody($decl, $decl->body);
       }
 
@@ -245,7 +245,7 @@ final class Sema
     }
 
     if ($decl instanceof VarDecl) {
-      if ($decl->initializer !== null) {
+      if ($decl->initializer instanceof \App\Compiler\Common\Expr) {
         $this->analyzeExpr($decl->initializer);
       }
 
@@ -278,7 +278,7 @@ final class Sema
   private function analyzeStmt(Stmt $stmt): void
   {
     if ($stmt instanceof ExprStmt) {
-      if ($stmt->expr !== null) {
+      if ($stmt->expr instanceof \App\Compiler\Common\Expr) {
         $this->analyzeExpr($stmt->expr);
       }
 
@@ -294,7 +294,7 @@ final class Sema
     if ($stmt instanceof IfStmt) {
       $this->analyzeExpr($stmt->condition);
       $this->analyzeStmt($stmt->thenStmt);
-      if ($stmt->elseStmt !== null) {
+      if ($stmt->elseStmt instanceof \App\Compiler\Common\Stmt) {
         $this->analyzeStmt($stmt->elseStmt);
       }
 
@@ -317,13 +317,13 @@ final class Sema
 
     if ($stmt instanceof ForStmt) {
       $this->currentScope = new Scope(parent: $this->currentScope);
-      if ($stmt->initStmt !== null) {
+      if ($stmt->initStmt instanceof \App\Compiler\Common\Stmt) {
         $this->analyzeStmt($stmt->initStmt);
       }
-      if ($stmt->condition !== null) {
+      if ($stmt->condition instanceof \App\Compiler\Common\Expr) {
         $this->analyzeExpr($stmt->condition);
       }
-      if ($stmt->increment !== null) {
+      if ($stmt->increment instanceof \App\Compiler\Common\Expr) {
         $this->analyzeExpr($stmt->increment);
       }
       $this->analyzeStmt($stmt->body);
@@ -343,7 +343,7 @@ final class Sema
 
     if ($stmt instanceof CaseStmt) {
       $this->analyzeExpr($stmt->value);
-      if ($stmt->stmt !== null) {
+      if ($stmt->stmt instanceof \App\Compiler\Common\Stmt) {
         $this->analyzeStmt($stmt->stmt);
       }
 
@@ -351,7 +351,7 @@ final class Sema
     }
 
     if ($stmt instanceof DefaultStmt) {
-      if ($stmt->stmt !== null) {
+      if ($stmt->stmt instanceof \App\Compiler\Common\Stmt) {
         $this->analyzeStmt($stmt->stmt);
       }
 
@@ -363,7 +363,7 @@ final class Sema
     }
 
     if ($stmt instanceof ReturnStmt) {
-      if ($stmt->value !== null) {
+      if ($stmt->value instanceof \App\Compiler\Common\Expr) {
         $this->analyzeExpr($stmt->value);
       }
 
@@ -381,7 +381,7 @@ final class Sema
         if ($d instanceof VarDecl) {
           $type = $this->resolveType($d->type);
           $this->currentScope->insert(Symbol::variable($d->name, $type, isGlobal: false));
-          if ($d->initializer !== null) {
+          if ($d->initializer instanceof \App\Compiler\Common\Expr) {
             $this->analyzeExpr($d->initializer);
           }
         }
@@ -432,7 +432,7 @@ final class Sema
   private function analyzeIdentifier(Identifier $id): CType
   {
     $sym = $this->currentScope->lookup($id->name);
-    if ($sym !== null) {
+    if ($sym instanceof \App\Compiler\Sema\Symbol) {
       return match ($sym->kind) {
         SymbolKind::Variable => $sym->type,
         SymbolKind::Function => $sym->type,
@@ -481,7 +481,7 @@ final class Sema
     return IntCType::$instance;
   }
 
-  private function analyzeAddressOf(UnaryExpr $expr, CType $operandType): CType
+  private function analyzeAddressOf(UnaryExpr $expr, CType $operandType): \App\Compiler\Common\PointerCType
   {
     if (!$this->isLvalue($expr->operand)) {
       $this->diags->error('cannot take address of rvalue', $expr->loc);
@@ -619,13 +619,13 @@ final class Sema
     return $expr->type;
   }
 
-  private function analyzeSizeofExpr(SizeofExpr $expr): CType
+  private function analyzeSizeofExpr(SizeofExpr $expr): \App\Compiler\Common\ULongCType
   {
-    if ($expr->typeName !== null) {
+    if ($expr->typeName instanceof \App\Compiler\Common\CType) {
       return ULongCType::$instance;
     }
 
-    if ($expr->expr !== null) {
+    if ($expr->expr instanceof \App\Compiler\Common\Expr) {
       $this->analyzeExpr($expr->expr);
     }
 
@@ -639,7 +639,7 @@ final class Sema
     return $expr->type;
   }
 
-  private function analyzeInitListExpr(InitListExpr $expr): CType
+  private function analyzeInitListExpr(InitListExpr $expr): \App\Compiler\Common\IntCType
   {
     foreach ($expr->values as $value) {
       $this->analyzeExpr($value);
@@ -659,7 +659,7 @@ final class Sema
 
     if ($expr instanceof Identifier) {
       $sym = $this->currentScope->lookup($expr->name);
-      if ($sym !== null) {
+      if ($sym instanceof \App\Compiler\Sema\Symbol) {
         return $sym->kind === SymbolKind::Variable;
       }
 
@@ -899,7 +899,7 @@ final class Sema
       if (!$this->typesEqual($a->returnType, $b->returnType)) {
         return false;
       }
-      return array_all($a->params, fn($param, $i) => $this->typesEqual($param, $b->params[$i]));
+      return array_all($a->params, fn(\App\Compiler\Common\CType $param, $i): bool => $this->typesEqual($param, $b->params[$i]));
     }
 
     if ($a instanceof StructCType && $b instanceof StructCType) {

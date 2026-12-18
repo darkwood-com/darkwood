@@ -8,6 +8,7 @@ use App\Entity\User\ShopUser;
 use App\Entity\User\UserOAuth;
 use App\Repository\User\ShopUserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Sylius\Component\User\Model\UserOAuthInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -67,13 +68,13 @@ final class LinkOidcUserCommand extends Command
         }
 
         $account = $user->getOAuthAccount($provider);
-        if (null !== $account && $account->getIdentifier() !== $subject && !$input->getOption('replace')) {
+        if ($account instanceof UserOAuthInterface && $account->getIdentifier() !== $subject && !$input->getOption('replace')) {
             $io->error('This ShopUser already has an association for the provider; pass --replace to change it explicitly.');
 
             return Command::FAILURE;
         }
 
-        if (null === $account) {
+        if (!$account instanceof UserOAuthInterface) {
             $account = new UserOAuth();
             $account->setProvider($provider);
             $user->addOAuthAccount($account);

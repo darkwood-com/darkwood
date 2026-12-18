@@ -34,7 +34,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
         private readonly SiteService $siteService
     ) {}
 
-    public function supports(Request $request)
+    public function supports(Request $request): bool
     {
         // continue ONLY if the current ROUTE matches the check ROUTE
         return $request->attributes->get('_route') === 'connect_facebook_check';
@@ -64,7 +64,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
         $username = $facebookUser->getName();
         // 2) find or create new user
         $user = $this->users->findOneByEmail((string) $email);
-        if ($user === null) {
+        if (!$user instanceof User) {
             $user = new User();
             $user->setEmail($email);
             $user->setUsername($username);
@@ -91,7 +91,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
         return $user;
     }
 
-    public function onAuthenticationSuccess(Request $request, TokenInterface $token, $providerKey)
+    public function onAuthenticationSuccess(Request $request, TokenInterface $token, $providerKey): RedirectResponse
     {
         $redirectUrl = $request->headers->get('Referer');
         if (str_contains((string) $redirectUrl, 'login')) {
@@ -110,7 +110,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
         // return null;
     }
 
-    public function onAuthenticationFailure(Request $request, AuthenticationException $exception)
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         $message = strtr($exception->getMessageKey(), $exception->getMessageData());
 
@@ -121,7 +121,7 @@ class FacebookAuthenticator // extends SocialAuthenticator
      * Called when authentication is needed, but it's not sent.
      * This redirects to the 'login'.
      */
-    public function start(Request $request, ?AuthenticationException $authException = null)
+    public function start(Request $request, ?AuthenticationException $authException = null): RedirectResponse
     {
         return new RedirectResponse(
             '/connect/',

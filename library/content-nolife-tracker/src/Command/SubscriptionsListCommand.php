@@ -56,7 +56,7 @@ final class SubscriptionsListCommand extends Command
             JsonOutput::write($output, ['subscriptions' => array_map(function (Subscription $subscription) use ($accountMap): array {
                 return $subscription->toArray() + [
                     'provider' => $accountMap[$subscription->accountId]->providerKey,
-                    'products' => array_map(static fn ($entitlement): array => $entitlement->toArray(), $this->subscriptions->entitlements($subscription->id)),
+                    'products' => array_map(static fn (\App\Subscription\Entitlement $entitlement): array => $entitlement->toArray(), $this->subscriptions->entitlements($subscription->id)),
                 ];
             }, $subscriptions)]);
             return ExitCode::Success->value;

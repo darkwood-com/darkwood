@@ -47,7 +47,6 @@ final readonly class Client
      *
      * @param string $version The model version ID
      * @param array<string, mixed> $input The input parameters for the model
-     * @return ResponseInterface
      */
     public function createPrediction(string $version, array $input): ResponseInterface
     {

@@ -46,7 +46,7 @@ class MakeSlideCommand extends Command
 
         // Escape plain-text titles, including Blade directive delimiters.
         $values = ['__TITLE__' => strtr(e($title), ['@' => '&#64;', '{' => '&#123;', '}' => '&#125;']), '__DATE__' => now()->format('d-m-Y')];
-        $stub = fn (string $file) => strtr(File::get(base_path('stubs/slidewire/'.$file.'.stub')), $values);
+        $stub = fn (string $file): string => strtr(File::get(base_path('stubs/slidewire/'.$file.'.stub')), $values);
         $content = $this->option('md') ? 'content-markdown' : 'content';
         File::ensureDirectoryExists($multi ? $target : dirname($target));
         if ($multi) {

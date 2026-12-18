@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace App\Controller\User;
 
 use App\Controller\CommonController;
+use App\Entity\Game\Player;
 use App\Entity\User;
 use App\Form\ProfileType;
 use App\Service\DarkwoodGameService;
 use App\Service\PortalLocale;
 use App\Service\UserService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -26,7 +29,7 @@ class ProfileController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr/profil/{username}', 'en' => '/profile/{username}', 'de' => '/de/profil/{username}'], name: 'common_profile', defaults: ['ref' => 'profile'])]
-    public function profile(Request $request, $ref, $username = null)
+    public function profile(Request $request, $ref, $username = null): RedirectResponse|Response
     {
         $page = $this->commonController->getPage($request, $ref);
         $siteRef = $page->getPage()->getSite()->getRef();
@@ -37,7 +40,7 @@ class ProfileController extends AbstractController
             }
 
             $playerInfo = null;
-            if ($page->getPage()->getSite()->getRef() === 'darkwood' && $user->getPlayer()) {
+            if ($page->getPage()->getSite()->getRef() === 'darkwood' && $user->getPlayer() instanceof Player) {
                 $playerInfo = $this->gameService->getInfo($user);
             }
 

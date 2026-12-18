@@ -21,7 +21,7 @@ class ChangelogService
         $data = Yaml::parse($yamlContent);
 
         // Sort by date in descending order (newest first)
-        usort($data, static fn ($a, $b) => strtotime((string) $b['date']) - strtotime((string) $a['date']));
+        usort($data, static fn (array $a, array $b): int => strtotime((string) $b['date']) - strtotime((string) $a['date']));
 
         return $data;
     }

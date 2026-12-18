@@ -23,7 +23,7 @@ final readonly class MercureSubscribeExtension
     public function mercureSubscribeUrl(string|array $topics): string
     {
         $request = $this->requestStack->getCurrentRequest();
-        if (null === $request) {
+        if (!$request instanceof \Symfony\Component\HttpFoundation\Request) {
             throw new \RuntimeException('mercure_subscribe_url() requires an HTTP request.');
         }
 

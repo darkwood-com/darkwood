@@ -20,7 +20,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Stringable;
 use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
@@ -111,10 +110,8 @@ class ArticleTranslation implements Stringable
 
     /**
      * Set locale.
-     *
-     * @param string $locale
      */
-    public function setLocale($locale): void
+    public function setLocale(string $locale): void
     {
         $this->locale = $locale;
     }
@@ -137,10 +134,8 @@ class ArticleTranslation implements Stringable
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(string $title): void
     {
         $this->title = $title;
     }
@@ -188,9 +183,6 @@ class ArticleTranslation implements Stringable
         return $this->image;
     }
 
-    /**
-     * @param File|UploadedFile $image
-     */
     public function setImage(File $image): void
     {
         $this->image = $image;

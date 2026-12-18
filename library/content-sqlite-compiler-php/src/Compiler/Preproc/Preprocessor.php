@@ -148,13 +148,13 @@ final readonly class Preprocessor
     $condStack = [];
 
     $isActive = static function () use (&$condStack): bool {
-        return array_all($condStack, fn($state) => $state['currentActive']);
+        return array_all($condStack, fn(array $state): bool => $state['currentActive']);
     };
 
     while ($i < count($tokens)) {
       $token = $tokens[$i];
 
-      if ($token->kind === TokenKind::Punct && $token->spelling === '#' && $this->isAtLineStart($output, $tokens, $i)) {
+      if ($token->kind === TokenKind::Punct && $token->spelling === '#' && $this->isAtLineStart($tokens, $i)) {
         [$directiveTokens, $nextI] = $this->collectDirectiveTokens($tokens, $i + 1);
         $dirName = $directiveTokens[0]->spelling ?? '';
 
@@ -254,7 +254,7 @@ final readonly class Preprocessor
         $batch = [];
         while ($i < count($tokens)) {
           $t = $tokens[$i];
-          if ($t->kind === TokenKind::Punct && $t->spelling === '#' && $this->isAtLineStart($output, $tokens, $i)) {
+          if ($t->kind === TokenKind::Punct && $t->spelling === '#' && $this->isAtLineStart($tokens, $i)) {
             break;
           }
           $batch[] = $t;
@@ -273,10 +273,9 @@ final readonly class Preprocessor
   }
 
   /**
-   * @param list<Token> $output
    * @param list<Token> $tokens
    */
-  private function isAtLineStart(array $output, array $tokens, int $idx): bool
+  private function isAtLineStart(array $tokens, int $idx): bool
   {
     if ($idx === 0) {
       return true;

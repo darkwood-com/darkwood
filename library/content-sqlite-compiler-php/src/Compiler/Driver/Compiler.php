@@ -96,7 +96,7 @@ final readonly class Compiler
         $timings['preprocess'] = (hrtime(true) - $t0) / 1_000_000;
         $metrics['tokenCount'] = count($tokens);
 
-        if (null !== ($failure = $this->failure($timings, $metrics))) {
+        if (($failure = $this->failure($timings, $metrics)) instanceof \App\Compiler\Driver\CompilationResult) {
             return $failure;
         }
 
@@ -106,7 +106,7 @@ final readonly class Compiler
         unset($parser, $tokens);
         $timings['parse'] = (hrtime(true) - $t0) / 1_000_000;
 
-        if (null !== ($failure = $this->failure($timings, $metrics))) {
+        if (($failure = $this->failure($timings, $metrics)) instanceof \App\Compiler\Driver\CompilationResult) {
             return $failure;
         }
 
@@ -117,7 +117,7 @@ final readonly class Compiler
         unset($sema);
         $timings['sema'] = (hrtime(true) - $t0) / 1_000_000;
 
-        if (null !== ($failure = $this->failure($timings, $metrics))) {
+        if (($failure = $this->failure($timings, $metrics)) instanceof \App\Compiler\Driver\CompilationResult) {
             return $failure;
         }
 

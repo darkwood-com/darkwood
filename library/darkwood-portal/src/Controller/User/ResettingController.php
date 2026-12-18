@@ -11,6 +11,7 @@ use App\Repository\UserRepository;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -198,7 +199,7 @@ class ResettingController extends AbstractController
 
         $requestedAt = $user->getResetRequestedAt();
 
-        if (null === $requestedAt) {
+        if (!$requestedAt instanceof DateTimeInterface) {
             return false;
         }
 

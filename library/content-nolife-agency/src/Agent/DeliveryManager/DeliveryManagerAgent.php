@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Agent\DeliveryManager;
 
 use App\Agent\AbstractAgent;

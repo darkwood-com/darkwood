@@ -126,8 +126,6 @@ final class CatalogModelPayloadMapper
     }
 
     /**
-     * @param mixed $value
-     *
      * @return list<string>
      */
     private static function stringList(mixed $value): array

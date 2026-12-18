@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\Article;
 use App\Entity\CommentArticle;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use SortDirection;
 
@@ -22,7 +23,7 @@ class CommentArticleRepository extends ServiceEntityRepository
         parent::__construct($registry, CommentArticle::class);
     }
 
-    public function findActiveCommentByArticleQuery(Article $article)
+    public function findActiveCommentByArticleQuery(Article $article): Query
     {
         $qb = $this->createQueryBuilder('c')->select('c')->andWhere('c.active = true')->andWhere('c.article = :article')->setParameter('article', $article)->addOrderBy('c.created', SortDirection::Descending);
 

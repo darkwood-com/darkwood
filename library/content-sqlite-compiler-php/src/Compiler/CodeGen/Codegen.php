@@ -184,7 +184,7 @@ final class Codegen
                 $vd = $d;
                 $this->globalLabels[$vd->name] = true;
                 $this->globalVarTypes[$vd->name] = $vd->type;
-                if ($vd->storageClass === StorageClass::Extern && $vd->initializer === null) {
+                if ($vd->storageClass === StorageClass::Extern && !$vd->initializer instanceof \App\Compiler\Common\Expr) {
                     $this->externGlobals[$vd->name] = true;
                 } else {
                     unset($this->externGlobals[$vd->name]);
@@ -194,7 +194,7 @@ final class Codegen
                 $fd = $d;
                 $this->functionNames[$fd->name] = true;
                 $this->functionReturnTypes[$fd->name] = $fd->returnType;
-                if ($fd->body !== null) {
+                if ($fd->body instanceof \App\Compiler\Common\CompoundStmt) {
                     $this->definedFunctions[$fd->name] = true;
                 }
                 if ($fd->variadic) {
@@ -226,7 +226,7 @@ final class Codegen
         foreach ($decls as $decl) {
             if ($decl instanceof FuncDecl) {
                 $fd = $decl;
-                if ($fd->body !== null) {
+                if ($fd->body instanceof \App\Compiler\Common\CompoundStmt) {
                     $this->emitFunction($fd);
                 }
             }
@@ -254,7 +254,7 @@ final class Codegen
             if ($d instanceof VarDecl) {
                 $vd = $d;
                 if ($vd->isGlobal) {
-                    if ($vd->initializer !== null) {
+                    if ($vd->initializer instanceof \App\Compiler\Common\Expr) {
                         $definedGlobals[$vd->name] = true;
                     }
                     if ($vd->storageClass !== StorageClass::Extern) {
@@ -277,7 +277,7 @@ final class Codegen
             if (isset($emittedLabels[$vd->name])) {
                 continue;
             }
-            if ($vd->initializer === null && isset($definedGlobals[$vd->name])) {
+            if (!$vd->initializer instanceof \App\Compiler\Common\Expr && isset($definedGlobals[$vd->name])) {
                 continue;
             }
             if ($vd->storageClass === StorageClass::Extern) {
@@ -288,7 +288,7 @@ final class Codegen
                 $hasGlobals = true;
             }
             $size = $vd->type->sizeInBytes() ?? 0;
-            if ($vd->initializer !== null) {
+            if ($vd->initializer instanceof \App\Compiler\Common\Expr) {
                 $this->emitLine('.section __DATA,__data');
                 $this->emitLine('.globl _' . $vd->name);
                 $this->emitLine('.p2align 3');
@@ -309,7 +309,7 @@ final class Codegen
     {
         if ($expr instanceof IntegerLiteral) {
             $l = $expr;
-            if ($type !== null) {
+            if ($type instanceof \App\Compiler\Common\CType) {
                 $t = $type->unqualified();
                 if ($t instanceof BoolCType || $t instanceof CharCType || $t instanceof SCharCType || $t instanceof UCharCType) {
                     $this->emitLine('.byte ' . ($l->value & 0xFF));
@@ -337,7 +337,7 @@ final class Codegen
 
         if ($expr instanceof FloatLiteral) {
             $f = $expr;
-            if ($type !== null && $type->unqualified() instanceof FloatCType) {
+            if ($type instanceof \App\Compiler\Common\CType && $type->unqualified() instanceof FloatCType) {
                 $bits = unpack('V', pack('g', $f->value))[1];
                 $this->emitLine('.long ' . $bits);
             } else {
@@ -355,7 +355,7 @@ final class Codegen
 
         if ($expr instanceof InitListExpr) {
             $il = $this->normalizeInitListPaths($expr);
-            if ($type !== null) {
+            if ($type instanceof \App\Compiler\Common\CType) {
                 $t = $type->unqualified();
                 if ($t instanceof StructCType) {
                     $rec = $t->record;
@@ -474,7 +474,7 @@ final class Codegen
 
         if ($expr instanceof StringLiteral) {
             $sl = $expr;
-            if ($type !== null) {
+            if ($type instanceof \App\Compiler\Common\CType) {
                 $tu = $type->unqualified();
                 if ($tu instanceof ArrayCType && $tu->of->isChar()) {
                     $bytes = $sl->value;
@@ -789,10 +789,10 @@ final class Codegen
         }
         if ($expr instanceof SizeofExpr) {
             $s = $expr;
-            if ($s->typeName !== null) {
+            if ($s->typeName instanceof \App\Compiler\Common\CType) {
                 return $s->typeName->sizeInBytes() ?? 0;
             }
-            if ($s->expr !== null) {
+            if ($s->expr instanceof \App\Compiler\Common\Expr) {
                 return $this->exprType($s->expr)->sizeInBytes() ?? 0;
             }
             return 0;
@@ -1004,7 +1004,7 @@ final class Codegen
             }
         }
 
-        if ($fd->body !== null) {
+        if ($fd->body instanceof \App\Compiler\Common\CompoundStmt) {
             $this->emitCompoundStmt($fd->body);
         }
 
@@ -1159,7 +1159,7 @@ final class Codegen
     {
         if ($stmt instanceof ExprStmt) {
             $es = $stmt;
-            if ($es->expr !== null) {
+            if ($es->expr instanceof \App\Compiler\Common\Expr) {
                 $this->emitExpr($es->expr);
                 $this->regAlloc->reset();
             }
@@ -1182,7 +1182,7 @@ final class Codegen
                         $this->staticLocalGlobals[$vd->name] = $globalName;
                         if ($isFirstTime) {
                             $this->globalLabels[$globalName] = true;
-                            if ($vd->initializer !== null) {
+                            if ($vd->initializer instanceof \App\Compiler\Common\Expr) {
                                 $this->staticLocalInits[] = ['name' => $globalName, 'type' => $vd->type, 'init' => $vd->initializer];
                             } else {
                                 $this->staticLocalInits[] = [
@@ -1195,7 +1195,7 @@ final class Codegen
                         }
                     } else {
                         $this->allocLocal($vd->name, $vd->type);
-                        if ($vd->initializer !== null) {
+                        if ($vd->initializer instanceof \App\Compiler\Common\Expr) {
                             if ($vd->initializer instanceof StringLiteral) {
                                 $sl = $vd->initializer;
                                 $tu = $vd->type->unqualified();
@@ -1307,7 +1307,7 @@ final class Codegen
         }
         if ($stmt instanceof ReturnStmt) {
             $rs = $stmt;
-            if ($rs->value !== null) {
+            if ($rs->value instanceof \App\Compiler\Common\Expr) {
                 $retType = $this->functionReturnTypes[$this->currentFuncName] ?? null;
                 $retUnqual = $retType?->unqualified();
                 if (($retUnqual instanceof StructCType || $retUnqual instanceof UnionCType)
@@ -1388,7 +1388,7 @@ final class Codegen
         $this->regAlloc->reset();
         $this->emitLine('b ' . $endLabel);
         $this->emitLine($elseLabel . ':');
-        if ($is->elseStmt !== null) {
+        if ($is->elseStmt instanceof \App\Compiler\Common\Stmt) {
             $this->emitStmt($is->elseStmt);
             $this->regAlloc->reset();
         }
@@ -1434,7 +1434,7 @@ final class Codegen
 
     private function emitForStmt(ForStmt $fs): void
     {
-        if ($fs->initStmt !== null) {
+        if ($fs->initStmt instanceof \App\Compiler\Common\Stmt) {
             $this->emitStmt($fs->initStmt);
         }
         $this->regAlloc->reset();
@@ -1442,7 +1442,7 @@ final class Codegen
         $continueLabel = $this->newLabel();
         $endLabel = $this->newLabel();
         $this->emitLine($startLabel . ':');
-        if ($fs->condition !== null) {
+        if ($fs->condition instanceof \App\Compiler\Common\Expr) {
             $condReg = $this->emitExpr($fs->condition);
             $this->emitLine('cbz ' . $condReg->x() . ', ' . $endLabel);
         }
@@ -1454,7 +1454,7 @@ final class Codegen
         array_pop($this->continueLabels);
         $this->emitLine($continueLabel . ':');
         $this->regAlloc->reset();
-        if ($fs->increment !== null) {
+        if ($fs->increment instanceof \App\Compiler\Common\Expr) {
             $this->emitExpr($fs->increment);
         }
         $this->regAlloc->reset();
@@ -1537,12 +1537,12 @@ final class Codegen
                 }
                 if ($innerStmt instanceof CaseStmt) {
                     $cs = $innerStmt;
-                    if ($cs->stmt !== null) {
+                    if ($cs->stmt instanceof \App\Compiler\Common\Stmt) {
                         $this->emitStmt($cs->stmt);
                     }
                 } elseif ($innerStmt instanceof DefaultStmt) {
                     $ds = $innerStmt;
-                    if ($ds->stmt !== null) {
+                    if ($ds->stmt instanceof \App\Compiler\Common\Stmt) {
                         $this->emitStmt($ds->stmt);
                     }
                 } else {
@@ -1561,7 +1561,7 @@ final class Codegen
 
             if ($stmt instanceof CaseStmt) {
                 $cs = $stmt;
-                if ($cs->stmt !== null) {
+                if ($cs->stmt instanceof \App\Compiler\Common\Stmt) {
                     if ($cs->stmt instanceof CompoundStmt) {
                         $emitCompoundWithCases($cs->stmt, (string) $idx);
                     } else {
@@ -1570,7 +1570,7 @@ final class Codegen
                 }
             } elseif ($stmt instanceof DefaultStmt) {
                 $ds = $stmt;
-                if ($ds->stmt !== null) {
+                if ($ds->stmt instanceof \App\Compiler\Common\Stmt) {
                     $this->emitStmt($ds->stmt);
                 }
             } elseif ($stmt instanceof CompoundStmt) {
@@ -1738,7 +1738,7 @@ final class Codegen
         if ($expr instanceof SizeofExpr) {
             $s = $expr;
             $reg = $this->regAlloc->alloc() ?? Arm64Reg::X9;
-            if ($s->typeName !== null) {
+            if ($s->typeName instanceof \App\Compiler\Common\CType) {
                 $t = $s->typeName->unqualified();
                 if ($t instanceof StructCType && $t->record->fields === [] && isset($this->knownRecords[$t->record->name])) {
                     $t = new StructCType($this->knownRecords[$t->record->name]);
@@ -1747,7 +1747,7 @@ final class Codegen
                     $t = new UnionCType($this->knownRecords[$t->record->name]);
                 }
                 $size = $t->sizeInBytes() ?? 0;
-            } elseif ($s->expr !== null) {
+            } elseif ($s->expr instanceof \App\Compiler\Common\Expr) {
                 $size = $this->exprType($s->expr)->sizeInBytes() ?? 4;
             } else {
                 $size = 0;
@@ -2357,7 +2357,7 @@ final class Codegen
                 $this->regAlloc->free($argReg);
             }
 
-            $inUse = array_values(array_filter(SCRATCH_REGS, fn (Arm64Reg $reg) => !in_array($reg, $this->regAlloc->available, true)));
+            $inUse = array_values(array_filter(SCRATCH_REGS, fn (Arm64Reg $reg): bool => !in_array($reg, $this->regAlloc->available, true)));
             $numVariadicArgs = count($c->arguments) - $namedCount;
             $variadicSize = ($numVariadicArgs * 8 + 15) & ~15;
             $spillCount = count($inUse) + (count($inUse) % 2);
@@ -2475,7 +2475,7 @@ final class Codegen
                 $namedCount = min($namedParamCountInternal, count($evaluatedArgs));
             }
 
-            $inUse = array_values(array_filter(SCRATCH_REGS, fn (Arm64Reg $reg) => !in_array($reg, $this->regAlloc->available, true)));
+            $inUse = array_values(array_filter(SCRATCH_REGS, fn (Arm64Reg $reg): bool => !in_array($reg, $this->regAlloc->available, true)));
             $paddedCount = count($inUse) + (count($inUse) % 2);
             $scratchSaveSize = $paddedCount * 8;
 
@@ -2579,7 +2579,7 @@ final class Codegen
                 }
             }
 
-            if ($funcPtrReg !== null) {
+            if ($funcPtrReg instanceof \App\Compiler\CodeGen\Arm64Reg) {
                 $fpOffset = $variadicStackArgSize + $stackArgSize + $scratchSaveSize + $tempStackSize;
                 $this->emitLine('ldr ' . $funcPtrReg->x() . ', [sp, #' . $fpOffset . ']');
                 $this->emitLine('blr ' . $funcPtrReg->x());
@@ -2599,7 +2599,7 @@ final class Codegen
             if ($tempStackSize > 0) {
                 $this->emitLine('add sp, sp, #' . $tempStackSize);
             }
-            if ($funcPtrReg !== null) {
+            if ($funcPtrReg instanceof \App\Compiler\CodeGen\Arm64Reg) {
                 $this->emitLine('add sp, sp, #16');
             }
         }
@@ -2748,7 +2748,6 @@ final class Codegen
             $bt = $this->exprType($m->base);
             $recordType = $bt->unqualified();
             if ($m->isArrow && $bt->unqualified() instanceof PointerCType) {
-                /** @var PointerCType $ptr */
                 $ptr = $bt->unqualified();
                 $recordType = $ptr->to;
             }

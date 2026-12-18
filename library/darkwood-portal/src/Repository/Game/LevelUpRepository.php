@@ -20,7 +20,7 @@ class LevelUpRepository extends ServiceEntityRepository
         parent::__construct($registry, LevelUp::class);
     }
 
-    public function findByXp($xp)
+    public function findByXp($xp): mixed
     {
         $qb = $this->createQueryBuilder('l')->select('l')->addOrderBy('l.xp')->andWhere('l.xp > :xp')->setParameter('xp', $xp)->setMaxResults(1);
 

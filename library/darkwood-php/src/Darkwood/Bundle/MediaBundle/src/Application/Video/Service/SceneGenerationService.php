@@ -52,8 +52,8 @@ final readonly class SceneGenerationService
             $voiceAsset->markProcessing(null);
             $videoAsset->markProcessing(null);
             [$voiceOut, $videoOut] = Fork::new()->run(
-                fn () => $this->forkExecuteVoice($definition->narration, $voicePath, $scene->id(), $scene->number()),
-                fn () => $this->forkExecuteVideo(
+                fn (): array => $this->forkExecuteVoice($definition->narration, $voicePath, $scene->id(), $scene->number()),
+                fn (): array => $this->forkExecuteVideo(
                     $definition->videoPrompt,
                     $videoPath,
                     $scene->id(),

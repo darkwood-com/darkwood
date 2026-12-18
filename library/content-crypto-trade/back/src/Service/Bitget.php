@@ -18,37 +18,37 @@ class Bitget
     {
     }
 
-    public function getTickers($params)
+    public function getTickers($params): string|bool
     {
         return $this->doGet("/api/v2/mix/market/tickers", $params);
     }
 
-    public function getTicker($params)
+    public function getTicker($params): string|bool
     {
         return $this->doGet("/api/v2/mix/market/ticker", $params);
     }
 
-    public function getAccount($params)
+    public function getAccount($params): string|bool
     {
         return $this->doGet("/api/v2/mix/account/accounts", $params);
     }
 
-    public function getPositions($params)
+    public function getPositions($params): string|bool
     {
         return $this->doGet("/api/v2/mix/position/all-position", $params);
     }
 
-    public function placeOrder($params)
+    public function placeOrder($params): string|bool
     {
         return $this->doPost("/api/v2/mix/order/place-order", $params);
     }
 
-    public function setLeverage($params)
+    public function setLeverage($params): string|bool
     {
         return $this->doPost("/api/v2/mix/account/set-leverage", $params);
     }
 
-    public function doGet($url, $body)
+    public function doGet($url, $body): string|bool
     {
         $url = $url . self::buildGetParams($body);
 //        print_r($url . " ======= url ======\n");
@@ -64,7 +64,7 @@ class Bitget
         return $output;
     }
 
-    public function doPost($url, $data)
+    public function doPost($url, $data): string|bool
     {
         $data = json_encode($data);
         $requestUrl = self::restApiUrl . $url;
@@ -80,7 +80,7 @@ class Bitget
         return $output;
     }
 
-    public function getHead($method, $requestPath, $body)
+    public function getHead($method, $requestPath, $body): array
     {
         $timestamp = self::getTimestamp();
         $sign = self::getSign($timestamp, $method, $requestPath, $body, $this->apiSecret);
@@ -97,7 +97,7 @@ class Bitget
         return $headerArray;
     }
 
-    public function buildGetParams($para)
+    public function buildGetParams($para): string
     {
         $arg = "";
 
@@ -121,13 +121,13 @@ class Bitget
 //        }
 
         $arg = self::sort_data($para);
-        if ($arg == null || $arg == "") {
+        if ($arg === '') {
             return "";
         }
         return "?".$arg;
     }
 
-    public function sort_data($data){
+    public function sort_data($data): string{
         ksort($data);
         $result = [];
         foreach ($data as $key => $val) {

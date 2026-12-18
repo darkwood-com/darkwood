@@ -80,7 +80,7 @@ final class DesignLevelCommand extends Command
             // Provider and transport messages can contain request details: keep them off public recordings.
             $output->writeln('<error>Design failed ('.$error::class.'). No successful design is claimed. Check provider access and retry.</error>');
             if ($output->isVerbose()) {
-                for ($cause = $error; null !== $cause; $cause = $cause->getPrevious()) {
+                for ($cause = $error; $cause instanceof \Throwable; $cause = $cause->getPrevious()) {
                     $output->writeln(\Symfony\Component\Console\Formatter\OutputFormatter::escape(str_replace($key, '[REDACTED]', $cause::class.': '.$cause->getMessage())));
                 }
             }

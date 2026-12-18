@@ -45,7 +45,7 @@ final class ProvidersShowCommand extends Command
         }
 
         $provider = $this->catalog->find((string) $input->getArgument('provider'));
-        if (null === $provider) {
+        if (!$provider instanceof \App\Provider\ProviderDefinition) {
             $io->error(sprintf('Provider "%s" was not found.', $input->getArgument('provider')));
 
             return ExitCode::NotFound->value;
@@ -54,7 +54,7 @@ final class ProvidersShowCommand extends Command
         $products = $provider->products;
         if (null !== $productKey = $input->getOption('product')) {
             $product = $provider->product((string) $productKey);
-            if (null === $product) {
+            if (!$product instanceof \App\Provider\ProductDefinition) {
                 $io->error(sprintf('Product "%s" was not found for provider "%s".', $productKey, $provider->key));
 
                 return ExitCode::NotFound->value;

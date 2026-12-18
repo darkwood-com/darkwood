@@ -42,7 +42,7 @@ final class VideoGenerationPayload
 
     public function getResult(): VideoGenerationResult
     {
-        if ($this->result === null) {
+        if (!$this->result instanceof VideoGenerationResult) {
             throw new LogicException('Video generation did not produce a result (finalize step missing or failed).');
         }
 

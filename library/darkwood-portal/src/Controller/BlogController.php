@@ -20,6 +20,7 @@ use App\Service\CommentService;
 use App\Service\DarkwoodEntitlementService;
 use App\Validator\Constraints\PaginationDTO;
 use DateTimeImmutable;
+use DateTimeInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -162,25 +163,25 @@ class BlogController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/plan-du-site', 'en' => '/sitemap', 'de' => '/de/sitemap'], name: 'blog_sitemap', defaults: ['ref' => 'sitemap'])]
-    public function sitemap(Request $request, $ref)
+    public function sitemap(Request $request, $ref): Response
     {
         return $this->commonController->sitemap($request, $ref);
     }
 
     #[Route(path: ['fr' => '/fr/sitemap.xml', 'en' => '/sitemap.xml', 'de' => '/de/sitemap.xml'], name: 'blog_sitemap_xml')]
-    public function sitemapXml(Request $request)
+    public function sitemapXml(Request $request): Response
     {
         return $this->commonController->sitemapXml($request);
     }
 
     #[Route(path: ['fr' => '/fr/rss', 'en' => '/rss', 'de' => '/de/rss'], name: 'blog_rss')]
-    public function rss(Request $request)
+    public function rss(Request $request): Response
     {
         return $this->commonController->rss($request);
     }
 
     #[Route(path: ['fr' => '/fr/contact', 'en' => '/contact', 'de' => '/de/kontakt'], name: 'blog_contact', defaults: ['ref' => 'contact'])]
-    public function contact(Request $request, $ref)
+    public function contact(Request $request, $ref): Response
     {
         return $this->commonController->contact($request, $ref);
     }
@@ -211,7 +212,7 @@ class BlogController extends AbstractController
             $created = $article->getCreated();
             if (!$request->isMethodSafe() || $article->isPremium() || !$translation->getActive()
                 || $translation->getLocale() !== $request->getLocale() || $translation->getSlug() !== $slug
-                || $created === null || $created > new DateTimeImmutable()) {
+                || !$created instanceof DateTimeInterface || $created > new DateTimeImmutable()) {
                 throw $this->createNotFoundException();
             }
 

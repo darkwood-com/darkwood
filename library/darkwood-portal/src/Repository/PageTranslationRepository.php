@@ -21,7 +21,7 @@ class PageTranslationRepository extends ServiceEntityRepository
         parent::__construct($registry, PageTranslation::class);
     }
 
-    public function findOneByPageAndLocale(Page $page, $locale)
+    public function findOneByPageAndLocale(Page $page, $locale): mixed
     {
         return $this->createQueryBuilder('pt')->andWhere('pt.page = :page')->setParameter('page', $page)->andWhere('pt.locale = :locale')->setParameter('locale', $locale)->setMaxResults(1)->getQuery()->getOneOrNullResult();
     }

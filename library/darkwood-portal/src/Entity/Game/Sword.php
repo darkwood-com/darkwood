@@ -12,7 +12,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[Vich\Uploadable]
@@ -162,9 +161,6 @@ class Sword
         return $this->image;
     }
 
-    /**
-     * @param File|UploadedFile $image
-     */
     public function setImage(File $image): void
     {
         $this->image = $image;

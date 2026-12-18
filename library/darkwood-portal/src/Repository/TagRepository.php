@@ -61,7 +61,7 @@ class TagRepository extends ServiceEntityRepository
         ;
     }
 
-    public function findCachedById($id, $ttl)
+    public function findCachedById($id, $ttl): mixed
     {
         $qb = $this->createQueryBuilder('t')->select('t, ts')->leftJoin('t.translations', 'ts')->where('t.id = :id')->orderBy('t.id')->leftjoin('t.articles', 'p')->addSelect('p')->setParameter('id', $id);
         // $qb->getQuery()->useResultCache(true, $ttl, 'TagRepository::findCachedById' . ($id ? 'id' : ''));

@@ -21,21 +21,21 @@ class ArmorRepository extends ServiceEntityRepository
         parent::__construct($registry, Armor::class);
     }
 
-    public function findDefault()
+    public function findDefault(): mixed
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price')->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findNext(Armor $armor)
+    public function findNext(Armor $armor): mixed
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price')->andWhere('a.price > :price')->setParameter('price', $armor->getPrice())->setMaxResults(1);
 
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findPrevious(Armor $armor)
+    public function findPrevious(Armor $armor): mixed
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.price', SortDirection::Descending)->andWhere('a.price < :price')->setParameter('price', $armor->getPrice())->setMaxResults(1);
 

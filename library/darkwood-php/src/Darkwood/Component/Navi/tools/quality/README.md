@@ -128,24 +128,35 @@ Use --all in place of the card for the full inventory.
 
 | Profile | Selection | Policy |
 | --- | --- | --- |
-| standard | upgrade, safe and the three lists below | Default for CI and maintenance. Enforce all validated lists and reviewed findings plus targeted obsolete calls. |
+| standard | upgrade, safe and all validated groups | Default for CI and maintenance. Enforce all validated lists and reviewed findings plus targeted obsolete calls. |
 | upgrade | PHP and Composer version sets | Review migrations independently of the pilot. Existing gates apply. |
 | reviewed | Upgrade findings filtered to the reviewed list | Inspect existing version-specific gates. |
 | safe | NegatedAndsToPositiveOrs, SimplifyDeMorganBinary, SimplifyIfReturnBool and RemoveAlwaysElse | Only these can be applied locally. |
 | quality | Six simplifications including named attribute arguments and explicit empty array checks | Blocking, read-only |
 | dead-code | Five cleanups including redundant assignments and unused foreach keys | Blocking, read-only |
 | closure-types | Closure return types and void returns | Blocking, read-only |
+| type-closures | Inferred arrow function returns and array callback parameters | Blocking, read-only |
+| phpdoc-cleanup | Redundant parameter, return, variable and null annotations | Blocking, read-only |
+| object-checks | Nullable object and instanceof tests | Blocking, read-only |
+| dead-code-private | Private method parameters and closure captures | Blocking, read-only |
+| strict-types | SafeDeclareStrictTypes where compatible | Blocking, read-only |
+| public-signatures | Selected return type rules, including narrowed object returns | Blocking, read-only |
 | experimental | Code quality, dead code and type declarations | Advisory |
 | combined | Standard and experimental in one Rector run | Advisory. Compare interactions with a clean standard run before promoting a rule. |
 
 Each named list in `profiles.php` runs separately with `--profile=quality`,
 `--profile=dead-code` or `--profile=closure-types`. Use the same names with
-`--rector-profile` in maintenance. Standard loads all three lists in one run.
+`--rector-profile` in maintenance. Standard loads all named lists in one run.
 Keep the lists disjoint. Check that the combined prepared sets still cover the
 standard list after a lock update with Rector's list-rules command.
 Review attribute argument order when using reflection, closure return paths
-and array types before accepting changes. Public method signatures and inferred
-parameter types are outside these new lists.
+and array types before accepting changes. Check return covariance, subclasses, scalar coercion and callback input types.
+Do not remove public parameters based solely on a local call graph.
+The Jev bridge enforces non-strict files through its own PHPStan extension.
+The Flow driver requires the timer identifier documented by
+[OpenSwoole](https://openswoole.com/docs/modules/swoole-timer-clear).
+Exclude only the incorrect argument removal in that driver so that the
+captured timer identifier remains used. Recheck both exceptions on upgrades.
 
 All scans include the PHPStan deprecation report. Advisory overlaps identify files
 where Rector also proposes an enforced transformation. They do not prove causation.

@@ -24,7 +24,7 @@ final readonly class RunWorkflowHandler
     /**
      * @return ResponseInterface|PromiseInterface<ResponseInterface>
      */
-    public function __invoke(ServerRequestInterface $request)
+    public function __invoke(ServerRequestInterface $request): \Psr\Http\Message\ResponseInterface|\React\Promise\PromiseInterface
     {
         $raw = (string) $request->getBody();
         if ($raw === '') {

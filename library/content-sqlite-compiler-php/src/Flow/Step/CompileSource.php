@@ -35,7 +35,7 @@ final readonly class CompileSource implements JobInterface
         if (!$result->success) {
             $sm = $this->compiler->sourceManager();
             $messages = array_map(
-                static fn ($d) => $d->format($sm),
+                static fn (\App\Compiler\Common\Diagnostic $d): string => $d->format($sm),
                 $result->diagnostics,
             );
             throw new \RuntimeException("Compilation failed:\n".implode("\n", $messages));

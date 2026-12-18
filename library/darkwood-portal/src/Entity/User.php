@@ -22,7 +22,6 @@ use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface as TotpTwoFactorInterfac
 use Stringable;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
@@ -293,7 +292,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function confirmEmailCustomer(): void
     {
-        if (null !== $this->pendingCustomer) {
+        if ($this->pendingCustomer instanceof Customer) {
             $this->customer = $this->pendingCustomer;
             $this->pendingCustomer = null;
         }
@@ -427,7 +426,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function setBirthday(?DateTimeInterface $birthday): self
     {
-        $this->birthday = $birthday === null ? null : DateTimeImmutable::createFromInterface($birthday);
+        $this->birthday = $birthday instanceof DateTimeInterface ? DateTimeImmutable::createFromInterface($birthday) : null;
 
         return $this;
     }
@@ -478,9 +477,6 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
         return $this->image;
     }
 
-    /**
-     * @param File|UploadedFile $image
-     */
     public function setImage(File $image): void
     {
         $this->image = $image;
@@ -599,7 +595,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     /**
      * @see UserInterface
      */
-    public function getSalt()
+    public function getSalt(): null
     {
         // not needed when using the "bcrypt" algorithm in security.yaml
         return null;
@@ -748,7 +744,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
 
     public function setResetRequestedAt(?DateTimeInterface $resetRequestedAt): self
     {
-        $this->resetRequestedAt = $resetRequestedAt === null ? null : DateTimeImmutable::createFromInterface($resetRequestedAt);
+        $this->resetRequestedAt = $resetRequestedAt instanceof DateTimeInterface ? DateTimeImmutable::createFromInterface($resetRequestedAt) : null;
 
         return $this;
     }

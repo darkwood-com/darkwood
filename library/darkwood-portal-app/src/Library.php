@@ -63,7 +63,7 @@ final readonly class Library
         $data = $raw ? $this->json->decode($raw, 'json') : ['articles' => [], 'products' => [], 'pages' => [], 'time' => 0];
         $available = array_flip($this->db->query('SELECT key FROM images')->fetchAll(PDO::FETCH_COLUMN));
         foreach ($data['articles'] as &$item) {
-            $item['files'] = array_filter($item['files'], static fn ($k) => isset($available[$k]));
+            $item['files'] = array_filter($item['files'], static fn ($k): bool => isset($available[$k]));
         }
         unset($item);
 

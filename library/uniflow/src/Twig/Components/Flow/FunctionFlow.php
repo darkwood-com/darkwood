@@ -16,7 +16,7 @@ final class FunctionFlow
     public string $code;
 
     #[PreMount]
-    public function preMount(array $data)
+    public function preMount(array $data): array
     {
         $decodedData = $this->onDeserialize($data['data']);
         $this->code = $decodedData['code'];

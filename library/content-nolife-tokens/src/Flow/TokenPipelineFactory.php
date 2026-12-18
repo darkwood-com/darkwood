@@ -63,7 +63,7 @@ final readonly class TokenPipelineFactory
             };
 
             yield static function (ContextPacket $packet) use ($optimizer): ContextPacket {
-                assert($packet->type !== null);
+                assert($packet->type instanceof \App\Token\ContentType);
                 $optimizer->optimize($packet);
                 $packet->addTrace(
                     'OPTIMIZE',
@@ -106,7 +106,7 @@ final readonly class TokenPipelineFactory
                 $missing = [];
                 foreach ($packet->references as $ref) {
                     $loaded = $store->get($ref->id);
-                    if ($loaded === null || $loaded->content !== $ref->content) {
+                    if (!$loaded instanceof \App\Token\ContextReference || $loaded->content !== $ref->content) {
                         $missing[] = $ref->id;
                     }
                 }

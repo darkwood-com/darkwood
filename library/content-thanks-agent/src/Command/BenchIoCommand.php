@@ -87,7 +87,7 @@ final class BenchIoCommand extends Command
             }
             $path = $dir.'/bench-io-'.date('Ymd-His').'.json';
             file_put_contents($path, json_encode(array_map(
-                static fn ($r) => $r->toArray(),
+                static fn (\App\Io\BenchResult $r): array => $r->toArray(),
                 $results,
             ), JSON_PRETTY_PRINT));
             $io->success('Saved '.$path);

@@ -8,6 +8,7 @@ use App\Entity\Article;
 use App\Entity\PageTranslation;
 use App\Service\PageService;
 use App\Service\SeoService;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
@@ -98,7 +99,7 @@ final readonly class AppRuntime implements RuntimeExtensionInterface
     public function hreflangData(string $ref, mixed $entity = null): array
     {
         $request = $this->requestStack->getCurrentRequest();
-        if (null === $request) {
+        if (!$request instanceof Request) {
             return ['canonical' => null, 'pageLinks' => []];
         }
 
@@ -126,7 +127,7 @@ final readonly class AppRuntime implements RuntimeExtensionInterface
     public function pageLinks(string $ref, mixed $entity = null): array
     {
         $request = $this->requestStack->getCurrentRequest();
-        if (null === $request) {
+        if (!$request instanceof Request) {
             return [];
         }
 
@@ -143,7 +144,7 @@ final readonly class AppRuntime implements RuntimeExtensionInterface
     public function appMenuLinks(): array
     {
         $request = $this->requestStack->getCurrentRequest();
-        if (null === $request) {
+        if (!$request instanceof Request) {
             return [];
         }
 

@@ -62,10 +62,8 @@ class AppContent
 
     /**
      * Set locale.
-     *
-     * @param string $locale
      */
-    public function setLocale($locale): void
+    public function setLocale(string $locale): void
     {
         $this->locale = $locale;
     }
@@ -80,10 +78,8 @@ class AppContent
 
     /**
      * Set title.
-     *
-     * @param string $title
      */
-    public function setTitle($title): void
+    public function setTitle(string $title): void
     {
         $this->title = $title;
     }
@@ -98,10 +94,8 @@ class AppContent
 
     /**
      * Set slug.
-     *
-     * @param string $slug
      */
-    public function setSlug($slug): void
+    public function setSlug(string $slug): void
     {
         $this->slug = $slug;
     }
