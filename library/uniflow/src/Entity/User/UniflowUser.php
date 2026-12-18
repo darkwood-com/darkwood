@@ -53,7 +53,7 @@ class UniflowUser implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(name: 'username', nullable: true)]
     private ?string $username = null;
 
-    #[ORM\Column(name: 'username_canonical', unique: true, nullable: true)]
+    #[ORM\Column(name: 'username_canonical', nullable: true)]
     private ?string $usernameCanonical = null;
 
     #[ORM\Column(name: 'enabled')]
@@ -329,7 +329,7 @@ class UniflowUser implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getUserIdentifier(): string
     {
-        return $this->getUsername() ?: ($this->getEmailCanonical() ?? $this->getUid());
+        return $this->getUid();
     }
 
     public function getDarkwoodUid(): ?string
@@ -416,6 +416,6 @@ class UniflowUser implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getJwtUsername(): string
     {
-        return $this->getUsername() ?? $this->getUid();
+        return $this->getUid();
     }
 }

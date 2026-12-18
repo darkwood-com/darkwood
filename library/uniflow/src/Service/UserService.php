@@ -46,8 +46,7 @@ class UserService
 
     public function findOneByEmailOrUsername(string $identifier): ?User
     {
-        return $this->userRepository->findOneByUsername($identifier)
-            ?? $this->userRepository->findOneByEmail($identifier);
+        return $this->userRepository->findLogin($identifier);
     }
 
     public function create(array $data): User
@@ -82,7 +81,7 @@ class UserService
 
     public function login(string $username, string $password): array
     {
-        $user = $this->userRepository->findOneByUsername($username) ?? $this->userRepository->findOneByEmail($username);
+        $user = $this->userRepository->findLogin($username);
 
         if (!$user || !$user->getPassword()) {
             throw new AuthenticationException('Bad credentials');

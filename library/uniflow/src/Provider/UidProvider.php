@@ -44,8 +44,7 @@ class UidProvider implements UserProviderInterface
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
-        $user = $this->shopUserRepository->findOneByUidOrUsername($identifier)
-            ?? $this->shopUserRepository->findOneBy(['emailCanonical' => mb_strtolower($identifier)]);
+        $user = $this->shopUserRepository->findLogin($identifier);
 
         if (!$user instanceof UniflowUser || !$user->isEnabled()) {
             throw new UserNotFoundException(

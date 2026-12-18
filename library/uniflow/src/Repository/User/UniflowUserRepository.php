@@ -11,7 +11,6 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<User>
  *
- * @method null|User findOneByUsername(string $username)
  * @method null|User findOneByEmail(string $email)
  */
 class UniflowUserRepository extends ServiceEntityRepository
@@ -21,19 +20,38 @@ class UniflowUserRepository extends ServiceEntityRepository
         parent::__construct($registry, User::class);
     }
 
+    public function findOneByUsername(string $username): ?User
+    {
+        $matches = $this->findBy(['username' => $username], limit: 2);
+
+        return 1 === count($matches) ? $matches[0] : null;
+    }
+
     public function findOneByUidOrUsername(string $uidOrUsername): ?User
     {
-        $qb = $this->createQueryBuilder('u')
-            ->select('u')
+        if ('' === $uidOrUsername) {
+            return null;
+        }
+
+        return $this->findOneBy(['uid' => $uidOrUsername]) ?? $this->findOneByUsername($uidOrUsername);
+    }
+
+    public function findLogin(string $identifier): ?User
+    {
+        if ('' === $identifier) {
+            return null;
+        }
+
+        // Historical display names can be shared. Never select an arbitrary account.
+        $matches = $this->createQueryBuilder('u')
+            ->where('u.username = :login OR u.emailCanonical = :email OR u.uid = :login')
+            ->setParameter('login', $identifier)
+            ->setParameter('email', mb_strtolower($identifier))
+            ->setMaxResults(2)
+            ->getQuery()
+            ->getResult()
         ;
 
-        $qb->andWhere($qb->expr()->orX('u.username = :uidOrUsername', 'u.uid = :uidOrUsername'))
-            ->setParameter('uidOrUsername', $uidOrUsername)
-        ;
-        $qb->setMaxResults(1);
-
-        $query = $qb->getQuery();
-
-        return $query->getOneOrNullResult();
+        return 1 === count($matches) ? $matches[0] : null;
     }
 }

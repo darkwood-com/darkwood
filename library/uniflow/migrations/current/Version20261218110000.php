@@ -27,7 +27,6 @@ final class Version20261218110000 extends AbstractMigration
             $this->addSql('CREATE UNIQUE INDEX UNIQ_5C7833F9539B0606 ON uniflow_tag (uid)');
             $this->addSql('CREATE INDEX index_search_tags ON uniflow_tag (name)');
             $this->addSql('CREATE TABLE uniflow_user (id INT NOT NULL, roles JSONB NOT NULL, username VARCHAR(255) DEFAULT NULL, username_canonical VARCHAR(255) DEFAULT NULL, enabled BOOLEAN NOT NULL, password VARCHAR(255) DEFAULT NULL, last_login TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, password_reset_token VARCHAR(255) DEFAULT NULL, password_requested_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, email_verification_token VARCHAR(255) DEFAULT NULL, verified_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, email VARCHAR(255) DEFAULT NULL, email_canonical VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, apiKey VARCHAR(255) DEFAULT NULL, darkwood_uid VARCHAR(36) DEFAULT NULL, uid VARCHAR(36) NOT NULL, PRIMARY KEY (id))');
-            $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEF92FC23A8 ON uniflow_user (username_canonical)');
             $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEFA0D96FBF ON uniflow_user (email_canonical)');
             $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEF539B0606 ON uniflow_user (uid)');
             $this->addSql('CREATE UNIQUE INDEX uniq_shop_user_darkwood_uid ON uniflow_user (darkwood_uid)');
@@ -170,7 +169,6 @@ final class Version20261218110000 extends AbstractMigration
         $this->addSql('CREATE SEQUENCE uniflow_user_id_seq INCREMENT BY 1 MINVALUE 1 START 1');
         $this->addSql('CREATE SEQUENCE uniflow_user_oauth_id_seq INCREMENT BY 1 MINVALUE 1 START 1');
         $this->addSql('CREATE TABLE uniflow_user (id INT NOT NULL, roles JSONB NOT NULL, username VARCHAR(255) DEFAULT NULL, username_canonical VARCHAR(255) DEFAULT NULL, enabled BOOLEAN NOT NULL, password VARCHAR(255) DEFAULT NULL, last_login TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, password_reset_token VARCHAR(255) DEFAULT NULL, password_requested_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, email_verification_token VARCHAR(255) DEFAULT NULL, verified_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, email VARCHAR(255) DEFAULT NULL, email_canonical VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, apiKey VARCHAR(255) DEFAULT NULL, darkwood_uid VARCHAR(36) DEFAULT NULL, uid VARCHAR(36) NOT NULL, PRIMARY KEY (id))');
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEF92FC23A8 ON uniflow_user (username_canonical)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEFA0D96FBF ON uniflow_user (email_canonical)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_3D1CBFEF539B0606 ON uniflow_user (uid)');
         $this->addSql('CREATE UNIQUE INDEX uniq_shop_user_darkwood_uid ON uniflow_user (darkwood_uid)');
@@ -185,7 +183,7 @@ final class Version20261218110000 extends AbstractMigration
               first_name, last_name, apikey, darkwood_uid, uid)
             SELECT u.id, u.roles, u.username, u.username_canonical, u.enabled, u.password, u.last_login, u.password_reset_token,
               u.password_requested_at, u.email_verification_token, u.verified_at, c.email, c.email_canonical, u.created_at, u.updated_at,
-              c.first_name, c.last_name, u.apikey, u.darkwood_uid, u.uid
+              c.first_name, c.last_name, u.apikey, u.darkwood_uid, COALESCE(NULLIF(u.uid, ''), NULLIF(u.darkwood_uid::text, ''))
             FROM commerce_archive.sylius_shop_user u JOIN commerce_archive.sylius_customer c ON c.id = u.customer_id
             SQL);
         $this->addSql(<<<'SQL'

@@ -39,18 +39,4 @@ final class LoginController extends AbstractController
     {
         return $this->redirectToRoute('app_shop_login');
     }
-
-    public function retiredLogin(): Response
-    {
-        return new Response('Sign in with Darkwood Identity.', Response::HTTP_GONE);
-    }
-
-    public function resetPassword(): RedirectResponse
-    {
-        if (!$this->oidc->supportsDelegatedLogin()) {
-            return $this->redirectToRoute('app_shop_login');
-        }
-
-        return $this->redirect($this->oidc->getIssuer() . '/resetting/request', Response::HTTP_SEE_OTHER);
-    }
 }
