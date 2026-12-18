@@ -79,6 +79,6 @@ class ProfileController extends AbstractController
             }
         }
 
-        return $this->render('common/pages/profile.html.twig', ['page' => $page, 'form' => $form, 'site_ref' => $siteRef]);
+        return $this->render('common/pages/profile.html.twig', ['page' => $page, 'form' => $form, 'site_ref' => $siteRef, 'wallet_preview' => '1' === getenv('PORTAL_FAKE_COMMERCE') && '127.0.0.1' === $request->getClientIp()]);
     }
 }
