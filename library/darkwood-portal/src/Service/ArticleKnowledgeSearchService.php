@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Entity\Article;
 use App\Entity\Entitlement;
 use App\Enum\ArticleType;
 use App\Repository\ArticleRepository;
 use App\Repository\EntitlementRepository;
 use App\Repository\UserRepository;
-use Doctrine\ORM\Tools\Pagination\Paginator;
 
 use function count;
 use function in_array;
@@ -34,14 +32,9 @@ final readonly class ArticleKnowledgeSearchService
         }
 
         $canReadPremium = $this->isPremiumUser($userId);
-        $qb = $this->articles->findActivesQueryBuilder($locale, clamp($limit * 4, 1, 50));
-        $paginator = new Paginator($qb->getQuery());
+        $paginator = $this->articles->findManualActives($locale, clamp($limit * 4, 1, 50));
         $result = [];
         foreach ($paginator as $article) {
-            if (!$article instanceof Article) {
-                continue;
-            }
-
             $translation = $article->getOneTranslation($locale);
             $title = $translation->getTitle();
             $content = in_array($article->getType(), [ArticleType::Watch, ArticleType::Creator], true)

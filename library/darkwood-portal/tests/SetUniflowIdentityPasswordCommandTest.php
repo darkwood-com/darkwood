@@ -55,7 +55,7 @@ final class SetUniflowIdentityPasswordCommandTest extends TestCase
         $users->expects(self::once())->method('findOneByEmail')->with('public@uniflow.io')->willReturn($user);
         new ReflectionProperty(User::class, 'id')->setValue($user, 23);
         $connection = $this->createMock(Connection::class);
-        $connection->expects(self::once())->method('quoteIdentifier')->with('darkwood_portal_user')->willReturn('"darkwood_portal_user"');
+        $connection->expects(self::once())->method('quoteSingleIdentifier')->with('darkwood_portal_user')->willReturn('"darkwood_portal_user"');
         $connection->expects(self::once())->method('fetchOne')->with('SELECT id FROM "darkwood_portal_user" WHERE id = ? FOR UPDATE', [23])->willReturn(23);
         $manager = $this->createMock(EntityManagerInterface::class);
         $manager->expects(self::once())->method('getConnection')->willReturn($connection);

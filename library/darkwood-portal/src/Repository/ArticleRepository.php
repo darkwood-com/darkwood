@@ -9,7 +9,6 @@ use App\Enum\ArticleType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
-use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
 use SortDirection;
@@ -177,7 +176,8 @@ class ArticleRepository extends ServiceEntityRepository
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function findActives($locale = null, $limit = null): Paginator
+    /** @return ActiveResults<Article> */
+    public function findActives($locale = null, $limit = null): ActiveResults
     {
         $qb = $this->createQueryBuilder('n')->select('n', 'nts')->leftJoin('n.translations', 'nts')->addOrderBy('n.created', SortDirection::Descending)->andWhere('nts.active = true');
         if ($locale) {
@@ -191,17 +191,17 @@ class ArticleRepository extends ServiceEntityRepository
         // $qb->getQuery()->useResultCache(true, 120, 'ArticleRepository::findActives');
         $query = $qb->getQuery();
 
-        return new Paginator($query);
+        return new ActiveResults($query, Article::class);
     }
 
     /**
-     * @return Paginator<Article>
+     * @return ActiveResults<Article>
      */
-    public function findManualActives(?string $locale = null, ?int $limit = null): Paginator
+    public function findManualActives(?string $locale = null, ?int $limit = null): ActiveResults
     {
         $qb = $this->findActivesQueryBuilder($locale, $limit);
 
-        return new Paginator($qb->getQuery());
+        return new ActiveResults($qb->getQuery(), Article::class);
     }
 
     public function findLatestWatchArticle(?string $locale): ?Article

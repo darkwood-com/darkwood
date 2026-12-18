@@ -8,12 +8,12 @@ use App\Entity\Article;
 use App\Entity\ArticleTranslation;
 use App\Enum\ArticleType;
 use App\Markdown\DarkwoodEmbedExtension;
+use App\Repository\ActiveResults;
 use App\Repository\ArticleRepository;
 use App\Repository\ArticleTranslationRepository;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
-use Doctrine\ORM\Tools\Pagination\Paginator;
 use finfo;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -385,9 +385,9 @@ class BlogArticleService
      * @param null|string $locale
      * @param null|int    $limit
      *
-     * @return Paginator<Article>
+     * @return ActiveResults<Article>
      */
-    public function findActives($locale = null, $limit = null): Paginator
+    public function findActives($locale = null, $limit = null): ActiveResults
     {
         return $this->articleRepository->findActives($locale, $limit);
     }
@@ -401,9 +401,9 @@ class BlogArticleService
     }
 
     /**
-     * @return Paginator<Article>
+     * @return ActiveResults<Article>
      */
-    public function findManualActives(?string $locale = null, ?int $limit = null): Paginator
+    public function findManualActives(?string $locale = null, ?int $limit = null): ActiveResults
     {
         return $this->articleRepository->findManualActives($locale, $limit);
     }

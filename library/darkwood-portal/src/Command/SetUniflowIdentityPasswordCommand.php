@@ -107,7 +107,7 @@ final class SetUniflowIdentityPasswordCommand extends Command
             // Lock only the identity row. Doctrine may join optional relations when refreshing the entity.
             $connection = $this->em->getConnection();
             if (false === $connection->fetchOne(
-                'SELECT id FROM ' . $connection->quoteIdentifier('darkwood_portal_user') . ' WHERE id = ? FOR UPDATE',
+                'SELECT id FROM ' . $connection->quoteSingleIdentifier('darkwood_portal_user') . ' WHERE id = ? FOR UPDATE',
                 [$user->getId()],
             )) {
                 return false;

@@ -8,8 +8,8 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use App\Dto\ListArticlesInput;
 use App\Entity\Article;
+use App\Repository\ActiveResults;
 use App\Repository\ArticleRepository;
-use Doctrine\ORM\Tools\Pagination\Paginator;
 
 /**
  * MCP processor: returns a list of Articles (optionally limited and filtered by locale).
@@ -21,7 +21,7 @@ final readonly class ListArticlesProcessor implements ProcessorInterface
     ) {}
 
     /**
-     * @return Paginator<Article>
+     * @return ActiveResults<Article>
      */
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): iterable
     {
@@ -38,8 +38,6 @@ final readonly class ListArticlesProcessor implements ProcessorInterface
             }
         }
 
-        $qb = $this->articleRepository->findActivesQueryBuilder($locale, $limit);
-
-        return new Paginator($qb->getQuery());
+        return $this->articleRepository->findManualActives($locale, $limit);
     }
 }

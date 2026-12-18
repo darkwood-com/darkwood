@@ -8,7 +8,6 @@ use App\Entity\App;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
 use SortDirection;
@@ -91,7 +90,8 @@ class AppRepository extends ServiceEntityRepository
         return $query->getResult();
     }
 
-    public function findActives($limit = null): Paginator
+    /** @return ActiveResults<App> */
+    public function findActives($limit = null): ActiveResults
     {
         $qb = $this->createQueryBuilder('a')->select('a')->addOrderBy('a.created', SortDirection::Descending);
         if ($limit) {
@@ -101,6 +101,6 @@ class AppRepository extends ServiceEntityRepository
         // $qb->getQuery()->useResultCache(true, 120, 'AppRepository::findActives');
         $query = $qb->getQuery();
 
-        return new Paginator($query);
+        return new ActiveResults($query, App::class);
     }
 }
