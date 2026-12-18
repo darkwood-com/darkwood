@@ -9,7 +9,7 @@ use App\Demo\Model\FetchedContent;
 use App\Demo\Model\FetchRequest;
 use App\Demo\Output\DemoLogger;
 
-final class FetchPipe
+final readonly class FetchPipe
 {
     public function __construct(private DemoLogger $logger) {}
 

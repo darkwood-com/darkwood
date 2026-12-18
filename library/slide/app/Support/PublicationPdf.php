@@ -10,9 +10,9 @@ use Symfony\Component\Process\Process;
 
 final class PublicationPdf
 {
-    private const WIDTH = 1920;
+    private const int WIDTH = 1920;
 
-    private const HEIGHT = 1080;
+    private const int HEIGHT = 1080;
 
     public static function run(array $command): string
     {

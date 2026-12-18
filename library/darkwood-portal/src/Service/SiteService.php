@@ -159,9 +159,7 @@ class SiteService
 
             $formatSitemap = function ($items) use (&$formatSitemap, $locale) {
                 foreach ($items as $key => $child) {
-                    if (!isset($child['children'])) {
-                        $child['children'] = [];
-                    }
+                    $child['children'] ??= [];
 
                     $child['label'] = null;
                     $child['link'] = null;

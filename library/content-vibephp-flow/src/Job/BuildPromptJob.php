@@ -11,10 +11,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @implements JobInterface<VibeRequest, VibeRequest>
  */
-final class BuildPromptJob implements JobInterface
+final readonly class BuildPromptJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
+        private SymfonyStyle $io,
     ) {}
 
     public function __invoke($data): VibeRequest

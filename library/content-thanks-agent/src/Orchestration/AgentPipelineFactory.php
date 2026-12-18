@@ -29,16 +29,16 @@ use Flow\Ip;
 use Flow\IpStrategy\MaxIpStrategy;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
-final class AgentPipelineFactory
+final readonly class AgentPipelineFactory
 {
     public function __construct(
-        private readonly FlowFactory $flowFactory,
-        private readonly CostLedger $ledger,
-        private readonly RunStore $store,
-        private readonly ValueRegistry $values,
-        private readonly MetricsSubscriber $metricsSubscriber,
-        private readonly Scoreboard $scoreboard,
-        private readonly string $projectDir,
+        private FlowFactory $flowFactory,
+        private CostLedger $ledger,
+        private RunStore $store,
+        private ValueRegistry $values,
+        private MetricsSubscriber $metricsSubscriber,
+        private Scoreboard $scoreboard,
+        private string $projectDir,
     ) {}
 
     public function compare(bool $withThanks, string $driverName = 'fiber', int $concurrency = 6): RunReport

@@ -47,7 +47,7 @@ final class DarkwoodFlowWorkflowClient implements FlowWorkflowClient
     private function resolveSteps(WorkflowDispatch $dispatch): array
     {
         if ($dispatch->workflowSteps !== []) {
-            return array_values(array_filter($dispatch->workflowSteps, 'is_array'));
+            return array_values(array_filter($dispatch->workflowSteps, is_array(...)));
         }
 
         return [

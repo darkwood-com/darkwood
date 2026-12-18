@@ -6,9 +6,9 @@ namespace App\Application\Preference;
 
 use App\Domain\Tokenization\ProgramTokenizer;
 
-final class PairwisePreferenceService
+final readonly class PairwisePreferenceService
 {
-    public function __construct(private readonly ProgramTokenizer $tokenizer)
+    public function __construct(private ProgramTokenizer $tokenizer)
     {
     }
 

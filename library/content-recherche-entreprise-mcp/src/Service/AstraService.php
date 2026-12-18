@@ -6,8 +6,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class AstraService
 {
-    private const ASTRA_API_URL = 'https://%s.apps.astra.datastax.com/api/json/v1';
-    private const COLLECTION_NAME = 'entreprises';
+    private const string ASTRA_API_URL = 'https://%s.apps.astra.datastax.com/api/json/v1';
+    private const string COLLECTION_NAME = 'entreprises';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

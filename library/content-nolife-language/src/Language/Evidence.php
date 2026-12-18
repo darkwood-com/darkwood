@@ -13,7 +13,7 @@ namespace App\Language;
  */
 final class Evidence
 {
-    public const MEASURED = 'MEASURED';
-    public const CALCULATED = 'CALCULATED';
-    public const ESTIMATED = 'ESTIMATED';
+    public const string MEASURED = 'MEASURED';
+    public const string CALCULATED = 'CALCULATED';
+    public const string ESTIMATED = 'ESTIMATED';
 }

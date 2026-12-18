@@ -18,7 +18,7 @@ class YJob implements JobInterface
     /**
      * @param Closure(mixed): mixed|JobInterface<mixed, mixed> $job
      */
-    public function __construct(private Closure|JobInterface $job) {}
+    public function __construct(private readonly Closure|JobInterface $job) {}
 
     public function __invoke($data): mixed
     {

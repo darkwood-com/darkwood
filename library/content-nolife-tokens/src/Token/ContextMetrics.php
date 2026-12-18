@@ -9,13 +9,13 @@ namespace App\Token;
  *
  * estimatedTokens is an approximation (bytes / 4), not a billed provider count.
  */
-final class ContextMetrics
+final readonly class ContextMetrics
 {
     public function __construct(
-        public readonly int $bytes,
-        public readonly int $characters,
-        public readonly int $lines,
-        public readonly int $estimatedTokens,
+        public int $bytes,
+        public int $characters,
+        public int $lines,
+        public int $estimatedTokens,
     ) {}
 
     public function reductionPercent(self $after): float

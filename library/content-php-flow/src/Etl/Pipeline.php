@@ -9,12 +9,12 @@ use Generator;
 /**
  * Internal pipeline — simplified {@see \Flow\ETL\Pipeline}.
  */
-final class Pipeline
+final readonly class Pipeline
 {
     public function __construct(
-        private readonly Extractor $extractor,
-        private readonly Transformer $transformer,
-        private readonly Loader $loader,
+        private Extractor $extractor,
+        private Transformer $transformer,
+        private Loader $loader,
     ) {}
 
     /**

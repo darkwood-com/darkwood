@@ -20,9 +20,9 @@ use function is_string;
 /**
  * Analyzes exceptions via Symfony AI Agent. All failures fallback silently.
  */
-final class ExceptionAiAnalyzer
+final readonly class ExceptionAiAnalyzer
 {
-    private const SYSTEM_PROMPT = <<<'PROMPT'
+    private const string SYSTEM_PROMPT = <<<'PROMPT'
 You are an exception analysis assistant. Return ONLY valid JSON. No markdown, no prose, no code blocks.
 Never include secrets or sensitive data. Use probabilistic language (e.g. "may", "might", "possibly").
 These are hypotheses, not guarantees.
@@ -38,11 +38,11 @@ JSON schema:
 PROMPT;
 
     public function __construct(
-        private readonly AgentInterface $agent,
-        private readonly CacheItemPoolInterface $cache,
-        private readonly int $cacheTtl,
+        private AgentInterface $agent,
+        private CacheItemPoolInterface $cache,
+        private int $cacheTtl,
         int $timeoutMs,
-        private readonly bool $includeTrace,
+        private bool $includeTrace,
     ) {
         if ($timeoutMs <= 0) {
             throw new InvalidArgumentException('Timeout must be positive.');
@@ -171,12 +171,12 @@ PROMPT;
         if (!is_array($probableCauses)) {
             $probableCauses = [];
         }
-        $probableCauses = array_values(array_filter(array_map('strval', $probableCauses)));
+        $probableCauses = array_values(array_filter(array_map(strval(...), $probableCauses)));
         if (!is_array($suggestedFixes)) {
             $suggestedFixes = [];
         }
-        $suggestedFixes = array_values(array_filter(array_map('strval', $suggestedFixes)));
-        $confidence = max(0, min(1, $confidence));
+        $suggestedFixes = array_values(array_filter(array_map(strval(...), $suggestedFixes)));
+        $confidence = clamp($confidence, 0, 1);
         if (!is_string($safeLogSummary)) {
             $safeLogSummary = '';
         }

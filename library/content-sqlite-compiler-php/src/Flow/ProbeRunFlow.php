@@ -10,10 +10,10 @@ use Flow\FlowFactory;
 use Flow\Ip;
 use Flow\JobInterface;
 
-final class ProbeRunFlow
+final readonly class ProbeRunFlow
 {
     public function __construct(
-        private readonly RunProbe $runProbe,
+        private RunProbe $runProbe,
     ) {
     }
 

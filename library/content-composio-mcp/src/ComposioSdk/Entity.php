@@ -4,7 +4,7 @@ namespace App\ComposioSdk;
 
 class Entity
 {
-    private Composio $client;
+    private readonly Composio $client;
     public $id;
 
     public function __construct(Composio $client, string $id = 'DEFAULT_ENTITY_ID')

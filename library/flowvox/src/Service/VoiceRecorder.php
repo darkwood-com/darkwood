@@ -19,11 +19,11 @@ use Symfony\Component\Process\Process;
  */
 final class VoiceRecorder
 {
-    private const DEFAULT_AVFOUNDATION_AUDIO_DEVICE = 2;
-    private const SAMPLE_RATE = 16000;
-    private const OPENAI_REALTIME_SAMPLE_RATE = 24000;
-    private const CHANNELS = 1;
-    private const GRACEFUL_WAIT_SECONDS = 3;
+    private const int DEFAULT_AVFOUNDATION_AUDIO_DEVICE = 2;
+    private const int SAMPLE_RATE = 16000;
+    private const int OPENAI_REALTIME_SAMPLE_RATE = 24000;
+    private const int CHANNELS = 1;
+    private const int GRACEFUL_WAIT_SECONDS = 3;
 
     private ?Process $process = null;
     private bool $recording = false;

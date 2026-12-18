@@ -6,8 +6,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ArizeService
 {
-    private const ARIZE_API_URL = 'https://api.arize.com/v1/log';
-    private const SDK_VERSION = '1.0.0'; // Set your SDK version here
+    private const string ARIZE_API_URL = 'https://api.arize.com/v1/log';
+    private const string SDK_VERSION = '1.0.0'; // Set your SDK version here
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

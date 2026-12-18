@@ -13,10 +13,10 @@ final class TerminalEvent
     /**
      * @Event("App\Flow\Event\CompleteEvent")
      */
-    public const COMPLETE = 'app.flow.complete';
+    public const string COMPLETE = 'app.flow.complete';
 
     /**
      * @Event("App\Flow\Event\ErrorEvent")
      */
-    public const ERROR = 'app.flow.error';
+    public const string ERROR = 'app.flow.error';
 }

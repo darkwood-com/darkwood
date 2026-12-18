@@ -47,9 +47,7 @@ final class BenchmarkVideoArtifactSuffix
         if ($preset !== null) {
             $resolved = ReplicateVideoModelPresets::resolve($preset);
             $presetInput = $resolved['input'];
-            if ($model === null) {
-                $model = $resolved['model'];
-            }
+            $model ??= $resolved['model'];
         }
 
         if ($model === '') {

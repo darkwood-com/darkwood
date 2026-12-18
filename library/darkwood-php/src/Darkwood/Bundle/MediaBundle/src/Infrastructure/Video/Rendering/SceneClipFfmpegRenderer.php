@@ -22,13 +22,13 @@ use function is_resource;
  * or copy silent video only. Skips when the scene is not completed, video is missing, not decodable,
  * or FFmpeg fails. Errors are contained per scene (no throw).
  */
-final class SceneClipFfmpegRenderer
+final readonly class SceneClipFfmpegRenderer
 {
     public function __construct(
-        private readonly LocalArtifactStorage $artifactStorage,
-        private readonly string $ffmpegBinary = 'ffmpeg',
-        private readonly string $ffprobeBinary = 'ffprobe',
-        private readonly LoggerInterface $logger = new NullLogger(),
+        private LocalArtifactStorage $artifactStorage,
+        private string $ffmpegBinary = 'ffmpeg',
+        private string $ffprobeBinary = 'ffprobe',
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     /**

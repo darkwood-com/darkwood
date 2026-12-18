@@ -17,11 +17,11 @@ class BaserowService
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,
-        #[Autowire('%baserow_host%')]
+        #[Autowire(param: 'baserow_host')]
         ?string $host,
-        #[Autowire('%baserow_username%')]
+        #[Autowire(param: 'baserow_username')]
         ?string $username,
-        #[Autowire('%baserow_password%')]
+        #[Autowire(param: 'baserow_password')]
         ?string $password
     ) {
         $this->host = $host ?? '';

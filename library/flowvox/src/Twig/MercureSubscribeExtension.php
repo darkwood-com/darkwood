@@ -6,27 +6,20 @@ namespace App\Twig;
 
 use App\Infrastructure\Mercure\MercureSubscribeUrlFactory;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
-final class MercureSubscribeExtension extends AbstractExtension
+final readonly class MercureSubscribeExtension
 {
     public function __construct(
-        private readonly MercureSubscribeUrlFactory $subscribeUrlFactory,
-        private readonly RequestStack $requestStack,
+        private MercureSubscribeUrlFactory $subscribeUrlFactory,
+        private RequestStack $requestStack,
     ) {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('mercure_subscribe_url', $this->mercureSubscribeUrl(...)),
-        ];
     }
 
     /**
      * @param string|string[] $topics
      */
+    #[AsTwigFunction(name: 'mercure_subscribe_url')]
     public function mercureSubscribeUrl(string|array $topics): string
     {
         $request = $this->requestStack->getCurrentRequest();

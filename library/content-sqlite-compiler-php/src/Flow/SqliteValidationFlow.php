@@ -15,15 +15,15 @@ use Flow\FlowFactory;
 use Flow\Ip;
 use Flow\JobInterface;
 
-final class SqliteValidationFlow
+final readonly class SqliteValidationFlow
 {
     public function __construct(
-        private readonly CompileSqlite $compileSqlite,
-        private readonly AssembleSqlite $assembleSqlite,
-        private readonly CompileHarness $compileHarness,
-        private readonly AssembleHarness $assembleHarness,
-        private readonly LinkSmokeExecutable $linkSmokeExecutable,
-        private readonly RunSmokeTest $runSmokeTest,
+        private CompileSqlite $compileSqlite,
+        private AssembleSqlite $assembleSqlite,
+        private CompileHarness $compileHarness,
+        private AssembleHarness $assembleHarness,
+        private LinkSmokeExecutable $linkSmokeExecutable,
+        private RunSmokeTest $runSmokeTest,
     ) {
     }
 

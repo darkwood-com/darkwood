@@ -20,11 +20,7 @@ final class Scope
 
     public function lookup(string $name): ?Symbol
     {
-        if (isset($this->symbols[$name])) {
-            return $this->symbols[$name];
-        }
-
-        return $this->parent?->lookup($name);
+        return $this->symbols[$name] ?? $this->parent?->lookup($name);
     }
 
     public function lookupLocal(string $name): ?Symbol

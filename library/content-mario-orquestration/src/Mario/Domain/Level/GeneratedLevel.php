@@ -37,11 +37,11 @@ final readonly class GeneratedLevel
             'player_start' => ['x' => $this->playerStartX, 'y' => $this->playerStartY],
             'goal' => ['x' => $this->goalX, 'y' => $this->goalY],
             'terrain' => array_map(
-                static fn (TerrainElement $element): array => self::terrainToArray($element),
+                self::terrainToArray(...),
                 $this->terrain
             ),
             'objects' => array_map(
-                static fn (GameplayObject $object): array => self::objectToArray($object),
+                self::objectToArray(...),
                 $this->objects
             ),
             'metadata' => $this->metadata,

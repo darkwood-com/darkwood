@@ -26,11 +26,11 @@ final class AsyncEvent extends Event
      * @param Ip<T1>                            $ip
      */
     public function __construct(
-        private Closure $async,
-        private Closure $defer,
-        private Closure|JobInterface $job,
-        private Ip $ip,
-        private Closure $callback
+        private readonly Closure $async,
+        private readonly Closure $defer,
+        private readonly Closure|JobInterface $job,
+        private readonly Ip $ip,
+        private readonly Closure $callback
     ) {}
 
     public function getAsync(): Closure

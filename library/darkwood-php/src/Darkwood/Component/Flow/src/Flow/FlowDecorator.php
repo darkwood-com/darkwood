@@ -20,7 +20,7 @@ abstract class FlowDecorator implements FlowInterface
     /**
      * @param FlowInterface<T1> $flow
      */
-    public function __construct(private FlowInterface $flow) {}
+    public function __construct(private readonly FlowInterface $flow) {}
 
     public function __invoke(Ip $ip): void
     {

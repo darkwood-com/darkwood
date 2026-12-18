@@ -12,17 +12,17 @@ use function is_string;
  */
 final class SceneClipRenderReport
 {
-    public const OUTCOME_SKIPPED_NOT_COMPLETED = 'skipped_scene_not_completed';
+    public const string OUTCOME_SKIPPED_NOT_COMPLETED = 'skipped_scene_not_completed';
 
-    public const OUTCOME_SKIPPED_NO_USABLE_VIDEO = 'skipped_no_usable_video';
+    public const string OUTCOME_SKIPPED_NO_USABLE_VIDEO = 'skipped_no_usable_video';
 
-    public const OUTCOME_SKIPPED_SCENE_MP4_NOT_USABLE = 'skipped_scene_mp4_not_usable';
+    public const string OUTCOME_SKIPPED_SCENE_MP4_NOT_USABLE = 'skipped_scene_mp4_not_usable';
 
-    public const OUTCOME_RENDERED_WITH_VOICE = 'rendered_with_voice';
+    public const string OUTCOME_RENDERED_WITH_VOICE = 'rendered_with_voice';
 
-    public const OUTCOME_RENDERED_VIDEO_ONLY = 'rendered_video_only';
+    public const string OUTCOME_RENDERED_VIDEO_ONLY = 'rendered_video_only';
 
-    public const OUTCOME_SKIPPED_FFMPEG_FAILED = 'skipped_scene_ffmpeg_failed';
+    public const string OUTCOME_SKIPPED_FFMPEG_FAILED = 'skipped_scene_ffmpeg_failed';
 
     /**
      * @param array<string, null|bool|float|int|string> $details

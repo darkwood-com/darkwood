@@ -17,7 +17,7 @@ use App\Language\PhrasePair;
  */
 final class SalesCorpus
 {
-    public const VERSION = '1.0.2';
+    public const string VERSION = '1.0.2';
 
     /**
      * @return list<ParallelPassage>

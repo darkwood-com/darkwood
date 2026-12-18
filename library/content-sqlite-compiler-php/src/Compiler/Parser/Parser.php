@@ -97,7 +97,7 @@ final class Parser
 
     private int $tokenCount = 0;
 
-    private DiagnosticEngine $diags;
+    private readonly DiagnosticEngine $diags;
 
     /** @var array<string, true> */
     private array $typedefNames = [];
@@ -447,9 +447,7 @@ final class Parser
                     storageClass: $storageClass,
                     isInline: $isInline,
                 );
-                if ($firstDecl === null) {
-                    $firstDecl = $fd;
-                }
+                $firstDecl ??= $fd;
             } else {
                 $varDecl = new VarDecl(
                     name: $name,
@@ -459,9 +457,7 @@ final class Parser
                     storageClass: $storageClass,
                     isGlobal: true,
                 );
-                if ($firstDecl === null) {
-                    $firstDecl = $varDecl;
-                }
+                $firstDecl ??= $varDecl;
             }
         } while ($this->match(TokenKind::Punct, ','));
 
@@ -523,9 +519,7 @@ final class Parser
             $this->typedefNames[$name] = true;
             $this->typedefTypes[$name] = $type;
             $td = new TypedefDecl(name: $name, type: $type, loc: $declLoc);
-            if ($firstDecl === null) {
-                $firstDecl = $td;
-            }
+            $firstDecl ??= $td;
         } while ($this->match(TokenKind::Punct, ','));
 
         $this->consume(TokenKind::Punct, ';');
@@ -2075,7 +2069,7 @@ final class Parser
             "'" => 0x27,
             '"' => 0x22,
             'x' => (int) hexdec(substr($s, 1)),
-            default => ctype_digit($first) ? (int) octdec($s) : ord($first),
+            default => ctype_digit($first) ? (int) octdec($s) : ord($first[0]),
         };
     }
 

@@ -19,9 +19,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 final class ComparePipelineCommand extends Command
 {
     public function __construct(
-        private SyncPipelineRunner $syncRunner,
-        private FlowPipelineRunner $flowRunner,
-        private PipelineComparison $comparison,
+        private readonly SyncPipelineRunner $syncRunner,
+        private readonly FlowPipelineRunner $flowRunner,
+        private readonly PipelineComparison $comparison,
     ) {
         parent::__construct();
     }

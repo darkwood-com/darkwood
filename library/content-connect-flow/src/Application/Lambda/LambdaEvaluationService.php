@@ -15,7 +15,7 @@ use Flow\Job\LambdaJob;
  * Registered primitives are injected as the leading curried arguments, in the
  * configured order, and user arguments are applied afterwards.
  */
-final class LambdaEvaluationService
+final readonly class LambdaEvaluationService
 {
     /**
      * @param list<string> $registeredPrimitives

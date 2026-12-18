@@ -18,10 +18,10 @@ use Symfony\AI\Platform\Exception\RuntimeException;
  *
  * @author Mathieu Ledru <matyo91@gmail.com>
  */
-final class NoulAnswer
+final readonly class NoulAnswer
 {
     public function __construct(
-        private readonly float $noul,
+        private float $noul,
     ) {
     }
 

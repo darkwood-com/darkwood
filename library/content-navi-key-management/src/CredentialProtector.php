@@ -15,12 +15,12 @@ use Symfony\Component\KeyManagement\EncrypterInterface;
  *
  * @experimental uses Symfony 8.2 KeyManagement
  */
-final class CredentialProtector
+final readonly class CredentialProtector
 {
     public function __construct(
         private EncrypterInterface $encrypter,
         private DecrypterInterface $decrypter,
-        #[Autowire('%kms.key_id%')]
+        #[Autowire(param: 'kms.key_id')]
         private string $keyId,
     ) {
     }

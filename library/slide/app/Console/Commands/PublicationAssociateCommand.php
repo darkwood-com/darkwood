@@ -7,8 +7,10 @@ use Illuminate\Console\Command;
 
 class PublicationAssociateCommand extends Command
 {
+    #[\Override]
     protected $signature = 'publications:associate {id} {provider} {remote_id} {url} {--confirmed-correspondence : Explicitly confirm editorial correspondence} {--registry= : Canonical Slides Core registry path}';
 
+    #[\Override]
     protected $description = 'Associate an existing remote deck without uploading or asserting PDF equality';
 
     public function handle(PublicPublicationManifest $manifest): int

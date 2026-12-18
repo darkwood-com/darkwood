@@ -20,10 +20,10 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 final readonly class OpenAiBatchTranscriptionProvider implements TranscriptionProviderInterface
 {
-    private const MIN_WAV_BYTES = 1000;
+    private const int MIN_WAV_BYTES = 1000;
 
     /** @var list<string> */
-    private const ALLOWED_MODELS = [
+    private const array ALLOWED_MODELS = [
         'gpt-transcribe',
         'gpt-4o-transcribe',
         'gpt-4o-mini-transcribe',

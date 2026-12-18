@@ -21,8 +21,8 @@ use function sprintf;
 class ImgJob implements JobInterface
 {
     public function __construct(
-        private ImagineInterface $imagine,
-        private string $assetsDir,
+        private readonly ImagineInterface $imagine,
+        private readonly string $assetsDir,
         public DataSetEnumType $dataSet,
         public int $tileSize = 32,
     ) {}

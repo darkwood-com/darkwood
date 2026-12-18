@@ -9,12 +9,12 @@ use Symfony\Component\Process\Process;
 /**
  * Lists microphone capture devices for batch (ffmpeg avfoundation) and stream (whisper-stream / SDL2).
  */
-final class WhisperCaptureDeviceLister
+final readonly class WhisperCaptureDeviceLister
 {
     public function __construct(
-        private readonly ?string $ffmpegPath = null,
-        private readonly string $streamBinaryPath = '',
-        private readonly string $modelPath = '',
+        private ?string $ffmpegPath = null,
+        private string $streamBinaryPath = '',
+        private string $modelPath = '',
     ) {
     }
 

@@ -20,10 +20,10 @@ use Flow\IpStrategy\MaxIpStrategy;
  * Runs the demo pipeline on darkwood/flow (experimental StreamSelectDriver + MaxIpStrategy).
  * FetchImageJob is a Generator that yields stream wait tokens.
  */
-final class FlowPipelineRunner
+final readonly class FlowPipelineRunner
 {
     public function __construct(
-        private readonly string $outputDir,
+        private string $outputDir,
     ) {
     }
 

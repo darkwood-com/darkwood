@@ -12,7 +12,7 @@ final readonly class BonzaiApiClient
 {
     public function __construct(
         private HttpClientInterface $httpClient,
-        #[Autowire('%env(BONZAI_API_TOKEN)%')]
+        #[Autowire(env: 'BONZAI_API_TOKEN')]
         private string $apiToken,
     ) {}
 

@@ -4,22 +4,16 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-final class NotFoundExceptionSubscriber implements EventSubscriberInterface
+final class NotFoundExceptionSubscriber
 {
-    public static function getSubscribedEvents(): array
-    {
-        // Run before Sylius resolves a channel for its error page. A request
-        // without a matching route must remain a 404 even without a channel.
-        return [KernelEvents::EXCEPTION => ['onKernelException', 128]];
-    }
-
+    #[AsEventListener(event: KernelEvents::EXCEPTION, priority: 128)]
     public function onKernelException(ExceptionEvent $event): void
     {
         if (!$event->getThrowable() instanceof NotFoundHttpException) {

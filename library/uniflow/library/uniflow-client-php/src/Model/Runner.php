@@ -10,10 +10,10 @@ use NeuronAI\Chat\Messages\UserMessage;
 
 class Runner {
 
-    public function __construct(private AgentBridge $agentBridge) {
+    public function __construct(private readonly AgentBridge $agentBridge) {
     }
 
-    public function run($flows) {
+    public function run($flows): void {
         $context = [
             //'console' => (new ConsoleBridge())->getBridge(),
             'log' => function(...$args) {
@@ -31,6 +31,5 @@ class Runner {
         //$message = new UserMessage("recherche l'entreprise LaPoste à Paris");
         $agent = $context['agent'];
         echo $agent->chat($message)->getMessage()?->getContent()."\n";
-        exit;
     }
 }

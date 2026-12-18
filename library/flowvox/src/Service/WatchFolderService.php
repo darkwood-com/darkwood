@@ -7,10 +7,10 @@ namespace App\Service;
 /**
  * Phase 2: watches a directory and enqueues audio files for transcription.
  */
-final class WatchFolderService
+final readonly class WatchFolderService
 {
     public function __construct(
-        private readonly string $watchDir,
+        private string $watchDir,
     ) {
     }
 

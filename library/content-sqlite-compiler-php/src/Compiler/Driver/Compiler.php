@@ -12,11 +12,11 @@ use App\Compiler\Parser\Parser;
 use App\Compiler\Preproc\Preprocessor;
 use App\Compiler\Sema\Sema;
 
-final class Compiler
+final readonly class Compiler
 {
     public function __construct(
-        private readonly SourceManager $sourceManager = new SourceManager(),
-        private readonly DiagnosticEngine $diagnostics = new DiagnosticEngine(),
+        private SourceManager $sourceManager = new SourceManager(),
+        private DiagnosticEngine $diagnostics = new DiagnosticEngine(),
     ) {
     }
 

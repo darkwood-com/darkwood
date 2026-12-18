@@ -12,12 +12,12 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Promise\PromiseInterface;
 
-final class RunWorkflowHandler
+final readonly class RunWorkflowHandler
 {
     public function __construct(
-        private readonly ChangeReviewWorkflow $workflow,
-        private readonly WorkflowRunStore $store,
-        private readonly string $logFile,
+        private ChangeReviewWorkflow $workflow,
+        private WorkflowRunStore $store,
+        private string $logFile,
     ) {
     }
 

@@ -102,7 +102,7 @@ final class Codegen
 
     private int $frameSize = 0;
     private int $labelCounter = 0;
-    private RegAlloc $regAlloc;
+    private readonly RegAlloc $regAlloc;
     private string $currentFuncName = '';
 
     /** @var array<string, CType> */
@@ -1332,13 +1332,13 @@ final class Codegen
         }
         if ($stmt instanceof BreakStmt) {
             if ($this->breakLabels !== []) {
-                $this->emitLine('b ' . $this->breakLabels[array_key_last($this->breakLabels)]);
+                $this->emitLine('b ' . array_last($this->breakLabels));
             }
             return;
         }
         if ($stmt instanceof ContinueStmt) {
             if ($this->continueLabels !== []) {
-                $this->emitLine('b ' . $this->continueLabels[array_key_last($this->continueLabels)]);
+                $this->emitLine('b ' . array_last($this->continueLabels));
             }
             return;
         }
@@ -2643,14 +2643,7 @@ final class Codegen
             return BoolCType::$instance;
         }
         if ($expr instanceof Identifier) {
-            if (isset($this->localVarTypes[$expr->name])) {
-                return $this->localVarTypes[$expr->name];
-            }
-            if (isset($this->globalVarTypes[$expr->name])) {
-                return $this->globalVarTypes[$expr->name];
-            }
-
-            return IntCType::$instance;
+            return $this->localVarTypes[$expr->name] ?? $this->globalVarTypes[$expr->name] ?? IntCType::$instance;
         }
         if ($expr instanceof BinaryExpr) {
             $lt = $this->exprType($expr->left);

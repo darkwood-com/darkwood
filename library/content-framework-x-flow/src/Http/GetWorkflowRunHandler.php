@@ -8,10 +8,10 @@ use App\Workflow\WorkflowRunStore;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-final class GetWorkflowRunHandler
+final readonly class GetWorkflowRunHandler
 {
     public function __construct(
-        private readonly WorkflowRunStore $store,
+        private WorkflowRunStore $store,
     ) {
     }
 

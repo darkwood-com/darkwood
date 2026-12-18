@@ -448,7 +448,7 @@ class BlogArticleService
             $ids['releaseId'],
             $ids['creatorId'],
             $ids['autoId'],
-        ], static fn ($id): bool => is_int($id))));
+        ], is_int(...))));
 
         $news = [];
         foreach ($ids['newsIds'] as $newsId) {

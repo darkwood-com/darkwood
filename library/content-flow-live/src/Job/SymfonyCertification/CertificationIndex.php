@@ -21,17 +21,17 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Cache\CacheInterface;
 
 #[Exclude]
-final class CertificationIndex
+final readonly class CertificationIndex
 {
-    private readonly Store $store;
-    private readonly Vectorizer $vectorizer;
+    private Store $store;
+    private Vectorizer $vectorizer;
 
     public function __construct(
-        private readonly PlatformInterface $platform,
-        private readonly string $chatModel,
-        private readonly string $embeddingModel,
-        private readonly string $path,
-        private readonly CacheInterface $cache,
+        private PlatformInterface $platform,
+        private string $chatModel,
+        private string $embeddingModel,
+        private string $path,
+        private CacheInterface $cache,
     ) {
         $this->store = new Store();
         $this->vectorizer = new Vectorizer($platform, $embeddingModel);

@@ -7,13 +7,13 @@ namespace App\Token;
 /**
  * Visible optimized text plus material to store as reversible references.
  */
-final class OptimizeResult
+final readonly class OptimizeResult
 {
     /**
      * @param list<array{reason: string, content: string, marker_placeholder?: string}> $omissions
      */
     public function __construct(
-        public readonly string $visible,
-        public readonly array $omissions = [],
+        public string $visible,
+        public array $omissions = [],
     ) {}
 }

@@ -10,16 +10,16 @@ use App\Token\Optimizer\JsonOptimizer;
 use App\Token\Optimizer\LogOptimizer;
 use App\Token\Optimizer\TextOptimizer;
 
-final class ContextOptimizer
+final readonly class ContextOptimizer
 {
     public function __construct(
-        private readonly ContextStore $store = new ContextStore(),
-        private readonly TokenEstimator $estimator = new TokenEstimator(),
-        private readonly LogOptimizer $logOptimizer = new LogOptimizer(),
-        private readonly JsonOptimizer $jsonOptimizer = new JsonOptimizer(),
-        private readonly GitDiffOptimizer $gitDiffOptimizer = new GitDiffOptimizer(),
-        private readonly FileListOptimizer $fileListOptimizer = new FileListOptimizer(),
-        private readonly TextOptimizer $textOptimizer = new TextOptimizer(),
+        private ContextStore $store = new ContextStore(),
+        private TokenEstimator $estimator = new TokenEstimator(),
+        private LogOptimizer $logOptimizer = new LogOptimizer(),
+        private JsonOptimizer $jsonOptimizer = new JsonOptimizer(),
+        private GitDiffOptimizer $gitDiffOptimizer = new GitDiffOptimizer(),
+        private FileListOptimizer $fileListOptimizer = new FileListOptimizer(),
+        private TextOptimizer $textOptimizer = new TextOptimizer(),
     ) {}
 
     public function optimize(ContextPacket $packet): void

@@ -22,8 +22,8 @@ use function sprintf;
  */
 class CarbonImageJob implements JobInterface
 {
-    private const CARBON_URL = 'https://carbon.now.sh/';
-    private const CARBON_CUSTOM_THEME = 'custom';
+    private const string CARBON_URL = 'https://carbon.now.sh/';
+    private const string CARBON_CUSTOM_THEME = 'custom';
 
     /** @var array<string, mixed> */
     private array $config = [];
@@ -52,13 +52,12 @@ class CarbonImageJob implements JobInterface
         'windowTheme' => 'wt',
     ];
 
-    private string $type;
+    private readonly string $type;
     private Client $client;
-    private string $browserType;
 
     public function __construct(
         string $configFilePath,
-        string $browserType = 'chrome',
+        private readonly string $browserType = 'chrome',
         bool $disableHeadless = false,
         string $type = 'png'
     ) {
@@ -67,7 +66,6 @@ class CarbonImageJob implements JobInterface
         }
 
         $this->type = $type;
-        $this->browserType = $browserType;
 
         $this->init($disableHeadless);
         $this->loadConfig($configFilePath);

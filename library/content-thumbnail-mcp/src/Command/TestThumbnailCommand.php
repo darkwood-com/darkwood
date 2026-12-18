@@ -17,7 +17,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class TestThumbnailCommand extends Command
 {
     public function __construct(
-        private ThumbnailTool $thumbnailTool
+        private readonly ThumbnailTool $thumbnailTool
     ) {
         parent::__construct();
     }

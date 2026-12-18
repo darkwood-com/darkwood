@@ -146,7 +146,7 @@ class UserController extends AbstractController
         $total = $this->folderService->countUserFolders($uid, $path);
 
         return new JsonResponse([
-            'data' => array_map(fn ($folder) => $this->folderService->getJsonFolder($folder), $folders),
+            'data' => array_map($this->folderService->getJsonFolder(...), $folders),
             'total' => $total,
         ]);
     }
@@ -185,7 +185,7 @@ class UserController extends AbstractController
         $total = $this->programService->countUserPrograms($uid, $path, $publicOnly);
 
         return new JsonResponse([
-            'data' => array_map(fn ($program) => $this->programService->getJsonProgram($program), $programs),
+            'data' => array_map($this->programService->getJsonProgram(...), $programs),
             'total' => $total,
         ]);
     }

@@ -22,7 +22,7 @@ final class HeroClipRenderTokenController extends AbstractController
     private const string RESOURCE = 'https://heroclip.darkwood.com/api/social-renders';
 
     public function __construct(
-        #[Autowire('%darkwood_host%')]
+        #[Autowire(param: 'darkwood_host')]
         private readonly string $issuerHost,
         #[Autowire('%env(resolve:OAUTH_PRIVATE_KEY)%')]
         private readonly string $privateKey,

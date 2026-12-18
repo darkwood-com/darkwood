@@ -20,10 +20,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class ClientCommand extends Command
 {
-    private ?string $apiKey;
+    private ?string $apiKey = null;
     private string $environment;
 
-    public function __construct(private AgentBridge $agentBridge)
+    public function __construct(private readonly AgentBridge $agentBridge)
     {
         parent::__construct();
     }
@@ -57,41 +57,35 @@ class ClientCommand extends Command
         $identifier = $input->getArgument('identifier');
         $commandArgs = $input->getArgument('command_args');
 
-        //try {
-            // Fetch program data
-            $response = $api->endpoint('program');
-            $data = json_decode($response, true);
+        // Fetch program data
+        $response = $api->endpoint('program');
+        $data = json_decode($response, true);
 
-            // Find program by identifier
-            $programData = null;
-            foreach ($data as $program) {
-                if ($program['slug'] === $identifier) {
-                    $programData = $program;
-                    break;
-                }
+        // Find program by identifier
+        $programData = null;
+        foreach ($data as $program) {
+            if ($program['slug'] === $identifier) {
+                $programData = $program;
+                break;
             }
+        }
 
-            if (!$programData) {
-                $io->error('No such program [' . $identifier . ']');
-                return Command::FAILURE;
-            }
-
-            // Fetch program flows
-            $response = $api->endpoint('program_flows', ['uid' => $programData['uid']]);
-            $data = json_decode($response, true);
-            $programData['data'] = $data['data'];
-
-            // Create program instance and run flows
-            $program = new Program($programData);
-            $flows = $program->deserializeFlowsData();
-            $runner = new Runner($this->agentBridge);
-            $runner->run($flows);
-
-            $io->success('Program execution completed successfully');
-            return Command::SUCCESS;
-        /*} catch (\Exception $e) {
-            $io->error('Error: ' . $e->getMessage());
+        if (!$programData) {
+            $io->error('No such program [' . $identifier . ']');
             return Command::FAILURE;
-        }*/
+        }
+
+        // Fetch program flows
+        $response = $api->endpoint('program_flows', ['uid' => $programData['uid']]);
+        $data = json_decode($response, true);
+        $programData['data'] = $data['data'];
+
+        // Create program instance and run flows
+        $program = new Program($programData);
+        $flows = $program->deserializeFlowsData();
+        $runner = new Runner($this->agentBridge);
+        $runner->run($flows);
+
+        return Command::SUCCESS;
     }
 }

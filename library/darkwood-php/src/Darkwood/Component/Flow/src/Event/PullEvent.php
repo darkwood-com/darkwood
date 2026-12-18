@@ -16,7 +16,7 @@ final class PullEvent extends Event
     /**
      * @var IpPool<T>
      */
-    private IpPool $ipPool;
+    private readonly IpPool $ipPool;
 
     public function __construct()
     {

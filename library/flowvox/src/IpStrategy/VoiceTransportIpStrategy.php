@@ -26,7 +26,7 @@ class VoiceTransportIpStrategy implements IpStrategyInterface
     private ?float $lastPullAt = null;
 
     public function __construct(
-        private ReceiverInterface $receiver
+        private readonly ReceiverInterface $receiver
     )
     {
     }

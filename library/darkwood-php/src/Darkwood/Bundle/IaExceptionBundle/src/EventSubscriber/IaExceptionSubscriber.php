@@ -19,19 +19,19 @@ use Twig\Environment;
 
 use function in_array;
 
-final class IaExceptionSubscriber implements EventSubscriberInterface
+final readonly class IaExceptionSubscriber implements EventSubscriberInterface
 {
     /** @param list<int> $onlyStatusCodes */
     public function __construct(
-        private readonly ExceptionAiAnalyzer $analyzer,
-        private readonly ExceptionContextStore $contextStore,
-        private readonly ErrorRendererInterface $renderer,
-        private readonly UrlGeneratorInterface $urls,
-        private readonly Environment $twig,
-        private readonly bool $debug,
-        private readonly bool $enabled,
-        private readonly array $onlyStatusCodes,
-        private readonly bool $async,
+        private ExceptionAiAnalyzer $analyzer,
+        private ExceptionContextStore $contextStore,
+        private ErrorRendererInterface $renderer,
+        private UrlGeneratorInterface $urls,
+        private Environment $twig,
+        private bool $debug,
+        private bool $enabled,
+        private array $onlyStatusCodes,
+        private bool $async,
     ) {}
 
     public static function getSubscribedEvents(): array

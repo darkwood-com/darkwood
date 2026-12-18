@@ -26,17 +26,17 @@ use App\Infrastructure\Video\Storage\LocalArtifactStorage;
  * scene, regenerate its assets, update project status, persist, rerender the
  * manifest, and rebuild render/scenario.mp4 from valid scene clips.
  */
-final class SceneRerunService
+final readonly class SceneRerunService
 {
     public function __construct(
-        private readonly VideoProjectRepositoryInterface $projectRepository,
-        private readonly VideoProjectSetupInterface $projectSetup,
-        private readonly SceneGenerationService $sceneGenerationService,
-        private readonly VideoRendererInterface $renderer,
-        private readonly SceneClipFfmpegRenderer $sceneClipRenderer,
-        private readonly ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
-        private readonly RenderingSummaryJsonWriter $renderingSummaryWriter,
-        private readonly LocalArtifactStorage $artifactStorage,
+        private VideoProjectRepositoryInterface $projectRepository,
+        private VideoProjectSetupInterface $projectSetup,
+        private SceneGenerationService $sceneGenerationService,
+        private VideoRendererInterface $renderer,
+        private SceneClipFfmpegRenderer $sceneClipRenderer,
+        private ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
+        private RenderingSummaryJsonWriter $renderingSummaryWriter,
+        private LocalArtifactStorage $artifactStorage,
     ) {}
 
     /**

@@ -20,7 +20,7 @@ final class BonzaiWebhookController extends AbstractController
 {
     public function __construct(
         private readonly BonzaiNotificationHandler $handler,
-        #[Autowire('%env(BONZAI_WEBHOOK_TOKEN)%')]
+        #[Autowire(env: 'BONZAI_WEBHOOK_TOKEN')]
         private readonly string $webhookToken,
     ) {}
 

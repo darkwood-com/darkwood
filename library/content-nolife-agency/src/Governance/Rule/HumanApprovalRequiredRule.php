@@ -9,7 +9,7 @@ use App\Governance\Policy\PolicyViolation;
 
 final class HumanApprovalRequiredRule implements GovernanceRuleInterface
 {
-    private const HIGH_RISK_ACTIONS = [
+    private const array HIGH_RISK_ACTIONS = [
         'publish_client_delivery',
         'deploy',
         'modify_production_data',

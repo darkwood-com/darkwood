@@ -12,13 +12,13 @@ use function is_array;
 /**
  * Stores and retrieves exception context in cache for async AI analysis (keyed by error_id).
  */
-final class ExceptionContextStore
+final readonly class ExceptionContextStore
 {
-    private const CACHE_KEY_PREFIX = 'darkwood_ia_exception_safe_context_';
+    private const string CACHE_KEY_PREFIX = 'darkwood_ia_exception_safe_context_';
 
     public function __construct(
-        private readonly CacheItemPoolInterface $cache,
-        private readonly int $ttlSeconds,
+        private CacheItemPoolInterface $cache,
+        private int $ttlSeconds,
     ) {}
 
     public function store(string $errorId, ExceptionContext $context): void

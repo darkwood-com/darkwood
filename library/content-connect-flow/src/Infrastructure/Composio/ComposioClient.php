@@ -9,7 +9,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 /**
  * Thin HTTP adapter for Composio REST v3 (no SDK).
  */
-final class ComposioClient
+final readonly class ComposioClient
 {
     public function __construct(
         private HttpClientInterface $http,

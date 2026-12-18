@@ -9,12 +9,12 @@ use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
-final class LanguagePreference
+final readonly class LanguagePreference
 {
     private const array LOCALES = ['en', 'fr', 'de'];
     private const string COOKIE = 'darkwood_language';
 
-    public function __construct(private readonly ?string $previousCookie = null) {}
+    public function __construct(private ?string $previousCookie = null) {}
 
     #[AsEventListener(priority: 20)]
     public function request(RequestEvent $event): void

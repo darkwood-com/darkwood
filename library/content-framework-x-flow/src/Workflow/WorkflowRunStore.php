@@ -9,10 +9,10 @@ use RuntimeException;
 /**
  * Minimal atomic JSON persistence under var/runs. No repository abstraction.
  */
-final class WorkflowRunStore
+final readonly class WorkflowRunStore
 {
     public function __construct(
-        private readonly string $directory,
+        private string $directory,
     ) {
         if (!is_dir($this->directory) && !mkdir($this->directory, 0775, true) && !is_dir($this->directory)) {
             throw new RuntimeException('Unable to create runs directory.');

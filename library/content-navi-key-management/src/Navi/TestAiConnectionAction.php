@@ -24,7 +24,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  *
  * The key is constructor-only. It must never be copied into Context.
  */
-final class TestAiConnectionAction implements Action
+final readonly class TestAiConnectionAction implements Action
 {
     public function __construct(
         #[\SensitiveParameter] private string $apiKey,

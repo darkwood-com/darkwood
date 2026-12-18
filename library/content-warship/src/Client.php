@@ -17,7 +17,7 @@ class Client {
     private array $adjacentLookingCoords;
     private array $diagonalLookingCoords;
 
-    public function __construct(private ?LoggerInterface $logger = null)
+    public function __construct(private readonly ?LoggerInterface $logger = null)
     {
         $this->reset();
     }
@@ -53,7 +53,7 @@ class Client {
         $display = "";
         for($i = 0; $i < 10; $i++) {
             for($j = 0; $j < 10; $j++) {
-                $coord = $this->getCoord($i, $j);
+                $coord = static::getCoord($i, $j);
                 if($mode === 'raw') {
                     $display .= $this->boards[$player][$coord];
                 } else if($mode === 'shot') {
@@ -88,7 +88,7 @@ class Client {
         ];
         for($x = 0; $x < 10; $x++) {
             for($y = 0; $y < 10; $y++) {
-                $coord = $this->getCoord($x, $y);
+                $coord = static::getCoord($x, $y);
                 $this->boards['my'][$coord] = self::BOARD_WATER;
                 $this->boards['ennemy'][$coord] = self::BOARD_WATER;
             }
@@ -102,7 +102,7 @@ class Client {
         $this->diagonalLookingCoords = [];
         for($x = 0; $x < 10; $x+=2) {
             for($y = 0; $y < 10; $y+=2) {
-                $this->diagonalLookingCoords[] = $this->getCoord($x, $y);
+                $this->diagonalLookingCoords[] = static::getCoord($x, $y);
             }
         }
         shuffle($this->diagonalLookingCoords);
@@ -127,7 +127,7 @@ class Client {
     public function canPlaceBoat(int $x, int $y, int $length, bool $isHorizontal): bool {
         for($k = -1; $k < $length + 1; $k++) {
             for($l = -1; $l <= 1; $l++) {
-                $coord = $isHorizontal ? $this->getCoord($x + $l, $y + $k) : $this->getCoord($x + $k, $y + $l);
+                $coord = $isHorizontal ? static::getCoord($x + $l, $y + $k) : static::getCoord($x + $k, $y + $l);
                 if(!isset($this->boards['my'][$coord]) || $this->boards['my'][$coord] !== self::BOARD_WATER) {
                     return false;
                 }
@@ -139,7 +139,7 @@ class Client {
 
     public function placeBoat(int $x, int $y, int $length, bool $isHorizontal) {
         for($i = 0; $i < $length; $i++) {
-            $coord = $isHorizontal ? $this->getCoord($x, $y + $i) : $this->getCoord($x + $i, $y);
+            $coord = $isHorizontal ? static::getCoord($x, $y + $i) : static::getCoord($x + $i, $y);
             $this->boards['my'][$coord] = self::BOARD_BOAT;
             $this->lifes['my']++;
             $this->lifes['ennemy']++;
@@ -173,16 +173,14 @@ class Client {
         do {
             $x = mt_rand(0, 9);
             $y = mt_rand(0, 9);
-            $coord = $this->getCoord($x, $y);
+            $coord = static::getCoord($x, $y);
         } while($this->boards['ennemy'][$coord] !== self::BOARD_WATER);
 
         return $coord;
     }
 
     public function shot(?string $coord = null): string {
-        if($coord === null) {
-            $coord = $this->iaShot();
-        }
+        $coord ??= $this->iaShot();
 
         $this->boards['ennemy'][$coord] |= self::BOARD_SHOT;
         $this->myShotCoord = $coord;
@@ -197,11 +195,11 @@ class Client {
         if($flag === self::BOARD_BOAT) {
             $this->lifes['ennemy']--;
 
-            $hitPosition = $this->getPosition($this->myShotCoord);
-            $this->adjacentLookingCoords[] = $this->getCoord($hitPosition['x'] + 1, $hitPosition['y'] + 0);
-            $this->adjacentLookingCoords[] = $this->getCoord($hitPosition['x'] + 0, $hitPosition['y'] + 1);
-            $this->adjacentLookingCoords[] = $this->getCoord($hitPosition['x'] - 1, $hitPosition['y'] + 0);
-            $this->adjacentLookingCoords[] = $this->getCoord($hitPosition['x'] + 0, $hitPosition['y'] - 1);
+            $hitPosition = static::getPosition($this->myShotCoord);
+            $this->adjacentLookingCoords[] = static::getCoord($hitPosition['x'] + 1, $hitPosition['y'] + 0);
+            $this->adjacentLookingCoords[] = static::getCoord($hitPosition['x'] + 0, $hitPosition['y'] + 1);
+            $this->adjacentLookingCoords[] = static::getCoord($hitPosition['x'] - 1, $hitPosition['y'] + 0);
+            $this->adjacentLookingCoords[] = static::getCoord($hitPosition['x'] + 0, $hitPosition['y'] - 1);
             shuffle($this->adjacentLookingCoords);
         }
 

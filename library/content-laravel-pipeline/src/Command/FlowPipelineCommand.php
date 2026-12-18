@@ -18,8 +18,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 final class FlowPipelineCommand extends Command
 {
     public function __construct(
-        private FlowPipelineRunner $runner,
-        private PipelineComparison $comparison,
+        private readonly FlowPipelineRunner $runner,
+        private readonly PipelineComparison $comparison,
     ) {
         parent::__construct();
     }

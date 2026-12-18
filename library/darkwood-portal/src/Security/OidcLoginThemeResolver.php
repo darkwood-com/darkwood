@@ -35,11 +35,11 @@ final readonly class OidcLoginThemeResolver
     public function __construct(
         private ClientManagerInterface $clientManager,
         private WebAuthenticationHostResolver $authenticationHostResolver,
-        #[Autowire('%darkwood_host%')]
+        #[Autowire(param: 'darkwood_host')]
         private string $darkwoodHost,
-        #[Autowire('%api_host%')]
+        #[Autowire(param: 'api_host')]
         private string $apiHost,
-        #[Autowire('%oidc_login_themes%')]
+        #[Autowire(param: 'oidc_login_themes')]
         private array $themeMap,
     ) {}
 

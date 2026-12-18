@@ -24,7 +24,7 @@ final class TrainSupervisedCommand extends Command
     public function __construct(
         private readonly SupervisedTrainingService $training,
         private readonly LifeRunLogger $runLogger,
-        #[Autowire('%kernel.project_dir%')]
+        #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
     ) {
         parent::__construct();
@@ -162,7 +162,7 @@ final class TrainSupervisedCommand extends Command
             throw new \RuntimeException(sprintf('Unable to write NDJSON output to "%s".', $outputPath));
         }
 
-        $lastChunk = $chunks[array_key_last($chunks)] ?? null;
+        $lastChunk = array_last($chunks) ?? null;
         if (!\is_array($lastChunk)) {
             return;
         }

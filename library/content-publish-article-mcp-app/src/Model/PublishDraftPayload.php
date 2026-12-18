@@ -10,14 +10,14 @@ namespace App\Model;
  */
 final class PublishDraftPayload
 {
-    public const ACTION_ACCEPT = 'accept';
-    public const ACTION_CORRECT = 'correct';
+    public const string ACTION_ACCEPT = 'accept';
+    public const string ACTION_CORRECT = 'correct';
 
     public function __construct(
-        private string $topic,
-        private string $draft,
-        private string $notes,
-        private string $action,
+        private readonly string $topic,
+        private readonly string $draft,
+        private readonly string $notes,
+        private readonly string $action,
         private ?string $normalizedTopic = null,
         private ?string $normalizedDraft = null,
         private ?string $normalizedNotes = null,

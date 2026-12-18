@@ -7,11 +7,11 @@ namespace App\EventSubscriber;
 use League\Bundle\OAuth2ServerBundle\Event\AccessTokenExtraClaimsResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /** Binds tokens from the dedicated HeroClip client to the HeroClip MCP resource. */
-final readonly class HeroClipAccessTokenClaimsSubscriber implements EventSubscriberInterface
+final readonly class HeroClipAccessTokenClaimsSubscriber
 {
     public function __construct(
         private RequestStack $requests,
@@ -21,11 +21,7 @@ final readonly class HeroClipAccessTokenClaimsSubscriber implements EventSubscri
         private string $heroClipClientId,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [OAuth2Events::ACCESS_TOKEN_EXTRA_CLAIMS_RESOLVE => 'onClaimsResolve'];
-    }
-
+    #[AsEventListener(event: OAuth2Events::ACCESS_TOKEN_EXTRA_CLAIMS_RESOLVE)]
     public function onClaimsResolve(AccessTokenExtraClaimsResolveEvent $event): void
     {
         $request = $this->requests->getCurrentRequest();

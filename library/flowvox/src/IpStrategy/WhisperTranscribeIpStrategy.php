@@ -26,7 +26,7 @@ use Psr\Log\LoggerInterface;
  */
 final class WhisperTranscribeIpStrategy implements IpStrategyInterface
 {
-    private const PREVIEW_LEN = 120;
+    private const int PREVIEW_LEN = 120;
 
     private ?Ip $pending = null;
     private ?TranscriptionChunk $outputChunk = null;

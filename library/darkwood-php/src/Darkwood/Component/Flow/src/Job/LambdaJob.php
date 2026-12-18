@@ -23,7 +23,7 @@ use function strlen;
  */
 class LambdaJob implements JobInterface
 {
-    public function __construct(private string|UnicodeString $expression) {}
+    public function __construct(private readonly string|UnicodeString $expression) {}
 
     public function __invoke($data): mixed
     {

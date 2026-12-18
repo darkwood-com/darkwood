@@ -11,10 +11,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @implements JobInterface<VibeRequest, array{status: int, duration: float, memory: string}>
  */
-final class LogMetricsJob implements JobInterface
+final readonly class LogMetricsJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
+        private SymfonyStyle $io,
     ) {}
 
     public function __invoke($data): array

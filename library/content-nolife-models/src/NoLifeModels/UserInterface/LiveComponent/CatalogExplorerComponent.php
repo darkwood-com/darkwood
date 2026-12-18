@@ -62,12 +62,6 @@ final class CatalogExplorerComponent
 
     public function getShowOver200kCostColumns(): bool
     {
-        foreach ($this->getRows() as $entry) {
-            if (null !== $entry->costPerMillionOver200kInput || null !== $entry->costPerMillionOver200kOutput) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->getRows(), fn($entry) => null !== $entry->costPerMillionOver200kInput || null !== $entry->costPerMillionOver200kOutput);
     }
 }

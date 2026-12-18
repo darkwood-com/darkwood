@@ -11,10 +11,10 @@ use App\NoLifeModels\Domain\Runtime\GeneratePromptCommand;
 use App\NoLifeModels\Domain\Runtime\LocalModelRuntimeInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final class OllamaLocalModelRuntime implements LocalModelRuntimeInterface
+final readonly class OllamaLocalModelRuntime implements LocalModelRuntimeInterface
 {
     public function __construct(
-        private readonly HttpClientInterface $ollamaClient,
+        private HttpClientInterface $ollamaClient,
     ) {
     }
 

@@ -16,13 +16,13 @@ use InvalidArgumentException;
  *
  * @implements JobInterface<AgentPacket, AgentResult|Generator>
  */
-final class ExecuteAgentJob implements JobInterface
+final readonly class ExecuteAgentJob implements JobInterface
 {
     /**
      * @param array<string, AbstractAgent> $agents
      */
     public function __construct(
-        private readonly array $agents,
+        private array $agents,
     ) {}
 
     public function __invoke($data): mixed

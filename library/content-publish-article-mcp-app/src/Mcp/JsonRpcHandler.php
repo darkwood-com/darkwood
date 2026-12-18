@@ -7,7 +7,7 @@ namespace App\Mcp;
 /**
  * Handles HTTP request: parse JSON-RPC body, dispatch to McpServer, return JSON response.
  */
-final class JsonRpcHandler
+final readonly class JsonRpcHandler
 {
     public function __construct(
         private McpServer $server

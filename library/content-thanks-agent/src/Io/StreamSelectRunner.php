@@ -7,10 +7,10 @@ namespace App\Io;
 /**
  * Classic multiplexing via stream_select().
  */
-final class StreamSelectRunner
+final readonly class StreamSelectRunner
 {
     public function __construct(
-        private readonly DelayedStreamFactory $streams = new DelayedStreamFactory(),
+        private DelayedStreamFactory $streams = new DelayedStreamFactory(),
     ) {}
 
     /**

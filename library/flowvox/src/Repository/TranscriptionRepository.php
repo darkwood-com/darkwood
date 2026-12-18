@@ -26,7 +26,7 @@ class TranscriptionRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('t')
             ->andWhere('t.fullText LIKE :query')
             ->setParameter('query', '%' . $query . '%')
-            ->orderBy('t.createdAt', 'DESC')
+            ->orderBy('t.createdAt', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
@@ -42,7 +42,7 @@ class TranscriptionRepository extends ServiceEntityRepository
             ->innerJoin('r.session', 's')
             ->andWhere('s.id = :sessionId')
             ->setParameter('sessionId', $sessionId)
-            ->orderBy('t.createdAt', 'DESC')
+            ->orderBy('t.createdAt', \SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();

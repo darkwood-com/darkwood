@@ -19,7 +19,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 final class FlowTokenDemoCommand extends Command
 {
-    private const DEFAULT_PIPELINE = 'source |> strip_ansi |> remove_noise |> normalize_whitespace |> chunk:300 |> compress |> budget:1000 |> sink';
+    private const string DEFAULT_PIPELINE = 'source |> strip_ansi |> remove_noise |> normalize_whitespace |> chunk:300 |> compress |> budget:1000 |> sink';
 
     public function __construct(
         private readonly TokenPipelineService $pipelineService,

@@ -81,7 +81,7 @@ use App\Compiler\Common\WhileStmt;
  */
 final class Sema
 {
-  private Scope $globalScope;
+  private readonly Scope $globalScope;
   private Scope $currentScope;
 
   /** @var array<string, CType> */
@@ -696,11 +696,7 @@ final class Sema
   private function resolveType(CType $type): CType
   {
     if ($type instanceof TypedefCType) {
-      if (isset($this->typedefs[$type->name])) {
-        return $this->typedefs[$type->name];
-      }
-
-      return $this->resolveType($type->base);
+      return $this->typedefs[$type->name] ?? $this->resolveType($type->base);
     }
 
     if ($type instanceof QualifiedCType) {
@@ -729,7 +725,7 @@ final class Sema
 
     if ($type instanceof FunctionCType) {
       return new FunctionCType(
-        params: array_map(fn (CType $param): CType => $this->resolveType($param), $type->params),
+        params: array_map($this->resolveType(...), $type->params),
         returnType: $this->resolveType($type->returnType),
         variadic: $type->variadic,
       );
@@ -903,14 +899,7 @@ final class Sema
       if (!$this->typesEqual($a->returnType, $b->returnType)) {
         return false;
       }
-
-      foreach ($a->params as $i => $param) {
-        if (!$this->typesEqual($param, $b->params[$i])) {
-          return false;
-        }
-      }
-
-      return true;
+      return array_all($a->params, fn($param, $i) => $this->typesEqual($param, $b->params[$i]));
     }
 
     if ($a instanceof StructCType && $b instanceof StructCType) {

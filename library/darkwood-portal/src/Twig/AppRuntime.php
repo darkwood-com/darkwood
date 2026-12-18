@@ -12,13 +12,13 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
-final class AppRuntime implements RuntimeExtensionInterface
+final readonly class AppRuntime implements RuntimeExtensionInterface
 {
     public function __construct(
-        private readonly SeoService $seoService,
-        private readonly PageService $pageService,
-        private readonly RequestStack $requestStack,
-        private readonly UrlGeneratorInterface $urlGenerator,
+        private SeoService $seoService,
+        private PageService $pageService,
+        private RequestStack $requestStack,
+        private UrlGeneratorInterface $urlGenerator,
     ) {}
 
     /**

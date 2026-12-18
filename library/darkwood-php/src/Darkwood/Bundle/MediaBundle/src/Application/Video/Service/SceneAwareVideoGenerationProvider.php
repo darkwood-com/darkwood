@@ -22,12 +22,12 @@ use function is_string;
  * The CLI `app:video:generate` path uses this service; scene-1 benchmark presets call
  * ReplicateVideoGenerationProvider directly (SceneVideoBenchmarkService).
  */
-final class SceneAwareVideoGenerationProvider implements VideoGenerationProviderInterface
+final readonly class SceneAwareVideoGenerationProvider implements VideoGenerationProviderInterface
 {
     public function __construct(
-        private readonly VideoGenerationProviderInterface $fakeProvider,
-        private readonly ?VideoGenerationProviderInterface $realProvider = null,
-        private readonly bool $realForFirstSceneOnly = false,
+        private VideoGenerationProviderInterface $fakeProvider,
+        private ?VideoGenerationProviderInterface $realProvider = null,
+        private bool $realForFirstSceneOnly = false,
     ) {}
 
     /**

@@ -21,7 +21,7 @@ final class ToolParameters
         return [
             'type' => 'object',
             'properties' => $properties,
-            'required' => array_values(array_filter($schema['required'] ?? [], 'is_string')),
+            'required' => array_values(array_filter($schema['required'] ?? [], is_string(...))),
             'additionalProperties' => false,
         ];
     }

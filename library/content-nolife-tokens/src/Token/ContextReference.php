@@ -7,14 +7,14 @@ namespace App\Token;
 /**
  * A slice of content removed from active LLM context but kept on disk.
  */
-final class ContextReference
+final readonly class ContextReference
 {
     public function __construct(
-        public readonly string $id,
-        public readonly string $source,
-        public readonly string $type,
-        public readonly string $reason,
-        public readonly string $content,
+        public string $id,
+        public string $source,
+        public string $type,
+        public string $reason,
+        public string $content,
     ) {}
 
     public function marker(): string

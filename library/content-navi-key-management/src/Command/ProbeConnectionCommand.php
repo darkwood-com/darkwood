@@ -21,10 +21,10 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final class ProbeConnectionCommand extends Command
 {
     public function __construct(
-        private CredentialProtector $credentials,
-        private WorkflowRunner $workflows,
-        private HttpClientInterface $httpClient,
-        private AiCostTable $costTable,
+        private readonly CredentialProtector $credentials,
+        private readonly WorkflowRunner $workflows,
+        private readonly HttpClientInterface $httpClient,
+        private readonly AiCostTable $costTable,
     ) {
         parent::__construct();
     }

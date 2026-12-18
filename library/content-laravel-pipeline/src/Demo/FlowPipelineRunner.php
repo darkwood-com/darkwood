@@ -17,7 +17,7 @@ use Flow\DriverInterface;
 use Flow\Flow\Flow;
 use Flow\Ip;
 
-final class FlowPipelineRunner
+final readonly class FlowPipelineRunner
 {
     public function __construct(
         private DemoTaskProvider $taskProvider,

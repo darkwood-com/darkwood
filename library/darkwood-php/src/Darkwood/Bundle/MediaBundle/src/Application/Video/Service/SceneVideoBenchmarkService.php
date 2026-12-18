@@ -23,11 +23,11 @@ use function is_string;
  * Voice is intentionally not generated here; pair with {@see SceneGenerationService::generateSceneWithVideoBenchmarkPresets}
  * which marks the voice asset skipped for benchmark runs.
  */
-final class SceneVideoBenchmarkService
+final readonly class SceneVideoBenchmarkService
 {
     public function __construct(
-        private readonly VideoGenerationProviderInterface $videoProvider,
-        private readonly ArtifactStorageInterface $artifactStorage,
+        private VideoGenerationProviderInterface $videoProvider,
+        private ArtifactStorageInterface $artifactStorage,
     ) {}
 
     /**

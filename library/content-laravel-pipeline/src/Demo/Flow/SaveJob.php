@@ -12,7 +12,7 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<HashedContent, SavedResult>
  */
-final class SaveJob implements JobInterface
+final readonly class SaveJob implements JobInterface
 {
     public function __construct(
         private DemoLogger $logger,

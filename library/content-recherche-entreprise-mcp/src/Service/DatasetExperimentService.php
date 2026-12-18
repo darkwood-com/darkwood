@@ -6,8 +6,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class DatasetExperimentService
 {
-    private const ARIZE_API_URL = 'https://api.arize.com/v1/dataset';
-    private const SDK_VERSION = '1.0.0';
+    private const string ARIZE_API_URL = 'https://api.arize.com/v1/dataset';
+    private const string SDK_VERSION = '1.0.0';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

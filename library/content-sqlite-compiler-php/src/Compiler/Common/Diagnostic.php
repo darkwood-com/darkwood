@@ -13,7 +13,7 @@ enum DiagnosticSeverity: int
 }
 
 /** A single diagnostic message. */
-final readonly class Diagnostic
+final readonly class Diagnostic implements \Stringable
 {
   public function __construct(
     public DiagnosticSeverity $severity,

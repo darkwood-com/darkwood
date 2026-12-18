@@ -11,7 +11,7 @@ use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 /**
  * Host integration: adds lambda() which delegates to the Flow runtime.
  */
-final class LambdaExpressionLanguageFactory
+final readonly class LambdaExpressionLanguageFactory
 {
     public function __construct(
         private LambdaFlowRuntime $runtime,

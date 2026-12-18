@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Preparation;
 
-final class PreparationCatalog
+final readonly class PreparationCatalog
 {
     /** @var array<string, array<string, string>> */
-    private const DOCUMENTS = [
+    private const array DOCUMENTS = [
         'docs' => [
             'event' => 'Event status',
             'schedule' => 'Schedule and inconsistencies',
@@ -32,7 +32,7 @@ final class PreparationCatalog
         ],
     ];
 
-    public function __construct(private readonly string $projectDir)
+    public function __construct(private string $projectDir)
     {
     }
 

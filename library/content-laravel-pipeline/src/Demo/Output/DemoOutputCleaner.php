@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Demo\Output;
 
-final class DemoOutputCleaner
+final readonly class DemoOutputCleaner
 {
     public function __construct(private string $outputDir) {}
 

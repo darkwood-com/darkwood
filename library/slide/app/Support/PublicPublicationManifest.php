@@ -10,7 +10,7 @@ class PublicPublicationManifest
 {
     public const FIELDS = ['slide_id', 'provider', 'remote_id', 'remote_url', 'source_hash', 'published_at', 'last_synced_at'];
 
-    public function __construct(private ?string $path = null) {}
+    public function __construct(private readonly ?string $path = null) {}
 
     public function snapshot(): array
     {

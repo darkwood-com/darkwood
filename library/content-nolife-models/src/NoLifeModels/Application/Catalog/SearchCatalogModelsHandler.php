@@ -8,10 +8,10 @@ use App\NoLifeModels\Domain\Catalog\CatalogFilterCriteria;
 use App\NoLifeModels\Domain\Catalog\ModelCatalogRepositoryInterface;
 use App\NoLifeModels\Domain\Model\ModelCatalogEntry;
 
-final class SearchCatalogModelsHandler
+final readonly class SearchCatalogModelsHandler
 {
     public function __construct(
-        private readonly ModelCatalogRepositoryInterface $catalog,
+        private ModelCatalogRepositoryInterface $catalog,
     ) {
     }
 

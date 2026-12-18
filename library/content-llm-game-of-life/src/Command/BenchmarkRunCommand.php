@@ -26,7 +26,7 @@ final class BenchmarkRunCommand extends Command
         private readonly SupervisedTrainingService $supervised,
         private readonly UnsupervisedTrainingService $unsupervised,
         private readonly LifeRunLogger $runLogger,
-        #[Autowire('%kernel.project_dir%')]
+        #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
     ) {
         parent::__construct();
@@ -68,7 +68,7 @@ final class BenchmarkRunCommand extends Command
 
             $hashA = hash('sha256', json_encode($chunksA, JSON_THROW_ON_ERROR));
             $hashB = hash('sha256', json_encode($chunksB, JSON_THROW_ON_ERROR));
-            $last = $chunksA[array_key_last($chunksA)] ?? [];
+            $last = array_last($chunksA) ?? [];
 
             $result = [
                 'schema_version' => 1,

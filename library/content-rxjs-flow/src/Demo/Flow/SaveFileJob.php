@@ -12,11 +12,11 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<HashedContent, ImageResult>
  */
-final class SaveFileJob implements JobInterface
+final readonly class SaveFileJob implements JobInterface
 {
     public function __construct(
-        private readonly string $outputDir,
-        private readonly Trace $trace,
+        private string $outputDir,
+        private Trace $trace,
     ) {
     }
 

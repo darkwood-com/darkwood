@@ -13,7 +13,7 @@ use XMLWriter;
 
 final readonly class SitemapController
 {
-    public function __construct(#[Autowire('%kernel.project_dir%')] private string $projectDir) {}
+    public function __construct(#[Autowire(param: 'kernel.project_dir')] private string $projectDir) {}
 
     #[Route('/sitemap.xml', name: 'app_sitemap', methods: ['GET'])]
     public function __invoke(UrlGeneratorInterface $urlGenerator): Response

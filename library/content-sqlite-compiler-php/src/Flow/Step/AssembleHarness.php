@@ -11,10 +11,10 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<SqliteValidationState, SqliteValidationState>
  */
-final class AssembleHarness implements JobInterface
+final readonly class AssembleHarness implements JobInterface
 {
     public function __construct(
-        private readonly Toolchain $toolchain,
+        private Toolchain $toolchain,
     ) {
     }
 

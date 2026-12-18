@@ -11,10 +11,10 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<SqliteValidationState, SqliteValidationState>
  */
-final class RunSmokeTest implements JobInterface
+final readonly class RunSmokeTest implements JobInterface
 {
     public function __construct(
-        private readonly Toolchain $toolchain,
+        private Toolchain $toolchain,
     ) {
     }
 

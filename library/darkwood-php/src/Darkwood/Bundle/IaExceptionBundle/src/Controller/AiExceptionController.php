@@ -14,14 +14,14 @@ use Twig\Environment;
 /**
  * Serves async AI analysis for a given error_id (context must have been stored by the exception subscriber).
  */
-final class AiExceptionController
+final readonly class AiExceptionController
 {
     public function __construct(
-        private readonly ExceptionContextStore $contextStore,
-        private readonly ExceptionAiAnalyzer $analyzer,
-        private readonly Environment $twig,
-        private readonly bool $enabled,
-        private readonly bool $debug,
+        private ExceptionContextStore $contextStore,
+        private ExceptionAiAnalyzer $analyzer,
+        private Environment $twig,
+        private bool $enabled,
+        private bool $debug,
     ) {}
 
     public function __invoke(Request $request, string $error_id): Response

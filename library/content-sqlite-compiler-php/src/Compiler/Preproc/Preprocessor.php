@@ -19,7 +19,7 @@ final class PreprocessorError extends \RuntimeException
  * Preprocessor: handles #include, #define, conditionals, macro expansion.
  * Takes raw source bytes → produces an expanded C token stream.
  */
-final class Preprocessor
+final readonly class Preprocessor
 {
   /** @var array<string, string> */
   private const array PREDEFINED_MACROS = [
@@ -62,18 +62,18 @@ final class Preprocessor
     '_DARWIN_UNLIMITED_SELECT' => '1',
   ];
 
-  private readonly MacroTable $macroTable;
-  private readonly MacroExpander $expander;
+  private MacroTable $macroTable;
+  private MacroExpander $expander;
 
   /**
    * @param list<string> $includePaths
    * @param array<string, string> $predefines
    */
   public function __construct(
-    private readonly SourceManager $sm,
-    private readonly array $includePaths,
+    private SourceManager $sm,
+    private array $includePaths,
     private array $predefines,
-    private readonly DiagnosticEngine $diags = new DiagnosticEngine(),
+    private DiagnosticEngine $diags = new DiagnosticEngine(),
   ) {
     $this->macroTable = new MacroTable();
     $this->expander = new MacroExpander($this->macroTable, $this->diags, $this->sm);
@@ -148,12 +148,7 @@ final class Preprocessor
     $condStack = [];
 
     $isActive = static function () use (&$condStack): bool {
-      foreach ($condStack as $state) {
-        if (!$state['currentActive']) {
-          return false;
-        }
-      }
-      return true;
+        return array_all($condStack, fn($state) => $state['currentActive']);
     };
 
     while ($i < count($tokens)) {
@@ -1017,11 +1012,11 @@ final class Preprocessor
         while ($i < count($chars)) {
           $c = $chars[$i];
           if ($c >= '0' && $c <= '9') {
-            $val = ord($c) - 0x30;
+            $val = ord($c[0]) - 0x30;
           } elseif ($c >= 'a' && $c <= 'f') {
-            $val = ord($c) - 0x61 + 10;
+            $val = ord($c[0]) - 0x61 + 10;
           } elseif ($c >= 'A' && $c <= 'F') {
-            $val = ord($c) - 0x41 + 10;
+            $val = ord($c[0]) - 0x41 + 10;
           } else {
             break;
           }

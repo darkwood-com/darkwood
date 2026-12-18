@@ -7,7 +7,7 @@ namespace App\NoLifeModels\Infrastructure\Benchmark;
 use App\NoLifeModels\Domain\Benchmark\BenchmarkCase;
 use App\NoLifeModels\Domain\Benchmark\BenchmarkRepositoryInterface;
 
-final class InMemoryBenchmarkRepository implements BenchmarkRepositoryInterface
+final readonly class InMemoryBenchmarkRepository implements BenchmarkRepositoryInterface
 {
     /**
      * @var list<BenchmarkCase>

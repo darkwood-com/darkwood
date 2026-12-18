@@ -6,7 +6,7 @@ namespace Darkwood\Bundle\DarkwoodBundle\View;
 
 final readonly class CatalogPage
 {
-    public const SIZE = 9;
+    public const int SIZE = 9;
 
     public int $current;
     public int $pages;

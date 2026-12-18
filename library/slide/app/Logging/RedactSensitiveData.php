@@ -8,7 +8,7 @@ use Throwable;
 
 class RedactSensitiveData
 {
-    private const KEYS = '/password|passwd|secret|token|authorization|cookie|app[_-]?key|api[_-]?key|private[_-]?key|credential|dsn|database[_-]?url|db[_-]?url|session/i';
+    private const string KEYS = '/password|passwd|secret|token|authorization|cookie|app[_-]?key|api[_-]?key|private[_-]?key|credential|dsn|database[_-]?url|db[_-]?url|session/i';
 
     public function __invoke(Logger $logger): void
     {

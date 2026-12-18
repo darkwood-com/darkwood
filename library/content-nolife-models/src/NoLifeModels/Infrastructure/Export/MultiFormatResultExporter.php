@@ -53,7 +53,7 @@ final class MultiFormatResultExporter implements ResultExporterInterface
             'comparedAt' => $result->comparedAt->format(\DATE_ATOM),
             'prompt' => $result->prompt,
             'system' => $result->system,
-            'models' => array_map(fn (ModelInferenceResult $r) => $this->inferenceToArray($r), $result->results),
+            'models' => array_map($this->inferenceToArray(...), $result->results),
         ];
     }
 
@@ -95,7 +95,7 @@ final class MultiFormatResultExporter implements ResultExporterInterface
         if (false === $fh) {
             throw new \RuntimeException('Cannot open temp stream.');
         }
-        fputcsv($fh, ['comparison_id', 'model', 'error', 'wall_s', 'total_s', 'load_s', 'prompt_eval', 'eval_tokens', 'tps', 'response']);
+        fputcsv($fh, ['comparison_id', 'model', 'error', 'wall_s', 'total_s', 'load_s', 'prompt_eval', 'eval_tokens', 'tps', 'response'], escape: '\\');
         foreach ($result->results as $r) {
             $m = $r->metrics;
             fputcsv($fh, [
@@ -109,7 +109,8 @@ final class MultiFormatResultExporter implements ResultExporterInterface
                 self::nullableInt($m->evalCount),
                 self::nullableNum($m->tokensPerSecond),
                 $r->responseText,
-            ]);
+            ],
+            escape: '\\');
         }
         rewind($fh);
         $csv = stream_get_contents($fh) ?: '';
@@ -192,7 +193,7 @@ final class MultiFormatResultExporter implements ResultExporterInterface
         if (false === $fh) {
             throw new \RuntimeException('Cannot open temp stream.');
         }
-        fputcsv($fh, ['run_id', 'case_id', 'model', 'error', 'wall_s', 'eval_tokens', 'tps', 'response']);
+        fputcsv($fh, ['run_id', 'case_id', 'model', 'error', 'wall_s', 'eval_tokens', 'tps', 'response'], escape: '\\');
         foreach ($report->cells as $c) {
             $m = $c->metrics;
             fputcsv($fh, [
@@ -204,7 +205,8 @@ final class MultiFormatResultExporter implements ResultExporterInterface
                 self::nullableInt($m->evalCount),
                 self::nullableNum($m->tokensPerSecond),
                 $c->responseText,
-            ]);
+            ],
+            escape: '\\');
         }
         rewind($fh);
         $csv = stream_get_contents($fh) ?: '';

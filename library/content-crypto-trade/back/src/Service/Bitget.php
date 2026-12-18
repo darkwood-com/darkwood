@@ -11,9 +11,9 @@ class Bitget
     const signType = "SHA256";
 
     public function __construct(
-        private string $apiSecret,
-        private string $apiKey,
-        private string $passphrase
+        private readonly string $apiSecret,
+        private readonly string $apiKey,
+        private readonly string $passphrase
     )
     {
     }

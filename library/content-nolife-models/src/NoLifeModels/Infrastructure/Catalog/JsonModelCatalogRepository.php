@@ -12,10 +12,10 @@ use App\NoLifeModels\Domain\Model\ProviderId;
 /**
  * Loads catalog entries from a versioned JSON file (no runtime dependency on models.dev).
  */
-final class JsonModelCatalogRepository implements ModelCatalogRepositoryInterface
+final readonly class JsonModelCatalogRepository implements ModelCatalogRepositoryInterface
 {
     public function __construct(
-        private readonly string $jsonPath,
+        private string $jsonPath,
     ) {
     }
 

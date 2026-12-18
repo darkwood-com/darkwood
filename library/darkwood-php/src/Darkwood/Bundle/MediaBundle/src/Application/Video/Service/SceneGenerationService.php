@@ -22,13 +22,13 @@ use function is_string;
  * Generates all assets (voice, video) for a single scene.
  * Reused by full-project generation and scene reruns.
  */
-final class SceneGenerationService
+final readonly class SceneGenerationService
 {
     public function __construct(
-        private readonly VoiceGenerationProviderInterface $voiceProvider,
-        private readonly VideoGenerationProviderInterface $videoProvider,
-        private readonly ArtifactStorageInterface $artifactStorage,
-        private readonly SceneVideoBenchmarkService $sceneVideoBenchmarkService,
+        private VoiceGenerationProviderInterface $voiceProvider,
+        private VideoGenerationProviderInterface $videoProvider,
+        private ArtifactStorageInterface $artifactStorage,
+        private SceneVideoBenchmarkService $sceneVideoBenchmarkService,
     ) {}
 
     /**

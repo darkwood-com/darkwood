@@ -14,12 +14,12 @@ use App\Domain\LambdaLanguage\Program;
 use App\Domain\LambdaLanguage\ProgramExecutorInterface;
 use App\Domain\LambdaLanguage\ProgramValidator;
 
-final class SupervisedTrainingService
+final readonly class SupervisedTrainingService
 {
     public function __construct(
-        private readonly ProgramExecutorInterface $executor,
-        private readonly EvolutionEngine $evolution,
-        private readonly RandomGeneratorInterface $random,
+        private ProgramExecutorInterface $executor,
+        private EvolutionEngine $evolution,
+        private RandomGeneratorInterface $random,
     ) {
     }
 
@@ -70,7 +70,7 @@ final class SupervisedTrainingService
             $avg = array_sum(array_column($scored, 'fitness')) / max(1, \count($scored));
             /** @var list<Frame> $bestFrames */
             $bestFrames = $best['frames'];
-            $bestFrame = $bestFrames[array_key_last($bestFrames)];
+            $bestFrame = array_last($bestFrames);
 
             yield [
                 'generation' => $generation,
@@ -117,7 +117,7 @@ final class SupervisedTrainingService
         $fitness = 1.0 - $normalizedDistance;
         $fitness -= min(0.2, $programSize * 0.002);
 
-        return max(0.0, min(1.0, $fitness));
+        return clamp($fitness, 0.0, 1.0);
     }
 
     /**

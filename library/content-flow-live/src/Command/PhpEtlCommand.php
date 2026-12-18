@@ -32,7 +32,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class PhpEtlCommand extends Command
 {
     public function __construct(
-        private FlowFactory $flowFactory,
+        private readonly FlowFactory $flowFactory,
         ?string $name = null,
     ) {
         parent::__construct($name);
@@ -45,7 +45,7 @@ class PhpEtlCommand extends Command
                 $pipeline = new Pipeline(new PipelineRunner(new NullLogger()), new NullState());
                 $pipeline->extract(
                     StepCode::fromString('extractor'),
-                    new class($data) implements ExtractorInterface {
+                    new readonly class($data) implements ExtractorInterface {
                         /** @param array<string> $data */
                         public function __construct(private array $data) {}
 
@@ -71,9 +71,9 @@ class PhpEtlCommand extends Command
                         public function transform(): Generator
                         {
                             $line = yield;
-                            $line = yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
-                            $line = yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
-                            yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
+                            $line = yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
+                            $line = yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
+                            yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
                         }
 
                         public function flush(): ResultBucketInterface
@@ -96,9 +96,9 @@ class PhpEtlCommand extends Command
                         public function load(): Generator
                         {
                             $line = yield;
-                            $line = yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
-                            $line = yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
-                            yield new AcceptanceResultBucket(array_map(static fn (string $item) => str_rot13($item), $line));
+                            $line = yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
+                            $line = yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
+                            yield new AcceptanceResultBucket(array_map(str_rot13(...), $line));
                         }
 
                         public function flush(): ResultBucketInterface

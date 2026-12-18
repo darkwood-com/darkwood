@@ -12,7 +12,7 @@ use OpenIDConnectServer\Entities\ClaimSetEntity;
  *
  * @author Mathieu Ledru
  */
-final class RolesClaimSetConfigurator
+final readonly class RolesClaimSetConfigurator
 {
     public function __construct(
         private ClaimExtractor $claimExtractor,

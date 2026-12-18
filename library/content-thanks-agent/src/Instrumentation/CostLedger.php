@@ -14,7 +14,7 @@ use App\Model\AgentResult;
  */
 final class CostLedger
 {
-    public const RATE_PER_1K_TOKENS = 0.002;
+    public const float RATE_PER_1K_TOKENS = 0.002;
 
     /** @var array<string, array{messages: int, tokens: int, cost: float, latencyMs: float, value: int, errors: int, successes: int}> */
     private array $byAgent = [];

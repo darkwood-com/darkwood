@@ -49,9 +49,7 @@ final class WhisperStreamOutputParser
 
             if (preg_match('/^### Transcription (\d+) START\b/', $line, $m)) {
                 $this->currentIteration = (int) $m[1];
-                if (!isset($this->blocks[$this->currentIteration])) {
-                    $this->blocks[$this->currentIteration] = '';
-                }
+                $this->blocks[$this->currentIteration] ??= '';
                 continue;
             }
 
@@ -80,9 +78,7 @@ final class WhisperStreamOutputParser
                     continue;
                 }
                 $iteration = $this->currentIteration ?? ($this->lastCompletedIteration + 1);
-                if (!isset($this->blocks[$iteration])) {
-                    $this->blocks[$iteration] = '';
-                }
+                $this->blocks[$iteration] ??= '';
                 $this->blocks[$iteration] = trim($this->blocks[$iteration] . ' ' . $text);
 
                 $preview = $this->blocks[$iteration];

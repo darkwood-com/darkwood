@@ -16,7 +16,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'accounts:edit', description: 'Edit local account metadata')]
+#[AsCommand(name: 'accounts:edit', description: 'Edit local account metadata', help: <<<'TXT'
+Provider and local ID are immutable. Authentication changes reset verification to not checked.
+TXT)]
 final class AccountsEditCommand extends Command
 {
     public function __construct(
@@ -36,8 +38,7 @@ final class AccountsEditCommand extends Command
             ->addOption('auth-reference', null, InputOption::VALUE_REQUIRED, 'New non-secret authentication reference')
             ->addOption('clear-auth-reference', null, InputOption::VALUE_NONE, 'Remove the authentication reference')
             ->addOption('monitor', null, InputOption::VALUE_NEGATABLE, 'Enable or disable monitoring')
-            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table')
-            ->setHelp('Provider and local ID are immutable. Authentication changes reset verification to not checked.');
+            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

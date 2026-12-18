@@ -18,7 +18,7 @@ final readonly class MemoryExamples
         'heroclip' => ['Heroclip', 'D’un plan à l’autre', 'Transmettre les repères d’un personnage à la scène suivante.', 'Récit'],
     ];
 
-    public function __construct(#[Autowire('%kernel.project_dir%')] private string $projectDir) {}
+    public function __construct(#[Autowire(param: 'kernel.project_dir')] private string $projectDir) {}
 
     public function flowLibrary(): array
     {
@@ -109,7 +109,7 @@ final readonly class MemoryExamples
             if (count($scenes) >= 6) {
                 return;
             }
-            $previous = $scenes ? $scenes[array_key_last($scenes)] : null;
+            $previous = $scenes ? array_last($scenes) : null;
             $continuity = $input['memory'];
             $scenes[] = [
                 'character' => $previous && $continuity ? $previous['character'] : ($previous ? 'Voyageur' : $input['character']),

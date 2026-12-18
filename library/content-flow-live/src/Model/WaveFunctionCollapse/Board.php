@@ -15,18 +15,14 @@ final class Board
     /** @var Cell[] */
     public array $grid = [];
 
-    public int $width = 0;
-    public int $height = 0;
-
-    public function __construct(int $width = 1, int $height = 1)
-    {
-        $this->width = $width;
-        $this->height = $height;
-    }
+    public function __construct(
+        public int $width = 1,
+        public int $height = 1,
+    ) {}
 
     public function reset(DataSetEnumType $dataSet): void
     {
-        $initialTiles = $this->loadDataset($dataSet);
+        $initialTiles = self::loadDataset($dataSet);
         $initialTileCount = count($initialTiles);
         $this->tiles = [];
         for ($i = 0; $i < $initialTileCount; $i++) {

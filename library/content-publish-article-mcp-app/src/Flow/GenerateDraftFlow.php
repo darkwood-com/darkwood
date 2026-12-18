@@ -18,7 +18,7 @@ use Flow\IpStrategy\LinearIpStrategy;
  */
 final class GenerateDraftFlow extends Flow
 {
-    private const EMPTY_TOPIC_MESSAGE = '(No topic provided. Enter a topic and click Generate draft.)';
+    private const string EMPTY_TOPIC_MESSAGE = '(No topic provided. Enter a topic and click Generate draft.)';
 
     public function __construct(?DriverInterface $driver = null)
     {

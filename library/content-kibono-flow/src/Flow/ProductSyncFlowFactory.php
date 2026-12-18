@@ -23,11 +23,11 @@ use Kiboko\Contract\Pipeline\TransformerInterface;
 use Psr\Log\NullLogger;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-final class ProductSyncFlowFactory
+final readonly class ProductSyncFlowFactory
 {
     public function __construct(
-        private readonly FlowFactory $flowFactory,
-        private readonly string $projectDir,
+        private FlowFactory $flowFactory,
+        private string $projectDir,
     ) {}
 
     /**
@@ -48,7 +48,7 @@ final class ProductSyncFlowFactory
                 $pipeline = new Pipeline(new PipelineRunner(new NullLogger()), new NullState());
                 $pipeline->extract(
                     StepCode::fromString('extractor'),
-                    new class($batch->rows) implements ExtractorInterface {
+                    new readonly class($batch->rows) implements ExtractorInterface {
                         /** @param list<string> $rows */
                         public function __construct(private array $rows) {}
 
@@ -121,15 +121,15 @@ final class ProductSyncFlowFactory
                         {
                             $line = yield;
                             $line = yield new AcceptanceResultBucket(array_map(
-                                static fn (string $item): string => str_rot13($item),
+                                str_rot13(...),
                                 $line
                             ));
                             $line = yield new AcceptanceResultBucket(array_map(
-                                static fn (string $item): string => str_rot13($item),
+                                str_rot13(...),
                                 $line
                             ));
                             yield new AcceptanceResultBucket(array_map(
-                                static fn (string $item): string => str_rot13($item),
+                                str_rot13(...),
                                 $line
                             ));
                         }

@@ -19,7 +19,7 @@ use function sprintf;
 class Mp4Job implements JobInterface
 {
     public function __construct(
-        private string $cacheDir,
+        private readonly string $cacheDir,
     ) {}
 
     public function __invoke($images): string

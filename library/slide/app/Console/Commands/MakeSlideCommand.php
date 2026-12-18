@@ -9,6 +9,7 @@ use WendellAdriel\SlideWire\Support\PresentationPathResolver;
 
 class MakeSlideCommand extends Command
 {
+    #[\Override]
     protected $signature = 'make:slidewire
         {name? : Canonical source locator in lowercase kebab-case}
         {--presentation= : Source locator override}
@@ -17,6 +18,7 @@ class MakeSlideCommand extends Command
         {--multi : Create a native multi-file Blade deck}
         {--force : Overwrite scaffold files in the same format}';
 
+    #[\Override]
     protected $description = 'Create a native Darkwood presentation scaffold';
 
     public function handle(PresentationPathResolver $resolver): int

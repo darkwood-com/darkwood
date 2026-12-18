@@ -11,9 +11,9 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 #[AsDecorator(decorates: 'sylius.provider.locale')]
-final class ShopLocales implements LocaleProviderInterface
+final readonly class ShopLocales implements LocaleProviderInterface
 {
-    public function __construct(#[AutowireDecorated] private readonly LocaleProviderInterface $provider) {}
+    public function __construct(#[AutowireDecorated] private LocaleProviderInterface $provider) {}
 
     #[AsEventListener(priority: 19)]
     public function defaultInterfaceLocale(RequestEvent $event): void

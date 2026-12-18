@@ -37,14 +37,14 @@ use function sprintf;
 class SymfonyCertificationCommand extends Command
 {
     public function __construct(
-        private CacheInterface $cache,
-        private FlowFactory $flowFactory,
-        private DocumentsJobs $documentsJob,
-        private TopicsJobs $topicsJob,
+        private readonly CacheInterface $cache,
+        private readonly FlowFactory $flowFactory,
+        private readonly DocumentsJobs $documentsJob,
+        private readonly TopicsJobs $topicsJob,
         #[Autowire('%kernel.cache_dir%/symfony_certification')]
-        private string $cacheDir,
+        private readonly string $cacheDir,
         #[Autowire('%env(default::OPENAI_API_KEY)%')]
-        private ?string $openAiApiKey,
+        private readonly ?string $openAiApiKey,
         ?string $name = null,
     ) {
         parent::__construct($name);

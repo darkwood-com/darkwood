@@ -20,7 +20,7 @@ use Symfony\Component\Process\Process;
 final class VoiceRecordTestCommand extends Command
 {
     /** Seconds to poll after requestStop() before falling back to stop() (give ffmpeg time to finalize). */
-    private const GRACE_POLL_SECONDS = 2;
+    private const int GRACE_POLL_SECONDS = 2;
 
     public function __construct(
         private readonly VoiceRecorder $voiceRecorder,

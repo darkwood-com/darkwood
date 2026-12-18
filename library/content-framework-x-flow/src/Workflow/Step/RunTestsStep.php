@@ -7,11 +7,11 @@ namespace App\Workflow\Step;
 use App\Workflow\ChangeReviewContext;
 use Flow\DriverInterface;
 
-final class RunTestsStep
+final readonly class RunTestsStep
 {
     public function __construct(
-        private readonly DriverInterface $driver,
-        private readonly float $delaySeconds = 0.04,
+        private DriverInterface $driver,
+        private float $delaySeconds = 0.04,
     ) {
     }
 

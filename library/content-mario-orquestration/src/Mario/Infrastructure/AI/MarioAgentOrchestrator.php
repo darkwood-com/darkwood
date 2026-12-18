@@ -9,9 +9,9 @@ use App\Mario\Domain\Level\ValidationReport;
 use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 
-final class MarioAgentOrchestrator
+final readonly class MarioAgentOrchestrator
 {
-    public function __construct(private readonly MarioMultiAgentFactory $multiAgentFactory)
+    public function __construct(private MarioMultiAgentFactory $multiAgentFactory)
     {
     }
 

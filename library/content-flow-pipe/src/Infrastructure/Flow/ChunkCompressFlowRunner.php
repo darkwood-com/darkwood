@@ -15,10 +15,10 @@ use Flow\IpStrategy\MaxIpStrategy;
 use Flow\Job\ClosureJob;
 use Generator;
 
-final class ChunkCompressFlowRunner
+final readonly class ChunkCompressFlowRunner
 {
     public function __construct(
-        private readonly DriverInterface $driver,
+        private DriverInterface $driver,
     ) {}
 
     public function run(PipelineContext $context, CompressChunkStep $compressStep): PipelineContext

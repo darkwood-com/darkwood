@@ -16,7 +16,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'providers:show', description: 'Inspect a provider and its product capabilities')]
+#[AsCommand(name: 'providers:show', description: 'Inspect a provider and its product capabilities', help: <<<'TXT'
+Shows declared authentication methods and explicit capability states for one provider.
+TXT)]
 final class ProvidersShowCommand extends Command
 {
     public function __construct(private readonly ProviderCatalog $catalog)
@@ -29,8 +31,7 @@ final class ProvidersShowCommand extends Command
         $this
             ->addArgument('provider', InputArgument::REQUIRED, 'Provider identifier')
             ->addOption('product', null, InputOption::VALUE_REQUIRED, 'Limit output to one product identifier')
-            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table')
-            ->setHelp('Shows declared authentication methods and explicit capability states for one provider.');
+            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

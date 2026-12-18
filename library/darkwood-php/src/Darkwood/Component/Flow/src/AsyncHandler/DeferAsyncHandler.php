@@ -16,7 +16,7 @@ use Flow\IpPool;
  *
  * @implements AsyncHandlerInterface<T>
  */
-final class DeferAsyncHandler implements AsyncHandlerInterface
+final readonly class DeferAsyncHandler implements AsyncHandlerInterface
 {
     /**
      * @var IpPool<T>

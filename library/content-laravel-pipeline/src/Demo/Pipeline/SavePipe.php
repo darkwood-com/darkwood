@@ -8,7 +8,7 @@ use App\Demo\Model\HashedContent;
 use App\Demo\Model\SavedResult;
 use App\Demo\Output\DemoLogger;
 
-final class SavePipe
+final readonly class SavePipe
 {
     public function __construct(
         private DemoLogger $logger,

@@ -21,7 +21,7 @@ class StackIpStrategy implements IpStrategyInterface
     /**
      * @var IpPool<T>
      */
-    private IpPool $ipPool;
+    private readonly IpPool $ipPool;
 
     public function __construct()
     {

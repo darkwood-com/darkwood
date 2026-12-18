@@ -16,11 +16,11 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * @implements JobInterface<OrderBatch, EtlExecution>
  */
-final class PrepareEtlExecutionJob implements JobInterface
+final readonly class PrepareEtlExecutionJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
-        private readonly string $outputDir,
+        private SymfonyStyle $io,
+        private string $outputDir,
     ) {}
 
     public function __invoke($data): EtlExecution

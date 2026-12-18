@@ -6,13 +6,13 @@ namespace App\Application\Transcription;
 
 use App\Domain\Enum\TranscriptionProviderType;
 
-final class TranscriptionProviderRegistry
+final readonly class TranscriptionProviderRegistry
 {
-    private readonly TranscriptionProviderType $defaultProvider;
+    private TranscriptionProviderType $defaultProvider;
 
     /** @param iterable<TranscriptionProviderInterface> $providers */
     public function __construct(
-        private readonly iterable $providers,
+        private iterable $providers,
         string $defaultProvider,
     ) {
         $this->defaultProvider = TranscriptionProviderType::from($defaultProvider);

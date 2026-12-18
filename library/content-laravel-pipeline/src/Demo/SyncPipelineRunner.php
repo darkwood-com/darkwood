@@ -13,7 +13,7 @@ use App\Demo\Pipeline\HashPipe;
 use App\Demo\Pipeline\SavePipe;
 use App\Demo\Pipeline\SynchronousPipeline;
 
-final class SyncPipelineRunner
+final readonly class SyncPipelineRunner
 {
     public function __construct(
         private DemoTaskProvider $taskProvider,

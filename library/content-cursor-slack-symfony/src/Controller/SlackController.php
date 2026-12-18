@@ -12,10 +12,10 @@ use Symfony\Component\Routing\Attribute\Route;
 class SlackController
 {
     public function __construct(
-        private string $clientId,
-        private string $clientSecret,
-        private string $redirectUri,
-        private string $slackToken,
+        private readonly string $clientId,
+        private readonly string $clientSecret,
+        private readonly string $redirectUri,
+        private readonly string $slackToken,
     ) {}
 
     #[Route('/slack/callback', name: 'slack_callback')]

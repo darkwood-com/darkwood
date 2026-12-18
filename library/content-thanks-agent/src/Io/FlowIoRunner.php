@@ -28,15 +28,15 @@ use Symfony\Component\EventDispatcher\EventDispatcher;
 /**
  * Same agent tasks through Flow StreamSelectDriver abstraction.
  */
-final class FlowIoRunner
+final readonly class FlowIoRunner
 {
     public function __construct(
-        private readonly FlowFactory $flowFactory,
-        private readonly CostLedger $ledger,
-        private readonly RunStore $store,
-        private readonly ValueRegistry $values,
-        private readonly MetricsSubscriber $metricsSubscriber,
-        private readonly string $projectDir,
+        private FlowFactory $flowFactory,
+        private CostLedger $ledger,
+        private RunStore $store,
+        private ValueRegistry $values,
+        private MetricsSubscriber $metricsSubscriber,
+        private string $projectDir,
     ) {}
 
     public function run(bool $withThanks = true, int $concurrency = 6): BenchResult
@@ -115,7 +115,7 @@ final class FlowIoRunner
             totalValue: $value,
             totalMessages: $messages,
             extra: [
-                'mux' => 'Flow\\Driver\\StreamSelectDriver',
+                'mux' => \Flow\Driver\StreamSelectDriver::class,
                 'flowEvents' => $snapshot['scheduling'],
                 'note' => 'Orchestration guarantees execution, not value.',
             ],

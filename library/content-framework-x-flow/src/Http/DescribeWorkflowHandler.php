@@ -8,10 +8,10 @@ use App\Workflow\ChangeReviewWorkflow;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-final class DescribeWorkflowHandler
+final readonly class DescribeWorkflowHandler
 {
     public function __construct(
-        private readonly ChangeReviewWorkflow $workflow,
+        private ChangeReviewWorkflow $workflow,
     ) {
     }
 

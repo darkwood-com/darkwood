@@ -13,7 +13,7 @@ use Traversable;
  *
  * @implements IteratorAggregate<int, Row>
  */
-final class Rows implements Countable, IteratorAggregate
+final readonly class Rows implements Countable, IteratorAggregate
 {
     /** @var list<Row> */
     private array $rows;

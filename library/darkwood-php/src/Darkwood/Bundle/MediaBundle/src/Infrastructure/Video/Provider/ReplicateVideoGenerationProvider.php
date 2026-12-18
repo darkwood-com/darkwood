@@ -26,14 +26,14 @@ use function sprintf;
  * HTTP is delegated to {@see ReplicateClient}; this class only orchestrates
  * presets, input mapping, polling, and local download paths.
  */
-final class ReplicateVideoGenerationProvider implements VideoGenerationProviderInterface
+final readonly class ReplicateVideoGenerationProvider implements VideoGenerationProviderInterface
 {
-    private const PROVIDER_NAME = 'replicate-video';
+    private const string PROVIDER_NAME = 'replicate-video';
 
     public function __construct(
-        private readonly ReplicateClient $replicateClient,
-        private readonly ReplicateVideoInputMapper $videoInputMapper,
-        private readonly ReplicateVideoProviderConfig $config,
+        private ReplicateClient $replicateClient,
+        private ReplicateVideoInputMapper $videoInputMapper,
+        private ReplicateVideoProviderConfig $config,
     ) {}
 
     /**

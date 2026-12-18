@@ -12,7 +12,7 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<DocumentRequest, RawDocument>
  */
-final class FetchJob implements JobInterface
+final readonly class FetchJob implements JobInterface
 {
     public function __construct(private DocumentSource $source) {}
 

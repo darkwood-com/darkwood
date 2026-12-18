@@ -9,7 +9,7 @@ final class DemoLogger
     /** @var list<array{mode: string, taskId: int, step: string, event: string, time: float}> */
     private array $entries = [];
 
-    public function __construct(private bool $silent = false) {}
+    public function __construct(private readonly bool $silent = false) {}
 
     public function log(string $mode, int $taskId, string $step, string $event): void
     {

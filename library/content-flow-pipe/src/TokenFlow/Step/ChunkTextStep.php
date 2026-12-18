@@ -6,10 +6,10 @@ namespace App\TokenFlow\Step;
 
 use App\TokenFlow\PipelineContext;
 
-final class ChunkTextStep implements PipelineStepInterface
+final readonly class ChunkTextStep implements PipelineStepInterface
 {
     public function __construct(
-        private readonly int $size = 300,
+        private int $size = 300,
     ) {
     }
 

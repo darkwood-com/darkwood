@@ -6,7 +6,7 @@ namespace App\Compiler\Driver;
 
 use App\Compiler\Common\Diagnostic;
 
-final class CompilationResult
+final readonly class CompilationResult
 {
     /**
      * @param list<Diagnostic> $diagnostics
@@ -14,11 +14,11 @@ final class CompilationResult
      * @param array<string, int|string> $metrics
      */
     public function __construct(
-        public readonly bool $success,
-        public readonly ?string $assembly = null,
-        public readonly array $diagnostics = [],
-        public readonly array $timingsMs = [],
-        public readonly array $metrics = [],
+        public bool $success,
+        public ?string $assembly = null,
+        public array $diagnostics = [],
+        public array $timingsMs = [],
+        public array $metrics = [],
     ) {
     }
 }

@@ -13,11 +13,11 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand('app:composio', 'Fetch the latest Gmail email through Composio')]
-final class ComposioCommand
+final readonly class ComposioCommand
 {
     public function __construct(
-        private readonly ComposioToolChain $composioToolChain,
-        #[\SensitiveParameter] private readonly string $anthropicApiKey,
+        private ComposioToolChain $composioToolChain,
+        #[\SensitiveParameter] private string $anthropicApiKey,
     ) {
     }
 

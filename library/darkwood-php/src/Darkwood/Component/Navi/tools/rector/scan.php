@@ -1,12 +1,54 @@
 <?php
 
 declare(strict_types=1);
+
+use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
+use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
+use Rector\Doctrine\Bundle230\Rector\Class_\AddAnnotationToRepositoryRector;
+use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
+use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
+use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
 use Rector\Php54\Rector\Array_\LongArrayToShortArrayRector;
+use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\Php70\Rector\FuncCall\MultiDirnameRector;
+use Rector\Php70\Rector\MethodCall\ThisCallOnStaticMethodToStaticCallRector;
+use Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector;
+use Rector\Php71\Rector\TryCatch\MultiExceptionCatchRector;
+use Rector\Php74\Rector\Assign\NullCoalescingOperatorRector;
+use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
+use Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector;
 use Rector\Php80\Rector\Catch_\RemoveUnusedVariableInCatchRector;
+use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
+use Rector\Php80\Rector\Class_\StringableForToStringRector;
 use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
+use Rector\Php80\Rector\NotIdentical\StrContainsRector;
+use Rector\Php80\Rector\Ternary\TernaryToNullsafeCoalesceRector;
+use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
+use Rector\Php82\Rector\Class_\ReadOnlyClassRector;
+use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
+use Rector\Php83\Rector\Class_\ReadOnlyAnonymousClassRector;
+use Rector\Php84\Rector\Foreach_\ForeachToArrayAllRector;
+use Rector\Php84\Rector\Foreach_\ForeachToArrayAnyRector;
+use Rector\Php84\Rector\Foreach_\ForeachToArrayFindRector;
+use Rector\Php84\Rector\FuncCall\AddEscapeArgumentRector;
+use Rector\Php85\Rector\ArrayDimFetch\ArrayFirstLastRector;
+use Rector\Php85\Rector\FuncCall\OrdSingleByteRector;
+use Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector;
+use Rector\Php86\Rector\FuncCall\MinMaxToClampRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
+use Rector\Symfony\Symfony44\Rector\ClassMethod\ConsoleExecuteReturnIntRector;
 use Rector\Symfony\Symfony51\Rector\ClassMethod\CommandConstantReturnCodeRector;
+use Rector\Symfony\Symfony52\Rector\Attribute\EmailModeToConstantRector;
+use Rector\Symfony\Symfony61\Rector\Attribute\RouteRequirementStringToConstantRector;
+use Rector\Symfony\Symfony61\Rector\Class_\CommandConfigureToAttributeRector;
+use Rector\Symfony\Symfony63\Rector\Class_\ParamAndEnvAttributeRector;
+use Rector\Symfony\Symfony73\Rector\Class_\CommandHelpToAttributeRector;
+use Rector\Symfony\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector;
+use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
+use Rector\Symfony\Symfony82\Rector\Class_\RouteLoaderInterfaceToAttributeRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
+use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
 use Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector;
 
 // Run from the installed project, keeping the tool's Composer graph isolated.
@@ -76,11 +118,52 @@ $rector = analyse([__DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR_
 $stan = analyse([__DIR__ . '/vendor/bin/phpstan', 'analyse', '-c', __DIR__ . '/deprecations.neon', '--no-progress', '--error-format=json', '--memory-limit=1G', ...$sources]);
 // Rector selects applicable rules from each project's PHP and framework versions.
 $enforced = [
+    ArrowFunctionDelegatingCallToFirstClassCallableRector::class,
+    FunctionFirstClassCallableRector::class,
+    AddAnnotationToRepositoryRector::class,
+    ArbitraryJoinWithToOnRector::class,
+    DoctrineOrderByAttributeSortDirectionRector::class,
+    DoctrineQueryBuilderSortDirectionRector::class,
     LongArrayToShortArrayRector::class,
+    StringClassNameToClassConstantRector::class,
     MultiDirnameRector::class,
+    ThisCallOnStaticMethodToStaticCallRector::class,
+    IfIssetToCoalescingRector::class,
+    MultiExceptionCatchRector::class,
+    NullCoalescingOperatorRector::class,
+    IfToNullCoalescingAssignRector::class,
+    RestoreDefaultNullToNullableTypePropertyRector::class,
     RemoveUnusedVariableInCatchRector::class,
+    AnnotationToAttributeRector::class,
+    ClassPropertyAssignToConstructorPromotionRector::class,
+    StringableForToStringRector::class,
     ClassOnObjectRector::class,
+    StrContainsRector::class,
+    TernaryToNullsafeCoalesceRector::class,
+    ReadOnlyPropertyRector::class,
+    ReadOnlyClassRector::class,
+    AddTypeToConstRector::class,
+    ReadOnlyAnonymousClassRector::class,
+    ForeachToArrayAllRector::class,
+    ForeachToArrayAnyRector::class,
+    ForeachToArrayFindRector::class,
+    AddEscapeArgumentRector::class,
+    ArrayFirstLastRector::class,
+    OrdSingleByteRector::class,
+    AddOverrideAttributeToOverriddenPropertiesRector::class,
+    MinMaxToClampRector::class,
+    ConsoleExecuteReturnIntRector::class,
     CommandConstantReturnCodeRector::class,
+    EmailModeToConstantRector::class,
+    RouteRequirementStringToConstantRector::class,
+    CommandConfigureToAttributeRector::class,
+    ParamAndEnvAttributeRector::class,
+    CommandHelpToAttributeRector::class,
+    NarrowRateLimiterFactoryAutowiringTypeRector::class,
+    RemoveEraseCredentialsRector::class,
+    RouteLoaderInterfaceToAttributeRector::class,
+    AddParamTypeDeclarationRector::class,
+    ReturnNeverTypeRector::class,
     ExplicitPublicClassMethodRector::class,
 ];
 $blocking = $changes = $deprecated = [];
@@ -90,14 +173,14 @@ foreach ($rector['file_diffs'] ?? [] as $diff) {
         $blocking[$diff['file']] = true;
     }
     if (in_array(RemoveFuncCallRector::class, $diff['applied_rectors'], true)
-        && preg_match('/^-\s*(?:curl_close|imagedestroy)\(\$\w+\);/m', $diff['diff'])) {
+        && preg_match('/^-\s*(?:curl_close|imagedestroy|finfo_close)\(\$\w+\);/m', $diff['diff'])) {
         $blocking[$diff['file']] = true;
     }
 }
 foreach ($stan['files'] as $file => $info) {
     foreach ($info['messages'] as $message) {
         if (str_contains(strtolower($message['identifier'] ?? ''), 'deprecated')) {
-            if (preg_match('/^Call to deprecated function (curl_close|imagedestroy)\(/', $message['message'])) {
+            if (preg_match('/^Call to deprecated function (curl_close|imagedestroy|finfo_close)\(/', $message['message'])) {
                 $blocking[substr($file, strlen(getcwd()) + 1)] = true;
             }
             $deprecated[] = [substr($file, strlen(getcwd()) + 1), $message['line'], $message['message']];

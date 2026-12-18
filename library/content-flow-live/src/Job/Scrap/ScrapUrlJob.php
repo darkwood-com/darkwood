@@ -14,7 +14,7 @@ use Flow\JobInterface;
  */
 class ScrapUrlJob implements JobInterface
 {
-    private CurlMultiHandle $mh;
+    private readonly CurlMultiHandle $mh;
 
     public function __construct()
     {

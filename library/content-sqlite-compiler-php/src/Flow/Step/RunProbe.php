@@ -11,10 +11,10 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<ProbeState, ProbeState>
  */
-final class RunProbe implements JobInterface
+final readonly class RunProbe implements JobInterface
 {
     public function __construct(
-        private readonly Toolchain $toolchain,
+        private Toolchain $toolchain,
     ) {
     }
 

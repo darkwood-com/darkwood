@@ -22,7 +22,7 @@ final class DashboardController extends AbstractController
         return $this->render('dashboard/index.html.twig', [
             'sessions' => $listActiveSessions->execute(),
             'recentTranscriptions' => $transcriptionRepository->createQueryBuilder('t')
-                ->orderBy('t.createdAt', 'DESC')
+                ->orderBy('t.createdAt', \SortDirection::Descending)
                 ->setMaxResults(10)
                 ->getQuery()
                 ->getResult(),

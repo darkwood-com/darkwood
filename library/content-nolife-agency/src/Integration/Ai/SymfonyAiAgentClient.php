@@ -102,8 +102,8 @@ final readonly class SymfonyAiAgentClient implements AiAgentClient
 
     private function messageBag(AiAgentRequest $request, bool $requireSymfonyMessageClasses): object
     {
-        $messageClass = 'Symfony\\AI\\Platform\\Message\\Message';
-        $messageBagClass = 'Symfony\\AI\\Platform\\Message\\MessageBag';
+        $messageClass = \Symfony\AI\Platform\Message\Message::class;
+        $messageBagClass = \Symfony\AI\Platform\Message\MessageBag::class;
         if (!class_exists($messageClass) || !class_exists($messageBagClass)) {
             if ($requireSymfonyMessageClasses) {
                 throw new \RuntimeException('Symfony AI message classes are not available.');

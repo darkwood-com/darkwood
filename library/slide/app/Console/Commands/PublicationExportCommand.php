@@ -11,8 +11,10 @@ use WendellAdriel\SlideWire\Support\PresentationCompiler;
 
 class PublicationExportCommand extends Command
 {
+    #[\Override]
     protected $signature = 'publications:export {id : Canonical presentation UUID} {--base=http://127.0.0.1:8017} {--static : Paginate dense content and freeze interactive media} {--interactive-base= : Public canonical reader base URL} {--interactive-pending : Label the canonical reader as not yet deployed}';
 
+    #[\Override]
     protected $description = 'Render every canonical frame into a validated fresh PDF (local server required)';
 
     public function handle(PresentationCompiler $compiler, PresentationCatalog $catalog): int

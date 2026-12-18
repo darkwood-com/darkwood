@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Domain\CellularAutomaton;
 
-final class Frame
+final readonly class Frame
 {
     public function __construct(
-        private readonly int $index,
-        private readonly Grid $grid,
+        private int $index,
+        private Grid $grid,
     ) {
     }
 

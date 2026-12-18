@@ -9,7 +9,7 @@ namespace App\Infrastructure\Video\Rendering;
  */
 final class RenderingSummaryJsonWriter
 {
-    private const FILENAME = 'rendering-summary.json';
+    private const string FILENAME = 'rendering-summary.json';
 
     /**
      * @param list<SceneClipRenderReport> $clipReports

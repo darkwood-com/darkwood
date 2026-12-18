@@ -13,7 +13,7 @@ final class Event
      *
      * @Event("Flow\Event\PushEvent")
      */
-    public const PUSH = 'push';
+    public const string PUSH = 'push';
 
     /**
      * The ASYNC event occurs when Flow dispatch async process execution.
@@ -22,7 +22,7 @@ final class Event
      *
      * @Event("Flow\Event\AsyncEvent")
      */
-    public const ASYNC = 'async';
+    public const string ASYNC = 'async';
 
     /**
      * The PULL event occurs when Flow need a next IP to async process.
@@ -31,7 +31,7 @@ final class Event
      *
      * @Event("Flow\Event\PullEvent")
      */
-    public const PULL = 'pull';
+    public const string PULL = 'pull';
 
     /**
      * The POP event occurs when Flow finish async process of an IP.
@@ -40,7 +40,7 @@ final class Event
      *
      * @Event("Flow\Event\PopEvent")
      */
-    public const POP = 'pop';
+    public const string POP = 'pop';
 
     /**
      * The POOL event occurs when Flow need to get the pool IPs to process.
@@ -49,5 +49,5 @@ final class Event
      *
      * @Event("Flow\Event\PoolEvent")
      */
-    public const POOL = 'pool';
+    public const string POOL = 'pool';
 }

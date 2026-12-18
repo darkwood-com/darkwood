@@ -13,7 +13,7 @@ use Yethee\Tiktoken\EncoderProvider;
  * o200k_base ≈ GPT-4o family (same encoding Caveman evals use offline).
  * cl100k_base ≈ GPT-4 / GPT-3.5-turbo family.
  */
-final class TiktokenCounter
+final readonly class TiktokenCounter
 {
     public function __construct(
         private EncoderProvider $provider = new EncoderProvider(),

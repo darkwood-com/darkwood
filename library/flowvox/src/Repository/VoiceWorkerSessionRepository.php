@@ -26,7 +26,7 @@ class VoiceWorkerSessionRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('s')
             ->andWhere('s.lastHeartbeatAt >= :since')
             ->setParameter('since', $since)
-            ->orderBy('s.id', 'ASC')
+            ->orderBy('s.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

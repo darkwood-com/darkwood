@@ -10,10 +10,10 @@ use App\Service\WhisperStreamRunner;
 /**
  * Realtime session backed by whisper-stream (SDL2 mic). Audio chunks are ignored; the mic is owned by the subprocess.
  */
-final class WhisperStreamRealtimeSession implements RealtimeSessionInterface
+final readonly class WhisperStreamRealtimeSession implements RealtimeSessionInterface
 {
     public function __construct(
-        private readonly WhisperStreamRunner $runner,
+        private WhisperStreamRunner $runner,
     ) {
     }
 

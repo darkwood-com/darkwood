@@ -25,14 +25,14 @@ use function sprintf;
  * When scene 1 has multiple video assets (benchmark / multi-preset), writes
  * {@see self::JSON_FILENAME} and {@see self::MD_FILENAME} under the project render directory.
  */
-final class VideoBenchmarkReportWriter
+final readonly class VideoBenchmarkReportWriter
 {
-    public const JSON_FILENAME = 'video-benchmark-report.json';
+    public const string JSON_FILENAME = 'video-benchmark-report.json';
 
-    public const MD_FILENAME = 'video-benchmark-report.md';
+    public const string MD_FILENAME = 'video-benchmark-report.md';
 
     public function __construct(
-        private readonly VideoProjectSetupInterface $projectSetup,
+        private VideoProjectSetupInterface $projectSetup,
     ) {}
 
     /**

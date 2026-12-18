@@ -18,7 +18,7 @@ class ClosureJob implements JobInterface
     /**
      * @param Closure(TArgs): TReturn|JobInterface<TArgs, TReturn> $job
      */
-    public function __construct(private Closure|JobInterface $job) {}
+    public function __construct(private readonly Closure|JobInterface $job) {}
 
     public function __invoke($data): mixed
     {

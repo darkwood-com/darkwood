@@ -17,14 +17,14 @@ use function sprintf;
  * File-backed sliding-window limiter so rate limits apply across forked PHP processes (Spatie Fork).
  * Defaults stay slightly under Replicate's documented caps (600 prediction creates / min, 3000 other / min).
  */
-final class ReplicateSlidingWindowRateLimiter
+final readonly class ReplicateSlidingWindowRateLimiter
 {
-    private const WINDOW_SECONDS = 60.0;
+    private const float WINDOW_SECONDS = 60.0;
 
     public function __construct(
-        private readonly string $stateFilePath,
-        private readonly int $predictionCreatesPerMinute,
-        private readonly int $otherApiCallsPerMinute,
+        private string $stateFilePath,
+        private int $predictionCreatesPerMinute,
+        private int $otherApiCallsPerMinute,
     ) {}
 
     /**

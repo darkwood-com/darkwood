@@ -13,10 +13,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * @implements JobInterface<EtlExecution, EtlExecution>
  */
-final class RunEtlExtractJob implements JobInterface
+final readonly class RunEtlExtractJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
+        private SymfonyStyle $io,
     ) {}
 
     public function __invoke($data): EtlExecution

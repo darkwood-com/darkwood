@@ -18,20 +18,20 @@ enum SymbolKind
 /**
  * A symbol in the symbol table.
  */
-final class Symbol
+final readonly class Symbol
 {
     /**
      * @param list<Param>|null $params
      */
     private function __construct(
-        public readonly string $name,
-        public readonly SymbolKind $kind,
-        public readonly CType $type,
-        public readonly bool $isGlobal = false,
-        public readonly ?array $params = null,
-        public readonly bool $variadic = false,
-        public readonly bool $defined = false,
-        public readonly ?int $enumValue = null,
+        public string $name,
+        public SymbolKind $kind,
+        public CType $type,
+        public bool $isGlobal = false,
+        public ?array $params = null,
+        public bool $variadic = false,
+        public bool $defined = false,
+        public ?int $enumValue = null,
     ) {
     }
 

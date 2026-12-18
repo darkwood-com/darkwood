@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domain\LambdaLanguage;
 
-final class Program
+final readonly class Program
 {
     /**
      * @param array{type:string,nodes:list<array<string,mixed>>} $ast
      */
-    private function __construct(private readonly array $ast)
+    private function __construct(private array $ast)
     {
     }
 

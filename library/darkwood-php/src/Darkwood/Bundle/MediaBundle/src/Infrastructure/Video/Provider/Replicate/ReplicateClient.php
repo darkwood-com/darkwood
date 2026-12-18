@@ -22,18 +22,18 @@ use function strlen;
  * Thin HTTP wrapper around Replicate's predictions API and output downloads.
  * Applies sliding-window rate limits (prediction creates vs other API calls) and retries 429 with backoff.
  */
-final class ReplicateClient
+final readonly class ReplicateClient
 {
-    private const MAX_429_RETRIES = 10;
+    private const int MAX_429_RETRIES = 10;
 
     /**
      * @param null|Closure(int): void $sleeper injected in tests to avoid real sleeps on 429 backoff; production uses {@see sleep()}
      */
     public function __construct(
-        private readonly HttpClientInterface $httpClient,
-        private readonly ReplicateApiConfig $apiConfig,
-        private readonly ReplicateSlidingWindowRateLimiter $rateLimiter,
-        private readonly ?Closure $sleeper = null,
+        private HttpClientInterface $httpClient,
+        private ReplicateApiConfig $apiConfig,
+        private ReplicateSlidingWindowRateLimiter $rateLimiter,
+        private ?Closure $sleeper = null,
     ) {}
 
     public function hasApiToken(): bool
@@ -205,7 +205,7 @@ final class ReplicateClient
         $headers = $response->getHeaders();
         $retryAfter = $headers['retry-after'][0] ?? null;
         if (is_numeric($retryAfter)) {
-            $seconds = min(120, max(1, (int) $retryAfter));
+            $seconds = clamp((int) $retryAfter, 1, 120);
         } else {
             $seconds = min(120, 2 ** min($attempt, 6));
         }

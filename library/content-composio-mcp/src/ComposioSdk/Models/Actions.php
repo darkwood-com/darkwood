@@ -6,11 +6,10 @@ use App\ComposioSdk\Composio;
 
 class Actions
 {
-    private Composio $client;
-
-    public function __construct(Composio $client)
+    public function __construct(
+        private readonly Composio $client,
+    )
     {
-        $this->client = $client;
     }
 
     /**

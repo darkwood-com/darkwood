@@ -37,9 +37,7 @@ class FactorialYMemoJob implements JobInterface
         static $cache = [];
 
         return static function ($y) use ($f, &$cache) {
-            if (!isset($cache[$y])) {
-                $cache[$y] = $f($y);
-            }
+            $cache[$y] ??= $f($y);
 
             return $cache[$y];
         };

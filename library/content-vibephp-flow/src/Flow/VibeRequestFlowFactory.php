@@ -14,11 +14,11 @@ use Flow\FlowFactory;
 use Flow\FlowInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-final class VibeRequestFlowFactory
+final readonly class VibeRequestFlowFactory
 {
     public function __construct(
-        private readonly FlowFactory $flowFactory,
-        private readonly string $projectDir,
+        private FlowFactory $flowFactory,
+        private string $projectDir,
     ) {}
 
     /**

@@ -7,12 +7,12 @@ namespace App\TokenFlow\Step;
 use App\TokenFlow\PipelineContext;
 use App\TokenFlow\TokenEstimator;
 
-final class ApplyBudgetStep implements PipelineStepInterface
+final readonly class ApplyBudgetStep implements PipelineStepInterface
 {
-    private readonly TokenEstimator $estimator;
+    private TokenEstimator $estimator;
 
     public function __construct(
-        private readonly int $limit = 1000,
+        private int $limit = 1000,
         ?TokenEstimator $estimator = null,
     ) {
         $this->estimator = $estimator ?? new TokenEstimator();

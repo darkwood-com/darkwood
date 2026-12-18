@@ -22,7 +22,7 @@ use const FILTER_VALIDATE_DOMAIN;
 final class HostRedirectController extends AbstractController
 {
     public function __construct(
-        #[Autowire('%www_host%')]
+        #[Autowire(param: 'www_host')]
         private readonly string $wwwHost,
     ) {}
 

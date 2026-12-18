@@ -16,9 +16,9 @@ use function strlen;
 
 use const DIRECTORY_SEPARATOR;
 
-final class FileVideoProjectRepository implements VideoProjectRepositoryInterface
+final readonly class FileVideoProjectRepository implements VideoProjectRepositoryInterface
 {
-    private const PROJECT_FILE = 'project.json';
+    private const string PROJECT_FILE = 'project.json';
 
     public function __construct(
         private string $projectDir,

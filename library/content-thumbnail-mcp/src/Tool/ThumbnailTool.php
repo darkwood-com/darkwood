@@ -5,10 +5,10 @@ namespace App\Tool;
 use App\Bridge\Replicate\Client;
 use Mcp\Capability\Attribute\McpTool;
 
-final class ThumbnailTool
+final readonly class ThumbnailTool
 {
-    private const MATYO91_MODEL_ID = 'matyo91/lora-matyo91:66f13aade1670ece01ae5f0c93955e22decce93f3d60cf6344b096bfbffcf405';
-    private const STUDIO_GHIBLI_MODEL_ID = 'karanchawla/studio-ghibli:fd1975a55465d2cf70e5e9aad03e0bb2b13b9f9b715d49a27748fc45797a6ae5';
+    private const string MATYO91_MODEL_ID = 'matyo91/lora-matyo91:66f13aade1670ece01ae5f0c93955e22decce93f3d60cf6344b096bfbffcf405';
+    private const string STUDIO_GHIBLI_MODEL_ID = 'karanchawla/studio-ghibli:fd1975a55465d2cf70e5e9aad03e0bb2b13b9f9b715d49a27748fc45797a6ae5';
 
     public function __construct(
         private Client $client

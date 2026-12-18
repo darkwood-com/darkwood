@@ -17,7 +17,7 @@ use Symfony\Component\Tui\Widget\TextWidget;
 
 final class DarkwoodShowreelDirector
 {
-    public const FULL_DURATION = 497.533979;
+    public const float FULL_DURATION = 497.533979;
 
     /**
      * @var array<string, array{start: float, end: float, index: string, label: string}>
@@ -355,7 +355,7 @@ final class DarkwoodShowreelDirector
     {
         $phase = $this->resolvePhase($seconds);
         $phaseDuration = max(0.001, $phase['end'] - $phase['start']);
-        $localProgress = max(0.0, min(1.0, ($seconds - $phase['start']) / $phaseDuration));
+        $localProgress = clamp(($seconds - $phase['start']) / $phaseDuration, 0.0, 1.0);
 
         $this->brandWidget->setText("DARKWOOD\nTerminal motion study");
         $this->metaWidget->setText(sprintf(
@@ -555,7 +555,7 @@ final class DarkwoodShowreelDirector
             $wave = sin($seconds * 2.1 + $i * 0.32)
                 + 0.6 * sin($seconds * 5.2 - $i * 0.16)
                 + 0.35 * sin($seconds * 8.0 + $i * 0.08);
-            $normalized = max(0.0, min(1.0, (($wave / 1.95) + 0.5) * $intensity * $fade));
+            $normalized = clamp((($wave / 1.95) + 0.5) * $intensity * $fade, 0.0, 1.0);
             $bars .= $characters[(int) round($normalized * (\count($characters) - 1))];
         }
 
@@ -565,7 +565,7 @@ final class DarkwoodShowreelDirector
     private function buildProgress(float $seconds): string
     {
         $width = 34;
-        $ratio = max(0.0, min(1.0, $seconds / $this->duration));
+        $ratio = clamp($seconds / $this->duration, 0.0, 1.0);
         $filled = (int) round($ratio * $width);
         $bar = str_repeat('█', $filled).str_repeat('░', max(0, $width - $filled));
 
@@ -621,14 +621,14 @@ final class DarkwoodShowreelDirector
 
     private function revealParagraph(string $text, float $progress, float $start): string
     {
-        $paragraphProgress = max(0.0, min(1.0, ($progress - $start) / max(0.01, 1.0 - $start)));
+        $paragraphProgress = clamp(($progress - $start) / max(0.01, 1.0 - $start), 0.0, 1.0);
 
         return $this->revealLine($text, $paragraphProgress);
     }
 
     private function signalLine(string $label, int $width, float $level): string
     {
-        $filled = max(1, min($width, (int) round($width * max(0.0, min(1.0, $level)))));
+        $filled = max(1, min($width, (int) round($width * clamp($level, 0.0, 1.0))));
 
         return sprintf('%s  %s%s', strtoupper($label), str_repeat('█', $filled), str_repeat('░', max(0, $width - $filled)));
     }

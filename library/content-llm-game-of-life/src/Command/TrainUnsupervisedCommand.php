@@ -144,7 +144,7 @@ final class TrainUnsupervisedCommand extends Command
             throw new \RuntimeException(sprintf('Unable to write NDJSON output to "%s".', $outputPath));
         }
 
-        $lastChunk = $chunks[array_key_last($chunks)] ?? null;
+        $lastChunk = array_last($chunks) ?? null;
         if (!\is_array($lastChunk)) {
             return;
         }

@@ -20,16 +20,16 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 /**
  * @author Mathieu Ledru <matyo91@gmail.com>
  */
-final class ModelClient implements ModelClientInterface
+final readonly class ModelClient implements ModelClientInterface
 {
-    private readonly string $baseUrl;
+    private string $baseUrl;
 
     /**
      * @param string $baseUrl Base URL of a TypeSafe-compatible endpoint, with or without a trailing slash
      */
     public function __construct(
-        private readonly HttpClientInterface $httpClient,
-        #[\SensitiveParameter] private readonly string $apiKey,
+        private HttpClientInterface $httpClient,
+        #[\SensitiveParameter] private string $apiKey,
         string $baseUrl = 'https://api.typesafe.ai',
     ) {
         $this->baseUrl = rtrim($baseUrl, '/');

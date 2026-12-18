@@ -22,12 +22,12 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final class AiConnectionController extends AbstractController
 {
     public function __construct(
-        private EntityManagerInterface $entityManager,
-        private CredentialProtector $credentials,
-        private KeyBackendInfo $backend,
-        private WorkflowRunner $workflows,
-        private HttpClientInterface $httpClient,
-        private AiCostTable $costTable,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly CredentialProtector $credentials,
+        private readonly KeyBackendInfo $backend,
+        private readonly WorkflowRunner $workflows,
+        private readonly HttpClientInterface $httpClient,
+        private readonly AiCostTable $costTable,
     ) {
     }
 

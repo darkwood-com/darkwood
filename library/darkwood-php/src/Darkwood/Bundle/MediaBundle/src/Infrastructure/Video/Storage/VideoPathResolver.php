@@ -9,21 +9,21 @@ use function strlen;
 /**
  * Centralizes path generation for video artifacts under var/videos/<project-id>/.
  */
-final class VideoPathResolver
+final readonly class VideoPathResolver
 {
-    private const VIDEOS_BASE = 'var/videos';
-    private const INPUT_DIR = 'input';
-    private const SCENES_DIR = 'scenes';
-    private const RENDER_DIR = 'render';
-    private const INPUT_DEFINITION_FILE = 'definition.yaml';
-    private const SCENE_VOICE_FILE = 'voice.mp3';
-    private const SCENE_VIDEO_FILE = 'video.mp4';
-    private const SCENE_CLIP_FILE = 'scene.mp4';
-    private const RENDER_OUTPUT_FILE = 'final.mp4';
-    private const SCENARIO_OUTPUT_FILE = 'scenario.mp4';
+    private const string VIDEOS_BASE = 'var/videos';
+    private const string INPUT_DIR = 'input';
+    private const string SCENES_DIR = 'scenes';
+    private const string RENDER_DIR = 'render';
+    private const string INPUT_DEFINITION_FILE = 'definition.yaml';
+    private const string SCENE_VOICE_FILE = 'voice.mp3';
+    private const string SCENE_VIDEO_FILE = 'video.mp4';
+    private const string SCENE_CLIP_FILE = 'scene.mp4';
+    private const string RENDER_OUTPUT_FILE = 'final.mp4';
+    private const string SCENARIO_OUTPUT_FILE = 'scenario.mp4';
 
     public function __construct(
-        private readonly string $projectDir,
+        private string $projectDir,
     ) {}
 
     /**

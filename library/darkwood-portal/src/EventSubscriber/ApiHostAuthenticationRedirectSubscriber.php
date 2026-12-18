@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use App\Security\WebAuthenticationHostResolver;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -13,19 +13,13 @@ use Symfony\Component\HttpKernel\KernelEvents;
 /**
  * @author Mathieu Ledru
  */
-final readonly class ApiHostAuthenticationRedirectSubscriber implements EventSubscriberInterface
+final readonly class ApiHostAuthenticationRedirectSubscriber
 {
     public function __construct(
         private WebAuthenticationHostResolver $authenticationHostResolver,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::REQUEST => ['onKernelRequest', 100],
-        ];
-    }
-
+    #[AsEventListener(event: KernelEvents::REQUEST, priority: 100)]
     public function onKernelRequest(RequestEvent $event): void
     {
         if (!$event->isMainRequest()) {

@@ -11,7 +11,7 @@ use App\Token\OptimizeResult;
  */
 final class GitDiffOptimizer
 {
-    private const MAX_CONTEXT_RUN = 2;
+    private const int MAX_CONTEXT_RUN = 2;
 
     public function optimize(string $content): OptimizeResult
     {

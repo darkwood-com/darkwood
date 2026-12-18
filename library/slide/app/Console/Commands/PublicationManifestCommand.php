@@ -7,8 +7,10 @@ use Illuminate\Console\Command;
 
 class PublicationManifestCommand extends Command
 {
+    #[\Override]
     protected $signature = 'publications:manifest {--export} {--import= : Approved public manifest to import} {--accept-metadata-update : Accept changed PDF metadata, never changed remote IDs} {--dry-run} {--registry= : Canonical Slides Core registry path} {--sync-public : Copy the registry into the public authoring checkout}';
 
+    #[\Override]
     protected $description = 'Inspect, explicitly export or safely import public identities; never uploads documents';
 
     public function handle(PublicPublicationManifest $manifest): int

@@ -10,8 +10,8 @@ namespace App\Mcp;
  */
 final class McpServer
 {
-    private const PROTOCOL_VERSION = '2024-11-05';
-    private const SERVER_NAME = 'PHP MCP Apps MVP';
+    private const string PROTOCOL_VERSION = '2024-11-05';
+    private const string SERVER_NAME = 'PHP MCP Apps MVP';
 
     /** @var null|callable(string): string */
     private $generateDraftRunner = null;
@@ -30,10 +30,10 @@ final class McpServer
     {
         $this->publishDraftRunner = $runner;
     }
-    private const SERVER_VERSION = '1.0.0';
-    private const UI_RESOURCE_URI_HELLO = 'ui://darkwood/hello';
-    private const UI_RESOURCE_URI_ARTICLE = 'ui://darkwood/article';
-    private const RESOURCE_MIME_TYPE = 'text/html;profile=mcp-app';
+    private const string SERVER_VERSION = '1.0.0';
+    private const string UI_RESOURCE_URI_HELLO = 'ui://darkwood/hello';
+    private const string UI_RESOURCE_URI_ARTICLE = 'ui://darkwood/article';
+    private const string RESOURCE_MIME_TYPE = 'text/html;profile=mcp-app';
 
     public function handleRequest(array $request): array
     {

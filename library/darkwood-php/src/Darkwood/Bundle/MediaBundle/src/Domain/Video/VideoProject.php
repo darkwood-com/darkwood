@@ -13,9 +13,9 @@ final class VideoProject
     private array $scenes = [];
 
     public function __construct(
-        private string $id,
-        private string $sourceScenarioPath,
-        private string $title,
+        private readonly string $id,
+        private readonly string $sourceScenarioPath,
+        private readonly string $title,
         private ProjectStatus $status = ProjectStatus::Draft,
         private ?DateTimeImmutable $createdAt = null,
         private ?DateTimeImmutable $updatedAt = null,

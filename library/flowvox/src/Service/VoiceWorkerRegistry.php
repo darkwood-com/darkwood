@@ -10,13 +10,13 @@ use App\Entity\VoiceWorkerSession;
 use App\Repository\VoiceWorkerSessionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class VoiceWorkerRegistry
+final readonly class VoiceWorkerRegistry
 {
-    private const HEARTBEAT_INTERVAL_SECONDS = 30;
+    private const int HEARTBEAT_INTERVAL_SECONDS = 30;
 
     public function __construct(
-        private readonly EntityManagerInterface $em,
-        private readonly VoiceWorkerSessionRepository $repository,
+        private EntityManagerInterface $em,
+        private VoiceWorkerSessionRepository $repository,
     ) {
     }
 

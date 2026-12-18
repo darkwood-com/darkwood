@@ -17,10 +17,10 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 /**
  * Subscribes to Flow lifecycle + demo terminal events and feeds a CostLedger.
  */
-final class CostLedgerSubscriber implements EventSubscriberInterface
+final readonly class CostLedgerSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private readonly CostLedger $ledger,
+        private CostLedger $ledger,
     ) {}
 
     public static function getSubscribedEvents(): array

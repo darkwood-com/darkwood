@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use App\Security\WebAuthenticationHostResolver;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
@@ -17,7 +17,7 @@ use function is_string;
  *
  * @author Mathieu Ledru
  */
-final readonly class AuthenticationTargetPathSubscriber implements EventSubscriberInterface
+final readonly class AuthenticationTargetPathSubscriber
 {
     public const string OIDC_TARGET_EXPIRY_KEY = '_security.main.oidc_target_expires_at';
 
@@ -27,13 +27,7 @@ final readonly class AuthenticationTargetPathSubscriber implements EventSubscrib
         private WebAuthenticationHostResolver $authenticationHostResolver,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::REQUEST => ['onKernelRequest', 90],
-        ];
-    }
-
+    #[AsEventListener(event: KernelEvents::REQUEST, priority: 90)]
     public function onKernelRequest(RequestEvent $event): void
     {
         if (!$event->isMainRequest()) {

@@ -19,7 +19,7 @@ use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
  */
 class InputProviderFlow extends Flow
 {
-    private VoiceTransportIpStrategy $ipStrategy;
+    private readonly VoiceTransportIpStrategy $ipStrategy;
 
     public function __construct(
         ?DriverInterface $driver,

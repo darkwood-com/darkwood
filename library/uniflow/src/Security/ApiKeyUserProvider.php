@@ -35,7 +35,7 @@ class ApiKeyUserProvider implements UserProviderInterface
     /**
      * @deprecated since Symfony 5.3, use loadUserByIdentifier() instead
      */
-    public function loadUserByUsername($username): UserInterface
+    public function loadUserByUsername(string $username): UserInterface
     {
         $user = $this->userService->findOneByEmailOrUsername($username);
         if (!$user instanceof SyliusUserInterface) {

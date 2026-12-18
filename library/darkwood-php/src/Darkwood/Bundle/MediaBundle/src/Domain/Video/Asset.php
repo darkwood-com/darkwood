@@ -12,9 +12,9 @@ use function is_string;
 final class Asset
 {
     public function __construct(
-        private string $id,
-        private string $sceneId,
-        private AssetType $type,
+        private readonly string $id,
+        private readonly string $sceneId,
+        private readonly AssetType $type,
         private AssetStatus $status,
         private ?string $provider = null,
         private ?string $path = null,

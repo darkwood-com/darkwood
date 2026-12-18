@@ -7,9 +7,9 @@ namespace App\Flow\IO;
 /**
  * PHP 8.6 Io\Poll\* backend. Falls back to StreamSelectPoller when unavailable.
  */
-final class NativePollPoller implements PollerInterface
+final readonly class NativePollPoller implements PollerInterface
 {
-    private readonly PollerInterface $fallback;
+    private PollerInterface $fallback;
 
     public function __construct(?PollerInterface $fallback = null)
     {

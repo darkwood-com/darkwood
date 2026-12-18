@@ -6,7 +6,7 @@ namespace App\EventSubscriber;
 
 use Ajgarlag\Bundle\OpenIDConnectProviderBundle\Event\UserClaimsResolveEvent;
 use App\Repository\UserRepository;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Uid\Uuid;
 
 use function sprintf;
@@ -16,20 +16,14 @@ use function sprintf;
  *
  * @author Mathieu Ledru
  */
-final readonly class OidcUserClaimsSubscriber implements EventSubscriberInterface
+final readonly class OidcUserClaimsSubscriber
 {
     public function __construct(
         private UserRepository $users,
         // Ensures the custom "roles" claim set is registered on the ClaimExtractor.
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            UserClaimsResolveEvent::class => 'onUserClaimsResolve',
-        ];
-    }
-
+    #[AsEventListener(event: UserClaimsResolveEvent::class)]
     public function onUserClaimsResolve(UserClaimsResolveEvent $event): void
     {
         $identifier = $event->getIdentifier();

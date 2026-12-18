@@ -4,7 +4,7 @@ namespace App\Provider;
 
 use App\Account\AuthenticationMethod;
 
-final class ProviderCatalog
+final readonly class ProviderCatalog
 {
     /**
      * @var list<ProviderDefinition>

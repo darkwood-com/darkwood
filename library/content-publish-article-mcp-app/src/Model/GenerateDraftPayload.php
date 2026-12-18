@@ -10,7 +10,7 @@ namespace App\Model;
 final class GenerateDraftPayload
 {
     public function __construct(
-        private string $topic,
+        private readonly string $topic,
         private ?string $normalizedTopic = null,
         private ?string $draftText = null,
     ) {

@@ -32,11 +32,11 @@ use Psr\Log\LoggerInterface;
  */
 final class VoiceRecorderIpStrategy implements IpStrategyInterface
 {
-    private const STATE_IDLE = 'idle';
-    private const STATE_RECORDING = 'recording';
-    private const STATE_STOPPING = 'stopping';
+    private const string STATE_IDLE = 'idle';
+    private const string STATE_RECORDING = 'recording';
+    private const string STATE_STOPPING = 'stopping';
 
-    private const PCM_CHUNK_BYTES = 4800; // ~100 ms at 24 kHz mono s16le
+    private const int PCM_CHUNK_BYTES = 4800; // ~100 ms at 24 kHz mono s16le
 
     private string $state = self::STATE_IDLE;
     private ?Ip $activeStartIp = null;

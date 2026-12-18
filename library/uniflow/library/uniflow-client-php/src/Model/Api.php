@@ -3,12 +3,11 @@
 namespace App\Model;
 
 class Api {
-    private $env;
-    private $key;
-
-    public function __construct($env, $key) {
-        $this->env = $env;
-        $this->key = $key;
+    public function __construct(
+        private $env,
+        private $key,
+    )
+    {
     }
 
     public function endpoint($endpoint, $params = []) {

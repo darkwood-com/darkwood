@@ -9,13 +9,13 @@ use App\Repository\ApiKeyUsageRepository;
 use App\Service\DarkwoodMcpForwarderService;
 use DateTimeImmutable;
 use DateTimeZone;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
-final readonly class DarkwoodRateLimitSubscriber implements EventSubscriberInterface
+final readonly class DarkwoodRateLimitSubscriber
 {
     private const string ROUTE = 'api_darkwood_post_action';
 
@@ -23,13 +23,7 @@ final readonly class DarkwoodRateLimitSubscriber implements EventSubscriberInter
         private ApiKeyUsageRepository $apiKeyUsageRepository,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::REQUEST => ['onKernelRequest', 8],
-        ];
-    }
-
+    #[AsEventListener(event: KernelEvents::REQUEST, priority: 8)]
     public function onKernelRequest(RequestEvent $event): void
     {
         if (!$event->isMainRequest() && !$event->getRequest()->attributes->get(DarkwoodMcpForwarderService::FORWARDED_ATTRIBUTE, false)) {

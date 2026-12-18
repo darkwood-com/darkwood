@@ -10,7 +10,7 @@ use League\Bundle\OAuth2ServerBundle\Event\AuthorizationRequestResolveEvent;
 use League\Bundle\OAuth2ServerBundle\Event\ScopeResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
 use League\OAuth2\Server\Exception\OAuthServerException;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Csrf\CsrfToken;
@@ -24,7 +24,7 @@ use function in_array;
  *
  * @author Mathieu Ledru
  */
-final readonly class OidcAuthorizationSubscriber implements EventSubscriberInterface
+final readonly class OidcAuthorizationSubscriber
 {
     public function __construct(
         private UserRepository $users,
@@ -33,14 +33,7 @@ final readonly class OidcAuthorizationSubscriber implements EventSubscriberInter
         private Environment $twig,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            OAuth2Events::AUTHORIZATION_REQUEST_RESOLVE => 'onAuthorizationRequestResolve',
-            OAuth2Events::SCOPE_RESOLVE => 'onScopeResolve',
-        ];
-    }
-
+    #[AsEventListener(event: OAuth2Events::AUTHORIZATION_REQUEST_RESOLVE)]
     public function onAuthorizationRequestResolve(AuthorizationRequestResolveEvent $event): void
     {
         $user = $event->getUser();
@@ -92,6 +85,7 @@ final readonly class OidcAuthorizationSubscriber implements EventSubscriberInter
         ]));
     }
 
+    #[AsEventListener(event: OAuth2Events::SCOPE_RESOLVE)]
     public function onScopeResolve(ScopeResolveEvent $event): void
     {
         $subject = $event->getUserIdentifier();

@@ -12,12 +12,12 @@ use Flow\FlowFactory;
 use Flow\Ip;
 use Flow\JobInterface;
 
-final class CompileFlow
+final readonly class CompileFlow
 {
     public function __construct(
-        private readonly CompileSource $compileSource,
-        private readonly AssembleObject $assembleObject,
-        private readonly LinkExecutable $linkExecutable,
+        private CompileSource $compileSource,
+        private AssembleObject $assembleObject,
+        private LinkExecutable $linkExecutable,
     ) {
     }
 

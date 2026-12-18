@@ -9,14 +9,14 @@ namespace App\Workflow;
  *
  * @phpstan-type RunArray array<string, mixed>
  */
-final class WorkflowRun
+final readonly class WorkflowRun
 {
     /**
      * @param RunArray $report
      */
     public function __construct(
-        public readonly string $runId,
-        public readonly array $report,
+        public string $runId,
+        public array $report,
     ) {
     }
 

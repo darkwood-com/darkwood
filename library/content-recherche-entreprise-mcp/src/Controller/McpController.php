@@ -10,7 +10,7 @@ use Symfony\Contracts\Service\ServiceSubscriberInterface as ServiceServiceSubscr
 
 class McpController extends AbstractController implements ServiceServiceSubscriberInterface
 {
-    private const APP_VERSION = '0.1.0';
+    private const string APP_VERSION = '0.1.0';
 
     #[Route('/mcp', name: 'mcp_endpoint', methods: ['GET'])]
     public function handleMcp(Request $request): StreamedResponse

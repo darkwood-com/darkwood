@@ -15,7 +15,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'accounts:add', description: 'Register a local AI account')]
+#[AsCommand(name: 'accounts:add', description: 'Register a local AI account', help: <<<'TXT'
+Registers local metadata only. It never verifies authentication and never accepts passwords, tokens, or cookies.
+TXT)]
 final class AccountsAddCommand extends Command
 {
     public function __construct(
@@ -36,8 +38,7 @@ final class AccountsAddCommand extends Command
             ->addOption('auth-reference', null, InputOption::VALUE_REQUIRED, 'Non-secret profile, environment variable, or credential-store locator')
             ->addOption('monitor', null, InputOption::VALUE_NEGATABLE, 'Enable or disable monitoring')
             ->addOption('default', null, InputOption::VALUE_REQUIRED, 'Set as provider default: none or provider', 'none')
-            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table')
-            ->setHelp('Registers local metadata only. It never verifies authentication and never accepts passwords, tokens, or cookies.');
+            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -113,9 +114,7 @@ final class AccountsAddCommand extends Command
             $reference = $io->ask('Non-secret authentication reference');
         }
         $monitoring = $input->getOption('monitor');
-        if (null === $monitoring) {
-            $monitoring = $interactive ? $io->confirm('Enable monitoring?', true) : true;
-        }
+        $monitoring ??= $interactive ? $io->confirm('Enable monitoring?', true) : true;
 
         return [
             'id' => $id,

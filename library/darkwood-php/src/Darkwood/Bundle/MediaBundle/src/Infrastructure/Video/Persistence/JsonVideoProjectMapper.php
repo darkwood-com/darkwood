@@ -28,7 +28,7 @@ use function is_string;
  */
 final class JsonVideoProjectMapper
 {
-    private const DATE_FORMAT = DateTimeInterface::ATOM;
+    private const string DATE_FORMAT = DateTimeInterface::ATOM;
 
     /**
      * @return array<string, mixed>
@@ -43,7 +43,7 @@ final class JsonVideoProjectMapper
             'createdAt' => $project->createdAt()->format(self::DATE_FORMAT),
             'updatedAt' => $project->updatedAt()->format(self::DATE_FORMAT),
             'rendering' => $project->rendering(),
-            'scenes' => array_map(fn (Scene $s) => $this->sceneToArray($s), $project->scenes()),
+            'scenes' => array_map($this->sceneToArray(...), $project->scenes()),
         ];
     }
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Compiler\Platform;
 
-final class Toolchain
+final readonly class Toolchain
 {
     public function __construct(
-        private readonly string $workDir,
+        private string $workDir,
     ) {
     }
 

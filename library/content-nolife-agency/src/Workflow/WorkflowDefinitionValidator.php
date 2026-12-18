@@ -6,7 +6,7 @@ use App\Agent\Contract\AgentRegistryInterface;
 
 final readonly class WorkflowDefinitionValidator
 {
-    private const REQUIRED_STATES = [
+    private const array REQUIRED_STATES = [
         'lead_qualified',
         'brief_created',
         'architecture_defined',

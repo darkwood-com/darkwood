@@ -11,7 +11,7 @@ use Twig\TwigFunction;
 
 final class AppExtension extends AbstractExtension
 {
-    public const MARKDOWN_MAX_CHARS = 100_000;
+    public const int MARKDOWN_MAX_CHARS = 100_000;
 
     public function getFilters(): array
     {

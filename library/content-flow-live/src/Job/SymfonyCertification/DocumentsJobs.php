@@ -24,11 +24,11 @@ use function sprintf;
 class DocumentsJobs implements JobInterface
 {
     public function __construct(
-        private HttpClientInterface $httpClient,
-        private HttpClientInterface $githubClient,
-        private CacheInterface $cache,
+        private readonly HttpClientInterface $httpClient,
+        private readonly HttpClientInterface $githubClient,
+        private readonly CacheInterface $cache,
         #[Autowire('%kernel.cache_dir%/symfony_certification')]
-        private string $cacheDir,
+        private readonly string $cacheDir,
     ) {}
 
     /** @param mixed $certificationType */

@@ -8,11 +8,11 @@ use App\TokenFlow\Fixture\FlowFixtureProvider;
 use App\TokenFlow\PipelineContext;
 use App\TokenFlow\TokenEstimator;
 
-final class StreamSourceStep implements PipelineStepInterface
+final readonly class StreamSourceStep implements PipelineStepInterface
 {
     public function __construct(
-        private readonly FlowFixtureProvider $fixtures,
-        private readonly TokenEstimator $estimator,
+        private FlowFixtureProvider $fixtures,
+        private TokenEstimator $estimator,
     ) {
     }
 

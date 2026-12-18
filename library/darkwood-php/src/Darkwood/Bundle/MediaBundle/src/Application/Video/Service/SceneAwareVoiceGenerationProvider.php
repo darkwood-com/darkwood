@@ -18,12 +18,12 @@ use function is_string;
  *
  * Parameter: video.real_for_first_scene_only.
  */
-final class SceneAwareVoiceGenerationProvider implements VoiceGenerationProviderInterface
+final readonly class SceneAwareVoiceGenerationProvider implements VoiceGenerationProviderInterface
 {
     public function __construct(
-        private readonly VoiceGenerationProviderInterface $fakeProvider,
-        private readonly ?VoiceGenerationProviderInterface $realProvider = null,
-        private readonly bool $realForFirstSceneOnly = false,
+        private VoiceGenerationProviderInterface $fakeProvider,
+        private ?VoiceGenerationProviderInterface $realProvider = null,
+        private bool $realForFirstSceneOnly = false,
     ) {}
 
     /**

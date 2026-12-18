@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 
-final readonly class DarkwoodApiExceptionSubscriber implements EventSubscriberInterface
+final readonly class DarkwoodApiExceptionSubscriber
 {
     private const string PATH_PREFIX = '/api/darkwood/';
 
@@ -21,13 +21,7 @@ final readonly class DarkwoodApiExceptionSubscriber implements EventSubscriberIn
         private KernelInterface $kernel,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::EXCEPTION => ['onException', 10],
-        ];
-    }
-
+    #[AsEventListener(event: KernelEvents::EXCEPTION, priority: 10)]
     public function onException(ExceptionEvent $event): void
     {
         $request = $event->getRequest();

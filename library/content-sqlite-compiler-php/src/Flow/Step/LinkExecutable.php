@@ -11,10 +11,10 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<CompileState, CompileState>
  */
-final class LinkExecutable implements JobInterface
+final readonly class LinkExecutable implements JobInterface
 {
     public function __construct(
-        private readonly Toolchain $toolchain,
+        private Toolchain $toolchain,
     ) {
     }
 

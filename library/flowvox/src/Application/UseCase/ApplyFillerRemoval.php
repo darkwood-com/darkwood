@@ -6,7 +6,7 @@ namespace App\Application\UseCase;
 
 final class ApplyFillerRemoval
 {
-    private const FILLER_PATTERN = '/\b(euh|euuh|hum|hm|uh|um|ah|ben|genre|enfin)\b/ui';
+    private const string FILLER_PATTERN = '/\b(euh|euuh|hum|hm|uh|um|ah|ben|genre|enfin)\b/ui';
 
     public function execute(string $text): string
     {

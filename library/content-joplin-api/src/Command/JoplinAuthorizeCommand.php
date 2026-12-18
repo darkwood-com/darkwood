@@ -19,7 +19,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class JoplinAuthorizeCommand extends Command
 {
     public function __construct(
-        private JoplinService $joplinService
+        private readonly JoplinService $joplinService
     ) {
         parent::__construct();
     }

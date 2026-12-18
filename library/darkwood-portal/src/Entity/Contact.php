@@ -10,6 +10,7 @@ use Darkwood\Bundle\DarkwoodBundle\Entity\Traits\TimestampTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Email;
 
 #[ORM\Entity(repositoryClass: ContactRepository::class)]
 #[ORM\Table(name: 'darkwood_portal_contact')]
@@ -30,7 +31,7 @@ class Contact
     private ?string $customerUid = null;
 
     #[Assert\NotBlank(message: 'common.comment.required_email')]
-    #[Assert\Email(message: '{{ value }} is invalid.', mode: 'strict')]
+    #[Email(message: '{{ value }} is invalid.', mode: Email::VALIDATION_MODE_STRICT)]
     #[Assert\Length(max: 255)]
     private ?string $email = null;
 

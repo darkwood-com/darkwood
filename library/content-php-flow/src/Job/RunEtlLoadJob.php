@@ -14,10 +14,10 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * @implements JobInterface<EtlExecution, array{file: string, count: int}>
  */
-final class RunEtlLoadJob implements JobInterface
+final readonly class RunEtlLoadJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
+        private SymfonyStyle $io,
     ) {}
 
     public function __invoke($data): array

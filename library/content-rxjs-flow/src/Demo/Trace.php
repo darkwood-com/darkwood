@@ -9,10 +9,10 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Demo observability only — not part of darkwood/flow.
  */
-final class Trace
+final readonly class Trace
 {
     public function __construct(
-        private readonly ?OutputInterface $output = null,
+        private ?OutputInterface $output = null,
     ) {
     }
 

@@ -11,6 +11,9 @@ use Doctrine\Persistence\ManagerRegistry;
 
 use function count;
 
+/**
+ * @extends \Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository<\App\Entity\Folder>
+ */
 class FolderRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)

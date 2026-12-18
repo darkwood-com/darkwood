@@ -10,11 +10,10 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class TradeController extends AbstractController
 {
-    private Bitget $bitget;
-
-    public function __construct(Bitget $bitget)
+    public function __construct(
+        private readonly Bitget $bitget,
+    )
     {
-        $this->bitget = $bitget;
     }
 
     #[Route('/api/tickers', name: 'app_tickers')]

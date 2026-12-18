@@ -23,9 +23,9 @@ class MaxIpStrategy implements IpStrategyInterface
     /**
      * @var IpStrategyInterface<T>
      */
-    private IpStrategyInterface $ipStrategy;
+    private readonly IpStrategyInterface $ipStrategy;
 
-    private EventDispatcherInterface $dispatcher;
+    private readonly EventDispatcherInterface $dispatcher;
 
     private int $processing = 0;
 
@@ -33,7 +33,7 @@ class MaxIpStrategy implements IpStrategyInterface
      * @param null|IpStrategyInterface<T> $ipStrategy
      */
     public function __construct(
-        private int $max = 1,
+        private readonly int $max = 1,
         ?IpStrategyInterface $ipStrategy = null,
         ?EventDispatcherInterface $dispatcher = null,
     ) {

@@ -18,18 +18,18 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * Cached payload is JSON (plain rows), not PHP serialize(), so large catalogs do not
  * hit multi‑second {@see unserialize()} on every catalog page view.
  */
-final class ModelsDevApiCatalogRepository implements ModelCatalogRepositoryInterface
+final readonly class ModelsDevApiCatalogRepository implements ModelCatalogRepositoryInterface
 {
-    private const CACHE_KEY = 'no_life_models.models_dev_parsed_json_v3';
+    private const string CACHE_KEY = 'no_life_models.models_dev_parsed_json_v3';
 
-    private const CACHE_FORMAT_VERSION = 3;
+    private const int CACHE_FORMAT_VERSION = 3;
 
     public function __construct(
-        private readonly HttpClientInterface $httpClient,
-        private readonly CacheInterface $cache,
-        private readonly string $apiUrl,
-        private readonly bool $enabled,
-        private readonly int $cacheTtlSeconds,
+        private HttpClientInterface $httpClient,
+        private CacheInterface $cache,
+        private string $apiUrl,
+        private bool $enabled,
+        private int $cacheTtlSeconds,
     ) {
     }
 

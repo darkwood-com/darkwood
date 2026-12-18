@@ -4,7 +4,7 @@ namespace App\Storage;
 
 final class Schema
 {
-    public const VERSION = 2;
+    public const int VERSION = 2;
 
     public static function initialize(\PDO $pdo): void
     {

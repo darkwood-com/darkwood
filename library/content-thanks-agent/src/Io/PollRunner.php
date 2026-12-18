@@ -7,10 +7,10 @@ namespace App\Io;
 /**
  * PHP 8.6 Io\Poll\* runner — gated when the API is unavailable.
  */
-final class PollRunner
+final readonly class PollRunner
 {
     public function __construct(
-        private readonly DelayedStreamFactory $streams = new DelayedStreamFactory(),
+        private DelayedStreamFactory $streams = new DelayedStreamFactory(),
     ) {}
 
     public function isAvailable(): bool

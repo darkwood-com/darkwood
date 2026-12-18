@@ -25,15 +25,15 @@ class TransportFlow extends FlowDecorator
     /**
      * @var DriverInterface<T1,T2>
      */
-    private DriverInterface $driver;
+    private readonly DriverInterface $driver;
 
     /**
      * @param null|DriverInterface<T1,T2> $driver
      */
     public function __construct(
-        private FlowInterface $flow,
-        private ReceiverInterface $producer,
-        private SenderInterface $consumer,
+        private readonly FlowInterface $flow,
+        private readonly ReceiverInterface $producer,
+        private readonly SenderInterface $consumer,
         ?DriverInterface $driver = null
     ) {
         parent::__construct($flow);

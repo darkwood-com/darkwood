@@ -6,11 +6,11 @@ use App\Provider\ProviderCatalog;
 use App\Storage\SqliteStore;
 use App\Terminal\ExitCode;
 
-final class AccountService
+final readonly class AccountService
 {
     public function __construct(
-        private readonly ProviderCatalog $catalog,
-        private readonly SqliteStore $store,
+        private ProviderCatalog $catalog,
+        private SqliteStore $store,
     ) {
     }
 

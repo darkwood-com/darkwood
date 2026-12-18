@@ -22,7 +22,7 @@ use Symfony\Component\HttpClient\HttpClient;
 #[AsCommand(name: 'app:mario:design', description: 'Design one original level with a Symfony AI agent calling the existing official SDK MCP server.')]
 final class DesignLevelCommand extends Command
 {
-    public function __construct(#[Autowire('%kernel.project_dir%')] private readonly string $projectDir)
+    public function __construct(#[Autowire(param: 'kernel.project_dir')] private readonly string $projectDir)
     {
         parent::__construct();
     }

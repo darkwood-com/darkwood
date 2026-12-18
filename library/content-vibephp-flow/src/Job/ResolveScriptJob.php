@@ -11,11 +11,11 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @implements JobInterface<VibeRequest, VibeRequest>
  */
-final class ResolveScriptJob implements JobInterface
+final readonly class ResolveScriptJob implements JobInterface
 {
     public function __construct(
-        private readonly SymfonyStyle $io,
-        private readonly string $docroot,
+        private SymfonyStyle $io,
+        private string $docroot,
     ) {}
 
     public function __invoke($data): VibeRequest
@@ -27,14 +27,7 @@ final class ResolveScriptJob implements JobInterface
         $candidates = '' === $path
             ? ['index.php']
             : [$path, "{$path}.php", "{$path}/index.php", 'index.php'];
-
-        $script = null;
-        foreach ($candidates as $candidate) {
-            if (is_file($this->docroot.DIRECTORY_SEPARATOR.$candidate)) {
-                $script = $candidate;
-                break;
-            }
-        }
+        $script = array_find($candidates, fn($candidate) => is_file($this->docroot.DIRECTORY_SEPARATOR.$candidate));
 
         $this->io->writeln(sprintf(
             '  resolved to %s in %.2f ms',

@@ -25,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 final class LanguageBenchmarkCommand extends Command
 {
-    private const LANGUAGES = ['en', 'fr', 'de'];
+    private const array LANGUAGES = ['en', 'fr', 'de'];
 
     public function __construct(
         private readonly LanguagePipelineFactory $pipelineFactory,

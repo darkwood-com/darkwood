@@ -6,9 +6,9 @@ use App\Mario\Domain\Level\Level;
 use App\Mario\Domain\Level\LevelValidationResult;
 use App\Mario\Infrastructure\Validation\MarioLevelValidator;
 
-final class QAAgentFactory
+final readonly class QAAgentFactory
 {
-    public function __construct(private readonly MarioLevelValidator $validator)
+    public function __construct(private MarioLevelValidator $validator)
     {
     }
 
@@ -26,9 +26,9 @@ interface QAAgent
     public function validate(Level $level, array $payload): LevelValidationResult;
 }
 
-final class DeterministicQAAgent implements QAAgent
+final readonly class DeterministicQAAgent implements QAAgent
 {
-    public function __construct(private readonly MarioLevelValidator $validator)
+    public function __construct(private MarioLevelValidator $validator)
     {
     }
 

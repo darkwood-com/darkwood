@@ -13,17 +13,11 @@ use Symfony\Contracts\EventDispatcher\Event;
 final class PushEvent extends Event
 {
     /**
-     * @var Ip<T>
-     */
-    private Ip $ip;
-
-    /**
      * @param Ip<T> $ip
      */
-    public function __construct(Ip $ip)
-    {
-        $this->ip = $ip;
-    }
+    public function __construct(
+        private readonly Ip $ip,
+    ) {}
 
     /**
      * @return Ip<T>

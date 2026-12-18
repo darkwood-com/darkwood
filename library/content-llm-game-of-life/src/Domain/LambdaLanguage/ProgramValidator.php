@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domain\LambdaLanguage;
 
-final class ProgramValidator
+final readonly class ProgramValidator
 {
     public function __construct(
-        private readonly int $gridSize,
-        private readonly int $maxDepth = 8,
-        private readonly int $maxInstructions = 256,
-        private readonly int $maxRepeat = 128,
+        private int $gridSize,
+        private int $maxDepth = 8,
+        private int $maxInstructions = 256,
+        private int $maxRepeat = 128,
     ) {
     }
 

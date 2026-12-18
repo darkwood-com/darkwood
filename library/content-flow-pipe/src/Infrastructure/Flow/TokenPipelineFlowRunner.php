@@ -11,10 +11,10 @@ use Flow\FlowFactory;
 use Flow\Ip;
 use Flow\Job\ClosureJob;
 
-final class TokenPipelineFlowRunner implements PipelineRunnerInterface
+final readonly class TokenPipelineFlowRunner implements PipelineRunnerInterface
 {
     public function __construct(
-        private readonly DriverInterface $driver,
+        private DriverInterface $driver,
     ) {}
 
     public function run(array $steps, PipelineContext $context): PipelineContext

@@ -43,7 +43,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class FlowExemplesCommand extends Command
 {
     public function __construct(
-        private FlowFactory $flowFactory,
+        private readonly FlowFactory $flowFactory,
         ?string $name = null,
     ) {
         parent::__construct($name);

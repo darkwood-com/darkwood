@@ -33,12 +33,12 @@ use function sprintf;
 )]
 class ScrapCommand extends Command
 {
-    private HttpClientInterface $httpClient;
-    private string $cacheDir;
-    private SluggerInterface $slugger;
+    private readonly HttpClientInterface $httpClient;
+    private readonly string $cacheDir;
+    private readonly SluggerInterface $slugger;
 
     public function __construct(
-        private FlowFactory $flowFactory,
+        private readonly FlowFactory $flowFactory,
         HttpClientInterface $httpClient,
         ParameterBagInterface $parameterBag,
         SluggerInterface $slugger

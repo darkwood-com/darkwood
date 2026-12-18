@@ -14,7 +14,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'providers:list', description: 'List known AI providers and products', aliases: ['providers'])]
+#[AsCommand(name: 'providers:list', description: 'List known AI providers and products', aliases: ['providers'], help: <<<'TXT'
+Lists the static provider catalog. Capability states describe Nolife Tracker support, not provider availability.
+TXT)]
 final class ProvidersListCommand extends Command
 {
     public function __construct(private readonly ProviderCatalog $catalog)
@@ -25,8 +27,7 @@ final class ProvidersListCommand extends Command
     protected function configure(): void
     {
         $this
-            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table')
-            ->setHelp('Lists the static provider catalog. Capability states describe Nolife Tracker support, not provider availability.');
+            ->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: table or json', 'table');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

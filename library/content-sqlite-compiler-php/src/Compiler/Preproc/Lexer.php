@@ -41,7 +41,7 @@ final class Lexer
   private readonly string $source;
   private readonly int $fileId;
   private int $pos;
-  private int $length;
+  private readonly int $length;
 
   /** @var list<Token> */
   private array $tokens = [];

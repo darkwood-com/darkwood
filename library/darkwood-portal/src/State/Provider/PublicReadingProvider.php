@@ -96,7 +96,7 @@ final readonly class PublicReadingProvider implements ProviderInterface
             if (!preg_match('/^[1-9][0-9]{0,9}(,[1-9][0-9]{0,9}){0,23}$/D', $ids) || max(explode(',', $ids)) > 2147483647) {
                 throw new BadRequestHttpException('Invalid identifiers.');
             }
-            $query->andWhere('a.id IN (:ids)')->setParameter('ids', array_map('intval', explode(',', $ids)), ArrayParameterType::INTEGER);
+            $query->andWhere('a.id IN (:ids)')->setParameter('ids', array_map(intval(...), explode(',', $ids)), ArrayParameterType::INTEGER);
         } else {
             if ($params->has('type')) {
                 $type = ArticleType::tryFrom($params->getString('type')) ?? throw new BadRequestHttpException('Invalid type.');
@@ -133,7 +133,7 @@ final readonly class PublicReadingProvider implements ProviderInterface
         }
         $items = [];
         foreach ($rows as $row) {
-            $items[] = $this->article($row, $locale, array_map('intval', $visible));
+            $items[] = $this->article($row, $locale, array_map(intval(...), $visible));
         }
 
         return $id === null ? $items : ($items[0] ?? null);

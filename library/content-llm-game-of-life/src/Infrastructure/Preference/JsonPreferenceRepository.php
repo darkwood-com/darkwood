@@ -6,11 +6,11 @@ namespace App\Infrastructure\Preference;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-final class JsonPreferenceRepository
+final readonly class JsonPreferenceRepository
 {
     public function __construct(
         #[Autowire('%kernel.project_dir%/data/preferences')]
-        private readonly string $directory,
+        private string $directory,
     ) {
     }
 

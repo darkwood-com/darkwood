@@ -22,22 +22,22 @@ use Flow\FlowInterface;
  * FlowFactory + yielded steps + shared driver).
  * Exposes the full pipeline and a single-scene Flow for async-friendly dispatch.
  */
-final class VideoGenerationFlowFactory
+final readonly class VideoGenerationFlowFactory
 {
     /** @var FiberDriver<mixed, mixed> */
-    private readonly FiberDriver $driver;
+    private FiberDriver $driver;
 
     public function __construct(
-        private readonly VideoDefinitionLoaderInterface $definitionLoader,
-        private readonly VideoProjectRepositoryInterface $projectRepository,
-        private readonly VideoProjectSetupInterface $projectSetup,
-        private readonly VideoSceneStep $sceneStep,
-        private readonly JsonVideoProjectMapper $projectMapper,
-        private readonly int $maxParallelScenes,
-        private readonly VideoRendererInterface $renderer,
-        private readonly VideoBenchmarkReportWriter $benchmarkReportWriter,
-        private readonly ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
-        private readonly RenderingSummaryJsonWriter $renderingSummaryWriter,
+        private VideoDefinitionLoaderInterface $definitionLoader,
+        private VideoProjectRepositoryInterface $projectRepository,
+        private VideoProjectSetupInterface $projectSetup,
+        private VideoSceneStep $sceneStep,
+        private JsonVideoProjectMapper $projectMapper,
+        private int $maxParallelScenes,
+        private VideoRendererInterface $renderer,
+        private VideoBenchmarkReportWriter $benchmarkReportWriter,
+        private ScenarioConcatFfmpegRenderer $scenarioConcatRenderer,
+        private RenderingSummaryJsonWriter $renderingSummaryWriter,
     ) {
         $this->driver = new FiberDriver();
     }

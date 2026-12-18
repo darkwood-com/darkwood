@@ -7,10 +7,10 @@ namespace App\NoLifeModels\Application\Runtime;
 use App\NoLifeModels\Domain\Model\LocalModel;
 use App\NoLifeModels\Domain\Runtime\LocalModelRuntimeInterface;
 
-final class ListLocalModelsHandler
+final readonly class ListLocalModelsHandler
 {
     public function __construct(
-        private readonly LocalModelRuntimeInterface $runtime,
+        private LocalModelRuntimeInterface $runtime,
     ) {
     }
 

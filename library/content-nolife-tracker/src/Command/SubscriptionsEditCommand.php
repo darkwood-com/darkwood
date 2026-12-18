@@ -107,11 +107,6 @@ final class SubscriptionsEditCommand extends Command
                 return true;
             }
         }
-        foreach (['clear-name', 'clear-plan', 'clear-billing', 'clear-renews-at', 'clear-expires-at'] as $option) {
-            if ($input->getOption($option)) {
-                return true;
-            }
-        }
-        return false;
+        return array_any(['clear-name', 'clear-plan', 'clear-billing', 'clear-renews-at', 'clear-expires-at'], fn($option) => $input->getOption($option));
     }
 }

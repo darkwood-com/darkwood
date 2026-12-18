@@ -18,14 +18,14 @@ use Symfony\AI\Platform\Exception\RuntimeException;
  *
  * @author Mathieu Ledru <matyo91@gmail.com>
  */
-final class EvaluationResult
+final readonly class EvaluationResult
 {
     /**
      * @param array<string, NoulAnswer|ChoiceAnswer|ScoreAnswer> $answers
      */
     public function __construct(
-        private readonly string $model,
-        private readonly array $answers,
+        private string $model,
+        private array $answers,
     ) {
     }
 

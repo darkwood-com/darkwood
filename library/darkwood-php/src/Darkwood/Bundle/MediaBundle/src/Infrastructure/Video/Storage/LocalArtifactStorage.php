@@ -10,10 +10,10 @@ use App\Domain\Video\Scene;
 
 use function dirname;
 
-final class LocalArtifactStorage implements ArtifactStorageInterface, VideoProjectSetupInterface
+final readonly class LocalArtifactStorage implements ArtifactStorageInterface, VideoProjectSetupInterface
 {
     public function __construct(
-        private readonly VideoPathResolver $pathResolver,
+        private VideoPathResolver $pathResolver,
     ) {}
 
     /**

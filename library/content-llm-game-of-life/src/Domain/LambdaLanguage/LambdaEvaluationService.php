@@ -6,7 +6,7 @@ namespace App\Domain\LambdaLanguage;
 
 use Flow\Job\LambdaJob;
 
-final class LambdaEvaluationService
+final readonly class LambdaEvaluationService
 {
     /**
      * @param list<string> $registeredPrimitives

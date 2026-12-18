@@ -15,22 +15,19 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'nolife', description: 'Open the interactive Nolife Tracker menu')]
+#[AsCommand(name: 'nolife', description: 'Open the interactive Nolife Tracker menu', help: <<<'TXT'
+Run bin/nolife without arguments for guided management. Explicit subcommands remain available for scripts.
+TXT)]
 final class HomeCommand extends Command
 {
-    private const SECTIONS = ['Providers', 'Accounts', 'Subscriptions', 'Products & Entitlements', 'Exit'];
-    private const ACCOUNT_ACTIONS = ['List', 'Add', 'Inspect', 'Edit', 'Enable monitoring', 'Disable monitoring', 'Set or clear provider default', 'Remove', 'Back'];
-    private const SUBSCRIPTION_ACTIONS = ['List', 'Add', 'Inspect', 'Edit', 'Remove', 'Back'];
-    private const PRODUCT_ACTIONS = ['List entitlements', 'Add entitlement', 'Remove entitlement', 'Back'];
+    private const array SECTIONS = ['Providers', 'Accounts', 'Subscriptions', 'Products & Entitlements', 'Exit'];
+    private const array ACCOUNT_ACTIONS = ['List', 'Add', 'Inspect', 'Edit', 'Enable monitoring', 'Disable monitoring', 'Set or clear provider default', 'Remove', 'Back'];
+    private const array SUBSCRIPTION_ACTIONS = ['List', 'Add', 'Inspect', 'Edit', 'Remove', 'Back'];
+    private const array PRODUCT_ACTIONS = ['List entitlements', 'Add entitlement', 'Remove entitlement', 'Back'];
 
     public function __construct(private readonly AccountService $accounts, private readonly SubscriptionService $subscriptions)
     {
         parent::__construct();
-    }
-
-    protected function configure(): void
-    {
-        $this->setHelp('Run bin/nolife without arguments for guided management. Explicit subcommands remain available for scripts.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

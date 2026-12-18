@@ -7,10 +7,10 @@ namespace App\TokenFlow\Step;
 use App\TokenFlow\PipelineContext;
 use App\TokenFlow\TokenEstimator;
 
-final class EstimateTokensStep implements PipelineStepInterface
+final readonly class EstimateTokensStep implements PipelineStepInterface
 {
     public function __construct(
-        private readonly TokenEstimator $estimator = new TokenEstimator(),
+        private TokenEstimator $estimator = new TokenEstimator(),
     ) {
     }
 

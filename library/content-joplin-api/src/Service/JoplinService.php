@@ -11,10 +11,10 @@ use function array_key_exists;
 
 class JoplinService
 {
-    private string $token;
+    private readonly string $token;
 
     public function __construct(
-        private HttpClientInterface $joplinClient,
+        private readonly HttpClientInterface $joplinClient,
         string $joplinToken
     ) {
         $this->token = $joplinToken;

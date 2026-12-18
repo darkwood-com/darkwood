@@ -12,7 +12,7 @@ use App\Model\AgentPacket;
  */
 final class ThanksAgent extends AbstractAgent
 {
-    private const RESPONSES = ['Thanks.', 'Looks good.', 'Good job.'];
+    private const array RESPONSES = ['Thanks.', 'Looks good.', 'Good job.'];
 
     public function id(): AgentId
     {

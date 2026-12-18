@@ -12,12 +12,12 @@ use Symfony\Component\HttpFoundation\RequestStack;
 /**
  * Persists prompt comparison payloads in the HTTP session as plain arrays.
  */
-final class ComparisonSessionStore
+final readonly class ComparisonSessionStore
 {
-    private const SESSION_KEY = 'no_life_models.comparisons';
+    private const string SESSION_KEY = 'no_life_models.comparisons';
 
     public function __construct(
-        private readonly RequestStack $requestStack,
+        private RequestStack $requestStack,
     ) {
     }
 

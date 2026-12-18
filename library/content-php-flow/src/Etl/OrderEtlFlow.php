@@ -13,12 +13,12 @@ use Generator;
  * Order ETL flow — configures extract / transform / load like flow-php's
  * {@see \Flow\ETL\Flow::read()} → {@see \Flow\ETL\DataFrame::collect()} → {@see \Flow\ETL\DataFrame::write()}.
  */
-final class OrderEtlFlow implements FlowInterface
+final readonly class OrderEtlFlow implements FlowInterface
 {
     private function __construct(
-        private readonly Extractor $extractor,
-        private readonly Transformer $transformer,
-        private readonly Loader $loader,
+        private Extractor $extractor,
+        private Transformer $transformer,
+        private Loader $loader,
     ) {}
 
     public static function create(): self

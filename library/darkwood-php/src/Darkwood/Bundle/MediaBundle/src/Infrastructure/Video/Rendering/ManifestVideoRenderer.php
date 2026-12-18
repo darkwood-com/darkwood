@@ -16,7 +16,7 @@ use function dirname;
  */
 final class ManifestVideoRenderer implements VideoRendererInterface
 {
-    private const MANIFEST_FILENAME = 'video-manifest.json';
+    private const string MANIFEST_FILENAME = 'video-manifest.json';
 
     public function render(VideoProject $project, string $outputPath): string
     {

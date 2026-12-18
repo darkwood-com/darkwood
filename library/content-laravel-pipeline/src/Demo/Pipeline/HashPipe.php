@@ -8,7 +8,7 @@ use App\Demo\Model\FetchedContent;
 use App\Demo\Model\HashedContent;
 use App\Demo\Output\DemoLogger;
 
-final class HashPipe
+final readonly class HashPipe
 {
     public function __construct(private DemoLogger $logger) {}
 

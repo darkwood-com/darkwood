@@ -9,7 +9,7 @@ use NeuronAI\Providers\AIProviderInterface;
 use NeuronAI\Providers\OpenAI\OpenAI;
 
 class AgentBridge extends Agent {
-    public function __construct(private string $apiKey) {
+    public function __construct(private readonly string $apiKey) {
     }
 
     protected function provider(): AIProviderInterface

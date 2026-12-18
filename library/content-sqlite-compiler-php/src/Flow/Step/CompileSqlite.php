@@ -12,11 +12,11 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<SqliteValidationState, SqliteValidationState>
  */
-final class CompileSqlite implements JobInterface
+final readonly class CompileSqlite implements JobInterface
 {
     public function __construct(
-        private readonly Compiler $compiler,
-        private readonly string $includeDir,
+        private Compiler $compiler,
+        private string $includeDir,
     ) {
     }
 

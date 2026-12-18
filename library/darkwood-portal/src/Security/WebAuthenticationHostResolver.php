@@ -34,9 +34,9 @@ final readonly class WebAuthenticationHostResolver
     ];
 
     public function __construct(
-        #[Autowire('%api_host%')]
+        #[Autowire(param: 'api_host')]
         private string $apiHost,
-        #[Autowire('%darkwood_host%')]
+        #[Autowire(param: 'darkwood_host')]
         private string $darkwoodHost,
         private UrlGeneratorInterface $urlGenerator,
     ) {}

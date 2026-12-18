@@ -9,12 +9,12 @@ use App\NoLifeModels\Domain\Catalog\ModelCatalogRepositoryInterface;
 /**
  * Merges models.dev API with JSON overrides and in-memory fallbacks for unknown ids.
  */
-final class MergedModelCatalogRepository implements ModelCatalogRepositoryInterface
+final readonly class MergedModelCatalogRepository implements ModelCatalogRepositoryInterface
 {
     public function __construct(
-        private readonly ModelsDevApiCatalogRepository $modelsDev,
-        private readonly JsonModelCatalogRepository $json,
-        private readonly InMemoryModelCatalogRepository $memory,
+        private ModelsDevApiCatalogRepository $modelsDev,
+        private JsonModelCatalogRepository $json,
+        private InMemoryModelCatalogRepository $memory,
     ) {
     }
 
@@ -28,9 +28,7 @@ final class MergedModelCatalogRepository implements ModelCatalogRepositoryInterf
             $byId[$entry->id->value] = $entry;
         }
         foreach ($this->memory->findAll() as $entry) {
-            if (!isset($byId[$entry->id->value])) {
-                $byId[$entry->id->value] = $entry;
-            }
+            $byId[$entry->id->value] ??= $entry;
         }
 
         return array_values($byId);

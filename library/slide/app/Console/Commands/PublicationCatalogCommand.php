@@ -7,8 +7,10 @@ use Illuminate\Console\Command;
 
 class PublicationCatalogCommand extends Command
 {
+    #[\Override]
     protected $signature = 'publications:catalog';
 
+    #[\Override]
     protected $description = 'Inventory the canonical UUIDs and compiled presentations';
 
     public function handle(PresentationCatalog $catalog): int

@@ -29,13 +29,13 @@ final class BatchAsyncHandler implements AsyncHandlerInterface
     /**
      * @var AsyncHandlerInterface<T>
      */
-    private AsyncHandlerInterface $asyncHandler;
+    private readonly AsyncHandlerInterface $asyncHandler;
 
     /**
      * @param null|AsyncHandlerInterface<T> $asyncHandler
      */
     public function __construct(
-        private int $batchSize = 10,
+        private readonly int $batchSize = 10,
         ?AsyncHandlerInterface $asyncHandler = null,
     ) {
         $this->asyncHandler = $asyncHandler ?? new AsyncHandler();

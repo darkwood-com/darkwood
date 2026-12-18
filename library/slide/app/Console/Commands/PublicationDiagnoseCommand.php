@@ -8,8 +8,10 @@ use Illuminate\Console\Command;
 
 class PublicationDiagnoseCommand extends Command
 {
+    #[\Override]
     protected $signature = 'publications:diagnose {--json} {--registry= : Canonical Slide Core registry path}';
 
+    #[\Override]
     protected $description = 'Read-only public mapping, missing associations and integrity counts; no errors, paths or credentials';
 
     public function handle(PresentationCatalog $catalog, PublicPublicationManifest $manifest): int

@@ -13,10 +13,10 @@ use App\TokenFlow\Step\PipelineStepInterface;
  * each step owns its name and argument parsing via the registry instead of a
  * monolithic switch statement.
  */
-final class PipelineExpressionParser
+final readonly class PipelineExpressionParser
 {
     public function __construct(
-        private readonly PipelineStepRegistry $registry,
+        private PipelineStepRegistry $registry,
     ) {
     }
 
@@ -62,7 +62,7 @@ final class PipelineExpressionParser
             throw new \InvalidArgumentException('Pipeline must start with "source".');
         }
 
-        if ($steps[array_key_last($steps)]::name() !== 'sink') {
+        if (array_last($steps)::name() !== 'sink') {
             throw new \InvalidArgumentException('Pipeline must end with "sink".');
         }
 

@@ -28,7 +28,7 @@ final class ProfileDemoCommand extends Command implements SignalableCommandInter
     public function __construct(
         private readonly VibeRequestFlowFactory $flowFactory,
         private readonly BlackfireSignalHandler $blackfireHandler,
-        #[Autowire('%kernel.project_dir%')]
+        #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
     ) {
         parent::__construct();

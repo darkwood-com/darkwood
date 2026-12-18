@@ -23,7 +23,7 @@ class FlowsController extends AbstractController
     public function flows(): Response
     {
         $programs = $this->programRepository->findLastPublic(10);
-        $programs = array_map(fn ($program) => $this->programService->getJsonProgram($program), $programs);
+        $programs = array_map($this->programService->getJsonProgram(...), $programs);
 
         return $this->render('shop/flows.html.twig', [
             'page' => new Page(

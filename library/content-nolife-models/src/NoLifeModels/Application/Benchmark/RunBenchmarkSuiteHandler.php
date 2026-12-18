@@ -10,11 +10,11 @@ use App\NoLifeModels\Domain\Benchmark\BenchmarkRunReport;
 use App\NoLifeModels\Domain\Runtime\GeneratePromptCommand;
 use App\NoLifeModels\Domain\Runtime\LocalModelRuntimeInterface;
 
-final class RunBenchmarkSuiteHandler
+final readonly class RunBenchmarkSuiteHandler
 {
     public function __construct(
-        private readonly BenchmarkRepositoryInterface $benchmarks,
-        private readonly LocalModelRuntimeInterface $runtime,
+        private BenchmarkRepositoryInterface $benchmarks,
+        private LocalModelRuntimeInterface $runtime,
     ) {
     }
 

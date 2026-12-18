@@ -14,14 +14,14 @@ use App\Domain\LambdaLanguage\Program;
 use App\Domain\LambdaLanguage\ProgramExecutorInterface;
 use App\Domain\LambdaLanguage\ProgramValidator;
 
-final class UnsupervisedTrainingService
+final readonly class UnsupervisedTrainingService
 {
-    private readonly UnsupervisedFitnessScorer $fitnessScorer;
+    private UnsupervisedFitnessScorer $fitnessScorer;
 
     public function __construct(
-        private readonly ProgramExecutorInterface $executor,
-        private readonly EvolutionEngine $evolution,
-        private readonly RandomGeneratorInterface $random,
+        private ProgramExecutorInterface $executor,
+        private EvolutionEngine $evolution,
+        private RandomGeneratorInterface $random,
         ?UnsupervisedFitnessScorer $fitnessScorer = null,
     ) {
         $this->fitnessScorer = $fitnessScorer ?? new UnsupervisedFitnessScorer();
@@ -72,7 +72,7 @@ final class UnsupervisedTrainingService
 
             /** @var list<Frame> $bestFrames */
             $bestFrames = $best['frames'];
-            $bestFrame = $bestFrames[array_key_last($bestFrames)];
+            $bestFrame = array_last($bestFrames);
 
             yield [
                 'generation' => $generation,

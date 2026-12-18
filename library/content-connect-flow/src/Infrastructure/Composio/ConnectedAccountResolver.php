@@ -8,7 +8,7 @@ namespace App\Infrastructure\Composio;
  * Picks a connected account for an action, matching composio-mcp Entity::execute behaviour:
  * optional explicit id, otherwise first account whose toolkit slug matches the action metadata.
  */
-final class ConnectedAccountResolver
+final readonly class ConnectedAccountResolver
 {
     public function __construct(private ComposioClient $client)
     {

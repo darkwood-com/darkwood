@@ -12,14 +12,14 @@ use Symfony\Component\Messenger\Transport\TransportFactoryInterface;
  * Provides a Messenger Doctrine transport for a given voice worker session.
  * Queue name is voice_<sessionId> to avoid collisions.
  */
-final class VoiceTransportProvider
+final readonly class VoiceTransportProvider
 {
-    private const QUEUE_PREFIX = 'voice_';
-    private const DOCTRINE_DSN_TEMPLATE = 'doctrine://default?queue_name=%s';
+    private const string QUEUE_PREFIX = 'voice_';
+    private const string DOCTRINE_DSN_TEMPLATE = 'doctrine://default?queue_name=%s';
 
     public function __construct(
-        private readonly TransportFactoryInterface $transportFactory,
-        private readonly SerializerInterface $serializer,
+        private TransportFactoryInterface $transportFactory,
+        private SerializerInterface $serializer,
     ) {
     }
 

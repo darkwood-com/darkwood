@@ -17,11 +17,11 @@ use Generator;
  *
  * @implements JobInterface<FetchRequest, FetchedContent|Generator>
  */
-final class FetchImageJob implements JobInterface
+final readonly class FetchImageJob implements JobInterface
 {
     public function __construct(
-        private readonly StreamSelectDriver $driver,
-        private readonly Trace $trace,
+        private StreamSelectDriver $driver,
+        private Trace $trace,
     ) {
     }
 

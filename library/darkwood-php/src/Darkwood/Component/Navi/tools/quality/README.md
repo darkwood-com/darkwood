@@ -83,10 +83,22 @@ extension. Its counts can include several references to one API. Console
 checks count lines mentioning deprecations, including dependencies, during
 the existing Symfony checks. They do not measure production traffic.
 
-The blocking profile checks obsolete curl_close and imagedestroy calls.
+The blocking profile checks obsolete curl_close, imagedestroy and finfo_close calls.
 For PHP projects it also enforces short arrays, explicit public method
 visibility, multi-level dirname, unused catch variable removal and ::class
 on objects. Symfony Console commands additionally use named exit codes.
+The profile also enforces first-class function callables, clamp() on PHP
+8.6+, readonly properties and classes, typed class constants and explicit
+Autowire param/env arguments. Check bounds, inherited contracts and
+service wiring when reviewing changes. Keep both scan.php copies in sync.
+The enforced list in scan.php includes array searches, first/last access,
+CSV escape arguments, constructor promotion, exception handling, Symfony
+command attributes, route loaders and Doctrine join and ordering updates.
+Review the semantics of each fix even when the check blocks CI. For example,
+a username can differ from a security identifier. Generic method renaming,
+argument removal and subscriber conversion remain advisory. Manual event
+dispatchers can require EventSubscriberInterface, and extension signatures
+must be checked against the installed runtime before removing arguments.
 Rector selects rules applicable to the installed versions. Both CI and
 Navi maintenance fail on gated findings and analysis errors. Review any
 new rule against the complete project family before enabling it. Check

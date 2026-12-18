@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Application\Video\Exception\ProjectNotFoundException;
-use App\Application\Video\Exception\SceneNotFoundException;
 use App\Application\Video\Service\SceneRerunService;
 use App\Domain\Video\Enum\ProjectStatus;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -52,10 +50,6 @@ final class RerunSceneCliCommand extends Command
 
         try {
             $result = $this->sceneRerunService->rerunScene($projectId, $sceneId);
-        } catch (ProjectNotFoundException|SceneNotFoundException $e) {
-            $io->error($e->getMessage());
-
-            return Command::FAILURE;
         } catch (Throwable $e) {
             $io->error($e->getMessage());
 

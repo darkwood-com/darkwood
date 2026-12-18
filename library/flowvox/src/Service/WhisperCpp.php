@@ -13,24 +13,24 @@ use Symfony\Component\Process\Process;
  * Runs the binary via Symfony Process and returns the transcription from stdout.
  * Expects 16-bit PCM WAV, 16 kHz, mono (e.g. output from VoiceRecorder).
  */
-final class WhisperCpp
+final readonly class WhisperCpp
 {
     /** CLI flag: model path (-m) */
-    public const CMD_MODEL = '-m';
+    public const string CMD_MODEL = '-m';
     /** CLI flag: input file (-f) */
-    public const CMD_FILE = '-f';
+    public const string CMD_FILE = '-f';
     /** CLI flag: no timestamps on stdout (-nt) */
-    public const CMD_NO_TIMESTAMPS = '-nt';
+    public const string CMD_NO_TIMESTAMPS = '-nt';
     /** CLI flag: no extra prints / quiet stderr (-np) */
-    public const CMD_NO_PRINTS = '-np';
+    public const string CMD_NO_PRINTS = '-np';
     /** CLI flag: language, e.g. "en" or "auto" (-l) */
-    public const CMD_LANGUAGE = '-l';
+    public const string CMD_LANGUAGE = '-l';
     /** CLI flag: threads (-t) */
-    public const CMD_THREADS = '-t';
+    public const string CMD_THREADS = '-t';
 
     public function __construct(
-        private readonly string $whisperCliPath,
-        private readonly string $modelPath,
+        private string $whisperCliPath,
+        private string $modelPath,
     ) {
     }
 

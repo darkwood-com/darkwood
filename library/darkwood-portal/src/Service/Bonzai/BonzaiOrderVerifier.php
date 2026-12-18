@@ -17,7 +17,7 @@ final readonly class BonzaiOrderVerifier
 {
     public function __construct(
         private BonzaiApiClient $api,
-        #[Autowire('%env(BONZAI_PRODUCT_ID)%')]
+        #[Autowire(env: 'BONZAI_PRODUCT_ID')]
         private string $expectedProductId,
     ) {}
 

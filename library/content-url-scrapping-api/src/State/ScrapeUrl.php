@@ -20,7 +20,7 @@ final readonly class ScrapeUrl implements ProcessorInterface
     {
         try {
             $parts = explode('TAGS:', $this->service->generate($data->url), 2);
-            $tags = array_map('trim', explode(',', $parts[1] ?? ''));
+            $tags = array_map(trim(...), explode(',', $parts[1] ?? ''));
 
             return new Summary($data->url, trim($parts[0]), array_values(array_filter($tags, static fn (string $tag): bool => $tag !== '')));
         } catch (\Exception) {

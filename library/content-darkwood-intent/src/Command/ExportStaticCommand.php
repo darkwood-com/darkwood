@@ -16,7 +16,7 @@ use Twig\Environment;
 #[AsCommand(name: 'app:export-static', description: 'Export the seven public pages and a strict whitelist of assets.')]
 final class ExportStaticCommand extends Command
 {
-    public function __construct(private readonly Environment $twig, #[Autowire('%kernel.project_dir%')] private readonly string $projectDir)
+    public function __construct(private readonly Environment $twig, #[Autowire(param: 'kernel.project_dir')] private readonly string $projectDir)
     {
         parent::__construct();
     }

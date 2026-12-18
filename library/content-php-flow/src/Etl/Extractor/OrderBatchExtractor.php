@@ -25,7 +25,7 @@ final class OrderBatchExtractor implements Extractor
         }
 
         $rows = array_map(
-            static fn ($order): Row => Row::fromOrderRow($order),
+            Row::fromOrderRow(...),
             $context->batch->rows
         );
 

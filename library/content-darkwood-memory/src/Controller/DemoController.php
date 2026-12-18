@@ -56,7 +56,7 @@ final class DemoController extends AbstractController
         return $this->render('demo.html.twig', [
             'slug' => $slug, 'demos' => MemoryExamples::DEMOS, 'demo' => MemoryExamples::DEMOS[$slug],
             'form' => $form, 'decisionId' => $id, 'decision' => 'darkwood' === $slug ? $examples->decision($id) : null,
-            'calculation' => 'flow' === $slug ? $examples->calculation(max(1, min(100000, (int) ($form->get('n')->getData() ?? 1000)))) : null,
+            'calculation' => 'flow' === $slug ? $examples->calculation(clamp((int) ($form->get('n')->getData() ?? 1000), 1, 100000)) : null,
             'stored' => $request->getSession()->get('flow_result'),
             'flow_library' => 'flow' === $slug ? $examples->flowLibrary() : null,
             'workflow' => 'uniflow' === $slug ? $examples->workflow() : null,

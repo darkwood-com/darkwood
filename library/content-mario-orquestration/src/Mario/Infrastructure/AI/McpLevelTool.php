@@ -18,7 +18,7 @@ final class McpLevelTool implements ToolFactoryInterface
     private array $calls = [];
 
     public function __construct(
-        #[Autowire('%kernel.project_dir%')] private readonly string $projectDir,
+        #[Autowire(param: 'kernel.project_dir')] private readonly string $projectDir,
         private readonly bool $fixture = false,
         private readonly ?\Closure $onProgress = null,
     ) {

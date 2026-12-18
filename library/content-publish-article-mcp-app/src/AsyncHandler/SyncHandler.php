@@ -17,7 +17,7 @@ use Flow\IpPool;
  * @template T
  * @implements AsyncHandlerInterface<T>
  */
-final class SyncHandler implements AsyncHandlerInterface
+final readonly class SyncHandler implements AsyncHandlerInterface
 {
     private IpPool $ipPool;
 

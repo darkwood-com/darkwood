@@ -3,10 +3,10 @@
 namespace App\Model;
 
 class Program {
-    private $programData;
-
-    public function __construct($programData) {
-        $this->programData = $programData;
+    public function __construct(
+        private $programData,
+    )
+    {
     }
 
     public function serializeFlowsData($data) {

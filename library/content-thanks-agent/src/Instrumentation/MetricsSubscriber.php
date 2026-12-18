@@ -14,10 +14,10 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 /**
  * Hooks Flow PUSH/PULL/POP/ASYNC — does not invent a parallel bus.
  */
-final class MetricsSubscriber implements EventSubscriberInterface
+final readonly class MetricsSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private readonly CostLedger $ledger,
+        private CostLedger $ledger,
     ) {}
 
     public static function getSubscribedEvents(): array

@@ -11,7 +11,7 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<ParsedDocument, ExcerptDraft>
  */
-final class ExcerptJob implements JobInterface
+final readonly class ExcerptJob implements JobInterface
 {
     public function __construct(private int $maxLength = 120) {}
 

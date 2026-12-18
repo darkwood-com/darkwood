@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Flow\Model;
 
-final class ChunkTask
+final readonly class ChunkTask
 {
     public function __construct(
-        public readonly int $index,
-        public readonly string $content,
+        public int $index,
+        public string $content,
     ) {
     }
 }

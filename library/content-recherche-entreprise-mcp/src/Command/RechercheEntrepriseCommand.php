@@ -18,7 +18,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 )]
 class RechercheEntrepriseCommand extends Command
 {
-    private const API_URL = 'https://recherche-entreprises.api.gouv.fr/search';
+    private const string API_URL = 'https://recherche-entreprises.api.gouv.fr/search';
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,

@@ -13,7 +13,7 @@ use Symfony\Component\HttpClient\HttpClient;
 
 final class MarioMultiAgentFactory
 {
-    public const OPENAI_MODEL = 'gpt-5.4-mini';
+    public const string OPENAI_MODEL = 'gpt-5.4-mini';
 
     public function createLevelAgent(string $apiKey): Agent
     {
@@ -28,12 +28,12 @@ final class MarioMultiAgentFactory
         );
     }
 
-    public const ORCHESTRATOR = 'orchestrator';
-    public const LAYOUT = 'layout';
-    public const GAMEPLAY = 'gameplay';
-    public const GODOT_EXPORT = 'godot_export';
-    public const QA = 'qa';
-    public const FALLBACK = 'fallback';
+    public const string ORCHESTRATOR = 'orchestrator';
+    public const string LAYOUT = 'layout';
+    public const string GAMEPLAY = 'gameplay';
+    public const string GODOT_EXPORT = 'godot_export';
+    public const string QA = 'qa';
+    public const string FALLBACK = 'fallback';
 
     public function create(string $apiKey): MultiAgent
     {

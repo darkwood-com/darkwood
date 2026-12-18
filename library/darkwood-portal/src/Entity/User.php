@@ -27,6 +27,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Constraints\Email;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 use function in_array;
@@ -270,7 +271,7 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     }
 
     #[Assert\NotBlank(message: 'form.general.required')]
-    #[Assert\Email(message: "The email '{{ value }}' is not a valid email.", mode: 'strict')]
+    #[Email(message: "The email '{{ value }}' is not a valid email.", mode: Email::VALIDATION_MODE_STRICT)]
     #[Assert\Length(max: 255)]
     #[UniqueAccountEmail]
     public function getEmail(): ?string
@@ -384,12 +385,6 @@ class User implements UserInterface, Stringable, PasswordAuthenticatedUserInterf
     {
         return (string) $this->password;
     }
-
-    /**
-     * @see UserInterface
-     * No plain credentials are stored on the user; this is a no-op.
-     */
-    public function eraseCredentials(): void {}
 
     public function setPassword(string $password): self
     {

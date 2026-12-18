@@ -25,13 +25,13 @@ use function sprintf;
 /**
  * Text-to-speech via Replicate (MiniMax Speech 2.6 Turbo and compatible schemas).
  */
-final class ReplicateVoiceGenerationProvider implements VoiceGenerationProviderInterface
+final readonly class ReplicateVoiceGenerationProvider implements VoiceGenerationProviderInterface
 {
-    private const PROVIDER_NAME = 'replicate-voice';
+    private const string PROVIDER_NAME = 'replicate-voice';
 
     public function __construct(
-        private readonly ReplicateClient $replicateClient,
-        private readonly ReplicateVoiceProviderConfig $config,
+        private ReplicateClient $replicateClient,
+        private ReplicateVoiceProviderConfig $config,
     ) {}
 
     /**

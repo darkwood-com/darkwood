@@ -24,13 +24,13 @@ use function sprintf;
  * Scenes are concatenated in ascending {@see Scene::number()} order. Only {@see SceneStatus::Completed}
  * scenes with a valid on-disk scene.mp4 are included; others are excluded without failing the whole concat.
  */
-final class ScenarioConcatFfmpegRenderer
+final readonly class ScenarioConcatFfmpegRenderer
 {
     public function __construct(
-        private readonly LocalArtifactStorage $artifactStorage,
-        private readonly string $ffmpegBinary = 'ffmpeg',
-        private readonly string $ffprobeBinary = 'ffprobe',
-        private readonly LoggerInterface $logger = new NullLogger(),
+        private LocalArtifactStorage $artifactStorage,
+        private string $ffmpegBinary = 'ffmpeg',
+        private string $ffprobeBinary = 'ffprobe',
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public function concatIfPossible(string $projectId, VideoProject $project): ScenarioConcatResult

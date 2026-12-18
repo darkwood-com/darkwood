@@ -34,7 +34,7 @@ final readonly class ArticleKnowledgeSearchService
         }
 
         $canReadPremium = $this->isPremiumUser($userId);
-        $qb = $this->articles->findActivesQueryBuilder($locale, max(1, min(50, $limit * 4)));
+        $qb = $this->articles->findActivesQueryBuilder($locale, clamp($limit * 4, 1, 50));
         $paginator = new Paginator($qb->getQuery());
         $result = [];
         foreach ($paginator as $article) {

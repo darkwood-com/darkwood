@@ -17,7 +17,7 @@ final class WhisperStreamRunner
 {
     private ?Process $process = null;
 
-    private WhisperStreamOutputParser $parser;
+    private readonly WhisperStreamOutputParser $parser;
 
     private string $transcriptPath = '';
 

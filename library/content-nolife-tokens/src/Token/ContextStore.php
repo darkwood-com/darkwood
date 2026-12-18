@@ -9,10 +9,10 @@ use RuntimeException;
 /**
  * File-backed reference store: var/context/<id>.json
  */
-final class ContextStore
+final readonly class ContextStore
 {
     public function __construct(
-        private readonly string $directory = '',
+        private string $directory = '',
     ) {}
 
     public function directory(): string

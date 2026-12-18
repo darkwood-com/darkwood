@@ -13,7 +13,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 #[AsCommand('monitor:health', 'Runs Health Checks')]
 final class HealthCheckCommand
 {
-    public const CHECKS = [
+    public const array CHECKS = [
         'php_extensions' => 'Extension Loaded',
         'disk_usage' => 'Disk Usage',
     ];

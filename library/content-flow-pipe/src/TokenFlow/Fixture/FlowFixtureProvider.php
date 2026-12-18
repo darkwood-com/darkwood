@@ -7,7 +7,7 @@ namespace App\TokenFlow\Fixture;
 final class FlowFixtureProvider
 {
     /** @var array<string, string> */
-    private const FIXTURES = [
+    private const array FIXTURES = [
         'flow-lexicon' => <<<'TEXT'
 Flow Lexicon Comparison — Token Discipline vs Word Shortening
 =============================================================

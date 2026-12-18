@@ -39,7 +39,7 @@ class Transcription
 
     /** @var Collection<int, TranscriptionSegment> */
     #[ORM\OneToMany(targetEntity: TranscriptionSegment::class, mappedBy: 'transcription', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['sequence' => 'ASC'])]
+    #[ORM\OrderBy(['sequence' => \SortDirection::Ascending])]
     private Collection $segments;
 
     public function __construct(Recording $recording, TranscriptionProviderType $provider)

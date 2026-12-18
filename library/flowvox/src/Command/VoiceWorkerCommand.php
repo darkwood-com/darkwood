@@ -37,8 +37,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class VoiceWorkerCommand extends Command
 {
     /** Flow FiberDriver tick interval = loop iterations, not seconds — use throttle in callback. */
-    private const HEARTBEAT_TICK_INTERVAL = 1;
-    private const INPUT_PROVIDER_TICK_INTERVAL = 1;
+    private const int HEARTBEAT_TICK_INTERVAL = 1;
+    private const int INPUT_PROVIDER_TICK_INTERVAL = 1;
 
     public function __construct(
         private readonly VoiceTransportProvider $transportProvider,

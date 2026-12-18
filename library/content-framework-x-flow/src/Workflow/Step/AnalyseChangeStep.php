@@ -13,7 +13,7 @@ final class AnalyseChangeStep
         $t = $ctx->beginStep('analyse');
 
         /** @var list<string> $files */
-        $files = array_values(array_filter($ctx->input['files'] ?? [], 'is_string'));
+        $files = array_values(array_filter($ctx->input['files'] ?? [], is_string(...)));
         $areas = [];
         foreach ($files as $file) {
             if (str_contains($file, 'Http/') || str_contains($file, 'Handler')) {

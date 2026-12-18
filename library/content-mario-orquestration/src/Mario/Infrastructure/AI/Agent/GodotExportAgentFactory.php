@@ -33,11 +33,11 @@ final class DeterministicGodotExportAgent implements GodotExportAgent
             'height' => $level->height(),
             'layers' => [
                 'terrain' => array_map(
-                    static fn (TerrainElement $element): array => self::terrainToArray($element),
+                    self::terrainToArray(...),
                     $level->layers()->terrain(),
                 ),
                 'objects' => array_map(
-                    static fn (GameplayObject $object): array => self::objectToArray($object),
+                    self::objectToArray(...),
                     $level->layers()->objects(),
                 ),
             ],

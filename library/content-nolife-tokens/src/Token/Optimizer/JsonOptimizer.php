@@ -12,7 +12,7 @@ use App\Token\OptimizeResult;
  */
 final class JsonOptimizer
 {
-    private const NOISE_KEYS = [
+    private const array NOISE_KEYS = [
         'traceId',
         'trace_id',
         'requestId',

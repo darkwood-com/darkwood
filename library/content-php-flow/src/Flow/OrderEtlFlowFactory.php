@@ -16,11 +16,11 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Layer 2: darkwood/flow orchestrates Layer 1 ETL stages (App\Etl\FlowInterface).
  */
-final class OrderEtlFlowFactory
+final readonly class OrderEtlFlowFactory
 {
     public function __construct(
-        private readonly FlowFactory $flowFactory,
-        private readonly string $projectDir,
+        private FlowFactory $flowFactory,
+        private string $projectDir,
     ) {}
 
     /**

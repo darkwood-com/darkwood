@@ -12,7 +12,7 @@ use Throwable;
 use function dirname;
 use function strlen;
 
-final class Library
+final readonly class Library
 {
     private PDO $db;
     private JsonEncoder $json;

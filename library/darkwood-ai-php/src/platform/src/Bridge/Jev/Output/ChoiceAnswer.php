@@ -18,15 +18,15 @@ use Symfony\AI\Platform\Exception\RuntimeException;
  *
  * @author Mathieu Ledru <matyo91@gmail.com>
  */
-final class ChoiceAnswer
+final readonly class ChoiceAnswer
 {
     /**
      * @param array<string, float> $probabilities
      */
     public function __construct(
-        private readonly string $choice,
-        private readonly array $probabilities,
-        private readonly ?float $confidence = null,
+        private string $choice,
+        private array $probabilities,
+        private ?float $confidence = null,
     ) {
     }
 

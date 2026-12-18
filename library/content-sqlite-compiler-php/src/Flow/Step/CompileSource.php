@@ -12,10 +12,10 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<CompileState, CompileState>
  */
-final class CompileSource implements JobInterface
+final readonly class CompileSource implements JobInterface
 {
     public function __construct(
-        private readonly Compiler $compiler,
+        private Compiler $compiler,
     ) {
     }
 

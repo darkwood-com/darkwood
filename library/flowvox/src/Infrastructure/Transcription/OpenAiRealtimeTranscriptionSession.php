@@ -20,10 +20,10 @@ use WebSocket\ConnectionException;
  */
 final class OpenAiRealtimeTranscriptionSession implements RealtimeSessionInterface
 {
-    private const WEBSOCKET_URL = 'wss://api.openai.com/v1/realtime?intent=transcription';
+    private const string WEBSOCKET_URL = 'wss://api.openai.com/v1/realtime?intent=transcription';
 
     /** Models that reject turn_detection in session.update (built-in VAD). */
-    private const MODELS_WITHOUT_TURN_DETECTION_CONFIG = [
+    private const array MODELS_WITHOUT_TURN_DETECTION_CONFIG = [
         'gpt-realtime-whisper',
     ];
 

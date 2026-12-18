@@ -35,7 +35,7 @@ final readonly class DarkwoodPortalMcp
     )]
     public function searchApps(string $query = '', string $category = '', int $limit = 10): array
     {
-        $limit = max(1, min(20, $limit));
+        $limit = clamp($limit, 1, 20);
         $items = $this->products->all();
         foreach ($this->apps->findAll() as $app) {
             if (null === ($translation = $this->activePageTranslation($app))) {
@@ -114,7 +114,7 @@ final readonly class DarkwoodPortalMcp
     )]
     public function searchArticles(string $query = '', string $language = 'en', string $publishedAfter = '', int $limit = 10): array
     {
-        $limit = max(1, min(20, $limit));
+        $limit = clamp($limit, 1, 20);
         $after = $publishedAfter === '' ? null : strtotime($publishedAfter);
         if ($publishedAfter !== '' && $after === false) {
             throw new ToolCallException('publishedAfter must be an ISO-8601 date.');

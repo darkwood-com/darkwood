@@ -11,13 +11,13 @@ use App\Mario\Infrastructure\AI\Agent\LayoutAgentFactory;
 use App\Mario\Infrastructure\AI\Agent\QAAgentFactory;
 use Symfony\AI\Agent\MultiAgent\MultiAgent;
 
-final class SymfonyAiMarioLevelOrchestrator implements MarioLevelOrchestrator
+final readonly class SymfonyAiMarioLevelOrchestrator implements MarioLevelOrchestrator
 {
     public function __construct(
-        private readonly LayoutAgentFactory $layoutAgentFactory,
-        private readonly GameplayAgentFactory $gameplayAgentFactory,
-        private readonly GodotExportAgentFactory $godotExportAgentFactory,
-        private readonly QAAgentFactory $qaAgentFactory,
+        private LayoutAgentFactory $layoutAgentFactory,
+        private GameplayAgentFactory $gameplayAgentFactory,
+        private GodotExportAgentFactory $godotExportAgentFactory,
+        private QAAgentFactory $qaAgentFactory,
     ) {
     }
 

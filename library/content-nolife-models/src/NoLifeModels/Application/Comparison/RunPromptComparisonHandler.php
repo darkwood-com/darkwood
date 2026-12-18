@@ -8,10 +8,10 @@ use App\NoLifeModels\Domain\Model\PromptComparisonResult;
 use App\NoLifeModels\Domain\Runtime\GeneratePromptCommand;
 use App\NoLifeModels\Domain\Runtime\LocalModelRuntimeInterface;
 
-final class RunPromptComparisonHandler
+final readonly class RunPromptComparisonHandler
 {
     public function __construct(
-        private readonly LocalModelRuntimeInterface $runtime,
+        private LocalModelRuntimeInterface $runtime,
     ) {
     }
 

@@ -32,7 +32,7 @@ class SpatieDriver implements DriverInterface
 
     public function __construct()
     {
-        if (!class_exists('Spatie\Async\Pool')) {
+        if (!class_exists(Pool::class)) {
             throw new NativeRuntimeException('Spatie Async is not loaded. Suggest install it with composer require spatie/async.');
         }
 

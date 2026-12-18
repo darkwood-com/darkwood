@@ -15,7 +15,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class McpCommand extends Command
 {
-    private const APP_VERSION = '0.1.0';
+    private const string APP_VERSION = '0.1.0';
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {

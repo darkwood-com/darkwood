@@ -25,10 +25,10 @@ use function sprintf;
 )]
 class JoplinCreateTaskCommand extends Command
 {
-    private const DEFAULT_FOLDER_ID = '045feac2008e4481bf3fdf5d87332cc4';
+    private const string DEFAULT_FOLDER_ID = '045feac2008e4481bf3fdf5d87332cc4';
 
     public function __construct(
-        private JoplinService $joplinService,
+        private readonly JoplinService $joplinService,
     ) {
         parent::__construct();
     }

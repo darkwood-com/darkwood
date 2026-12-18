@@ -7,7 +7,7 @@ namespace App\EventSubscriber;
 use App\Entity\ApiKey;
 use App\Service\ApiKeyResolverService;
 use App\Service\DarkwoodMcpForwarderService;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -17,7 +17,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Beta access gate for /api/darkwood/* endpoints.
  * Requires valid X-API-Key header with an active, beta-enabled key.
  */
-final readonly class DarkwoodBetaAccessSubscriber implements EventSubscriberInterface
+final readonly class DarkwoodBetaAccessSubscriber
 {
     private const string PATH_PREFIX = '/api/darkwood';
 
@@ -25,13 +25,7 @@ final readonly class DarkwoodBetaAccessSubscriber implements EventSubscriberInte
         private ApiKeyResolverService $apiKeyResolver,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            KernelEvents::REQUEST => ['onKernelRequest', 12],
-        ];
-    }
-
+    #[AsEventListener(event: KernelEvents::REQUEST, priority: 12)]
     public function onKernelRequest(RequestEvent $event): void
     {
         if (!$event->isMainRequest() && !$event->getRequest()->attributes->get(DarkwoodMcpForwarderService::FORWARDED_ATTRIBUTE, false)) {

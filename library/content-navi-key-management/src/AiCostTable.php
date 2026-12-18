@@ -15,7 +15,7 @@ final class AiCostTable
     /**
      * @var array<string, array{input: float, output: float, cache_write: ?float, cache_read: ?float}>
      */
-    private const PRICES = [
+    private const array PRICES = [
         'claude-sonnet-4-5' => ['input' => 3.00, 'output' => 15.00, 'cache_write' => 3.75, 'cache_read' => 0.30],
         'claude-sonnet-4-6' => ['input' => 3.00, 'output' => 15.00, 'cache_write' => 3.75, 'cache_read' => 0.30],
         'claude-haiku-4-5' => ['input' => 1.00, 'output' => 5.00, 'cache_write' => 1.25, 'cache_read' => 0.10],

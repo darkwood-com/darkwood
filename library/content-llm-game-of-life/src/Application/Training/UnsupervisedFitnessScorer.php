@@ -30,7 +30,7 @@ final class UnsupervisedFitnessScorer
             + (0.10 * min(1.0, \count($frames) / 20.0))
         );
 
-        return max(0.0, min(1.0, $score));
+        return clamp($score, 0.0, 1.0);
     }
 
     /**
@@ -168,7 +168,7 @@ final class UnsupervisedFitnessScorer
      */
     private function lastMatrix(array $frames): array
     {
-        return $frames[\array_key_last($frames)]->grid()->toBinaryMatrix();
+        return array_last($frames)->grid()->toBinaryMatrix();
     }
 
     /**

@@ -14,7 +14,7 @@ use Symfony\Component\Notifier\Message\ChatMessage;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 
 #[AsCronTask('0 7 * * *', arguments: ['memory' => 512, 'width' => 5, 'height' => 5])]
-final class FlowTask
+final readonly class FlowTask
 {
     public function __construct(
         private FlowFactory $flowFactory,

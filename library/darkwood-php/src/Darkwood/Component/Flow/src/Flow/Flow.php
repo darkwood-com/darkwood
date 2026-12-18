@@ -51,17 +51,17 @@ class Flow implements FlowInterface
      */
     private $errorJob;
 
-    private EventDispatcherInterface $dispatcher;
+    private readonly EventDispatcherInterface $dispatcher;
 
     /**
      * @var DriverInterface<T1,T2>
      */
-    private DriverInterface $driver;
+    private readonly DriverInterface $driver;
 
     /**
      * @var IpStrategyInterface<T1>
      */
-    private IpStrategyInterface $ipStrategy;
+    private readonly IpStrategyInterface $ipStrategy;
 
     private ?Throwable $failure = null;
 

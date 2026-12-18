@@ -83,7 +83,7 @@ final class MacroTable
  * Expands macros in a token stream following C99 rules (rescanning + blue-painting).
  * Uses a mutable index-based approach for correct rescanning.
  */
-final class MacroExpander
+final readonly class MacroExpander
 {
   /** @var list<string> */
   private const array C_KEYWORDS = [
@@ -99,9 +99,9 @@ final class MacroExpander
   ];
 
   public function __construct(
-    private readonly MacroTable $table,
-    private readonly DiagnosticEngine $diags,
-    private readonly ?SourceManager $sm = null,
+    private MacroTable $table,
+    private DiagnosticEngine $diags,
+    private ?SourceManager $sm = null,
   ) {
   }
 

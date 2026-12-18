@@ -11,7 +11,7 @@ use Flow\JobInterface;
 /**
  * @implements JobInterface<ExcerptDraft, ExcerptResult>
  */
-final class ValidateJob implements JobInterface
+final readonly class ValidateJob implements JobInterface
 {
     public function __construct(private int $minLength = 20) {}
 

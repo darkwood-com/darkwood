@@ -22,7 +22,7 @@ final class CompressChunkStep implements PipelineStepInterface
     {
         if ($context->chunks !== []) {
             $context->chunks = array_map(
-                fn (string $chunk): string => $this->applyToChunk($chunk),
+                $this->applyToChunk(...),
                 $context->chunks,
             );
         } else {

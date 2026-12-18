@@ -18,7 +18,7 @@ class FlowFactory
      * @param null|DriverInterface<mixed,mixed> $driver
      */
     public function __construct(
-        private ?DriverInterface $driver = null
+        private readonly ?DriverInterface $driver = null
     ) {}
 
     /**

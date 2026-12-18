@@ -14,15 +14,15 @@ use Flow\FlowFactory;
 use Flow\FlowInterface;
 use Flow\Ip;
 
-final class TokenPipelineFactory
+final readonly class TokenPipelineFactory
 {
     public function __construct(
-        private readonly ContentClassifier $classifier,
-        private readonly TokenEstimator $estimator,
-        private readonly ContextOptimizer $optimizer,
-        private readonly SignalEvaluator $signalEvaluator,
-        private readonly ContextStore $store = new ContextStore(),
-        private readonly FlowFactory $flowFactory = new FlowFactory(),
+        private ContentClassifier $classifier,
+        private TokenEstimator $estimator,
+        private ContextOptimizer $optimizer,
+        private SignalEvaluator $signalEvaluator,
+        private ContextStore $store = new ContextStore(),
+        private FlowFactory $flowFactory = new FlowFactory(),
     ) {}
 
     /**

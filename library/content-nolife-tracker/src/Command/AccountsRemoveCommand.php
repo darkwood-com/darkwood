@@ -13,7 +13,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'accounts:remove', description: 'Remove an account from local tracking')]
+#[AsCommand(name: 'accounts:remove', description: 'Remove an account from local tracking', help: <<<'TXT'
+The local account, its subscriptions, entitlements, and default assignment are removed. External authentication is untouched.
+TXT)]
 final class AccountsRemoveCommand extends Command
 {
     public function __construct(private readonly AccountService $accounts)
@@ -25,8 +27,7 @@ final class AccountsRemoveCommand extends Command
     {
         $this
             ->addArgument('id', InputArgument::REQUIRED, 'Local account identifier')
-            ->addOption('force', 'f', InputOption::VALUE_NONE, 'Remove without interactive confirmation')
-            ->setHelp('The local account, its subscriptions, entitlements, and default assignment are removed. External authentication is untouched.');
+            ->addOption('force', 'f', InputOption::VALUE_NONE, 'Remove without interactive confirmation');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

@@ -19,7 +19,7 @@ class Job2 implements JobInterface
     /**
      * @param DriverInterface<mixed, mixed> $driver
      */
-    public function __construct(private DriverInterface $driver) {}
+    public function __construct(private readonly DriverInterface $driver) {}
 
     public function __invoke($dataB): mixed
     {

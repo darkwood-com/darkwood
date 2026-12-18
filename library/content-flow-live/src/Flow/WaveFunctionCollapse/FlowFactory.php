@@ -18,11 +18,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 class FlowFactory
 {
     public function __construct(
-        private FlowFlowFactory $flowFactory,
+        private readonly FlowFlowFactory $flowFactory,
         #[Autowire('%kernel.project_dir%/assets')]
-        private string $assetsDir,
+        private readonly string $assetsDir,
         #[Autowire('%kernel.cache_dir%/wave_function_collapse')]
-        private string $cacheDir,
+        private readonly string $cacheDir,
     ) {}
 
     /**

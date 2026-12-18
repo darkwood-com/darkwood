@@ -11,10 +11,10 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Promise\PromiseInterface;
 
-final class ExperimentHandler
+final readonly class ExperimentHandler
 {
     public function __construct(
-        private readonly AsyncExecutionExperiment $experiment,
+        private AsyncExecutionExperiment $experiment,
     ) {
     }
 

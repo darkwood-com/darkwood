@@ -14,10 +14,10 @@ use Flow\Ip;
  * Parent orchestration facade: runs video generation through a composed Flow pipeline
  * (prepare → scenes → finalize) while preserving existing domain services and CLI entrypoints.
  */
-final class VideoGenerationOrchestrator implements VideoGenerationOrchestratorInterface
+final readonly class VideoGenerationOrchestrator implements VideoGenerationOrchestratorInterface
 {
     public function __construct(
-        private readonly VideoGenerationFlowFactory $flowFactory,
+        private VideoGenerationFlowFactory $flowFactory,
     ) {}
 
     /**

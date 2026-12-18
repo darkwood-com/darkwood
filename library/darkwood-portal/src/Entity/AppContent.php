@@ -30,11 +30,10 @@ class AppContent
 
     /**
      * Slug.
-     *
-     * @Gedmo\Slug(fields={"title"}, unique=false)
      */
     #[Assert\NotBlank]
     #[ORM\Column(type: Types::STRING, length: 255, nullable: false)]
+    #[Gedmo\Slug(fields: ['title'], unique: false)]
     protected string $slug;
 
     #[Assert\NotBlank]

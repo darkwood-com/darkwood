@@ -11,10 +11,10 @@ use React\Promise\PromiseInterface;
 /**
  * Runs a darkwood/flow graph under Framework X without stopping the shared ReactPHP loop.
  */
-final class EmbeddedReactFlowRunner
+final readonly class EmbeddedReactFlowRunner
 {
     public function __construct(
-        private readonly EmbeddedReactDriver $driver,
+        private EmbeddedReactDriver $driver,
     ) {
     }
 

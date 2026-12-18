@@ -16,35 +16,35 @@ use function sprintf;
  */
 final class ReplicateVideoModelPresets
 {
-    public const HAILUO = 'hailuo';
-    public const SEEDANCE = 'seedance';
+    public const string HAILUO = 'hailuo';
+    public const string SEEDANCE = 'seedance';
     /** Same model as {@see self::SEEDANCE} with vertical aspect ratio for short-form / reels. */
-    public const SEEDANCE_9_16 = 'seedance_9_16';
+    public const string SEEDANCE_9_16 = 'seedance_9_16';
     /** ByteDance Seedance 2.0 Fast on Replicate (see preset input for resolution defaults). */
-    public const SEEDANCE_2_FAST = 'seedance_2_fast';
+    public const string SEEDANCE_2_FAST = 'seedance_2_fast';
     /** Same model as {@see self::SEEDANCE_2_FAST} with vertical aspect ratio for short-form / reels. */
-    public const SEEDANCE_2_FAST_9_16 = 'seedance_2_fast_9_16';
-    public const P_VIDEO_DRAFT = 'p_video_draft';
+    public const string SEEDANCE_2_FAST_9_16 = 'seedance_2_fast_9_16';
+    public const string P_VIDEO_DRAFT = 'p_video_draft';
 
     /** CLI alias for {@see self::P_VIDEO_DRAFT} (`prunaai/p-video`). */
-    public const CLI_VIDEO_PVIDEO = 'pvideo';
+    public const string CLI_VIDEO_PVIDEO = 'pvideo';
 
     /** CLI alias for {@see self::SEEDANCE_2_FAST}. */
-    public const CLI_VIDEO_SEEDANCE_2_FAST = 'seedance2fast';
+    public const string CLI_VIDEO_SEEDANCE_2_FAST = 'seedance2fast';
 
     /** Defaults for {@see self::SEEDANCE} and {@see self::SEEDANCE_9_16} (`bytedance/seedance-1-lite`). */
-    private const SEEDANCE_DEFAULT_INPUT = [
+    private const array SEEDANCE_DEFAULT_INPUT = [
         'fps' => 24,
         'resolution' => '480p',
     ];
 
     /** Defaults for {@see self::SEEDANCE_2_FAST} and {@see self::SEEDANCE_2_FAST_9_16} (`bytedance/seedance-2.0-fast`). */
-    private const SEEDANCE_2_FAST_DEFAULT_INPUT = [
+    private const array SEEDANCE_2_FAST_DEFAULT_INPUT = [
         'resolution' => '480p',
     ];
 
     /** @var array<string, array{model: string, input: array<string, mixed>}> */
-    private const PRESETS = [
+    private const array PRESETS = [
         self::HAILUO => [
             'model' => 'minimax/hailuo-02-fast',
             'input' => [],

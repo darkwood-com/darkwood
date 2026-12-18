@@ -18,12 +18,12 @@ use Flow\FlowInterface;
 use Flow\Ip;
 use RuntimeException;
 
-final class LanguagePipelineFactory
+final readonly class LanguagePipelineFactory
 {
     public function __construct(
-        private readonly SalesCorpus $corpus,
-        private readonly TiktokenCounter $tokenizer,
-        private readonly FlowFactory $flowFactory = new FlowFactory(),
+        private SalesCorpus $corpus,
+        private TiktokenCounter $tokenizer,
+        private FlowFactory $flowFactory = new FlowFactory(),
     ) {}
 
     /**

@@ -12,12 +12,12 @@ final class Scene
     private array $assets = [];
 
     public function __construct(
-        private string $id,
-        private int $number,
-        private string $title,
-        private string $description = '',
-        private string $videoPrompt = '',
-        private string $narrationText = '',
+        private readonly string $id,
+        private readonly int $number,
+        private readonly string $title,
+        private readonly string $description = '',
+        private readonly string $videoPrompt = '',
+        private readonly string $narrationText = '',
         private ?float $duration = null,
         private SceneStatus $status = SceneStatus::Pending,
         private ?string $lastError = null,
