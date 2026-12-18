@@ -21,8 +21,6 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
-use function dirname;
-
 final class DarkwaarStandaloneConsentTest extends TestCase
 {
     #[TestWith(['darkwaar-native', 'http://127.0.0.1:49153/auth-return', 'http://127.0.0.1:*'])]
@@ -33,10 +31,10 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $csrf->expects(self::atLeastOnce())->method('getToken')->with('darkwaar-game')->willReturn(new CsrfToken('darkwaar-game', 'fixture'));
         $csrf->method('isTokenValid')->willReturnCallback(static fn (CsrfToken $token): bool => $token->getValue() === 'fixture');
         $csrf->expects(self::once())->method('removeToken')->with('darkwaar-game');
-        $stack = new RequestStack();
-        $twig = new Environment(new FilesystemLoader(dirname(__DIR__) . '/templates'));
+        $twig = new Environment(new FilesystemLoader(__DIR__ . '/../templates'));
         $twig->addFunction(new TwigFunction('asset', static fn (string $path): string => $path));
         $twig->addFunction(new TwigFunction('encore_entry_link_tags', static fn (string $entry): string => '<link rel="stylesheet" href="/build/' . $entry . '.css">', ['is_safe' => ['html']]));
+        $stack = new RequestStack([Request::create('/authorize')]);
         $subscriber = new OidcAuthorizationSubscriber(
             self::createStub(UserRepository::class),
             $stack,
@@ -52,7 +50,6 @@ final class DarkwaarStandaloneConsentTest extends TestCase
         $client = new Client('Darkwaar Native', $clientId, null);
         $scopes = [new Scope('profile'), new Scope('entitlements')];
 
-        $stack->push(Request::create('/authorize'));
         $event = new AuthorizationRequestResolveEvent($request, $scopes, $client, $user);
         $subscriber->onAuthorizationRequestResolve($event);
         $response = $event->getResponse();

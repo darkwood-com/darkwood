@@ -16,7 +16,7 @@ class AdminTest extends CommonWebTestCase
     }
 
     #[DataProvider('provideLocalPageUrlCases')]
-    public function testLocalPageUrl($url): void
+    public function testLocalPageUrl(string $url): void
     {
         $this->assertLocalPageUrl($url);
     }
@@ -49,7 +49,7 @@ class AdminTest extends CommonWebTestCase
             ['/de', '/de/login'],
         ]);
 
-        $flattenedUrls = array_map(static fn ($url) => $url[0], $urls);
+        $flattenedUrls = array_map(static fn (array $url) => $url[0], $urls);
 
         return array_combine($flattenedUrls, $urls);
     }

@@ -21,13 +21,12 @@ final class BlogArticleCardsTest extends TestCase
         $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         $db->executeStatement('CREATE TABLE darkwood_portal_article (id INTEGER, created TEXT, is_premium INTEGER)');
         $db->executeStatement('CREATE TABLE darkwood_portal_article_translation (article_id INTEGER, active INTEGER, locale TEXT, title TEXT, slug TEXT, content TEXT, image_name TEXT)');
-        $stack = new RequestStack();
         $request = Request::create('/');
-        $stack->push($request);
+        $stack = new RequestStack([$request]);
         $request->attributes->set('slug', 'self');
         $embeds = new DarkwoodEmbedExtension(new Translator('fr'), self::createStub(AssetMapperInterface::class));
         $renderer = new ArticleMarkdown($embeds, new BlogArticleCards($db, $stack, $embeds));
-        $block = static fn (int $id) => "~~~darkwood-embed\n" . json_encode(['type' => 'blog-article', 'id' => $id]) . "\n~~~\n\n";
+        $block = static fn (int $id): string => "~~~darkwood-embed\n" . json_encode(['type' => 'blog-article', 'id' => $id]) . "\n~~~\n\n";
         foreach (range(1, 7) as $id) {
             $db->insert('darkwood_portal_article', ['id' => $id, 'created' => $id === 4 ? '2099-01-01' : '2026-01-01', 'is_premium' => (int) ($id === 5)]);
             foreach (['fr', 'de', 'en'] as $lang) {

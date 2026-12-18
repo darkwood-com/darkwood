@@ -24,7 +24,7 @@ final class ApiContractTest extends WebTestCase
         $category = $skills[0]['category'];
         $client->request('GET', $base . 'hello_skills', ['category' => $category], server: ['HTTP_ACCEPT' => 'application/json']);
         self::assertResponseIsSuccessful();
-        self::assertJsonStringEqualsJsonString(json_encode(array_values(array_filter($skills, static fn ($s) => $s['category'] === $category)), JSON_THROW_ON_ERROR), $client->getResponse()->getContent());
+        self::assertJsonStringEqualsJsonString(json_encode(array_values(array_filter($skills, static fn (array $s): bool => $s['category'] === $category)), JSON_THROW_ON_ERROR), $client->getResponse()->getContent());
 
         $client->request('GET', $base . 'hello_skills?category=does-not-exist', server: ['HTTP_ACCEPT' => 'application/json']);
         self::assertJsonStringEqualsJsonString('[]', $client->getResponse()->getContent());

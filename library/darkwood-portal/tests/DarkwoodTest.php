@@ -7,7 +7,6 @@ namespace App\Tests;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-use function dirname;
 use function sprintf;
 
 class DarkwoodTest extends CommonWebTestCase
@@ -20,7 +19,7 @@ class DarkwoodTest extends CommonWebTestCase
 
     public function testLlmsTxtExistsAndContainsExpectedContent(): void
     {
-        $path = dirname(__DIR__) . '/public/llms.txt';
+        $path = __DIR__ . '/../public/llms.txt';
 
         self::assertFileExists($path, 'public/llms.txt should exist');
         $contents = (string) file_get_contents($path);

@@ -181,16 +181,15 @@ final class DarkwoodMcpForwarderTest extends TestCase
 
     private function forwarder(Request $request, ?User $user = null, int $status = 200, array $payload = []): DarkwoodMcpForwarderService
     {
-        $stack = new RequestStack();
-        $stack->push($request);
+        $stack = new RequestStack([$request]);
         $router = self::createStub(RouterInterface::class);
         $router->method('generate')->willReturn('/api/darkwood/state');
         $storage = new TokenStorage();
-        if (null !== $user) {
+        if ($user instanceof User) {
             $storage->setToken(new UsernamePasswordToken($user, 'main', ['ROLE_USER']));
         }
         $kernel = self::createStub(HttpKernelInterface::class);
-        $kernel->method('handle')->willReturnCallback(static function (Request $sub, int $type) use ($status, $payload, $request) {
+        $kernel->method('handle')->willReturnCallback(static function (Request $sub, int $type) use ($status, $payload, $request): JsonResponse {
             self::assertSame(HttpKernelInterface::SUB_REQUEST, $type);
             self::assertTrue($sub->attributes->get(DarkwoodMcpForwarderService::FORWARDED_ATTRIBUTE));
             self::assertSame('api.darkwood.localhost', $sub->getHost());
