@@ -235,19 +235,6 @@
     "sylius/mailer-bundle": {
         "version": "v2.1.0"
     },
-    "sylius/mollie-plugin": {
-        "version": "3.0",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "main",
-            "version": "3.0",
-            "ref": "0d6cb3727d3319b0091cd9d57a08f3f28f179fa9"
-        },
-        "files": [
-            "config/packages/sylius_mollie.yaml",
-            "config/routes/sylius_mollie.yaml"
-        ]
-    },
     "sylius/paypal-plugin": {
         "version": "2.0",
         "recipe": {

@@ -30,7 +30,6 @@
         "league/commonmark": "^2.7",
         "psr/http-factory": "^1.1",
         "sentry/sentry-symfony": "^5.17",
-        "sylius/mollie-plugin": "^3.6",
         "sylius/paypal-plugin": "^2.2",
         "sylius/sylius": "^2.3.4",
         "symfony/asset-mapper": "8.2.*",
@@ -41,7 +40,8 @@
         "symfony/string": "8.2.*",
         "twig/extra-bundle": "^3.21",
         "twig/markdown-extra": "^3.21",
-        "web-token/jwt-library": "^4.3.1"
+        "web-token/jwt-library": "^4.3.1",
+        "willdurand/js-translation-bundle": "^8.0"
     },
     "require-dev": {
         "dbrekelmans/bdi": "^1.3",

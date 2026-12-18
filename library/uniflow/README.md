@@ -85,8 +85,8 @@ installing Composer dependencies. Check SVG styles and the error renderer.
 
 ### Sylius and PHP 8.6
 
-Uniflow requires Sylius 2.3.4 or newer in the 2.x series, Mollie 3.6+
-within 3.x and PayPal 2.2+ within 2.x. Keep Twig Hooks and Twig Extra
+Uniflow requires Sylius 2.3.4 or newer in the 2.x series
+and PayPal 2.2+ within 2.x. Keep Twig Hooks and Twig Extra
 within the ranges supported by Sylius. Use Composer to resolve them together.
 
 ResourceBundle 1.14.3 calls the deprecated `spl_object_hash()` when caching
@@ -128,3 +128,11 @@ both deprecations. Run `php tests/payum-compat.php` and
 mutations and HTTP factories. The ArrayAccess bridge snapshots input at
 construction and forwards writes and unsets. Do not mutate the source
 independently while using the wrapper.
+
+### Existing installations
+
+Apply migration App\Version20261218053000 before switching to the build
+without Mollie. It supplies the former default for abandoned_email when
+creating carts. Keep legacy columns and tables through the rollback window.
+Do not apply a destructive schema diff. Restore the previous application
+and assets before reverting the migration.

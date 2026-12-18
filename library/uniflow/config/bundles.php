@@ -48,7 +48,6 @@ use Sylius\Bundle\TaxonomyBundle\SyliusTaxonomyBundle;
 use Sylius\Bundle\ThemeBundle\SyliusThemeBundle;
 use Sylius\Bundle\UiBundle\SyliusUiBundle;
 use Sylius\Bundle\UserBundle\SyliusUserBundle;
-use Sylius\MolliePlugin\SyliusMolliePlugin;
 use Sylius\PayPalPlugin\SyliusPayPalPlugin;
 use Sylius\TwigExtra\Symfony\SyliusTwigExtraBundle;
 use Sylius\TwigHooks\SyliusTwigHooksBundle;
@@ -129,7 +128,6 @@ return [
     FOSRestBundle::class => ['all' => true],
     SyliusPayPalPlugin::class => ['all' => true],
     BazingaJsTranslationBundle::class => ['all' => true],
-    SyliusMolliePlugin::class => ['all' => true],
     DoctrineFixturesBundle::class => ['dev' => true, 'test' => true],
     MakerBundle::class => ['dev' => true],
 ];
