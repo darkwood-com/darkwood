@@ -126,7 +126,7 @@ final readonly class DarkwoodPortalMcp
             }
             $translation = $article->getOneTranslation($language);
             $created = $article->getCreated()?->getTimestamp();
-            if (!$translation->getActive() || !$this->contains($translation->getTitle() . ' ' . (string) $translation->getContent(), $query)
+            if (!$translation->getActive() || !$this->contains($translation->getTitle() . ' ' . $translation->getContent(), $query)
                 || ($after !== null && ($created === null || $created < $after))) {
                 continue;
             }

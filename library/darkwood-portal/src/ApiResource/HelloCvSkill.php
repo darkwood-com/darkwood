@@ -17,14 +17,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/hello_skills',
             openapi: new Operation(security: []),
-            description: 'List CV skills ordered by category and name.',
-            parameters: [
-                'category' => new QueryParameter(schema: ['type' => 'string'], description: 'Exact category, case-sensitive.'),
-            ],
             paginationEnabled: false,
+            description: 'List CV skills ordered by category and name.',
             security: "is_granted('PUBLIC_ACCESS')",
             name: 'api_hello_skills_get_collection',
             provider: HelloCvSkillsProvider::class,
+            parameters: [
+                'category' => new QueryParameter(schema: ['type' => 'string'], description: 'Exact category, case-sensitive.'),
+            ],
         ),
     ],
     normalizationContext: ['groups' => ['cv:read']],

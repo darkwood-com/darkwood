@@ -21,11 +21,7 @@ use Doctrine\ORM\Mapping as ORM;
     operations: [
         new Post(
             uriTemplate: '/article_reactions',
-            security: "is_granted('ROLE_USER')",
-            input: ArticleReactionInput::class,
-            read: false,
             openapi: new Operation(
-                summary: 'Add a reaction as the authenticated user. Repeating it keeps it active.',
                 responses: [
                     '201' => new Response('Reaction summary', new ArrayObject([
                         'application/json' => ['schema' => self::SUMMARY],
@@ -36,7 +32,11 @@ use Doctrine\ORM\Mapping as ORM;
                     '403' => new Response('User role required'),
                     '404' => new Response('Unknown article'),
                 ],
+                summary: 'Add a reaction as the authenticated user. Repeating it keeps it active.',
             ),
+            security: "is_granted('ROLE_USER')",
+            input: ArticleReactionInput::class,
+            read: false,
             name: 'api_article_reactions_create',
             processor: ArticleReactionProcessor::class,
         ),

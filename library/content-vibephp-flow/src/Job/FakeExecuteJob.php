@@ -66,7 +66,7 @@ final readonly class FakeExecuteJob implements JobInterface
         }
 
         for ($i = 0; $i < 500; ++$i) {
-            hash('sha256', $source.(string) $i);
+            hash('sha256', $source.$i);
         }
 
         $response = new VibeResponse($status, $headers, $body, $includeCount, $routeMatches);

@@ -71,8 +71,7 @@ final class AppBootstrap
             $ip = new Ip(new PublishDraftPayload($topic, $draft, $notes, $action));
             $flow($ip);
             $flow->await();
-            $data = $ip->data;
-            return $data;
+            return $ip->data;
         };
 
         $mcpServer = new McpServer();

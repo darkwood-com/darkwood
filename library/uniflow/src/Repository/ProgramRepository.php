@@ -11,8 +11,6 @@ use App\Entity\User\ShopUser as User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-use function count;
-
 /**
  * @extends \Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository<\App\Entity\Program>
  */
@@ -86,7 +84,6 @@ class ProgramRepository extends ServiceEntityRepository
         }
 
         $paths = explode('/', $path);
-        $level = count($paths);
 
         $slug = array_pop($paths);
 

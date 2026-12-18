@@ -12,10 +12,10 @@ use App\State\EditorialArticleProcessor;
     operations: [
         new Post(
             uriTemplate: '/creator-articles',
+            description: 'Administrative upsert by generation_id. Supply translations or patch an existing cover or video.',
             security: "is_granted('ROLE_ADMIN')",
             read: false,
             deserialize: false,
-            description: 'Administrative upsert by generation_id. Supply translations or patch an existing cover or video.',
             name: 'api_creator_articles_create',
             processor: EditorialArticleProcessor::class,
         ),

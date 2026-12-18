@@ -18,8 +18,8 @@ use App\State\Provider\PublicReadingProvider;
             'offset' => new QueryParameter(schema: ['type' => 'integer', 'minimum' => 0]),
             'limit' => new QueryParameter(schema: ['type' => 'integer', 'minimum' => 1, 'maximum' => 24]),
             'type' => new QueryParameter(schema: ['type' => 'string', 'enum' => ['manual', 'auto', 'release', 'watch', 'creator']]),
-            'tag' => new QueryParameter(description: 'Public tag id', schema: ['type' => 'integer']),
-            'ids' => new QueryParameter(description: 'Revalidate up to 24 previously downloaded article ids, comma separated', schema: ['type' => 'string']),
+            'tag' => new QueryParameter(schema: ['type' => 'integer'], description: 'Public tag id'),
+            'ids' => new QueryParameter(schema: ['type' => 'string'], description: 'Revalidate up to 24 previously downloaded article ids, comma separated'),
         ]),
         new Get(uriTemplate: '/public/products/{id}', requirements: ['id' => '[a-z][a-z0-9-]*'], name: 'public_product'),
         new GetCollection(uriTemplate: '/public/products', name: 'public_products', parameters: [

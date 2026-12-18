@@ -37,16 +37,16 @@ use Symfony\Component\Serializer\Attribute\Groups;
         paginationItemsPerPage: 30,
         parameters: [
             'type' => new QueryParameter(
-                description: 'Exact editorial type.',
                 schema: ['type' => 'string', 'enum' => [ArticleType::Manual->value, ArticleType::Auto->value, ArticleType::Watch->value, ArticleType::Release->value, ArticleType::Creator->value]],
                 filter: new ExactFilter(),
+                description: 'Exact editorial type.',
             ),
         ],
     ),
     new Post(security: "is_granted('ROLE_ADMIN')"),
     new Patch(security: "is_granted('ROLE_ADMIN')"),
     // Update the stored article instead of replacing it: read-only fields such as created stay set (DARKWOOD-COM-PH).
-    new Put(security: "is_granted('ROLE_ADMIN')", denormalizationContext: ['groups' => ['article:write'], SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => true], extraProperties: ['standard_put' => false]),
+    new Put(denormalizationContext: ['groups' => ['article:write'], SerializerContextBuilderInterface::ASSIGN_OBJECT_TO_POPULATE => true], security: "is_granted('ROLE_ADMIN')", extraProperties: ['standard_put' => false]),
     new Delete(security: "is_granted('ROLE_ADMIN')"),
 ], normalizationContext: ['groups' => ['article:read']], denormalizationContext: ['groups' => ['article:write']], security: "is_granted('ROLE_USER')", mcp: [
     'list_articles' => new McpToolCollection(

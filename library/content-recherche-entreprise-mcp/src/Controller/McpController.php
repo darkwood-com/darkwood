@@ -144,7 +144,6 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
     private function callTool(array $params): array
     {
         $name = $params['name'] ?? null;
-        $arguments = $params['arguments'] ?? [];
 
         return match ($name) {
             'list_commands' =>  $this->callCommand(),

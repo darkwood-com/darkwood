@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector;
 use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
@@ -18,12 +19,17 @@ if ('darkwood/flow' === ($composer['name'] ?? null)) {
     // OpenSwoole requires the timer ID, even when extension reflection reports zero arguments.
     $skip[RemoveExtraParametersRector::class] = ['*/src/Driver/SwooleDriver.php'];
 }
+// Doctrine can hydrate entities without calling their constructors.
+$skip[RemoveDefaultValueFromAssignedPropertyRector::class] = ['*/src/Entity/*'];
 $config = RectorConfig::configure()
     ->withCache(cacheDirectory: sys_get_temp_dir() . '/navi-rector-' . hash('sha256', $profile . ':' . getcwd()))
     ->withSkip($skip)
     ->withoutParallel()
 ;
 
+if (isset($profiles['sets'][$profile])) {
+    return $config->withPreparedSets(...[$profiles['sets'][$profile] => true]);
+}
 if (isset($profiles['groups'][$profile])) {
     return $config->withRules($profiles['groups'][$profile]);
 }
@@ -31,7 +37,7 @@ if ('safe' === $profile) {
     return $config->withRules($profiles['safe']);
 }
 if (in_array($profile, ['experimental', 'combined'], true)) {
-    $config->withPreparedSets(...$profiles['experimental']);
+    $config->withPreparedSets(...array_fill_keys($profiles['sets'], true));
     if ('experimental' === $profile) {
         return $config;
     }

@@ -132,7 +132,7 @@ PROMPT;
     {
         $parts = [
             'Exception: ' . $context->class,
-            'Line: ' . (string) $context->line,
+            'Line: ' . $context->line,
         ];
 
         if ($this->includeTrace && $context->trace !== '') {

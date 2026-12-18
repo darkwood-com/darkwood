@@ -146,6 +146,13 @@ Use --all in place of the card for the full inventory.
 | compact | Replace literal compact calls with explicit arrays | Blocking, read-only |
 | null-defaults | Omit redundant null arguments with a null default | Blocking, read-only |
 | property-parameters | Infer parameter types from typed properties | Blocking, read-only |
+| variables | Inline immediate returns and remove unused assignments | Blocking, read-only |
+| property-defaults | Remove defaults assigned in constructors outside src/Entity | Blocking, read-only |
+| named-arguments | Order named arguments by signature | Blocking, read-only |
+| concatenation | Remove redundant casts during concatenation | Blocking, read-only |
+| set-code-quality | Full Rector codeQuality set | Advisory |
+| set-dead-code | Full Rector deadCode set | Advisory |
+| set-type-declarations | Full Rector typeDeclarations set | Advisory |
 | experimental | Code quality, dead code and type declarations | Advisory |
 | combined | Standard and experimental in one Rector run | Advisory. Compare interactions with a clean standard run before promoting a rule. |
 
@@ -156,6 +163,11 @@ Keep the lists disjoint. Check that the combined prepared sets still cover the
 standard list after a lock update with Rector's list-rules command.
 Review attribute argument order when using reflection, closure return paths
 and array types before accepting changes. Check return covariance, subclasses, scalar coercion and callback input types.
+Inspect a full [Rector set](https://getrector.com/documentation/set-lists) with
+`--profile=set-dead-code` or `--rector-profile=set-dead-code` before promoting
+individual rules. Check call evaluation order, side effects of unused expressions
+and hydration without constructors. Keep external method parameters compatible.
+
 For example, run `--profile=null-defaults` or `--rector-profile=property-parameters`
 to review a P8 group separately. Verify argument counts, named arguments,
 nullable setters, inherited methods and any consumers outside the repository.

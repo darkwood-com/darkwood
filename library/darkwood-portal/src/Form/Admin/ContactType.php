@@ -22,7 +22,6 @@ class ContactType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $locale = $options['locale'];
         $builder->add('email', TextType::class, ['required' => false]);
         $builder->add('website', TextType::class, ['required' => false]);
         $builder->add('content', TextareaType::class, ['required' => false]);

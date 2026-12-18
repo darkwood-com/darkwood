@@ -26,7 +26,7 @@ class CarbonImageJob implements JobInterface
     private const string CARBON_CUSTOM_THEME = 'custom';
 
     /** @var array<string, mixed> */
-    private array $config = [];
+    private array $config;
 
     /** @var array<string, string> */
     private array $keyMap = [

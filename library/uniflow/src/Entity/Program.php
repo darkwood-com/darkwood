@@ -41,8 +41,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     new Put(
         openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
         security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
-        allowCreate: false,
         extraProperties: ['standard_put' => false],
+        allowCreate: false,
     ),
     new Delete(
         openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),

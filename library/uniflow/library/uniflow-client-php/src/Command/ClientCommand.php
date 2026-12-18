@@ -55,7 +55,6 @@ class ClientCommand extends Command
         // Get identifier and command args
         $api = new Api($this->environment, $this->apiKey);
         $identifier = $input->getArgument('identifier');
-        $commandArgs = $input->getArgument('command_args');
 
         // Fetch program data
         $response = $api->endpoint('program');

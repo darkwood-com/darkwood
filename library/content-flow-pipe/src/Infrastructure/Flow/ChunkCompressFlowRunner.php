@@ -30,7 +30,7 @@ final readonly class ChunkCompressFlowRunner
         $collector = new ChunkMergeCollector();
 
         $flow = (new FlowFactory())->create(function () use ($compressStep, $collector): Generator {
-            $flow = yield [
+            return yield [
                 new ClosureJob(function (ChunkTask $task) use ($compressStep, $collector): ChunkTask {
                     $compressed = $compressStep->applyToChunk($task->content);
                     $collector->store($task->index, $compressed);
@@ -40,8 +40,6 @@ final readonly class ChunkCompressFlowRunner
                 null,
                 new MaxIpStrategy(4),
             ];
-
-            return $flow;
         }, ['driver' => $this->driver]);
 
         foreach ($context->chunks as $index => $chunk) {

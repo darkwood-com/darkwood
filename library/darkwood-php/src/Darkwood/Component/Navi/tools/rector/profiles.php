@@ -10,6 +10,8 @@ use Rector\CodeQuality\Rector\Class_\RemoveReadonlyPropertyVisibilityOnReadonlyC
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
 use Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector;
 use Rector\CodeQuality\Rector\FuncCall\RemoveSoleValueSprintfRector;
+use Rector\CodeQuality\Rector\FuncCall\SortCallLikeNamedArgsRector;
+use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\CodeQuality\Rector\Identical\SimplifyBoolIdenticalTrueRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
@@ -19,6 +21,7 @@ use Rector\CodeQuality\Rector\Ternary\SimplifyTautologyTernaryRector;
 use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
+use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveNullTagValueNodeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
@@ -26,9 +29,11 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessUnionReturnDocblockRector;
 use Rector\DeadCode\Rector\Closure\RemoveUnusedClosureVariableUseRector;
+use Rector\DeadCode\Rector\Concat\RemoveConcatAutocastRector;
 use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\Foreach_\RemoveUnusedForeachKeyRector;
 use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
+use Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\Doctrine\Bundle230\Rector\Class_\AddAnnotationToRepositoryRector;
 use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
@@ -181,6 +186,19 @@ return [
         'property-parameters' => [
             AddParamTypeFromPropertyTypeRector::class,
         ],
+        'variables' => [
+            SimplifyUselessVariableRector::class,
+            RemoveUnusedVariableAssignRector::class,
+        ],
+        'property-defaults' => [
+            RemoveDefaultValueFromAssignedPropertyRector::class,
+        ],
+        'named-arguments' => [
+            SortCallLikeNamedArgsRector::class,
+        ],
+        'concatenation' => [
+            RemoveConcatAutocastRector::class,
+        ],
     ],
     'reviewed' => [
         ArrowFunctionDelegatingCallToFirstClassCallableRector::class,
@@ -231,5 +249,9 @@ return [
         ReturnNeverTypeRector::class,
         ExplicitPublicClassMethodRector::class,
     ],
-    'experimental' => ['codeQuality' => true, 'deadCode' => true, 'typeDeclarations' => true],
+    'sets' => [
+        'set-code-quality' => 'codeQuality',
+        'set-dead-code' => 'deadCode',
+        'set-type-declarations' => 'typeDeclarations',
+    ],
 ];

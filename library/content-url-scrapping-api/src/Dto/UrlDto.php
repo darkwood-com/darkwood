@@ -18,7 +18,6 @@ use Symfony\Component\Validator\Constraints as Assert;
         inputFormats: ['json' => ['application/json'], 'jsonld' => ['application/ld+json']],
         outputFormats: ['json' => ['application/json']],
         status: 200,
-        description: 'Summarize a public HTTP(S) page and return the URL, summary and tags.',
         cacheHeaders: ['public' => false, 'no_store' => true],
         openapi: new Operation(
             responses: [
@@ -33,6 +32,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             summary: 'Summarize a public page',
             security: [],
         ),
+        description: 'Summarize a public HTTP(S) page and return the URL, summary and tags.',
         output: Summary::class,
         processor: ScrapeUrl::class,
     ),

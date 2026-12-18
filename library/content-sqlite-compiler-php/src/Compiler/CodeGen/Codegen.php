@@ -155,7 +155,7 @@ final class Codegen
     private int $vaSaveAreaOffset = 0;
 
     /** @var array<string, int> */
-    private array $enumConstants = [];
+    private array $enumConstants;
 
     /**
      * @var list<array{label: string, type: CType, init: Expr}>

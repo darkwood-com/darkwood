@@ -38,7 +38,7 @@ if (!$apply) {
         if (in_array($arg, ['--json', '--strict'], true)) {
             continue;
         }
-        if ($selected || !str_starts_with($arg, '--profile=') || !in_array(substr($arg, 10), ['standard', 'upgrade', 'reviewed', 'safe', 'experimental', 'combined', ...array_keys($profiles['groups'])], true)) {
+        if ($selected || !str_starts_with($arg, '--profile=') || !in_array(substr($arg, 10), ['standard', 'upgrade', 'reviewed', 'safe', 'experimental', 'combined', ...array_keys($profiles['groups']), ...array_keys($profiles['sets'])], true)) {
             throw new InvalidArgumentException('Choose one read-only --profile or use --apply-safe alone');
         }
         $profile = substr($arg, 10);
@@ -47,7 +47,7 @@ if (!$apply) {
 }
 // Set the child configuration explicitly, even when the parent environment is untrusted.
 putenv('NAVI_RECTOR_PROFILE=' . $profile);
-$advisory = in_array($profile, ['experimental', 'combined'], true);
+$advisory = isset($profiles['sets'][$profile]) || in_array($profile, ['experimental', 'combined'], true);
 if (!is_file('vendor/autoload.php') || !is_file('composer.json')) {
     throw new RuntimeException('Install project dependencies before analysis');
 }

@@ -29,7 +29,7 @@ final class NormalizeOrderTransformer implements Transformer
             $hash = (string) $row->get('id');
 
             for ($i = 0; $i < 1000; ++$i) {
-                $hash = hash('sha256', $hash.$email.(string) $amount);
+                $hash = hash('sha256', $hash.$email.$amount);
             }
 
             $transformed[] = $row

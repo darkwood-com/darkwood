@@ -22,7 +22,7 @@ final class DarkwoodShowreelDirector
     /**
      * @var array<string, array{start: float, end: float, index: string, label: string}>
      */
-    private array $phases = [];
+    private array $phases;
 
     private float $elapsed = 0.0;
     private bool $paused = false;
@@ -114,13 +114,13 @@ final class DarkwoodShowreelDirector
                 flex: 3,
             ),
             '.scene-panel' => new Style(
-                direction: Direction::Vertical,
-                gap: 1,
-                flex: 2,
                 padding: Padding::from([1]),
                 border: Border::all(1, 'rounded', '#3d3423'),
                 background: '#11161b',
+                direction: Direction::Vertical,
+                gap: 1,
                 verticalAlign: VerticalAlign::Center,
+                flex: 2,
             ),
             '.eyebrow' => new Style(
                 color: '#c9a86a',
@@ -150,8 +150,8 @@ final class DarkwoodShowreelDirector
             '.visualizer' => new Style(
                 padding: Padding::from([0, 1]),
                 border: Border::all(1, 'rounded', '#3d3423'),
-                color: '#c9a86a',
                 background: '#0a0d10',
+                color: '#c9a86a',
             ),
             '.footer' => new Style(
                 direction: Direction::Vertical,

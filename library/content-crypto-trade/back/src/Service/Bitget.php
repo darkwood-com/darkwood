@@ -59,9 +59,7 @@ class Bitget
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headerArray);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-
-        $output = curl_exec($ch);
-        return $output;
+        return curl_exec($ch);
     }
 
     public function doPost($url, $data): string|bool
@@ -76,8 +74,7 @@ class Bitget
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headerArray);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 10);
-        $output = curl_exec($curl);
-        return $output;
+        return curl_exec($curl);
     }
 
     public function getHead($method, $requestPath, $body): array
@@ -92,7 +89,7 @@ class Bitget
         $headerArray[0] = "Content-type:application/json;";
         $headerArray[1] = "ACCESS-KEY:" . $this->apiKey;
         $headerArray[2] = "ACCESS-SIGN:" . $sign;
-        $headerArray[3] = "ACCESS-TIMESTAMP:" . (string)$timestamp;
+        $headerArray[3] = "ACCESS-TIMESTAMP:" . $timestamp;
         $headerArray[4] = "ACCESS-PASSPHRASE:" . $this->passphrase;
         return $headerArray;
     }
@@ -140,9 +137,9 @@ class Bitget
     public static function getSign($timestamp, $method, $requestPath, $body, $apiSecret): string
     {
         if ($body != null) {
-            $message = (string)$timestamp . strtoupper($method) . $requestPath . (string)$body;
+            $message = $timestamp . strtoupper($method) . $requestPath . $body;
         } else {
-            $message = (string)$timestamp . strtoupper($method) . $requestPath;
+            $message = $timestamp . strtoupper($method) . $requestPath;
         }
 
         return base64_encode(hash_hmac('sha256', $message, $apiSecret, true));
@@ -152,9 +149,9 @@ class Bitget
     {
         $rsaUtil = new RsaUtil(null, $apiSecret);
         if ($body != null) {
-            $message = (string)$timestamp . strtoupper($method) . $requestPath . (string)$body;
+            $message = $timestamp . strtoupper($method) . $requestPath . $body;
         } else {
-            $message = (string)$timestamp . strtoupper($method) . $requestPath;
+            $message = $timestamp . strtoupper($method) . $requestPath;
         }
 
 //        print_r("fuck rsa\n");

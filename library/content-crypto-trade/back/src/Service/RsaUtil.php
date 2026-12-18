@@ -147,8 +147,7 @@ class RsaUtil
     public function verify($data, $sign): int|false
     {
         $pub_id = openssl_get_publickey($this->public_key);
-        $res = openssl_verify($data, base64_decode($sign), $pub_id, self::RSA_ALGORITHM_SIGN);
-        return $res;
+        return openssl_verify($data, base64_decode($sign), $pub_id, self::RSA_ALGORITHM_SIGN);
     }
 
 }

@@ -28,7 +28,6 @@ class PageType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $locale = $options['locale'];
         $builder->add('ref', TextType::class);
         $builder->add('site', EntityType::class, ['class' => Site::class]);
         $builder->addEventListener(FormEvents::POST_SET_DATA, static function (FormEvent $event): void {

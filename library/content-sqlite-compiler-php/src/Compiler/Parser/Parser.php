@@ -510,7 +510,7 @@ final class Parser
      */
     private function parseTypedef(): TypedefDecl
     {
-        $loc = $this->advance()->loc;
+        $this->advance();
         [$baseType] = $this->parseDeclSpecifiers();
         $firstDecl = null;
 

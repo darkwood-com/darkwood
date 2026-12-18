@@ -47,11 +47,11 @@ final class InMemoryModelCatalogRepository implements ModelCatalogRepositoryInte
                 ['text'],
                 ['tool_call'],
                 family: 'gpt',
+                limitMaxOutput: 128_000,
                 reasoningEnabled: false,
                 toolCallEnabled: true,
                 structuredOutput: true,
                 openWeights: false,
-                limitMaxOutput: 128_000,
             ),
             new ModelCatalogEntry(
                 new ModelId('mistralai/mistral-small-3.2'),
@@ -62,10 +62,10 @@ final class InMemoryModelCatalogRepository implements ModelCatalogRepositoryInte
                 ['text'],
                 ['tool_call'],
                 family: 'mistral-small',
+                limitMaxOutput: 32_768,
                 reasoningEnabled: false,
                 toolCallEnabled: true,
                 openWeights: true,
-                limitMaxOutput: 32_768,
             ),
         ];
     }

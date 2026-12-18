@@ -32,8 +32,7 @@ class Actions
         if ($response->getStatusCode() !== 200) {
             return null;
         }
-        $result = $response->toArray();
-        return $result;
+        return $response->toArray();
     }
 
     /**
@@ -62,8 +61,7 @@ class Actions
         if ($response->getStatusCode() !== 200) {
             return null;
         }
-        $result = $response->toArray();
-        return $result;
+        return $response->toArray();
     }
 
     /**
@@ -112,7 +110,6 @@ class Actions
         if ($response->getStatusCode() !== 200) {
             return null;
         }
-        $result = $response->toArray();
-        return $result;
+        return $response->toArray();
     }
 }
