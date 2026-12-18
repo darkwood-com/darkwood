@@ -23,12 +23,13 @@ use function is_string;
 
 final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeRendererInterface
 {
-    public const string FRAME_POLICY = 'frame-src https://blog.darkwood.com https://slide.darkwood.com https://page.darkwood.com/cards/ https://flow.darkwood.com/docs/ https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
+    public const string FRAME_POLICY = 'frame-src https://blog.darkwood.com https://slide.darkwood.com https://page.darkwood.com/cards/ https://flow.darkwood.com/docs/ https://itch.io/embed-upload/ https://darkwaar.com https://heroclip.darkwood.com https://djmatyo91.darkwood.com https://podcast.darkwood.com/embed/episodes/ https://uniflow.io https://geo.darkwood.com https://job.darkwood.com ' . self::YOUTUBE_EMBED_URL . "; object-src 'none'";
     private const string YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/';
 
     private const array PRODUCTS = [
         'game' => ['Darkwaar', 'darkwaar.com', 'games', '[a-z0-9]+(?:-[a-z0-9]+)*', 'assets/docs/(?:blog|games)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)'],
         'clip' => ['HeroClip', 'heroclip.darkwood.com', 'clips', '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', 'media/clips/[a-z0-9-]+/thumbnail\.(?:jpe?g|webp|png)'],
+        'podcast' => ['Podcast', 'podcast.darkwood.com', '(?:(?:fr|de)/)?', '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', null, 'embed/episodes'],
         'set' => ['DJ Matyo', 'djmatyo91.darkwood.com', 'sets', '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', 'covers/[a-zA-Z0-9_-]+\.(?:svg|png|jpe?g|webp)'],
         'workflow' => ['Uniflow', 'uniflow.io', 'feed/public', '[a-z0-9]+(?:-[a-z0-9]+)*', 'assets/images/[A-Za-z0-9_-]+\.(?:svg|png|jpe?g|webp)', 'embed/flows'],
         'map' => ['Geo', 'geo.darkwood.com', 'maps', '[a-z0-9]+(?:-[a-z0-9]+)*', 'covers/[a-z0-9-]+\.svg'],
@@ -39,6 +40,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         'game' => 'darkwaar.svg',
         'clip' => 'heroclip.svg',
         'set' => 'djmatyo.svg',
+        'podcast' => 'podcast.svg',
         'workflow' => 'uniflow.svg',
         'map' => 'geo.svg',
         'job' => 'job.svg',
@@ -95,10 +97,14 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
         [$product, $host, $path, $id, $coverPath] = self::PRODUCTS[$type];
         $embedPath = self::PRODUCTS[$type][5] ?? 'embed/' . $path;
         $origin = 'https://' . $host;
-        $inputPath = $type === 'map' ? '(?:maps|cards)' : $path;
+        $inputPath = match ($type) {
+            'map' => '(?:maps|cards)/',
+            'podcast' => $path,
+            default => $path . '/',
+        };
         $url = $data['url'] ?? null;
         $title = $data['title'] ?? null;
-        if (!is_string($url) || preg_match('~\A' . preg_quote($origin, '~') . '/' . $inputPath . '/(' . $id . ')\z~', $url, $matches) !== 1
+        if (!is_string($url) || preg_match('~\A' . preg_quote($origin, '~') . '/' . $inputPath . '(' . $id . ')\z~', $url, $matches) !== 1
             || !is_string($title) || trim($title) === '' || mb_strlen($title) > 160) {
             return null;
         }
@@ -109,7 +115,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             : '';
         $description = is_string($data['description'] ?? null) ? mb_substr($data['description'], 0, 320) : '';
         $ratio = match ($type) {
-            'set', 'job' => 'audio',
+            'set', 'podcast', 'job' => 'audio',
             'map', 'workflow' => 'map',
             'game' => 'portrait',
             default => 'landscape',
@@ -122,11 +128,11 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             'src' => $origin . '/' . $embedPath . '/' . $matches[1],
             'title' => $product . ' — ' . $title,
             'sandbox' => match ($type) {
-                'clip' => '',
+                'clip', 'podcast' => '',
                 'job' => 'allow-top-navigation-by-user-activation',
                 default => 'allow-scripts allow-same-origin',
             },
-            'allow' => in_array($type, ['set', 'map', 'workflow', 'job'], true) ? "autoplay 'none'" : "fullscreen; autoplay 'none'",
+            'allow' => in_array($type, ['set', 'podcast', 'map', 'workflow', 'job'], true) ? "autoplay 'none'" : "fullscreen; autoplay 'none'",
             'loading' => 'lazy',
             'referrerpolicy' => 'no-referrer',
         ]);
@@ -139,7 +145,7 @@ final readonly class DarkwoodEmbedExtension implements ExtensionInterface, NodeR
             $cover,
             $ratio,
             $iframe,
-            $origin . '/' . $path . '/' . $matches[1],
+            $type === 'podcast' ? $url : $origin . '/' . $path . '/' . $matches[1],
         );
     }
 

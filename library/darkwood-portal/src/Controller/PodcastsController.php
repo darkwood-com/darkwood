@@ -60,6 +60,22 @@ class PodcastsController extends AbstractController
         ]);
     }
 
+    #[Route('/embed/episodes/{id}', name: 'podcasts_embed', requirements: ['id' => '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'], methods: ['GET'])]
+    public function embed(string $id): Response
+    {
+        $episodes = $this->publishedPodcasts->episodes();
+        if ($episodes === null) {
+            throw new ServiceUnavailableHttpException(60, 'The episode catalogue is temporarily unavailable.');
+        }
+
+        $response = $this->render('podcasts/embed.html.twig', [
+            'episode' => $episodes[$id] ?? throw $this->createNotFoundException('Podcast not found.'),
+        ]);
+        $response->headers->set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; media-src https:; frame-ancestors https://blog.darkwood.com; base-uri 'none'; form-action 'none'");
+
+        return $response;
+    }
+
     #[Route(path: ['fr' => '/fr/{slug}', 'de' => '/de/{slug}', 'en' => '/{slug}'], name: 'podcasts_home', defaults: ['ref' => 'home', 'slug' => null])]
     public function home(Request $request, $ref, ?string $slug = null): Response
     {

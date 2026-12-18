@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ episode.title }} — Darkwood Podcast</title>
+    <style>
+        * { box-sizing: border-box }
+        body { margin: 0; background: #102137; color: #fff; font: 1rem/1.35 system-ui, sans-serif }
+        main { min-height: 100vh; display: grid; align-content: center; gap: .65rem; padding: 1rem }
+        header { display: flex; justify-content: space-between; color: #8de8d7; font-size: .85rem }
+        h1 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere }
+        audio { width: 100% }
+    </style>
+</head>
+<body>
+    <main>
+        <header>Darkwood Podcast <span>{{ episode.duration }}</span></header>
+        <h1>{{ episode.title }}</h1>
+        <audio controls preload="metadata" aria-label="{{ episode.title }}" src="{{ episode.audio_file }}"></audio>
+    </main>
+</body>
+</html>

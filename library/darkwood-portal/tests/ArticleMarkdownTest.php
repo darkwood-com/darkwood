@@ -178,6 +178,24 @@ final class ArticleMarkdownTest extends TestCase
         self::assertStringNotContainsString('dw-embed-meta', $fallback);
     }
 
+    public function testPodcastUsesOnlyCanonicalEpisodeUrls(): void
+    {
+        $renderer = $this->renderer(new Translator('fr'));
+        $id = '01a28910-1800-7111-b501-127abca18006';
+        $base = 'https://podcast.darkwood.com/';
+        foreach (['fr/', '', 'de/'] as $prefix) {
+            $url = $base . $prefix . $id;
+            $html = $renderer->render(self::block('podcast', $url));
+            self::assertStringContainsString('dw-embed--audio', $html);
+            self::assertStringContainsString('href="' . $url . '"', $html);
+            self::assertStringContainsString('<template><iframe src="' . $base . 'embed/episodes/' . $id . '"', $html);
+            self::assertStringContainsString('products/podcast.svg', $html);
+        }
+        foreach ([$base . 'fr/latest', $base . $id . '?src=other', 'https://example.org/fr/' . $id, $base . 'daily-audio/file.mp3'] as $url) {
+            self::assertStringNotContainsString('<iframe', $renderer->render(self::block('podcast', $url)));
+        }
+    }
+
     public function testMissingMappedLogoKeepsTheProductName(): void
     {
         $html = $this->renderer(new Translator('en'), false)->render(

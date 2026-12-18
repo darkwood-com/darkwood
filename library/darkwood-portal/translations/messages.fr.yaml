@@ -312,6 +312,7 @@ blog:
     job: 'Afficher l’offre'
     game: 'Jouer'
     clip: 'Regarder'
+    podcast: 'Écouter l’épisode'
     set: 'Écouter'
     workflow: 'Ouvrir le workflow'
     close: 'Fermer le lecteur'

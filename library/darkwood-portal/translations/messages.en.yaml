@@ -313,6 +313,7 @@ blog:
     job: 'Show the job offer'
     game: 'Play'
     clip: 'Watch'
+    podcast: 'Play episode'
     set: 'Listen'
     workflow: 'Open the workflow'
     close: 'Close player'
