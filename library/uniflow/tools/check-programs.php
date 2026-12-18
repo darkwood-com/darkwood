@@ -45,10 +45,10 @@ foreach (['alice', 'bob'] as $name) {
     $tokens[$name] = $jwt->create($user);
 }
 
-$login = Request::create('https://localhost/api/v2/shop/customers/token', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"email":"alice@example.test","password":"synthetic"}');
+$login = Request::create('https://localhost/api/v2/auth/token', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"email":"alice@example.test","password":"synthetic"}');
 $loggedIn = $kernel->handle($login);
 if (200 !== $loggedIn->getStatusCode()) {
-    throw new RuntimeException('Legacy customer login failed: '.$loggedIn->getStatusCode());
+    throw new RuntimeException('Uniflow login failed: '.$loggedIn->getStatusCode());
 }
 $tokens['alice'] = json_decode($loggedIn->getContent(), true, flags: JSON_THROW_ON_ERROR)['token'];
 $kernel->terminate($login, $loggedIn);

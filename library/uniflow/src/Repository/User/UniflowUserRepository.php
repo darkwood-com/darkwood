@@ -8,6 +8,8 @@ use App\Entity\User\UniflowUser as User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
+use function count;
+
 /**
  * @extends ServiceEntityRepository<User>
  *

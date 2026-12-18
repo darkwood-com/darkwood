@@ -83,7 +83,7 @@ class UserService
     {
         $user = $this->userRepository->findLogin($username);
 
-        if (!$user || !$user->getPassword()) {
+        if (!$user instanceof User || !$user->getPassword()) {
             throw new AuthenticationException('Bad credentials');
         }
 

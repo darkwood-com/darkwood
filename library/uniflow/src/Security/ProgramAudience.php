@@ -13,8 +13,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 final readonly class ProgramAudience
 {
-    // Preserve the wire format of existing signed customer tokens.
-    private const array CLAIMS = ['aud' => 'sylius-api-shop', 'principal_type' => 'Sylius\Component\Core\Model\ShopUserInterface'];
+    private const array CLAIMS = ['aud' => 'uniflow-programs', 'principal_type' => UniflowUser::class];
 
     public function __construct(private RequestStack $requests) {}
 

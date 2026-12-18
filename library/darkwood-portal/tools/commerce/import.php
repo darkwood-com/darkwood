@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 use App\Commerce\ImportCatalog;
+use App\Kernel;
 
 if (PHP_SAPI !== 'cli' || !getenv('PORTAL_IMPORT_DATABASE')) {
     throw new LogicException('Explicit CLI import target required');
 }
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
-$kernel = new App\Kernel('prod', false);
+$kernel = new Kernel('prod', false);
 $kernel->boot();
 $db = $kernel->getContainer()->get('doctrine')->getConnection();
 if ($db->fetchOne('SELECT current_database()') !== getenv('PORTAL_IMPORT_DATABASE')) {

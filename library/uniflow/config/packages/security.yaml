@@ -8,11 +8,11 @@ security:
         App\Entity\User\UniflowUser: argon2i
     firewalls:
         customer_token:
-            pattern: '^/api/v2/shop/customers/token$'
+            pattern: '^/api/v2/auth/token$'
             provider: uid_provider
             stateless: true
             json_login:
-                check_path: /api/v2/shop/customers/token
+                check_path: /api/v2/auth/token
                 username_path: email
                 password_path: password
                 success_handler: lexik_jwt_authentication.handler.authentication_success

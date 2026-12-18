@@ -1,6 +1,6 @@
 app_shop_logout:
     path: /{_locale}/logout
     methods: [POST]
-uniflow_customer_token:
-    path: /api/v2/shop/customers/token
+uniflow_auth_token:
+    path: /api/v2/auth/token
     methods: [POST]

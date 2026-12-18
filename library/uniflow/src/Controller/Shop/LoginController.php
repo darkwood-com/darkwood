@@ -8,7 +8,6 @@ use App\Model\Page;
 use App\Security\DarkwoodOidcClient;
 use Darkwood\Bundle\DarkwoodBundle\Security\LocalReturnPath;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,11 +31,5 @@ final class LoginController extends AbstractController
             'page' => new Page(page: 'login', title: 'Login', description: 'Sign in with Darkwood Identity'),
             'darkwood_issuer' => $this->oidc->supportsDelegatedLogin() ? $this->oidc->getIssuer() : null,
         ]);
-    }
-
-    #[Route('/register', name: 'app_shop_register', methods: ['GET'])]
-    public function redirectToLogin(): RedirectResponse
-    {
-        return $this->redirectToRoute('app_shop_login');
     }
 }
