@@ -75,7 +75,7 @@ final class NoLifeEmbedUiController extends AbstractController
         ]);
     }
 
-    #[Route('/embed/compare/result/{id}', name: 'no_life_models_embed_compare_result', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/embed/compare/result/{id}', name: 'no_life_models_embed_compare_result', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function compareResult(string $id, Request $request): Response
     {
         $comparison = $this->sessionStore->load($id);
@@ -129,7 +129,7 @@ final class NoLifeEmbedUiController extends AbstractController
         ]);
     }
 
-    #[Route('/embed/benchmark/result/{id}', name: 'no_life_models_embed_benchmark_result', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/embed/benchmark/result/{id}', name: 'no_life_models_embed_benchmark_result', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function benchmarkResult(string $id): Response
     {
         $report = $this->sessionStore->loadBenchmarkReport($id);

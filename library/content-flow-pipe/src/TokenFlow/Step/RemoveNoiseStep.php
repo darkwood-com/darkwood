@@ -84,12 +84,7 @@ final class RemoveNoiseStep implements PipelineStepInterface
         if (str_starts_with($line, 'Copyright (c)')) {
             return true;
         }
-
-        if (str_starts_with($line, '[DEBUG] redundant footer')) {
-            return true;
-        }
-
-        return false;
+        return str_starts_with($line, '[DEBUG] redundant footer');
     }
 
     public function transformText(string $text): string

@@ -49,7 +49,7 @@ final readonly class Sync
             array_unshift($ids, $detail);
         }
         $missing = array_slice(array_diff(array_unique($ids), array_keys($items)), 0, 24);
-        if ($missing) {
+        if ($missing !== []) {
             $items += array_column($this->client->read('articles', $locale, ['ids' => implode(',', $missing)]), null, 'id');
         }
         if ($detail !== null && isset($items[$detail])) {

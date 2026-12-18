@@ -8,6 +8,7 @@ use App\IpStrategy\FlattenIpStrategy;
 use App\Job\Scrap\ScrapUrlJob;
 use App\Job\Scrap\ScrapUrlsJob;
 use App\Model\Scrap\UrlContent;
+use Closure;
 use Fiber;
 use Flow\AsyncHandler\DeferAsyncHandler;
 use Flow\Driver\FiberDriver;
@@ -87,7 +88,7 @@ class ScrapCommand extends Command
 
         $flow = $this->flowFactory->create(function () use ($io) {
             yield new ScrapUrlsJob();
-            yield static function (array $urlDatas) use ($io) {
+            yield static function (array $urlDatas) use ($io): array {
                 $io->writeln(sprintf('ScrapUrlsJob   : Finished scrapping %d urls', count($urlDatas)));
 
                 return $urlDatas;
@@ -110,7 +111,7 @@ class ScrapCommand extends Command
             };
 
             yield static fn () => [null, []];
-            yield new YJob(function ($rec) {
+            yield new YJob(function ($rec): Closure {
                 return function ($data) use ($rec) {
                     [$i, $users] = $data;
                     if ($i === null) {
@@ -134,7 +135,7 @@ class ScrapCommand extends Command
             };
 
             yield static fn () => [null, []];
-            yield [new YJob(function ($rec) {
+            yield [new YJob(function ($rec): Closure {
                 return function ($args) use ($rec) {
                     [$data, $defer] = $args;
 
@@ -210,7 +211,7 @@ class ScrapCommand extends Command
             ['https://zapier.com', 'Zapier'],
         ];
 
-        $datas = array_map(static function ($data) {
+        $datas = array_map(static function ($data): UrlContent {
             [$url, $title] = $data;
 
             return new UrlContent($url, $title);

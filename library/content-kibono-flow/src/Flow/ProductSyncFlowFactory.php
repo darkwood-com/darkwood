@@ -41,7 +41,7 @@ final readonly class ProductSyncFlowFactory
         }
 
         return $this->flowFactory->create(static function () use ($io, $outputDir) {
-            yield static function (ProductBatch $batch) use ($io) {
+            yield static function (ProductBatch $batch) use ($io): \Kiboko\Component\Pipeline\Pipeline {
                 $io->section(sprintf('[extract] batch %s (%d rows)', $batch->id, \count($batch->rows)));
                 $start = hrtime(true);
 
@@ -68,7 +68,7 @@ final readonly class ProductSyncFlowFactory
                 return $pipeline;
             };
 
-            yield static function (Pipeline $pipeline) use ($io) {
+            yield static function (Pipeline $pipeline) use ($io): \Kiboko\Component\Pipeline\Pipeline {
                 $io->section('[transform] normalize SKU, uppercase, rot13');
                 $start = hrtime(true);
 
@@ -107,7 +107,7 @@ final readonly class ProductSyncFlowFactory
                 return $pipeline;
             };
 
-            yield static function (Pipeline $pipeline) use ($io) {
+            yield static function (Pipeline $pipeline) use ($io): \Kiboko\Component\Pipeline\Pipeline {
                 $io->section('[load] accumulate and write output file');
                 $start = hrtime(true);
                 $batchId = 'unknown';
@@ -148,7 +148,7 @@ final readonly class ProductSyncFlowFactory
                 return $pipeline;
             };
 
-            yield static function (Pipeline $pipeline) use ($io, $outputDir) {
+            yield static function (Pipeline $pipeline) use ($io, $outputDir): array {
                 $io->section('[walk] print pipeline results');
                 $start = hrtime(true);
                 $allItems = [];

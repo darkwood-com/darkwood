@@ -122,7 +122,7 @@ final readonly class PublicReadingProvider implements ProviderInterface
         }
         // Resolve links in a single batch with the same visibility predicate as the detail.
         $visible = [];
-        if ($targets) {
+        if ($targets !== []) {
             $visible = $this->db->fetchFirstColumn(
                 "SELECT a.id FROM darkwood_portal_article a JOIN darkwood_portal_article_translation t ON a.id=t.article_id
                  WHERE a.id IN (?) AND t.locale=? AND t.active=TRUE AND a.is_premium=FALSE AND a.created<=?

@@ -6,7 +6,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ComposioToolSet
 {
-    private $client;
+    private readonly Composio $client;
     private $apiKey;
 
     public function __construct(

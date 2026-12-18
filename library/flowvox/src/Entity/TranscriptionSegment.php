@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'transcription_segment')]
-#[ORM\Index(columns: ['transcription_id', 'sequence'], name: 'idx_segment_transcription_sequence')]
+#[ORM\Index(name: 'idx_segment_transcription_sequence', columns: ['transcription_id', 'sequence'])]
 class TranscriptionSegment
 {
     #[ORM\Id]

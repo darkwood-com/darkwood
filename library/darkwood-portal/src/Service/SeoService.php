@@ -37,7 +37,7 @@ class SeoService
                 . '-' . md5($articleTranslation->getSlug() . '|' . $articleTranslation->getUpdated()?->format('U.u'));
         }
 
-        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($context) {
+        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($context): array {
             $item->expiresAfter(43200); // 12 hours
             /** @var PageTranslation $pageTranslation */
             $pageTranslation = $context['page'];

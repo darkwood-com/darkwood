@@ -134,7 +134,7 @@ jobs:
         if: inputs.phpstan && steps.install.outcome == 'success'
         run: |
           "$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/../rector/check" --install
-          "$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/../rector/check"
+          "$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/../rector/check" --profile=standard
       - name: PHP CS Fixer
         if: inputs.php-cs-fixer
         run: '"$RUNNER_TEMP/navi-php" "$RUNNER_TEMP/navi-check" php-cs-fixer --dry-run'

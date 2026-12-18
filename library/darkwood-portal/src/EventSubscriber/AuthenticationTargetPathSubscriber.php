@@ -37,7 +37,7 @@ final readonly class AuthenticationTargetPathSubscriber
         $request = $event->getRequest();
         $session = $request->getSession();
         $resumingLogin = 1 === preg_match('~^/(?:(?:en|fr|de)/)?login$|^/2fa_check$~', $request->getPathInfo());
-        if (!$session->isStarted() && !($resumingLogin && $request->hasPreviousSession())) {
+        if (!$session->isStarted() && (!$resumingLogin || !$request->hasPreviousSession())) {
             return;
         }
 

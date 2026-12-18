@@ -132,7 +132,7 @@ class Bitget
         $result = [];
         foreach ($data as $key => $val) {
 //            array_push($result, $key."=".urlencode($val));
-            array_push($result, $key."=".$val);
+            $result[] = $key."=".$val;
         }
         return join("&", $result);
     }

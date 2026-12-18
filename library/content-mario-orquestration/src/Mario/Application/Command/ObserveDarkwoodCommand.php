@@ -31,7 +31,7 @@ final class ObserveDarkwoodCommand extends Command
         $endpoint = (string) $input->getOption('endpoint');
         $url = parse_url($endpoint);
         $loopback = in_array($url['host'] ?? null, ['127.0.0.1', 'localhost', '::1'], true);
-        if (!$url || !isset($url['host']) || isset($url['pass']) || isset($url['user']) || isset($url['query']) || isset($url['fragment']) || ('https' !== ($url['scheme'] ?? '') && !($loopback && 'http' === ($url['scheme'] ?? '')))) {
+        if (!$url || !isset($url['host']) || isset($url['pass']) || isset($url['user']) || isset($url['query']) || isset($url['fragment']) || ('https' !== ($url['scheme'] ?? '') && (!$loopback || 'http' !== ($url['scheme'] ?? '')))) {
             $output->writeln('<error>Provide a credential-free HTTPS endpoint or HTTP loopback URL.</error>');
 
             return Command::INVALID;

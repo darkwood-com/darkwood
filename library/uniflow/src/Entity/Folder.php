@@ -35,16 +35,16 @@ class Folder implements Stringable
     protected string $name = '';
 
     #[Assert\NotBlank(message: 'The slug is required')]
-    #[Slug(fields: ['slug'], unique: true, updatable: true)]
+    #[Slug(fields: ['slug'], updatable: true, unique: true)]
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: false)]
     protected string $slug = '';
 
     #[Assert\NotBlank(message: 'The user is required')]
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'folders', cascade: ['persist'])]
+    #[ORM\ManyToOne(targetEntity: User::class, cascade: ['persist'], inversedBy: 'folders')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'cascade')]
     protected User $user;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'children', cascade: ['persist'])]
+    #[ORM\ManyToOne(targetEntity: self::class, cascade: ['persist'], inversedBy: 'children')]
     #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', onDelete: 'cascade')]
     protected ?Folder $parent = null;
 

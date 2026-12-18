@@ -28,32 +28,27 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ApiResource(
-    operations: [
-        new Get(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
-        new GetCollection(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
-        // The processor assigns the authenticated owner before running API Platform validation.
-        new Post(
-            openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
-            security: "is_granted('IS_AUTHENTICATED_FULLY')",
-            validate: false,
-            processor: CreateProgram::class,
-        ),
-        new Put(
-            openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
-            security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
-            allowCreate: false,
-            extraProperties: ['standard_put' => false],
-        ),
-        new Delete(
-            openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
-            security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
-        ),
-    ],
-    normalizationContext: ['groups' => ['program', 'program:read']],
-    denormalizationContext: ['groups' => ['program:write'], 'allow_extra_attributes' => false],
-    cacheHeaders: ['public' => false, 'no_store' => true],
-)]
+#[ApiResource(operations: [
+    new Get(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
+    new GetCollection(openapi: new Operation(security: [new ArrayObject(), ['JWT' => []]])),
+    // The processor assigns the authenticated owner before running API Platform validation.
+    new Post(
+        openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
+        security: "is_granted('IS_AUTHENTICATED_FULLY')",
+        validate: false,
+        processor: CreateProgram::class,
+    ),
+    new Put(
+        openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
+        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
+        allowCreate: false,
+        extraProperties: ['standard_put' => false],
+    ),
+    new Delete(
+        openapi: new Operation(responses: ['401' => new Response('Shop JWT required')], security: [['JWT' => []]]),
+        security: "is_granted('IS_AUTHENTICATED_FULLY') and object.getUser() == user",
+    ),
+], cacheHeaders: ['public' => false, 'no_store' => true], normalizationContext: ['groups' => ['program', 'program:read']], denormalizationContext: ['groups' => ['program:write'], 'allow_extra_attributes' => false])]
 #[ORM\Table(name: 'uniflow_program')]
 #[ORM\Index(name: 'idx_uniflow_program_search', columns: ['slug', 'name'])]
 #[ORM\UniqueConstraint(name: 'unique_slug', columns: ['user_id', 'slug'])]
@@ -77,17 +72,17 @@ class Program implements Stringable
     protected string $name = '';
 
     #[Assert\NotBlank(message: 'The slug is required')]
-    #[Slug(fields: ['slug'], unique: true, updatable: true)]
+    #[Slug(fields: ['slug'], updatable: true, unique: true)]
     #[ORM\Column(type: Types::STRING, length: 255, unique: true, nullable: false)]
     #[Groups(['program:read', 'program:write'])]
     protected string $slug = '';
 
     #[Assert\NotBlank(message: 'The user is required')]
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'programs', cascade: ['persist'])]
+    #[ORM\ManyToOne(targetEntity: User::class, cascade: ['persist'], inversedBy: 'programs')]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', onDelete: 'cascade')]
     protected User $user;
 
-    #[ORM\ManyToOne(targetEntity: Folder::class, inversedBy: 'programs', cascade: ['persist'])]
+    #[ORM\ManyToOne(targetEntity: Folder::class, cascade: ['persist'], inversedBy: 'programs')]
     #[ORM\JoinColumn(name: 'folder_id', referencedColumnName: 'id', onDelete: 'cascade')]
     protected ?Folder $folder = null;
 

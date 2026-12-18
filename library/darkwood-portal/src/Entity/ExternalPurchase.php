@@ -21,7 +21,7 @@ class ExternalPurchase
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(enumType: PaymentProvider::class, length: 16)]
+    #[ORM\Column(length: 16, enumType: PaymentProvider::class)]
     private PaymentProvider $provider;
 
     #[ORM\Column(length: 128)]
@@ -37,7 +37,7 @@ class ExternalPurchase
     #[ORM\JoinColumn(name: 'user_uid', referencedColumnName: 'uuid', nullable: true, onDelete: 'SET NULL')]
     private ?User $user = null;
 
-    #[ORM\Column(enumType: CommercialState::class, length: 16)]
+    #[ORM\Column(length: 16, enumType: CommercialState::class)]
     private CommercialState $state = CommercialState::Pending;
 
     #[ORM\Column(type: Types::JSON)]

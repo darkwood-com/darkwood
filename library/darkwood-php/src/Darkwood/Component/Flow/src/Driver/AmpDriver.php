@@ -49,7 +49,7 @@ class AmpDriver implements DriverInterface
      */
     public function async(Closure|JobInterface $callback): Closure
     {
-        return static function (...$args) use ($callback) {
+        return static function (...$args) use ($callback): Future {
             return async(static function (Closure|JobInterface $callback, array $args) {
                 try {
                     return $callback(...$args, ...($args = []));
@@ -85,8 +85,8 @@ class AmpDriver implements DriverInterface
     public function await(array &$stream): void
     {
         $inFlight = 0;
-        $async = function (Closure|JobInterface $job) use (&$inFlight, &$stream) {
-            return function (mixed $data) use ($job, &$inFlight, &$stream) {
+        $async = function (Closure|JobInterface $job) use (&$inFlight, &$stream): Closure {
+            return function (mixed $data) use ($job, &$inFlight, &$stream): Closure {
                 $async = $this->async($job);
 
                 $inFlight++;
@@ -106,7 +106,7 @@ class AmpDriver implements DriverInterface
             };
         };
 
-        $defer = function (Closure|JobInterface $job) use (&$inFlight, &$stream) {
+        $defer = function (Closure|JobInterface $job) use (&$inFlight, &$stream): Closure {
             return function (Closure $map) use ($job, &$inFlight, &$stream): void {
                 $inFlight++;
                 $future = $this->defer($job);

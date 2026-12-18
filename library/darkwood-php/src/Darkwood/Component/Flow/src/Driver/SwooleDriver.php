@@ -38,7 +38,7 @@ class SwooleDriver implements DriverInterface
 
     public function async(Closure|JobInterface $callback): Closure
     {
-        return static function (...$args) use ($callback) {
+        return static function (...$args) use ($callback): Closure {
             return static function ($onResolve) use ($callback, $args): void {
                 go(static function () use ($args, $callback, $onResolve): void {
                     try {
@@ -59,7 +59,7 @@ class SwooleDriver implements DriverInterface
 
     public function await(array &$stream): void
     {
-        $async = function (Closure|JobInterface $job) {
+        $async = function (Closure|JobInterface $job): Closure {
             return function (mixed $data) use ($job) {
                 $async = $this->async($job);
 
@@ -67,7 +67,7 @@ class SwooleDriver implements DriverInterface
             };
         };
 
-        $defer = static function (Closure|JobInterface $job) {
+        $defer = static function (Closure|JobInterface $job): Closure {
             return static function (Closure $onResolve) use ($job): void {
                 go(static function () use ($job, $onResolve): void {
                     try {

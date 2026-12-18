@@ -25,7 +25,6 @@ final class ValueSemantics
         $rows = [];
 
         $word = 'cost';
-        $copy = $word;
         $copy = 'investment';
         $rows[] = [
             'label' => 'string assignment',

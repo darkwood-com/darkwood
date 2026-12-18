@@ -8,6 +8,7 @@ use App\Application\Video\Port\VideoProjectRepositoryInterface;
 use App\Flow\Model\VideoGenerationPayload;
 use App\Infrastructure\Video\Persistence\JsonVideoProjectMapper;
 use App\Infrastructure\Video\Rendering\SceneClipRenderReport;
+use Closure;
 use Flow\AsyncHandler\AsyncHandler;
 use Flow\Driver\FiberDriver;
 use Flow\DriverInterface;
@@ -89,7 +90,7 @@ final class ProcessVideoScenesFlow extends Flow
 
         $callables = [];
         for ($i = 0; $i < $count; $i++) {
-            $callables[] = (function (int $sceneIndex) use ($payload) {
+            $callables[] = (function (int $sceneIndex) use ($payload): Closure {
                 return fn () => $this->sceneStep->processSceneForFork($payload, $sceneIndex);
             })($i);
         }

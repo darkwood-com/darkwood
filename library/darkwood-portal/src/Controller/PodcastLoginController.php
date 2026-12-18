@@ -19,13 +19,7 @@ final class PodcastLoginController extends AbstractController
     // Only the catalogue or a single episode identifier can follow the login URL.
     private const array REQUIREMENTS = ['destination' => '[a-zA-Z0-9_-]+'];
 
-    #[Route(
-        path: ['fr' => '/fr/auth/login/{destination}', 'de' => '/de/auth/login/{destination}', 'en' => '/auth/login/{destination}'],
-        name: 'podcasts_login',
-        host: '%podcasts_host%',
-        requirements: self::REQUIREMENTS,
-        methods: ['GET'],
-    )]
+    #[Route(path: ['fr' => '/fr/auth/login/{destination}', 'de' => '/de/auth/login/{destination}', 'en' => '/auth/login/{destination}'], name: 'podcasts_login', requirements: self::REQUIREMENTS, host: '%podcasts_host%', methods: ['GET'])]
     public function login(Request $request, CommonController $common, ?string $destination = null): Response
     {
         if ($this->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
@@ -41,13 +35,7 @@ final class PodcastLoginController extends AbstractController
 
     // Both hosts share the Portal's main firewall. It saves this route before
     // presenting the existing login and optional two-factor challenge.
-    #[Route(
-        path: ['fr' => '/fr/auth/podcast/{destination}', 'de' => '/de/auth/podcast/{destination}', 'en' => '/auth/podcast/{destination}'],
-        name: 'podcasts_identity',
-        host: '%darkwood_host%',
-        requirements: self::REQUIREMENTS,
-        methods: ['GET'],
-    )]
+    #[Route(path: ['fr' => '/fr/auth/podcast/{destination}', 'de' => '/de/auth/podcast/{destination}', 'en' => '/auth/podcast/{destination}'], name: 'podcasts_identity', requirements: self::REQUIREMENTS, host: '%darkwood_host%', methods: ['GET'])]
     #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function identity(Request $request, ?string $destination = null): Response
     {

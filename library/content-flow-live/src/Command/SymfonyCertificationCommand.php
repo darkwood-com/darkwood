@@ -9,6 +9,7 @@ use App\EnumType\SymfonyCertification\QuestionEnumType;
 use App\Job\SymfonyCertification\CertificationIndex;
 use App\Job\SymfonyCertification\DocumentsJobs;
 use App\Job\SymfonyCertification\TopicsJobs;
+use Closure;
 use Flow\Exception\RuntimeException;
 use Flow\Flow\YFlow;
 use Flow\FlowFactory;
@@ -73,7 +74,7 @@ class SymfonyCertificationCommand extends Command
 
         $flow = $this->flowFactory->create(function () use ($io, $input) {
             // setup questions datas
-            yield function ($certificationType) use ($io, $input) {
+            yield function ($certificationType) use ($io, $input): array {
                 $model = $input->getOption('model');
                 [$platform, $chat, $embedding] = match ($model) {
                     'openai-3-small' => [
@@ -108,7 +109,7 @@ class SymfonyCertificationCommand extends Command
                 return [$certificationType, $topics, $qa, 0, 0, $totalQuestions];
             };
             // process the certification quizz
-            yield new YFlow(static function ($questionLoop) use ($io) {
+            yield new YFlow(static function ($questionLoop) use ($io): Closure {
                 return static function ($data) use ($questionLoop, $io) {
                     [$certificationType, $topics, $qa, $i, $score, $totalQuestions] = $data;
 

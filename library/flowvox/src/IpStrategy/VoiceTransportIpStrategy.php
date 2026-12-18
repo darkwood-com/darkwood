@@ -35,7 +35,7 @@ class VoiceTransportIpStrategy implements IpStrategyInterface
         $this->pullInterval = $pullInterval;
         $this->ip = new Ip();
 
-        return function() {
+        return function(): void {
             $this->pullInterval = null;
             $this->ip = null;
         };

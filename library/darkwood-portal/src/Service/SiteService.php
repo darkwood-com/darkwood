@@ -121,7 +121,7 @@ class SiteService
     {
         $cacheId = 'sitemap-' . md5((string) $host) . '-' . md5((string) $locale);
 
-        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($locale) {
+        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($locale): array {
             $item->expiresAfter(43200); // 12 hours
             $sites = $this->findActives();
             $sitemap = [];
@@ -157,7 +157,7 @@ class SiteService
                 }
             }
 
-            $formatSitemap = function ($items) use (&$formatSitemap, $locale) {
+            $formatSitemap = function (array $items) use (&$formatSitemap, $locale): array {
                 foreach ($items as $key => $child) {
                     $child['children'] ??= [];
 

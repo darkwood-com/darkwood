@@ -65,7 +65,8 @@ class ArizeService
                 'tags' => array_map(function($value) {
                     if (is_string($value)) {
                         return $this->sanitizeText($value);
-                    } elseif (is_array($value)) {
+                    }
+                    if (is_array($value)) {
                         return $this->prepareFeatures($value);
                     }
                     return $value;

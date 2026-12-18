@@ -31,7 +31,7 @@ class UserEntitlement
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?ExternalPurchase $sourcePurchase;
 
-    #[ORM\Column(enumType: EntitlementStatus::class, length: 16)]
+    #[ORM\Column(length: 16, enumType: EntitlementStatus::class)]
     private EntitlementStatus $status = EntitlementStatus::Pending;
 
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]

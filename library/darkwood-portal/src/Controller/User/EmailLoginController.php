@@ -38,7 +38,7 @@ final class EmailLoginController extends AbstractController
         private readonly bool $enabled,
     ) {}
 
-    #[Route(path: ['en' => '/login/email', 'fr' => '/fr/login/email', 'de' => '/de/login/email'], name: 'security_email_login_request', host: '%darkwood_host%', schemes: ['https'], methods: ['POST'])]
+    #[Route(path: ['en' => '/login/email', 'fr' => '/fr/login/email', 'de' => '/de/login/email'], name: 'security_email_login_request', host: '%darkwood_host%', methods: ['POST'], schemes: ['https'])]
     public function requestLink(Request $request): Response
     {
         $email = trim($request->request->getString('email'));
@@ -73,7 +73,7 @@ final class EmailLoginController extends AbstractController
         return $this->redirectToRoute('security_login', status: Response::HTTP_SEE_OTHER);
     }
 
-    #[Route(path: ['en' => '/login/email/confirm', 'fr' => '/fr/login/email/confirm', 'de' => '/de/login/email/confirm'], name: 'security_email_login_confirm', host: '%darkwood_host%', schemes: ['https'], methods: ['GET', 'POST'])]
+    #[Route(path: ['en' => '/login/email/confirm', 'fr' => '/fr/login/email/confirm', 'de' => '/de/login/email/confirm'], name: 'security_email_login_confirm', host: '%darkwood_host%', methods: ['GET', 'POST'], schemes: ['https'])]
     public function confirm(Request $request): Response
     {
         if (!$this->enabled) {

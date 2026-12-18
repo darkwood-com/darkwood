@@ -841,7 +841,6 @@ class DarkwoodGameService
 
             $result = ['mode' => 'player_death', 'result' => $result];
             $player->setDailyBattleDefeats($player->getDailyBattleDefeats() + 1);
-            $enemy = $enemy;
             $enemy->getPlayer()->setDailyBattleVictories($enemy->getPlayer()->getDailyBattleVictories() + 1);
             $dailyBattle = new DailyBattle();
             $dailyBattle->setPlayer($player);
@@ -853,7 +852,6 @@ class DarkwoodGameService
             $player->setXp($player->getXp() + $result['win_xp']);
             $enemy->getPlayer()->setXp($enemy->getPlayer()->getXp() - $result['lose_xp']);
             if ($enemy->getPlayer()->getXp() < 0) {
-                $enemy = $enemy;
                 $enemy->getPlayer()->setXp(0);
             }
 
@@ -1054,14 +1052,14 @@ class DarkwoodGameService
                             $defaultEnemy = $this->enemyRepository->findDefault();
                             $enemy = $player->getCurrentEnemy() ?: $defaultEnemy;
                             $enemyInfo = $this->getEnemyInfo($enemy);
-                            $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && !(!$player->getMaxFight() && $enemy->getId() !== $defaultEnemy->getId());
+                            $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() || $enemy->getId() === $defaultEnemy->getId());
                             // If chosen enemy not allowed (e.g. no maxFight but currentEnemy was set from another session), try default so fight can start (API / first load)
                             if (!$enemyAllowed && $enemy->getId() !== $defaultEnemy->getId()) {
                                 $enemy = $defaultEnemy;
                                 $enemyInfo = $this->getEnemyInfo($enemy);
                                 $player->setCurrentEnemy($defaultEnemy);
                                 $this->em->flush();
-                                $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && !(!$player->getMaxFight() && $enemy->getId() !== $defaultEnemy->getId());
+                                $enemyAllowed = !($player->getMaxFight() && $enemyInfo['previous'] && $enemyInfo['previous']->getXp() > $player->getMaxFight()->getXp()) && ($player->getMaxFight() || $enemy->getId() === $defaultEnemy->getId());
                             }
 
                             if (!$enemyAllowed) {

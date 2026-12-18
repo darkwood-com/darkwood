@@ -1840,7 +1840,7 @@ final class Codegen
         $leftIsPtrLike = $leftType->isPointer() || $leftType->isArray();
         $rightIsPtrLike = $rightType->isPointer() || $rightType->isArray();
         $isPtrArith = ($leftIsPtrLike || $rightIsPtrLike)
-            && !($leftIsPtrLike && $rightIsPtrLike);
+            && (!$leftIsPtrLike || !$rightIsPtrLike);
         if ($isPtrArith && ($b->op === BinaryOp::Add || $b->op === BinaryOp::Sub)) {
             $ptrType = $leftIsPtrLike ? $leftType : $rightType;
             $pointeeSize = 4;
@@ -2068,7 +2068,7 @@ final class Codegen
                 default => false,
             };
             $isPtrArithCompound = ($targetType->isPointer() || $valueType->isPointer())
-                && !($targetType->isPointer() && $valueType->isPointer());
+                && (!$targetType->isPointer() || !$valueType->isPointer());
             if ($isPtrArithCompound && ($binaryOp === BinaryOp::Add || $binaryOp === BinaryOp::Sub)) {
                 $ptrType = $targetType->isPointer() ? $targetType : $valueType;
                 $pointeeSize = 4;
@@ -2826,7 +2826,7 @@ final class Codegen
                 $t = new UnionCType($this->knownRecords[$t->record->name]);
             }
         }
-        if (!($t instanceof StructCType || $t instanceof UnionCType)) {
+        if (!$t instanceof StructCType && !$t instanceof UnionCType) {
             return null;
         }
         foreach ($t->record->fields as $field) {

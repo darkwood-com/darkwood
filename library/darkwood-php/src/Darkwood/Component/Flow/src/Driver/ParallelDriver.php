@@ -11,6 +11,7 @@ use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\Ip;
 use Flow\JobInterface;
+use parallel\Future;
 use parallel\Runtime;
 use RuntimeException as NativeRuntimeException;
 use Throwable;
@@ -41,7 +42,7 @@ class ParallelDriver implements DriverInterface
 
     public function async(Closure|JobInterface $callback): Closure
     {
-        return static function (...$args) use ($callback) {
+        return static function (...$args) use ($callback): ?Future {
             $runtime = new Runtime('vendor/autoload.php');
 
             return $runtime->run(static function () use ($callback, $args) {
@@ -79,9 +80,9 @@ class ParallelDriver implements DriverInterface
 
     public function await(array &$stream): void
     {
-        $async = function ($isTick) use (&$parallelDatas) {
-            return function (Closure|JobInterface $job) use (&$parallelDatas, $isTick) {
-                return function (mixed $data) use (&$parallelDatas, $isTick, $job) {
+        $async = function ($isTick) use (&$parallelDatas): Closure {
+            return function (Closure|JobInterface $job) use (&$parallelDatas, $isTick): Closure {
+                return function (mixed $data) use (&$parallelDatas, $isTick, $job): Closure {
                     $async = $this->async($job);
 
                     $parallel = $async($data);
@@ -106,8 +107,8 @@ class ParallelDriver implements DriverInterface
             };
         };
 
-        $defer = static function ($isTick) use (&$parallelDatas) {
-            return static function (Closure|JobInterface $job) use ($isTick, &$parallelDatas) {
+        $defer = static function ($isTick) use (&$parallelDatas): Closure {
+            return static function (Closure|JobInterface $job) use ($isTick, &$parallelDatas): Closure {
                 return static function (Closure $next) use ($isTick, $job, &$parallelDatas): void {
                     $parallel = new Runtime('vendor/autoload.php');
                     $parallel->run(static function () use ($isTick, $job, $next) {
@@ -152,9 +153,9 @@ class ParallelDriver implements DriverInterface
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
                 $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
                 foreach ($nextIps as $nextIp) {
-                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async) {
+                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async): Closure {
                         return $async(false)($job);
-                    }, static function (Closure|JobInterface $job) use ($defer) {
+                    }, static function (Closure|JobInterface $job) use ($defer): Closure {
                         return $defer(false)($job);
                     }, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                     $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);

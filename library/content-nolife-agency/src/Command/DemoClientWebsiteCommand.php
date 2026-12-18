@@ -74,9 +74,9 @@ final class DemoClientWebsiteCommand extends Command
         $output->writeln(sprintf('Using Flow adapter: %s', $this->flowClient->name()));
         $output->writeln(sprintf('Using Navi adapter: %s', $this->naviClient->name()));
 
-        $realAi = $adapterIntent['ai'] === true;
-        $realFlow = $adapterIntent['flow'] === true;
-        $realNavi = $adapterIntent['navi'] === true;
+        $realAi = $adapterIntent['ai'];
+        $realFlow = $adapterIntent['flow'];
+        $realNavi = $adapterIntent['navi'];
         if ($realAi) {
             $output->writeln('Real AI mode enabled');
             if (($this->configuredAiAdapter ?? 'null') !== 'symfony_ai') {

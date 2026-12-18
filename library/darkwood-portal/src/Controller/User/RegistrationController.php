@@ -59,7 +59,7 @@ class RegistrationController extends AbstractController
         return $this->render('common/pages/register.html.twig', ['page' => $page, 'form' => $form, 'site_ref' => $siteRef]);
     }
 
-    #[Route(path: ['fr' => '/fr/inscription/verifier-email', 'en' => '/register/verify-email', 'de' => '/de/registrieren/e-mail-bestaetigen'], name: 'common_register_check', host: '%darkwood_host%', schemes: ['https'], methods: ['GET', 'POST'])]
+    #[Route(path: ['fr' => '/fr/inscription/verifier-email', 'en' => '/register/verify-email', 'de' => '/de/registrieren/e-mail-bestaetigen'], name: 'common_register_check', host: '%darkwood_host%', methods: ['GET', 'POST'], schemes: ['https'])]
     public function checkUserEmail(Request $request): Response
     {
         if ($request->isMethod('POST')) {
@@ -93,7 +93,7 @@ class RegistrationController extends AbstractController
         return $this->redirectToRoute('common_register_resend');
     }
 
-    #[Route(path: ['fr' => '/fr/inscription/renvoyer-email', 'en' => '/register/resend-email', 'de' => '/de/registrieren/e-mail-erneut-senden'], name: 'common_register_resend', host: '%darkwood_host%', schemes: ['https'], methods: ['GET', 'POST'])]
+    #[Route(path: ['fr' => '/fr/inscription/renvoyer-email', 'en' => '/register/resend-email', 'de' => '/de/registrieren/e-mail-erneut-senden'], name: 'common_register_resend', host: '%darkwood_host%', methods: ['GET', 'POST'], schemes: ['https'])]
     public function resendVerification(Request $request): Response
     {
         if (!$request->isMethod('POST')) {

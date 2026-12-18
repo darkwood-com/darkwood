@@ -45,7 +45,7 @@ class SlackController
     public function writeNotification(): Response
     {
         $flow = (new FlowFactory())->create(static function() {
-            yield function($token) {
+            yield function($token): array {
                 $url = 'https://slack.com/api/conversations.list';
 
                 $params = [
@@ -64,7 +64,7 @@ class SlackController
 
                 $data = json_decode($response, true);
 
-                $channel = array_filter($data['channels'], function($item) {
+                $channel = array_filter($data['channels'], function($item): bool {
                     return ($item['name'] ?? '') === 'social';
                 });
                 $channel = array_shift($channel);
@@ -73,7 +73,7 @@ class SlackController
 
                 return [$token, $channelId];
             };
-            yield function($data) {
+            yield function($data): array {
                 [$token, $channelId] = $data;
                 $response = file_get_contents('https://slack.com/api/users.list', false, stream_context_create([
                     'http' => [
@@ -83,13 +83,13 @@ class SlackController
 
                 $data = json_decode($response, true);
 
-                $member = array_filter($data['members'], function($item) {
+                $member = array_filter($data['members'], function($item): bool {
                     return ($item['name'] ?? '') === 'cursor';
                 });
                 $member = array_shift($member);
                 return [$token, $channelId, $member];
             };
-            yield function($data) {
+            yield function($data): void {
                 [$token, $channelId, $member] = $data;
                 $message = sprintf('<@%s> write an hello world in php', $member['id']);
 

@@ -41,7 +41,7 @@ class PhpEtlCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $flow = $this->flowFactory->create(static function () {
-            yield static function ($data) {
+            yield static function ($data): Pipeline {
                 $pipeline = new Pipeline(new PipelineRunner(new NullLogger()), new NullState());
                 $pipeline->extract(
                     StepCode::fromString('extractor'),
@@ -62,7 +62,7 @@ class PhpEtlCommand extends Command
 
                 return $pipeline;
             };
-            yield static function (Pipeline $pipeline) {
+            yield static function (Pipeline $pipeline): Pipeline {
                 $pipeline->transform(
                     StepCode::fromString('transformer'),
                     new class implements TransformerInterface,
@@ -87,7 +87,7 @@ class PhpEtlCommand extends Command
 
                 return $pipeline;
             };
-            yield static function (Pipeline $pipeline) {
+            yield static function (Pipeline $pipeline): Pipeline {
                 $pipeline->load(
                     StepCode::fromString('loader'),
                     new class implements LoaderInterface,

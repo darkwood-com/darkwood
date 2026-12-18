@@ -39,7 +39,7 @@ class TransportFlow extends FlowDecorator
         parent::__construct($flow);
         $this->fn(function (Envelope $envelope): void {
             try {
-                $this->consumer->send(Envelope::wrap($envelope->getMessage(), array_reduce($envelope->all(), static function (array $all, array $stamps) {
+                $this->consumer->send(Envelope::wrap($envelope->getMessage(), array_reduce($envelope->all(), static function (array $all, array $stamps): array {
                     foreach ($stamps as $stamp) {
                         $all[] = $stamp;
                     }

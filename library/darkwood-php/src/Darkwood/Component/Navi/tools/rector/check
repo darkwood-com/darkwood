@@ -1,7 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 tool=$(cd "$(dirname "$0")" && pwd)
+catalog() {
+    (cd "$tool/vendor/rector/rector" && find . -type f -name '*Rector.php' ! -name 'Abstract*Rector.php' | LC_ALL=C sort)
+}
+if [[ ${1:-} == --catalog ]]; then
+    catalog
+    exit 0
+fi
 if [[ ${1:-} == --install ]]; then
-    exec composer --working-dir="$tool" install --no-interaction --no-scripts --no-plugins --no-progress --prefer-dist
+    previous=
+    if [[ -d "$tool/vendor/rector/rector" ]]; then
+        previous=$(catalog)
+    fi
+    composer --working-dir="$tool" install --no-interaction --no-scripts --no-plugins --no-progress --prefer-dist
+    current=$(catalog)
+    if [[ -n "$previous" && "$previous" != "$current" ]]; then
+        echo 'Rector rule file changes (review before enabling)'
+        diff -U0 <(printf '%s\n' "$previous") <(printf '%s\n' "$current") || [[ $? == 1 ]]
+    fi
+    exit 0
 fi
 exec php "$tool/scan.php" "$@"

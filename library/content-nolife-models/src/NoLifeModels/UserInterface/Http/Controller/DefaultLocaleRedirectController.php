@@ -76,13 +76,13 @@ final class DefaultLocaleRedirectController extends AbstractController
         return $this->redirectNoLife('no_life_models_benchmark', $request);
     }
 
-    #[Route('/benchmark/result/{id}', name: 'app_nolife_redirect_benchmark_result', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/benchmark/result/{id}', name: 'app_nolife_redirect_benchmark_result', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function benchmarkResult(Request $request, string $id): Response
     {
         return $this->redirectNoLife('no_life_models_benchmark_result', $request, ['id' => $id]);
     }
 
-    #[Route('/results/{id}', name: 'app_nolife_redirect_results', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/results/{id}', name: 'app_nolife_redirect_results', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function results(Request $request, string $id): Response
     {
         return $this->redirectNoLife('no_life_models_results', $request, ['id' => $id]);
@@ -94,13 +94,13 @@ final class DefaultLocaleRedirectController extends AbstractController
         return $this->redirectNoLife('no_life_models_exports', $request);
     }
 
-    #[Route('/exports/comparison/{id}', name: 'app_nolife_redirect_export_comparison', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/exports/comparison/{id}', name: 'app_nolife_redirect_export_comparison', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function exportComparison(Request $request, string $id): Response
     {
         return $this->redirectNoLife('no_life_models_export_comparison', $request, ['id' => $id]);
     }
 
-    #[Route('/exports/benchmark/{id}', name: 'app_nolife_redirect_export_benchmark', methods: ['GET'], requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL])]
+    #[Route('/exports/benchmark/{id}', name: 'app_nolife_redirect_export_benchmark', requirements: ['id' => \Symfony\Component\Routing\Requirement\Requirement::CATCH_ALL], methods: ['GET'])]
     public function exportBenchmark(Request $request, string $id): Response
     {
         return $this->redirectNoLife('no_life_models_export_benchmark', $request, ['id' => $id]);

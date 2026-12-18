@@ -16,7 +16,7 @@ class Runner {
     public function run($flows): void {
         $context = [
             //'console' => (new ConsoleBridge())->getBridge(),
-            'log' => function(...$args) {
+            'log' => function(...$args): void {
                 echo implode(' ', $args) . PHP_EOL;
             },
             'agent' => $this->agentBridge->getBridge(),

@@ -38,7 +38,7 @@ class FiberDriver implements DriverInterface
 
     public function async(Closure|JobInterface $callback): Closure
     {
-        return static function (...$args) use ($callback) {
+        return static function (...$args) use ($callback): Fiber {
             return new Fiber(static function () use ($callback, $args) {
                 try {
                     return $callback(...$args);
@@ -73,9 +73,9 @@ class FiberDriver implements DriverInterface
             throw $exception;
         };
 
-        $async = function ($isTick) use (&$fiberDatas) {
-            return function (Closure|JobInterface $job) use (&$fiberDatas, $isTick) {
-                return function (mixed $data) use (&$fiberDatas, $isTick, $job) {
+        $async = function ($isTick) use (&$fiberDatas): Closure {
+            return function (Closure|JobInterface $job) use (&$fiberDatas, $isTick): Closure {
+                return function (mixed $data) use (&$fiberDatas, $isTick, $job): Closure {
                     $async = $this->async($job);
 
                     $fiber = $async($data);
@@ -101,8 +101,8 @@ class FiberDriver implements DriverInterface
             };
         };
 
-        $defer = static function ($isTick) use (&$fiberDatas) {
-            return static function (Closure|JobInterface $job) use ($isTick, &$fiberDatas) {
+        $defer = static function ($isTick) use (&$fiberDatas): Closure {
+            return static function (Closure|JobInterface $job) use ($isTick, &$fiberDatas): Closure {
                 return static function (Closure $next) use ($isTick, $job, &$fiberDatas): void {
                     $fiber = new Fiber(static function () use ($isTick, $job, $next) {
                         try {
@@ -164,9 +164,9 @@ class FiberDriver implements DriverInterface
                     }
 
                     foreach ($nextIps as $nextIp) {
-                        $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async) {
+                        $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async): Closure {
                             return $async(false)($job);
-                        }, static function (Closure|JobInterface $job) use ($defer) {
+                        }, static function (Closure|JobInterface $job) use ($defer): Closure {
                             return $defer(false)($job);
                         }, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                         $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);

@@ -518,7 +518,7 @@ final readonly class Preprocessor
     if ($first->kind === TokenKind::Punct && $first->spelling === '<') {
       $pathParts = [];
       $i = 1;
-      while ($i < count($tokens) && !($tokens[$i]->kind === TokenKind::Punct && $tokens[$i]->spelling === '>')) {
+      while ($i < count($tokens) && ($tokens[$i]->kind !== TokenKind::Punct || $tokens[$i]->spelling !== '>')) {
         $pathParts[] = $tokens[$i]->spelling;
         ++$i;
       }

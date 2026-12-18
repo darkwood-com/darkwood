@@ -96,8 +96,8 @@ final class EmbeddedReactDriver implements DriverInterface
      */
     public function await(array &$stream): void
     {
-        $async = function (Closure|JobInterface $job) {
-            return function (mixed $data) use ($job) {
+        $async = function (Closure|JobInterface $job): \Closure {
+            return function (mixed $data) use ($job): \Closure {
                 $async = $this->async($job);
                 $promise = $async($data);
 
@@ -107,7 +107,7 @@ final class EmbeddedReactDriver implements DriverInterface
             };
         };
 
-        $defer = function (Closure|JobInterface $job) {
+        $defer = function (Closure|JobInterface $job): \Closure {
             return function ($then) use ($job): void {
                 $promise = $this->defer($job);
                 $promise->then($then);

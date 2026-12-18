@@ -62,7 +62,7 @@ class DocumentsJobs implements JobInterface
     private function retrieveGithubDocuments(string $owner, string $repo, string $path = '', string $ref = 'main'): array
     {
         $documents = [];
-        $items = $this->cache->get('github_contents_' . md5(sprintf('/repos/%s/%s/contents/%s?ref=%s', $owner, $repo, $path, $ref)), function () use ($owner, $repo, $path, $ref) {
+        $items = $this->cache->get('github_contents_' . md5(sprintf('/repos/%s/%s/contents/%s?ref=%s', $owner, $repo, $path, $ref)), function () use ($owner, $repo, $path, $ref): array {
             $response = $this->githubClient->request('GET', sprintf('/repos/%s/%s/contents/%s?ref=%s', $owner, $repo, $path, $ref));
 
             return $response->toArray();
@@ -75,7 +75,7 @@ class DocumentsJobs implements JobInterface
                 || str_ends_with($item['name'], '.rst')
             )) {
                 // Get file content
-                $fileData = $this->cache->get('github_contents_' . md5($item['url']), function () use ($item) {
+                $fileData = $this->cache->get('github_contents_' . md5($item['url']), function () use ($item): array {
                     $fileResponse = $this->githubClient->request('GET', $item['url']);
 
                     return $fileResponse->toArray();

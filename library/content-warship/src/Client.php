@@ -224,11 +224,14 @@ class Client {
     public function handleCommand($command): string {
         if ($command === 'your turn') {
             return $this->shot();
-        } elseif (preg_match('`^([A-J])(:?)([1-9]|10)$`i', $command, $m) === 1) {
+        }
+        if (preg_match('`^([A-J])(:?)([1-9]|10)$`i', $command, $m) === 1) {
             return $this->ennemyShot($m[1].$m[3]);
-        } elseif ($command === 'miss') {
+        }
+        if ($command === 'miss') {
             return $this->shotResponse(self::BOARD_WATER);
-        } elseif (preg_match('`^hit|sunk|won$`x', $command)) {
+        }
+        if (preg_match('`^hit|sunk|won$`x', $command)) {
             return $this->shotResponse(self::BOARD_BOAT);
         }
 

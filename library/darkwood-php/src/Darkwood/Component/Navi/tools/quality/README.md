@@ -66,7 +66,7 @@ In the private monorepo use tools/rector at the root.
 Run the installation once and after a tool lock change. The tool lock is
 independent from application dependencies. The private repo carries a snapshot
 so a CircleCI checkout needs no public sibling. Compare composer.json,
-composer.lock, castor.php, check, scan.php, deprecations.neon and rector.php
+composer.lock, castor.php, check, scan.php, deprecations.neon, profiles.php and rector.php
 with the public owner when updating. For a standalone mirror that imports a
 Castor task, export NAVI_RECTOR_DIR pointing at the installed shared tool.
 
@@ -91,7 +91,7 @@ The profile also enforces first-class function callables, clamp() on PHP
 8.6+, readonly properties and classes, typed class constants and explicit
 Autowire param/env arguments. Check bounds, inherited contracts and
 service wiring when reviewing changes. Keep both scan.php copies in sync.
-The enforced list in scan.php includes array searches, first/last access,
+The enforced list in profiles.php includes array searches, first/last access,
 CSV escape arguments, constructor promotion, exception handling, Symfony
 command attributes, route loaders and Doctrine join and ordering updates.
 Review the semantics of each fix even when the check blocks CI. For example,
@@ -105,14 +105,57 @@ new rule against the complete project family before enabling it. Check
 CSV separators, exception hierarchies and mutability before accepting
 related suggestions. Remaining rules are advisory. Use --strict
 locally to reject all findings. For a reviewed single project in a clean
-branch, --apply runs Rector on that project's sources. It is disabled under
+branch, --apply-safe runs only the four safe rules. It is disabled under
 CI. Review the diff, run style, regular PHPStan, existing tests and smoke
 checks, then run the report again. No change to dependency code is required.
 
 Where a lock exists, the scan compares installed runtime package versions
 and source references with composer.lock. A mismatch fails CI and prevents
-local --apply. The local read-only report includes drift and flags provisional
+local --apply-safe. The local read-only report includes drift and flags provisional
 results. Run composer install in a clean checkout before reviewing changes.
+
+### Rector profiles
+
+    bash "$TOOL/check" --profile=standard
+    bash "$TOOL/check" --profile=safe --json
+    bash "$TOOL/check" --profile=combined --json
+    bash "$TOOL/check" --apply-safe
+    bash "$TOOL/check" --catalog
+
+Use the same read-only profiles from Navi Core with
+`bin/console navi:maintenance <card> --modernize --rector-profile=combined --format=json`.
+Use --all in place of the card for the full inventory.
+
+| Profile | Selection | Policy |
+| --- | --- | --- |
+| standard | upgrade, safe and the three lists below | Default for CI and maintenance. Enforce all validated lists and reviewed findings plus targeted obsolete calls. |
+| upgrade | PHP and Composer version sets | Review migrations independently of the pilot. Existing gates apply. |
+| reviewed | Upgrade findings filtered to the reviewed list | Inspect existing version-specific gates. |
+| safe | NegatedAndsToPositiveOrs, SimplifyDeMorganBinary, SimplifyIfReturnBool and RemoveAlwaysElse | Only these can be applied locally. |
+| quality | Six simplifications including named attribute arguments and explicit empty array checks | Blocking, read-only |
+| dead-code | Five cleanups including redundant assignments and unused foreach keys | Blocking, read-only |
+| closure-types | Closure return types and void returns | Blocking, read-only |
+| experimental | Code quality, dead code and type declarations | Advisory |
+| combined | Standard and experimental in one Rector run | Advisory. Compare interactions with a clean standard run before promoting a rule. |
+
+Each named list in `profiles.php` runs separately with `--profile=quality`,
+`--profile=dead-code` or `--profile=closure-types`. Use the same names with
+`--rector-profile` in maintenance. Standard loads all three lists in one run.
+Keep the lists disjoint. Check that the combined prepared sets still cover the
+standard list after a lock update with Rector's list-rules command.
+Review attribute argument order when using reflection, closure return paths
+and array types before accepting changes. Public method signatures and inferred
+parameter types are outside these new lists.
+
+All scans include the PHPStan deprecation report. Advisory overlaps identify files
+where Rector also proposes an enforced transformation. They do not prove causation.
+Analysis errors still fail. --strict explicitly rejects all findings.
+Use --apply-safe alone (--apply remains a restricted alias). Review short-circuit
+evaluation, exit paths and return types before committing.
+On an existing installation --install prints rule file additions and removals.
+For fresh CI installs compare --catalog from the old and new locks. File names
+do not reveal changes to existing implementations or which rules are enabled.
+Review the combined profile on both repositories whenever the tool lock changes.
 
 ## Twig CS Fixer
 

@@ -9,6 +9,7 @@ use App\Job\WaveFunctionCollapse\CollapseJob;
 use App\Job\WaveFunctionCollapse\ImgJob;
 use App\Job\WaveFunctionCollapse\Mp4Job;
 use App\Model\WaveFunctionCollapse\Board;
+use Closure;
 use Flow\Flow\YFlow;
 use Flow\FlowFactory as FlowFlowFactory;
 use Flow\FlowInterface;
@@ -33,7 +34,7 @@ class FlowFactory
         $imagine = new Imagine();
 
         return $this->flowFactory->create(function () use ($imagine, $dataSet) {
-            yield static function ($data) {
+            yield static function ($data): array {
                 [$width, $height, $dataSet] = $data;
 
                 $board = new Board($width, $height);
@@ -41,7 +42,7 @@ class FlowFactory
 
                 return [$board, []];
             };
-            yield new YFlow(function ($collapseLoop) use ($imagine, $dataSet) {
+            yield new YFlow(function ($collapseLoop) use ($imagine, $dataSet): Closure {
                 return function ($data) use ($collapseLoop, $imagine, $dataSet) {
                     [$board, $images] = $data;
 
@@ -60,7 +61,7 @@ class FlowFactory
                     return $collapseLoop([$nextBoard, $images]);
                 };
             });
-            yield function ($data) {
+            yield function ($data): string {
                 [$board, $images] = $data;
 
                 return (new Mp4Job($this->cacheDir))($images);

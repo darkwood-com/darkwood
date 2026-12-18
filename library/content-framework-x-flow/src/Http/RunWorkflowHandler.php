@@ -45,7 +45,7 @@ final readonly class RunWorkflowHandler
         $runId = $this->newRunId();
 
         return $this->workflow->runAsync($decoded, $runId)->then(
-            function (ChangeReviewContext $ctx) {
+            function (ChangeReviewContext $ctx): \Psr\Http\Message\ResponseInterface {
                 // If validation threw before finish(), ensure status is set.
                 if ($ctx->finishedAt === null) {
                     $ctx->finish($ctx->status === 'failed' ? 'failed' : 'completed');
@@ -63,7 +63,7 @@ final readonly class RunWorkflowHandler
 
                 return JsonResponse::ok($report, $status);
             },
-            function (\Throwable $e) {
+            function (\Throwable $e): \Psr\Http\Message\ResponseInterface {
                 $this->log('workflow_rejected', $e);
 
                 return JsonResponse::error(500, 'workflow_failed', 'Workflow execution failed.');

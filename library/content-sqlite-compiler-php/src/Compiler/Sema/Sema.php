@@ -588,7 +588,7 @@ final class Sema
         if ($t instanceof PointerCType) {
             $t = $t->to->unqualified();
         }
-        if (!($t instanceof StructCType || $t instanceof UnionCType)) {
+        if (!$t instanceof StructCType && !$t instanceof UnionCType) {
             return null;
         }
         foreach ($t->record->fields as $field) {

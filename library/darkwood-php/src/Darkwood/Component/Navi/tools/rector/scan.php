@@ -2,54 +2,7 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
-use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
-use Rector\Doctrine\Bundle230\Rector\Class_\AddAnnotationToRepositoryRector;
-use Rector\Doctrine\Orm36\Rector\MethodCall\ArbitraryJoinWithToOnRector;
-use Rector\Doctrine\Orm37\Rector\Attribute\DoctrineOrderByAttributeSortDirectionRector;
-use Rector\Doctrine\Orm37\Rector\MethodCall\DoctrineQueryBuilderSortDirectionRector;
-use Rector\Php54\Rector\Array_\LongArrayToShortArrayRector;
-use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
-use Rector\Php70\Rector\FuncCall\MultiDirnameRector;
-use Rector\Php70\Rector\MethodCall\ThisCallOnStaticMethodToStaticCallRector;
-use Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector;
-use Rector\Php71\Rector\TryCatch\MultiExceptionCatchRector;
-use Rector\Php74\Rector\Assign\NullCoalescingOperatorRector;
-use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
-use Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector;
-use Rector\Php80\Rector\Catch_\RemoveUnusedVariableInCatchRector;
-use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
-use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
-use Rector\Php80\Rector\Class_\StringableForToStringRector;
-use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
-use Rector\Php80\Rector\NotIdentical\StrContainsRector;
-use Rector\Php80\Rector\Ternary\TernaryToNullsafeCoalesceRector;
-use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
-use Rector\Php82\Rector\Class_\ReadOnlyClassRector;
-use Rector\Php83\Rector\Class_\ReadOnlyAnonymousClassRector;
-use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
-use Rector\Php84\Rector\Foreach_\ForeachToArrayAllRector;
-use Rector\Php84\Rector\Foreach_\ForeachToArrayAnyRector;
-use Rector\Php84\Rector\Foreach_\ForeachToArrayFindRector;
-use Rector\Php84\Rector\FuncCall\AddEscapeArgumentRector;
-use Rector\Php85\Rector\ArrayDimFetch\ArrayFirstLastRector;
-use Rector\Php85\Rector\FuncCall\OrdSingleByteRector;
-use Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector;
-use Rector\Php86\Rector\FuncCall\MinMaxToClampRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
-use Rector\Symfony\Symfony44\Rector\ClassMethod\ConsoleExecuteReturnIntRector;
-use Rector\Symfony\Symfony51\Rector\ClassMethod\CommandConstantReturnCodeRector;
-use Rector\Symfony\Symfony52\Rector\Attribute\EmailModeToConstantRector;
-use Rector\Symfony\Symfony61\Rector\Attribute\RouteRequirementStringToConstantRector;
-use Rector\Symfony\Symfony61\Rector\Class_\CommandConfigureToAttributeRector;
-use Rector\Symfony\Symfony63\Rector\Class_\ParamAndEnvAttributeRector;
-use Rector\Symfony\Symfony73\Rector\Class_\CommandHelpToAttributeRector;
-use Rector\Symfony\Symfony80\Rector\Class_\NarrowRateLimiterFactoryAutowiringTypeRector;
-use Rector\Symfony\Symfony80\Rector\Class_\RemoveEraseCredentialsRector;
-use Rector\Symfony\Symfony82\Rector\Class_\RouteLoaderInterfaceToAttributeRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
-use Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector;
 
 // Run from the installed project, keeping the tool's Composer graph isolated.
 function analyse(array $command): array
@@ -71,10 +24,30 @@ function analyse(array $command): array
     return $report;
 }
 
-$apply = ['--apply'] === array_slice($argv, 1);
-if (!$apply && array_diff(array_slice($argv, 1), ['--json', '--strict'])) {
-    throw new InvalidArgumentException('Expected --json or --strict');
+$args = array_slice($argv, 1);
+$apply = ['--apply-safe'] === $args || ['--apply'] === $args;
+$profile = $apply ? 'safe' : 'standard';
+$profiles = require __DIR__ . '/profiles.php';
+$enforced = array_merge($profiles['safe'], $profiles['reviewed'], ...array_values($profiles['groups']));
+if (!$profiles['safe'] || count($enforced) !== count(array_unique($enforced))) {
+    throw new LogicException('Expected distinct rules across all enforced lists');
 }
+if (!$apply) {
+    $selected = false;
+    foreach ($args as $arg) {
+        if (in_array($arg, ['--json', '--strict'], true)) {
+            continue;
+        }
+        if ($selected || !str_starts_with($arg, '--profile=') || !in_array(substr($arg, 10), ['standard', 'upgrade', 'reviewed', 'safe', 'experimental', 'combined', ...array_keys($profiles['groups'])], true)) {
+            throw new InvalidArgumentException('Choose one read-only --profile or use --apply-safe alone');
+        }
+        $profile = substr($arg, 10);
+        $selected = true;
+    }
+}
+// Set the child configuration explicitly, even when the parent environment is untrusted.
+putenv('NAVI_RECTOR_PROFILE=' . $profile);
+$advisory = in_array($profile, ['experimental', 'combined'], true);
 if (!is_file('vendor/autoload.php') || !is_file('composer.json')) {
     throw new RuntimeException('Install project dependencies before analysis');
 }
@@ -107,67 +80,28 @@ if (!$sources) {
 }
 
 if ($apply) {
-    if (getenv('CI')) {
+    if (getenv('CI') || getenv('GITHUB_ACTIONS') || getenv('CIRCLECI')) {
         throw new RuntimeException('Automatic writing is disabled in CI');
     }
-    $process = proc_open([PHP_BINARY, __DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR__ . '/rector.php', ...$sources], [STDIN, STDOUT, STDERR], $pipes);
+    if (['--apply'] === $args) {
+        fwrite(STDERR, "--apply is restricted to safe rules. Prefer --apply-safe.\n");
+    }
+    $only = array_map(static fn (string $rule): string => '--only=' . $rule, $profiles['safe']);
+    $process = proc_open([PHP_BINARY, __DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR__ . '/rector.php', ...$only, ...$sources], [STDIN, STDOUT, STDERR], $pipes);
     exit(proc_close($process));
 }
 
 $rector = analyse([__DIR__ . '/vendor/bin/rector', 'process', '--config', __DIR__ . '/rector.php', '--dry-run', '--output-format=json', '--no-progress-bar', ...$sources]);
 $stan = analyse([__DIR__ . '/vendor/bin/phpstan', 'analyse', '-c', __DIR__ . '/deprecations.neon', '--no-progress', '--error-format=json', '--memory-limit=1G', ...$sources]);
 // Rector selects applicable rules from each project's PHP and framework versions.
-$enforced = [
-    ArrowFunctionDelegatingCallToFirstClassCallableRector::class,
-    FunctionFirstClassCallableRector::class,
-    AddAnnotationToRepositoryRector::class,
-    ArbitraryJoinWithToOnRector::class,
-    DoctrineOrderByAttributeSortDirectionRector::class,
-    DoctrineQueryBuilderSortDirectionRector::class,
-    LongArrayToShortArrayRector::class,
-    StringClassNameToClassConstantRector::class,
-    MultiDirnameRector::class,
-    ThisCallOnStaticMethodToStaticCallRector::class,
-    IfIssetToCoalescingRector::class,
-    MultiExceptionCatchRector::class,
-    NullCoalescingOperatorRector::class,
-    IfToNullCoalescingAssignRector::class,
-    RestoreDefaultNullToNullableTypePropertyRector::class,
-    RemoveUnusedVariableInCatchRector::class,
-    AnnotationToAttributeRector::class,
-    ClassPropertyAssignToConstructorPromotionRector::class,
-    StringableForToStringRector::class,
-    ClassOnObjectRector::class,
-    StrContainsRector::class,
-    TernaryToNullsafeCoalesceRector::class,
-    ReadOnlyPropertyRector::class,
-    ReadOnlyClassRector::class,
-    AddTypeToConstRector::class,
-    ReadOnlyAnonymousClassRector::class,
-    ForeachToArrayAllRector::class,
-    ForeachToArrayAnyRector::class,
-    ForeachToArrayFindRector::class,
-    AddEscapeArgumentRector::class,
-    ArrayFirstLastRector::class,
-    OrdSingleByteRector::class,
-    AddOverrideAttributeToOverriddenPropertiesRector::class,
-    MinMaxToClampRector::class,
-    ConsoleExecuteReturnIntRector::class,
-    CommandConstantReturnCodeRector::class,
-    EmailModeToConstantRector::class,
-    RouteRequirementStringToConstantRector::class,
-    CommandConfigureToAttributeRector::class,
-    ParamAndEnvAttributeRector::class,
-    CommandHelpToAttributeRector::class,
-    NarrowRateLimiterFactoryAutowiringTypeRector::class,
-    RemoveEraseCredentialsRector::class,
-    RouteLoaderInterfaceToAttributeRector::class,
-    AddParamTypeDeclarationRector::class,
-    ReturnNeverTypeRector::class,
-    ExplicitPublicClassMethodRector::class,
-];
 $blocking = $changes = $deprecated = [];
 foreach ($rector['file_diffs'] ?? [] as $diff) {
+    if ('reviewed' === $profile) {
+        $diff['applied_rectors'] = array_values(array_intersect($profiles['reviewed'], $diff['applied_rectors']));
+        if (!$diff['applied_rectors']) {
+            continue;
+        }
+    }
     $changes[$diff['file']] = $diff['applied_rectors'];
     if (array_intersect($enforced, $diff['applied_rectors'])) {
         $blocking[$diff['file']] = true;
@@ -177,6 +111,7 @@ foreach ($rector['file_diffs'] ?? [] as $diff) {
         $blocking[$diff['file']] = true;
     }
 }
+$interactions = $advisory ? array_keys($blocking) : [];
 foreach ($stan['files'] as $file => $info) {
     foreach ($info['messages'] as $message) {
         if (str_contains(strtolower($message['identifier'] ?? ''), 'deprecated')) {
@@ -189,10 +124,12 @@ foreach ($stan['files'] as $file => $info) {
         }
     }
 }
-$blocking = array_keys($blocking);
+// Advisory profiles report interactions without turning them into CI failures.
+$blocking = $advisory ? [] : array_keys($blocking);
 if (in_array('--json', $argv, true)) {
-    echo json_encode(compact('blocking', 'changes', 'deprecated', 'drift'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), PHP_EOL;
+    echo json_encode(compact('profile', 'interactions', 'blocking', 'changes', 'deprecated', 'drift'), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), PHP_EOL;
 } else {
+    printf("Profile: %s (%d advisory interactions)\n", $profile, count($interactions));
     if ($drift) {
         printf("Warning: %d dependencies differ from composer.lock. Findings are provisional.\n", count($drift));
     }

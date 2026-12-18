@@ -81,10 +81,6 @@ final class GitDiffOptimizer
         if (preg_match('/^(old|new) mode \d+$/', $line) === 1) {
             return true;
         }
-        if (preg_match('/^similarity index \d+%$/', $line) === 1) {
-            return true;
-        }
-
-        return false;
+        return preg_match('/^similarity index \d+%$/', $line) === 1;
     }
 }

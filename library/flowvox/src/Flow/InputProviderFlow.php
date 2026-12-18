@@ -27,7 +27,7 @@ class InputProviderFlow extends Flow
     ) {
         $this->ipStrategy = new VoiceTransportIpStrategy($receiver);
 
-        parent::__construct(static function(VoiceControlMessage $message) {
+        parent::__construct(static function(VoiceControlMessage $message): \App\Model\VoiceControlEvent {
             return new VoiceControlEvent($message->type, $message->at);
         }, null, $this->ipStrategy, null, null, $driver);
     }

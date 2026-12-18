@@ -21,7 +21,7 @@ class McpController extends AbstractController implements ServiceServiceSubscrib
         $response->headers->set('Connection', 'keep-alive');
         $response->headers->set('X-Accel-Buffering', 'no'); // Disable nginx buffering
 
-        $response->setCallback(function () use ($request) {
+        $response->setCallback(function () use ($request): void {
             // Get the request body stream
             $stream = $request->getContent(true);
             

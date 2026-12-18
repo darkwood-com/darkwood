@@ -30,7 +30,7 @@ class FeedController extends AbstractController
         private readonly JWTTokenManagerInterface $jwtManager,
     ) {}
 
-    #[Route('/embed/flows/{path}', name: 'flow_embed', methods: ['GET'], requirements: ['path' => '[a-z0-9]+(?:-[a-z0-9]+)*'])]
+    #[Route('/embed/flows/{path}', name: 'flow_embed', requirements: ['path' => '[a-z0-9]+(?:-[a-z0-9]+)*'], methods: ['GET'])]
     public function embed(string $path): Response
     {
         $user = $this->shopUserRepository->findOneByUidOrUsername('public');
@@ -58,7 +58,7 @@ class FeedController extends AbstractController
         return $response;
     }
 
-    #[Route('/feed/{user?me}{path?}', name: 'feed', methods: ['GET', 'POST'], requirements: ['user' => '[a-zA-Z0-9-]+', 'path' => '.*'])]
+    #[Route('/feed/{user?me}{path?}', name: 'feed', requirements: ['user' => '[a-zA-Z0-9-]+', 'path' => '.*'], methods: ['GET', 'POST'])]
     public function feed(Request $request, string $user = 'me', ?string $path = null): Response
     {
         $user = $user === 'me' ? $this->getUser() : $this->shopUserRepository->findOneByUidOrUsername($user);

@@ -44,7 +44,7 @@ class SpatieDriver implements DriverInterface
 
     public function async(Closure|JobInterface $callback): Closure
     {
-        return function (...$args) use ($callback) {
+        return function (...$args) use ($callback): Closure {
             return function ($onResolve) use ($callback, $args): void {
                 $this->pool->add(static function () use ($callback, $args) {
                     return $callback(...$args, ...($args = []));
@@ -64,7 +64,7 @@ class SpatieDriver implements DriverInterface
 
     public function await(array &$stream): void
     {
-        $async = function (Closure|JobInterface $job) {
+        $async = function (Closure|JobInterface $job): Closure {
             return function (mixed $data) use ($job) {
                 $async = $this->async($job);
 
@@ -72,7 +72,7 @@ class SpatieDriver implements DriverInterface
             };
         };
 
-        $defer = function (Closure|JobInterface $job) {
+        $defer = function (Closure|JobInterface $job): Closure {
             return function (Closure $onResolve) use ($job): void {
                 $this->pool->add(static function () use ($job, $onResolve) {
                     return $job($onResolve, static function ($fn, $next): void {

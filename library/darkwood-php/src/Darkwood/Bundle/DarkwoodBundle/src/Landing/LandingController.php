@@ -34,20 +34,20 @@ final readonly class LandingController
     ];
 
     public function __construct(
-        private readonly EntityManagerInterface $entities,
-        private readonly LandingSubscriptions $subscriptions,
-        private readonly TransportInterface $mailTransport,
-        private readonly RateLimiterFactoryInterface $signupLimiter,
-        private readonly TranslatorInterface $translator,
-        private readonly LoggerInterface $logger,
-        private readonly CsrfTokenManagerInterface $csrf,
-        private readonly Environment $twig,
-        private readonly UrlGeneratorInterface $urls,
-        private readonly string $layout,
-        private readonly string $origin,
-        private readonly string $senderEmail,
-        private readonly string $senderName,
-        private readonly bool $acceptSignups,
+        private EntityManagerInterface $entities,
+        private LandingSubscriptions $subscriptions,
+        private TransportInterface $mailTransport,
+        private RateLimiterFactoryInterface $signupLimiter,
+        private TranslatorInterface $translator,
+        private LoggerInterface $logger,
+        private CsrfTokenManagerInterface $csrf,
+        private Environment $twig,
+        private UrlGeneratorInterface $urls,
+        private string $layout,
+        private string $origin,
+        private string $senderEmail,
+        private string $senderName,
+        private bool $acceptSignups,
     ) {}
 
     #[Route('', name: 'darkwood_landing_show', methods: ['GET', 'POST'])]

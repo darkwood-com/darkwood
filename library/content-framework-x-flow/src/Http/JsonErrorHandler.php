@@ -48,7 +48,7 @@ final class JsonErrorHandler extends ErrorHandler
 
         if ($response instanceof PromiseInterface) {
             return $response->then(
-                function ($value) {
+                function ($value): \Psr\Http\Message\ResponseInterface {
                     if ($value instanceof ResponseInterface) {
                         return $value;
                     }

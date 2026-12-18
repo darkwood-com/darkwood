@@ -17,10 +17,10 @@ use Generator;
 use Throwable;
 
 use function count;
+use function hrtime;
 use function is_array;
 use function is_resource;
 use function max;
-use function hrtime;
 use function spl_object_id;
 use function usleep;
 
@@ -137,9 +137,9 @@ trait StreamDriverTrait
 
     public function await(array &$stream): void
     {
-        $async = function (bool $isTick, ?AsyncEvent &$event = null) {
-            return function (Closure|JobInterface $job) use ($isTick, &$event) {
-                return function (mixed $data) use ($isTick, $job, &$event) {
+        $async = function (bool $isTick, ?AsyncEvent &$event = null): Closure {
+            return function (Closure|JobInterface $job) use ($isTick, &$event): Closure {
+                return function (mixed $data) use ($isTick, $job, &$event): Closure {
                     $run = $this->async($job);
                     $result = $run($data);
 
@@ -175,8 +175,8 @@ trait StreamDriverTrait
             };
         };
 
-        $defer = function ($isTick) {
-            return function (Closure|JobInterface $job) use ($isTick) {
+        $defer = function ($isTick): Closure {
+            return function (Closure|JobInterface $job) use ($isTick): Closure {
                 return function (Closure $next) use ($isTick, $job): void {
                     $result = $this->defer($job);
                     if ($isTick === false) {
@@ -196,9 +196,9 @@ trait StreamDriverTrait
                 $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
                 foreach ($nextIps as $nextIp) {
                     unset($event);
-                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async, &$event) {
+                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async, &$event): Closure {
                         return $async(false, $event)($job);
-                    }, static function (Closure|JobInterface $job) use ($defer) {
+                    }, static function (Closure|JobInterface $job) use ($defer): Closure {
                         return $defer(false)($job);
                     }, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                     $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);

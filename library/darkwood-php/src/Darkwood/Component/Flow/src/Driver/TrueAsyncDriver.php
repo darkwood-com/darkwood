@@ -87,8 +87,8 @@ final class TrueAsyncDriver implements DriverInterface
 
     public function await(array &$stream): void
     {
-        $async = function (Closure|JobInterface $job) {
-            return function (mixed $data) use ($job) {
+        $async = function (Closure|JobInterface $job): Closure {
+            return function (mixed $data) use ($job): Closure {
                 $coroutine = $this->async($job)($data);
 
                 return static function (Closure $map) use ($coroutine): void {
@@ -100,7 +100,7 @@ final class TrueAsyncDriver implements DriverInterface
             };
         };
 
-        $defer = function (Closure|JobInterface $job) {
+        $defer = function (Closure|JobInterface $job): Closure {
             return function (Closure $map) use ($job): void {
                 $future = $this->defer($job);
                 $future->map(static function (mixed $value) use ($map): null {

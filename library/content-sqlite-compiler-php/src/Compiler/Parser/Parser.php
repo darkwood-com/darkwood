@@ -95,7 +95,7 @@ final class Parser
 
     private int $pos = 0;
 
-    private int $tokenCount = 0;
+    private readonly int $tokenCount;
 
     private readonly DiagnosticEngine $diags;
 

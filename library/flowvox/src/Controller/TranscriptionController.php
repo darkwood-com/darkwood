@@ -40,7 +40,7 @@ final class TranscriptionController extends AbstractController
         ]);
     }
 
-    #[Route('/transcriptions/{id}/export.{format}', name: 'transcription_export', methods: ['GET'], requirements: ['format' => 'txt|md|srt|vtt'])]
+    #[Route('/transcriptions/{id}/export.{format}', name: 'transcription_export', requirements: ['format' => 'txt|md|srt|vtt'], methods: ['GET'])]
     public function export(
         string $id,
         string $format,

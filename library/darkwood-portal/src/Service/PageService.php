@@ -264,7 +264,7 @@ class PageService
 
         $cacheId = 'page_url-' . md5($entity->getId() . '-' . $entity::class . '-' . $referenceType);
 
-        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($entity, $referenceType) {
+        return $this->appCache->get($cacheId, function (ItemInterface $item) use ($entity, $referenceType): ?string {
             $item->expiresAfter(43200); // 12 hours
             if ($entity instanceof PageTranslation) {
                 $site = $entity->getPage()->getSite();

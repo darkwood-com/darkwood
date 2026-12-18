@@ -15,7 +15,7 @@ final class SitemapControllerTest extends TestCase
 {
     public function testItReturnsAValidXmlSitemap(): void
     {
-        $generator = $this->createMock(UrlGeneratorInterface::class);
+        $generator = $this->createStub(UrlGeneratorInterface::class);
         $generator->method('generate')->willReturnCallback(
             static fn (string $name, array $parameters = []): string => sprintf(
                 'https://uniflow.io/%s%s',

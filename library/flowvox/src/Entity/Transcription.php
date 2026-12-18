@@ -14,7 +14,7 @@ use Symfony\Component\Uid\Ulid;
 
 #[ORM\Entity(repositoryClass: TranscriptionRepository::class)]
 #[ORM\Table(name: 'transcription')]
-#[ORM\Index(columns: ['full_text'], name: 'idx_transcription_full_text')]
+#[ORM\Index(name: 'idx_transcription_full_text', columns: ['full_text'])]
 class Transcription
 {
     #[ORM\Id]
