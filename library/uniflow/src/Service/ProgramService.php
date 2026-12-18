@@ -7,7 +7,7 @@ namespace App\Service;
 use App\Entity\Program;
 use App\Entity\User\ShopUser as User;
 use App\Repository\ProgramRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use LogicException;
@@ -35,7 +35,7 @@ class ProgramService
 
     public function save(Program $program): Program
     {
-        $program->setUpdated(new DateTime());
+        $program->setUpdated(new DateTimeImmutable());
 
         $this->em->persist($program);
         $this->em->flush();
@@ -117,8 +117,8 @@ class ProgramService
         }
 
         $program->setPublic($data['isPublic'] ?? false);
-        $program->setCreated(new DateTime());
-        $program->setUpdated(new DateTime());
+        $program->setCreated(new DateTimeImmutable());
+        $program->setUpdated(new DateTimeImmutable());
 
         $this->save($program);
 

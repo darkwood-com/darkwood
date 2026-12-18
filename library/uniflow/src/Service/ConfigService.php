@@ -6,7 +6,7 @@ namespace App\Service;
 
 use App\Entity\Config;
 use App\Repository\ConfigRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Exception;
@@ -32,7 +32,7 @@ class ConfigService
 
     public function save(Config $config): Config
     {
-        $config->setUpdated(new DateTime());
+        $config->setUpdated(new DateTimeImmutable());
 
         $this->em->persist($config);
         $this->em->flush();

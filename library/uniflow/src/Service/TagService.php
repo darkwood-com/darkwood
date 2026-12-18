@@ -6,7 +6,7 @@ namespace App\Service;
 
 use App\Entity\Tag;
 use App\Repository\TagRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use LogicException;
@@ -30,7 +30,7 @@ class TagService
 
     public function save(Tag $tag): Tag
     {
-        $tag->setUpdated(new DateTime());
+        $tag->setUpdated(new DateTimeImmutable());
         $this->em->persist($tag);
         $this->em->flush();
 

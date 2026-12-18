@@ -10,7 +10,7 @@ use App\Entity\User\ShopUser as User;
 use App\Form\FolderType;
 use App\Service\FolderService;
 use App\Service\UserService;
-use DateTime;
+use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -66,7 +66,7 @@ class FolderController extends AbstractController
 
         $entity = new Folder();
         $entity->setUid(Uuid::v7()->toString());
-        $entity->setCreated(new DateTime());
+        $entity->setCreated(new DateTimeImmutable());
         $entity->setUser($user);
 
         return $this->manage($request, $entity);

@@ -6,7 +6,7 @@ namespace App\Service;
 
 use App\Entity\Contact;
 use App\Repository\ContactRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use LogicException;
@@ -30,7 +30,7 @@ class ContactService
 
     public function save(Contact $contact): Contact
     {
-        $contact->setUpdated(new DateTime());
+        $contact->setUpdated(new DateTimeImmutable());
 
         $this->em->persist($contact);
         $this->em->flush();

@@ -7,7 +7,7 @@ namespace App\Service;
 use App\Entity\Folder;
 use App\Entity\User\ShopUser as User;
 use App\Repository\FolderRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Exception;
@@ -33,7 +33,7 @@ class FolderService
 
     public function save(Folder $folder): Folder
     {
-        $folder->setUpdated(new DateTime());
+        $folder->setUpdated(new DateTimeImmutable());
 
         $this->em->persist($folder);
         $this->em->flush();
@@ -133,8 +133,8 @@ class FolderService
             $folder->setSlug($data['name']);
         }
 
-        $folder->setCreated(new DateTime());
-        $folder->setUpdated(new DateTime());
+        $folder->setCreated(new DateTimeImmutable());
+        $folder->setUpdated(new DateTimeImmutable());
 
         try {
             $this->save($folder);

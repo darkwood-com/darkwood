@@ -13,7 +13,7 @@ use App\Repository\User\ShopUserRepository;
 use App\Service\FolderService;
 use App\Service\ProgramService;
 use App\Service\TagService;
-use DateTime;
+use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -186,7 +186,7 @@ class ProgramController extends AbstractController
 
         $entity = new Program();
         $entity->setUid(Uuid::v7()->toString());
-        $entity->setCreated(new DateTime());
+        $entity->setCreated(new DateTimeImmutable());
         $entity->setUser($user);
 
         return $this->manage($request, $entity);

@@ -248,13 +248,13 @@ final readonly class DarkwoodOidcClient
         $verifier = new JWSVerifier(new AlgorithmManager([new RS256()]));
 
         $jwkSet = $this->loadJwkSet($jwksUri);
-        if ($verifier->verifyWithKeySet($jws, $jwkSet, 0)) {
+        if ($verifier->verify($jws, $jwkSet, 0)->isVerified()) {
             return $jws;
         }
 
         $this->cache->delete($this->jwksCacheKey($jwksUri));
         $jwkSet = $this->loadJwkSet($jwksUri);
-        if ($verifier->verifyWithKeySet($jws, $jwkSet, 0)) {
+        if ($verifier->verify($jws, $jwkSet, 0)->isVerified()) {
             return $jws;
         }
 

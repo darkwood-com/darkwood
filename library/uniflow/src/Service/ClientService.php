@@ -6,7 +6,7 @@ namespace App\Service;
 
 use App\Entity\Client;
 use App\Repository\ClientRepository;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use LogicException;
@@ -30,7 +30,7 @@ class ClientService
 
     public function save(Client $client): Client
     {
-        $client->setUpdated(new DateTime());
+        $client->setUpdated(new DateTimeImmutable());
 
         $this->em->persist($client);
         $this->em->flush();
