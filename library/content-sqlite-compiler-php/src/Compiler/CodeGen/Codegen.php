@@ -2778,9 +2778,6 @@ final class Codegen
         if ($expr instanceof CompoundLiteralExpr) {
             return $expr->type;
         }
-        if ($expr instanceof InitListExpr) {
-            return IntCType::$instance;
-        }
 
         return IntCType::$instance;
     }

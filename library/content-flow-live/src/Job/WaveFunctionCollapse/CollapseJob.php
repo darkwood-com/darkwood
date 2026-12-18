@@ -21,7 +21,7 @@ class CollapseJob implements JobInterface
         // Pick cell with least entropy
         $gridNoOptions = array_filter($board->grid, static fn (Cell $a): bool => empty($a->getOptions()));
         $gridCopy = array_filter($board->grid, static fn (Cell $a): bool => !$a->isCollapsed());
-        if (!empty($gridNoOptions) || empty($gridCopy)) {
+        if ($gridNoOptions !== [] || $gridCopy === []) {
             return null;
         }
 

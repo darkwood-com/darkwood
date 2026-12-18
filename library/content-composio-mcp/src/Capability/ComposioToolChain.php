@@ -158,7 +158,7 @@ final class ComposioToolChain implements ToolboxInterface, LoaderInterface
             'properties' => $properties,
         ];
 
-        if (!empty($required)) {
+        if ($required !== []) {
             $schema['required'] = $required;
         }
 

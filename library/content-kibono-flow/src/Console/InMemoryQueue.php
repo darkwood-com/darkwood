@@ -9,14 +9,12 @@ use App\Model\ProductBatch;
 final class InMemoryQueue
 {
     /** @var list<ProductBatch> */
-    private array $messages;
+    private array $messages = [];
 
     private int $position = 0;
 
     public function __construct(string $queuePath)
     {
-        $this->messages = [];
-
         if (!is_file($queuePath)) {
             return;
         }

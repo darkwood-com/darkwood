@@ -113,12 +113,7 @@ const ARG_REGS = [
 final class RegAlloc
 {
     /** @var list<Arm64Reg> */
-    public array $available;
-
-    public function __construct()
-    {
-        $this->available = SCRATCH_REGS;
-    }
+    public array $available = SCRATCH_REGS;
 
     public function alloc(): ?Arm64Reg
     {

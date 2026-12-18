@@ -12,7 +12,7 @@
 use Darkwood\AI\Platform\Bridge\Jev\Factory;
 use Darkwood\AI\Platform\Bridge\Jev\Output\EvaluationResult;
 
-require_once dirname(__DIR__).'/bootstrap.php';
+require_once __DIR__.'/../bootstrap.php';
 
 $apiKey = in_array('--mock', $_SERVER['argv'] ?? [], true) ? 'test-api-key' : env('TYPESAFE_API_KEY');
 $platform = Factory::createPlatform($apiKey, http_client());

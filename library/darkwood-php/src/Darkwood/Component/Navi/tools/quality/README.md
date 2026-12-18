@@ -154,6 +154,11 @@ Use --all in place of the card for the full inventory.
 | overwritten-assignments | Remove assignments overwritten in both branches | Blocking, read-only |
 | array-parameters | Infer array parameters from dimension access | Blocking, read-only |
 | named-null-defaults | Omit named null arguments with null defaults | Blocking, read-only |
+| empty-arrays | Use explicit checks on known arrays | Blocking, read-only |
+| directory-paths | Simplify paths relative to the source directory | Blocking, read-only |
+| dead-conditions | Remove redundant branches before identical returns | Blocking, read-only |
+| constructor-defaults | Initialize constant property defaults at declaration | Blocking, read-only |
+| exception-chains | Preserve exception causes where safe | Blocking, read-only |
 | set-code-quality | Full Rector codeQuality set | Advisory |
 | set-dead-code | Full Rector deadCode set | Advisory |
 | set-type-declarations | Full Rector typeDeclarations set | Advisory |
@@ -171,6 +176,11 @@ Before applying these checks, review side effects in overwritten expressions,
 ArrayAccess and external callers of typed methods, and argument-count checks.
 Run individual groups with `--profile=array-parameters` or
 `--rector-profile=named-null-defaults` during maintenance.
+
+Review path normalization and initialization order before applying fixes.
+At trust boundaries, construct a sanitized failure from approved scalar fields.
+Never chain exceptions carrying credentials or private provider data.
+Audit with `--profile=exception-chains` or `--rector-profile=exception-chains`.
 
 Inspect a full [Rector set](https://getrector.com/documentation/set-lists) with
 `--profile=set-dead-code` or `--rector-profile=set-dead-code` before promoting

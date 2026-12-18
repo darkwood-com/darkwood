@@ -15,7 +15,6 @@ use UnexpectedValueException;
 
 use function array_slice;
 use function count;
-use function dirname;
 use function in_array;
 use function is_string;
 
@@ -29,7 +28,7 @@ final readonly class Sync
 
     public function __construct(private Library $library)
     {
-        [$this->target,$this->origin] = require dirname(__DIR__) . '/config/target.php';
+        [$this->target,$this->origin] = require __DIR__ . '/../config/target.php';
         $options = ['max_redirects' => 0, 'max_duration' => 3.0, 'timeout' => 2.0];
         if (isset($_SERVER['NATIVELLA_DATA_DIR'])) {
             $options['cafile'] = CaBundle::getBundledCaBundlePath();

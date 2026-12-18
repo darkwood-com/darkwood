@@ -166,7 +166,7 @@ class CarbonImageJob implements JobInterface
             // Take a screenshot as an alternative to direct download
             $this->client->takeScreenshot($path);
         } catch (Exception $e) {
-            throw new RuntimeException('Failed to download the image: ' . $e->getMessage());
+            throw new RuntimeException('Failed to download the image: ' . $e->getMessage(), previous: $e);
         } finally {
             $this->client->quit();
         }

@@ -9,7 +9,6 @@ use PDO;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
 use Throwable;
 
-use function dirname;
 use function strlen;
 
 final readonly class Library
@@ -19,8 +18,8 @@ final readonly class Library
 
     public function __construct()
     {
-        $dir = $_SERVER['NATIVELLA_DATA_DIR'] ?? dirname(__DIR__) . '/var';
-        [$target, $origin] = require dirname(__DIR__) . '/config/target.php';
+        $dir = $_SERVER['NATIVELLA_DATA_DIR'] ?? __DIR__ . '/../var';
+        [$target, $origin] = require __DIR__ . '/../config/target.php';
         $name = $target === 'development' ? 'reading' : 'reading-' . hash('sha256', $target . '/' . $origin);
         $this->db = new PDO('sqlite:' . $dir . '/' . $name . '.sqlite');
         $this->json = new JsonEncoder();

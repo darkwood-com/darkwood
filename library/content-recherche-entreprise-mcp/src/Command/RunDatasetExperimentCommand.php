@@ -50,7 +50,7 @@ class RunDatasetExperimentCommand extends Command
                 throw new \RuntimeException('Features and predictions arrays must have the same length');
             }
 
-            if (!empty($groundTruth) && count($features) !== count($groundTruth)) {
+            if ($groundTruth !== [] && count($features) !== count($groundTruth)) {
                 throw new \RuntimeException('Ground truth array must have the same length as features and predictions');
             }
 
