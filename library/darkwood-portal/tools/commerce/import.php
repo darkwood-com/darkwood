@@ -3,7 +3,16 @@
 declare(strict_types=1);
 use App\Commerce\ImportCatalog;
 
-require __DIR__ . '/bootstrap.php';
+if (PHP_SAPI !== 'cli' || !getenv('PORTAL_IMPORT_DATABASE')) {
+    throw new LogicException('Explicit CLI import target required');
+}
+require dirname(__DIR__, 2) . '/vendor/autoload.php';
+$kernel = new App\Kernel('prod', false);
+$kernel->boot();
+$db = $kernel->getContainer()->get('doctrine')->getConnection();
+if ($db->fetchOne('SELECT current_database()') !== getenv('PORTAL_IMPORT_DATABASE')) {
+    throw new LogicException('Unexpected import target');
+}
 $opts = getopt('', ['apply', 'batch:', 'stop:', 'map:']);
 $data = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 $items = [];
@@ -55,7 +64,7 @@ foreach ($ids['sylius_channel_pricing'] as $p) {
     $offers[] = ['product' => $product['code'] ?? 'P' . $v['product_id'], 'variant' => $v['code'] ?? 'V' . $v['id'], 'channel' => $c['code'] ?? 'C' . $c['id'], 'currency' => $data['currencies'][$c['base_currency_id']], 'price' => $p['price']];
 }
 $map = isset($opts['map']) ? json_decode(file_get_contents($opts['map']), true, 512, JSON_THROW_ON_ERROR) : [];
-if (count(array_unique($map)) !== count($map) || count($map) > $data['customers']) {
+if (count(array_unique($map)) !== count($map) || count($map) !== $data['customers']) {
     throw new RuntimeException('Ambiguous identity');
 }
 foreach ($map as $legacy => $uuid) {
@@ -112,7 +121,7 @@ try {
     $db->transactional(static function ($db) use ($map, &$written, &$matched): void {
         foreach ($map as $legacy => $uuid) {
             if ($db->fetchOne('SELECT count(*) FROM darkwood_portal_user WHERE uuid=?', [$uuid]) !== 1) {
-                continue;
+                throw new RuntimeException('Identity not unique in Portal');
             }
             $written += $db->executeStatement('INSERT INTO darkwood_portal_commerce_customer(owner,legacy_key,created) VALUES(?,?,now()) ON CONFLICT DO NOTHING', [$uuid, $legacy]);
             if (!$db->fetchOne('SELECT 1 FROM darkwood_portal_commerce_customer WHERE owner=? AND legacy_key=?', [$uuid, $legacy])) {
