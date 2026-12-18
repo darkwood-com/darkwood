@@ -378,5 +378,10 @@
         "id": "01a28910-1800-7111-b501-127abca18005",
         "source_slug": "keeper-key",
         "title": "Who Holds the Key?"
+    },
+    {
+        "id": "440301fc-86f5-42e0-9e0b-d099f381f25e",
+        "source_slug": "advent-18-seven-minutes",
+        "title": "The Seven-Minute Detour"
     }
 ]

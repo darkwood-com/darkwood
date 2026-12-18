@@ -19471,6 +19471,74 @@
                     }
                 }
             ]
+        },
+        "advent-18-seven-minutes": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-18-seven-minutes-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The Seven-Minute Detour"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-18"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-18-seven-minutes-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A winter market changes its opening hours. Source → feed → draft takes 2 + 4 minutes. Review and publication take 2 + 3 more. RSS reaches readers in another 3 minutes.",
+                            "Follow the correction"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-18-seven-minutes-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Lose a link",
+                            "Review → article closes. From the draft, compare 2 + 3 via review with 5 + 7 via preview. The middle of the trip now takes 12 minutes instead of 5."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-18-seven-minutes-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Test six links",
+                            "The fastest route takes 14 minutes. Losing any of the other 15 links leaves it intact. Reroute once for each of its six links. The worst arrival is at minute 21."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
