@@ -57,7 +57,7 @@ final class VoiceRecorderIpStrategy implements IpStrategyInterface
         private readonly LoggerInterface $logger,
         private readonly bool $useWhisperStream,
         private readonly WhisperStreamRunner $whisperStreamRunner,
-        private readonly TranscriptionProviderRegistry $providerRegistry,
+        TranscriptionProviderRegistry $providerRegistry,
         private readonly OpenAiRealtimeTranscriptionProvider $openAiRealtimeProvider,
         private readonly string $sessionId,
         private readonly string $defaultLanguage,

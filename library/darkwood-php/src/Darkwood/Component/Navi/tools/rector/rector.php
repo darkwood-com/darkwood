@@ -36,15 +36,11 @@ if (isset($profiles['groups'][$profile])) {
 if ('safe' === $profile) {
     return $config->withRules($profiles['safe']);
 }
-if (in_array($profile, ['experimental', 'combined'], true)) {
+if (in_array($profile, ['standard', 'experimental', 'combined'], true)) {
     $config->withPreparedSets(...array_fill_keys($profiles['sets'], true));
     if ('experimental' === $profile) {
         return $config;
     }
-}
-// The combined prepared sets already include the explicit lists on this lock.
-if ('standard' === $profile) {
-    $config->withRules(array_merge($profiles['safe'], ...array_values($profiles['groups'])));
 }
 $config->withComposerBased(symfony: true, doctrine: true, twig: true);
 

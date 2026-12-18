@@ -322,7 +322,7 @@ class PageService
         return $this->getUrl($page->getOneTranslation($locale));
     }
 
-    public function getPageCanonical($ref, $entity, $host, ?string $currentLocale = null)
+    public function getPageCanonical($ref, $entity, $host, ?string $currentLocale = null): ?array
     {
         if ($entity instanceof ArticleTranslation && $currentLocale !== null && $entity->getLocale() === $currentLocale) {
             return ['locale' => $currentLocale, 'url' => $this->getUrl($entity, UrlGeneratorInterface::ABSOLUTE_URL)];

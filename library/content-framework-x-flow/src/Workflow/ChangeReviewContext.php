@@ -51,9 +51,7 @@ final class ChangeReviewContext
         $this->startedAtMono = hrtime(true) / 1e6;
     }
 
-    /**
-     */
-    public function beginStep(string $name): float
+    public function beginStep(): float
     {
         return hrtime(true) / 1e6;
     }

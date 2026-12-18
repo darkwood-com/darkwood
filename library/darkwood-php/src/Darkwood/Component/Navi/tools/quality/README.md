@@ -128,7 +128,7 @@ Use --all in place of the card for the full inventory.
 
 | Profile | Selection | Policy |
 | --- | --- | --- |
-| standard | upgrade, safe and all validated groups | Default for CI and maintenance. Enforce all validated lists and reviewed findings plus targeted obsolete calls. |
+| standard | PHP and Composer upgrades with all three prepared sets | Default gate for CI and maintenance. See exceptions below. |
 | upgrade | PHP and Composer version sets | Review migrations independently of the pilot. Existing gates apply. |
 | reviewed | Upgrade findings filtered to the reviewed list | Inspect existing version-specific gates. |
 | safe | NegatedAndsToPositiveOrs, SimplifyDeMorganBinary, SimplifyIfReturnBool and RemoveAlwaysElse | Only these can be applied locally. |
@@ -167,11 +167,17 @@ Use --all in place of the card for the full inventory.
 | set-dead-code | Full Rector deadCode set | Advisory |
 | set-type-declarations | Full Rector typeDeclarations set | Advisory |
 | experimental | Code quality, dead code and type declarations | Advisory |
-| combined | Standard and experimental in one Rector run | Advisory. Compare interactions with a clean standard run before promoting a rule. |
+| combined | Same selection as standard | Advisory comparison including rule interactions. |
 
 Each named list in `profiles.php` runs separately with `--profile=quality`,
 `--profile=dead-code` or `--profile=closure-types`. Use the same names with
-`--rector-profile` in maintenance. Standard loads all named lists in one run.
+`--rector-profile` in maintenance. Standard loads the three official sets once. The individual
+groups remain available for focused diagnostics. The scanner reads the rule
+lists from the locked Rector installation and checks coverage of all groups.
+Public parameter removal and switch case merging remain advisory because
+of external callers and fall-through behavior. Keep the intentional empty
+onFlush callback in Uniflow's DefaultUsernameORMListener. These findings
+remain visible. Version-specific upgrades retain their reviewed policy.
 Keep the lists disjoint. Check that the combined prepared sets still cover the
 standard list after a lock update with Rector's list-rules command.
 Review attribute argument order when using reflection, closure return paths

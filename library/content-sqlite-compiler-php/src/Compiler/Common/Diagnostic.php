@@ -52,10 +52,6 @@ final class DiagnosticEngine
 
   private int $errorCount = 0;
 
-  public function __construct()
-  {
-  }
-
   public function hasErrors(): bool
   {
     return $this->errorCount > 0;

@@ -10,7 +10,7 @@ final class GenerateDocumentationStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('documentation');
+        $t = $ctx->beginStep();
 
         $title = (string) ($ctx->input['title'] ?? 'untitled');
         $files = $ctx->input['files'] ?? [];

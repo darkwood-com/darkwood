@@ -11,7 +11,7 @@ final class ValidateChangeRequestStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('validate');
+        $t = $ctx->beginStep();
 
         $changeId = $ctx->input['changeId'] ?? null;
         $title = $ctx->input['title'] ?? null;

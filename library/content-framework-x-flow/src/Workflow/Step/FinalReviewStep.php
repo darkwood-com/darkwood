@@ -10,7 +10,7 @@ final class FinalReviewStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('final-review');
+        $t = $ctx->beginStep();
 
         $failedSteps = array_values(array_filter(
             $ctx->steps,

@@ -14,10 +14,10 @@ final class McpServer
     private const string SERVER_NAME = 'PHP MCP Apps MVP';
 
     /** @var null|callable(string): string */
-    private $generateDraftRunner = null;
+    private $generateDraftRunner;
 
     /** @var null|callable(string, string, string, string): \App\Model\PublishDraftPayload */
-    private $publishDraftRunner = null;
+    private $publishDraftRunner;
 
     /** @param callable(string): string $runner */
     public function setGenerateDraftRunner(callable $runner): void

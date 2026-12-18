@@ -17,7 +17,7 @@ final readonly class RunStaticAnalysisStep
 
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('static-analysis');
+        $t = $ctx->beginStep();
         $this->driver->delay($this->delaySeconds);
 
         $output = [

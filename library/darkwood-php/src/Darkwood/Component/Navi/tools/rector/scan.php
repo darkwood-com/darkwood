@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+use Rector\Config\Level\CodeQualityLevel;
+use Rector\Config\Level\DeadCodeLevel;
+use Rector\Config\Level\TypeDeclarationLevel;
+use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
+use Rector\DeadCode\Rector\Switch_\RemoveDuplicatedCaseInSwitchRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
 
 // Run from the installed project, keeping the tool's Composer graph isolated.
@@ -31,6 +37,17 @@ $profiles = require __DIR__ . '/profiles.php';
 $enforced = array_merge($profiles['safe'], $profiles['reviewed'], ...array_values($profiles['groups']));
 if (!$profiles['safe'] || count($enforced) !== count(array_unique($enforced))) {
     throw new LogicException('Expected distinct rules across all enforced lists');
+}
+// Use the same rule lists as the locked Rector prepared sets.
+require_once __DIR__ . '/vendor/autoload.php';
+$prepared = array_merge(CodeQualityLevel::RULES, array_keys(CodeQualityLevel::RULES_WITH_CONFIGURATION), DeadCodeLevel::RULES, TypeDeclarationLevel::RULES);
+$manual = [
+    RemoveUnusedPublicMethodParameterRector::class, // Named arguments and external callbacks.
+    RemoveDuplicatedCaseInSwitchRector::class, // Moving a label can change fall-through.
+];
+$enforced = array_unique(array_merge($enforced, array_diff($prepared, $manual)));
+if (array_diff($profiles['safe'], $prepared) || array_diff(array_merge(...array_values($profiles['groups'])), $prepared)) {
+    throw new LogicException('Rector prepared sets no longer cover the named profiles. Review the tool lock.');
 }
 if (!$apply) {
     $selected = false;
@@ -103,7 +120,12 @@ foreach ($rector['file_diffs'] ?? [] as $diff) {
         }
     }
     $changes[$diff['file']] = $diff['applied_rectors'];
-    if (array_intersect($enforced, $diff['applied_rectors'])) {
+    $matches = array_intersect($enforced, $diff['applied_rectors']);
+    // Uniflow replaces Sylius username generation with a deliberate no-op.
+    if ('src/EventListener/DefaultUsernameORMListener.php' === $diff['file']) {
+        $matches = array_diff($matches, [RemoveEmptyClassMethodRector::class]);
+    }
+    if ($matches) {
         $blocking[$diff['file']] = true;
     }
     if (in_array(RemoveFuncCallRector::class, $diff['applied_rectors'], true)

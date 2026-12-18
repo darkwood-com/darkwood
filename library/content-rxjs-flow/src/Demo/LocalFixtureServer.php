@@ -11,7 +11,7 @@ namespace App\Demo;
 final class LocalFixtureServer
 {
     /** @var resource|null */
-    private $process = null;
+    private $process;
 
     /** @var list<resource>|null */
     private ?array $pipes = null;

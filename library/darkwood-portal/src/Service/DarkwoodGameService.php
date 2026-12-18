@@ -331,9 +331,6 @@ class DarkwoodGameService
 
         if ($type === 'vitality') {
             $player->setVitality($player->getVitality() + 1);
-        }
-
-        if ($type === 'vitality') {
             $classe = $player->getClasse();
             $player->setLifeMin($player->getLifeMin() + $classe->getVitality() * self::LIFE_BY_VITALITY);
             $player->setLifeMax($player->getLifeMax() + $classe->getVitality() * self::LIFE_BY_VITALITY);

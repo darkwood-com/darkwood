@@ -50,7 +50,7 @@ class Bitget
 
     public function doGet($url, $body): string|bool
     {
-        $url = $url . self::buildGetParams($body);
+        $url .= self::buildGetParams($body);
 //        print_r($url . " ======= url ======\n");
         $requestUrl = self::restApiUrl . $url;
         $headerArray = $this->getHead(self::GET, $url, null);
@@ -131,7 +131,7 @@ class Bitget
 //            array_push($result, $key."=".urlencode($val));
             $result[] = $key."=".$val;
         }
-        return join("&", $result);
+        return implode("&", $result);
     }
 
     public static function getSign($timestamp, $method, $requestPath, $body, $apiSecret): string

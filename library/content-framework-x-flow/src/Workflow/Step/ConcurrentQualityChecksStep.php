@@ -21,7 +21,7 @@ final class ConcurrentQualityChecksStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('quality-checks-concurrent');
+        $t = $ctx->beginStep();
 
         if (($ctx->input['fail'] ?? null) === 'promise') {
             throw new RuntimeException('Controlled rejected-promise style failure (fail=promise)');

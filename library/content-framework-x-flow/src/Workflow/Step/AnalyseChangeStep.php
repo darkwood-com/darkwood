@@ -10,7 +10,7 @@ final class AnalyseChangeStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('analyse');
+        $t = $ctx->beginStep();
 
         /** @var list<string> $files */
         $files = array_values(array_filter($ctx->input['files'] ?? [], is_string(...)));

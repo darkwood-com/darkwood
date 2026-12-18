@@ -17,7 +17,7 @@ final readonly class SecurityReviewStep
 
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('security-review');
+        $t = $ctx->beginStep();
         $this->driver->delay($this->delaySeconds);
 
         if (($ctx->input['fail'] ?? null) === 'security') {

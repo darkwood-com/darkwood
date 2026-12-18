@@ -17,7 +17,7 @@ final readonly class RunTestsStep
 
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('tests');
+        $t = $ctx->beginStep();
         $this->driver->delay($this->delaySeconds);
 
         if (($ctx->input['fail'] ?? null) === 'async') {

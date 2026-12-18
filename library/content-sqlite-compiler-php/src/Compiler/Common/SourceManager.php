@@ -15,10 +15,6 @@ final class SourceManager
   /** @var array<int, list<int>> byte offsets of line starts, keyed by fileId */
   private array $lineStarts = [];
 
-  public function __construct()
-  {
-  }
-
   /**
    * Load a file from disk and return its fileId.
    */

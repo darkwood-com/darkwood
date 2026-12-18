@@ -13,7 +13,7 @@ final class RetrospectiveStep
 {
     public function __invoke(ChangeReviewContext $ctx): ChangeReviewContext
     {
-        $t = $ctx->beginStep('retrospective');
+        $t = $ctx->beginStep();
 
         $lessons = [];
         $suggestions = [];

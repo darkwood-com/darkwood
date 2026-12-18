@@ -263,145 +263,81 @@ abstract class CType
 final class VoidCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class BoolCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class CharCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class SCharCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class UCharCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class ShortCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class UShortCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class IntCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class UIntCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class LongCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class ULongCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class LongLongCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class ULongLongCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class FloatCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class DoubleCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class LongDoubleCType extends CType
 {
     public static self $instance;
-
-    public function __construct()
-    {
-    }
 }
 
 final class PointerCType extends CType
