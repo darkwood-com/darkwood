@@ -3,8 +3,13 @@ const fs = require('fs');
 
 const Encore = require('@symfony/webpack-encore').default;
 
+// Babel 8 otherwise defaults to development JSX even when Encore bundles production React.
+if (Encore.isProduction()) {
+    process.env.BABEL_ENV = 'production';
+}
+
 // Build the Sylius entries with the same Encore instance as the application.
-function syliusConfig(name) {
+async function syliusConfig(name) {
     const dir = path.dirname(require.resolve(`@sylius/${name}-bundle/package.json`));
     Encore
         .setOutputPath(`public/build/${name}/`)
@@ -21,7 +26,9 @@ function syliusConfig(name) {
     if (name === 'admin') {
         Encore.addEntry('admin-product-entry', path.join(dir, 'product-entrypoint.js'));
     }
-    const config = Encore.getWebpackConfig();
+    const pending = Encore.getWebpackConfig();
+    Encore.reset();
+    const config = await pending;
     config.name = name;
     config.externals = { ...config.externals, window: 'window', document: 'document' };
     Encore.reset();
@@ -56,14 +63,17 @@ Encore
     ))
 ;
 
-const appShopConfig = Encore.getWebpackConfig();
+async function appConfig(name) {
+    const config = await Encore.getWebpackConfig();
+    config.name = name;
+    config.externals = Object.assign({}, config.externals, {
+        window: 'window',
+        document: 'document'
+    });
+    return config;
+}
 
-appShopConfig.externals = Object.assign({}, appShopConfig.externals, {
-  window: 'window',
-  document: 'document'
-});
-appShopConfig.name = 'app.shop';
-
+const appShopConfig = appConfig('app.shop');
 Encore.reset();
 
 // App admin config
@@ -88,15 +98,9 @@ Encore
     ))
 ;
 
-const appAdminConfig = Encore.getWebpackConfig();
+const appAdminConfig = appConfig('app.admin');
 
-appAdminConfig.externals = Object.assign({}, appAdminConfig.externals, {
-  window: 'window',
-  document: 'document'
-});
-appAdminConfig.name = 'app.admin';
-
-module.exports = [shopConfig, adminConfig, appShopConfig, appAdminConfig];
+module.exports = Promise.all([shopConfig, adminConfig, appShopConfig, appAdminConfig]);
 
 /**
  * Merge controllers.json from multiple files into one and store in cache

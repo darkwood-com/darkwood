@@ -28,6 +28,7 @@ directory.
 ```sh
 npm ci --ignore-scripts
 npm run build:prod -- --config-name app.shop
+node tools/check-shop-runtime.mjs
 php bin/console asset-map:compile
 ```
 
