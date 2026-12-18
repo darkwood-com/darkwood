@@ -47,3 +47,20 @@ function naviHasTwig(string $directory): bool
 
     return isset($owners[$directory]);
 }
+
+function naviHasSchema(string $directory): bool
+{
+    $entities = $directory . '/src/Entity';
+    if (!is_dir($entities) || !is_file($directory . '/config/packages/doctrine.yaml')
+        || !is_file($directory . '/bin/console') || is_file($directory . '/ARCHIVE.md')) {
+        return false;
+    }
+
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($entities, FilesystemIterator::SKIP_DOTS)) as $file) {
+        if ('php' === $file->getExtension()) {
+            return true;
+        }
+    }
+
+    return false;
+}

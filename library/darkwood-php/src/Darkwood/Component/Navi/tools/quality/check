@@ -12,23 +12,6 @@ export DATABASE_SERVER_VERSION=17 DATABASE_CHARSET=utf8
 export DATABASE_URL="postgresql://postgres:ci@127.0.0.1:5432/${card//-/_}?serverVersion=17"
 export DARKWOOD_CUSTOMER_DATABASE_URL="$DATABASE_URL"
 console() { php -d memory_limit=1G -d apc.enable_cli=1 bin/console "$@"; }
-if [[ "$task" == database ]]; then
-    [[ "${CI:-}" == true && "${NAVI_DISPOSABLE_DB:-}" == postgres17 ]] || exit 2
-    grep -Fxq -- "$card" "$here/schema/replay.txt" || exit 2
-    console doctrine:database:create
-    console doctrine:migrations:migrate --no-interaction
-    console doctrine:schema:validate --skip-sync
-    if ! console doctrine:schema:validate --skip-mapping; then
-        sql=$(mktemp)
-        trap 'rm "$sql"' EXIT
-        console doctrine:schema:update --dump-sql > "$sql"
-        cat "$sql"
-        [[ -s "$sql" && -f "$here/schema/$card.sql" ]] || exit 1
-        diff -u "$here/schema/$card.sql" "$sql"
-        echo "WARNING: known schema drift for $card. Review the SQL above."
-    fi
-    exit 0
-fi
 if [[ "$task" == auto ]]; then
     [[ -f bin/console && -f config/bundles.php && -f vendor/symfony/framework-bundle/FrameworkBundle.php ]] || exit 0
     # Flex may generate a skeleton bin/console in a library during install.
@@ -51,6 +34,31 @@ if [[ "$card" == darkwood-portal ]]; then
                 echo $var["name"], "=", $var["value"], PHP_EOL;
             }
         }')
+fi
+if [[ "$task" == database ]]; then
+    # CI only. Never accept a database URL from the caller for migration replay.
+    [[ "${CI:-}" == true && "${NAVI_DISPOSABLE_DB:-}" == postgres17 ]] || exit 2
+    mode=$(awk -v card="$card" '$1 == card {print $2}' "$here/schema/targets.tsv")
+    tmp=$(mktemp -d)
+    trap 'rm -r -- "$tmp"' EXIT
+    case "$mode" in
+        sqlite) export DATABASE_URL="sqlite:///$tmp/schema.db" ;;
+        postgres|contract) console doctrine:database:create --no-interaction ;;
+        *) echo "Missing or ambiguous Doctrine policy for $card" >&2; exit 2 ;;
+    esac
+    console doctrine:schema:validate --skip-sync --no-ansi
+    if [[ "$mode" == contract ]]; then
+        # The migration history cannot recreate these databases from scratch.
+        console doctrine:schema:create --dump-sql --no-ansi >"$tmp/model"
+        grep -q '^CREATE TABLE ' "$tmp/model"
+        LC_ALL=C sort "$tmp/model" | php -r 'echo hash("sha256", stream_get_contents(STDIN)), PHP_EOL;' >"$tmp/hash"
+        diff -u "$here/schema/$card.sha256" "$tmp/hash"
+        echo "$card: expected schema unchanged (model only, no migration replay)"
+        exit 0
+    fi
+    console doctrine:migrations:migrate --no-interaction --no-ansi
+    console doctrine:schema:validate --skip-mapping --no-ansi
+    exit 0
 fi
 if [[ "$card" == darkwood-portal-app ]]; then tools/nativella/resources .; fi
 if [[ "$task" == all || "$task" == yaml ]]; then

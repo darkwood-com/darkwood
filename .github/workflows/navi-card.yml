@@ -2,6 +2,9 @@ name: Navi monorepo checks
 on:
   workflow_call:
     inputs:
+      doctrine-schema:
+        type: boolean
+        default: false
       defaults-list:
         type: string
         default: ''
@@ -63,6 +66,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     services:
+      postgres:
+        image: ${{ inputs.doctrine-schema && 'postgres:17-alpine' || '' }}
+        env:
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=10
       mysql:
         image: ${{ inputs.phpunit && inputs.mysql && 'mysql:5.7' || '' }}
         env:
@@ -151,6 +161,11 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           "$RUNNER_TEMP/navi-php" bash "$GITHUB_WORKSPACE/library/darkwood-php/src/Darkwood/Component/Navi/tools/quality/check" auto
+      - name: Doctrine schema
+        if: inputs.doctrine-schema && steps.install.outcome == 'success'
+        env:
+          NAVI_DISPOSABLE_DB: postgres17
+        run: '"$RUNNER_TEMP/navi-php" bash "$NAVI_QUALITY/check" database'
       - name: PHPUnit
         if: ${{ !cancelled() && steps.install.outcome == 'success' && inputs.phpunit }}
         env:

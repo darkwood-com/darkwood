@@ -249,3 +249,31 @@ The linter also includes new unignored files. Archived trees, fixtures,
 dependencies, tools and generated directories are excluded. A new owner
 requires regeneration of the quality inventory. A failed scan or a style
 violation returns nonzero. No finding is automatically accepted.
+
+## Doctrine schema checks
+
+The quality matrix discovers non-archived Symfony applications with bin/console,
+config/packages/doctrine.yaml and PHP files under src/Entity, including subdirectories.
+Review the coverage TSV and assign a unique basename in schema/targets.tsv.
+Applications with custom mapping paths require explicit discovery review.
+The default ORM manager is checked. No credentials or development data are needed in CI.
+
+Run check database only inside an isolated CI job with CI=true and
+NAVI_DISPOSABLE_DB=postgres17. It creates a new database on the local PostgreSQL 17
+service or uses a temporary SQLite file. Never point this job at a shared service.
+The job validates mappings first, then applies the selected policy.
+
+* postgres and sqlite replay migrations from empty and require schema convergence.
+* contract checks the sorted SQL of doctrine:schema:create --dump-sql against a
+  reviewed SHA-256 when migrations lack a starting schema. This detects model changes
+  only. Compare old/new DDL in disposable environments and review migrations before
+  changing a digest. Move to replay once a clean installation can be reproduced.
+
+For an existing database use Navi Core's navi:maintenance --schema --all --format=json
+or replace --all with a card ID or repository/path. This explicit audit uses each
+installed application's own prod dotenv configuration and a read-only transaction
+(PostgreSQL or SQLite). Use a read-only database account. Parent database settings
+are discarded. Missing configuration, invalid mappings, connection failures and
+any drift block the audit, even for historical schemas.
+No schema update or migration is executed. Do not equate a green CI job with a
+check of a running environment.

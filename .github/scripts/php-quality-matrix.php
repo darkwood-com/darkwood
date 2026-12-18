@@ -144,6 +144,10 @@ foreach (array_filter($paths) as $path) {
     $entry['defaults'] = implode(' ', $defaults);
     $entry['rector'] = $entry['deprecations'] = !empty($entry['phpstan']);
     $entry['twig-cs-fixer'] = naviHasTwig($dir);
+    $entry['doctrine-schema'] = naviHasSchema($dir);
+    if ($entry['doctrine-schema'] && !$entry['nix-file']) {
+        $entry['extensions'] = trim($entry['extensions'] . ', pdo_pgsql, pdo_sqlite', ', ');
+    }
     $projects[$dir] = $entry;
 }
 

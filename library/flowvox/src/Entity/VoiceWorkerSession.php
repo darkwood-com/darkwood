@@ -28,13 +28,13 @@ class VoiceWorkerSession
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $lastHeartbeatAt;
 
-    #[ORM\Column(type: Types::STRING, length: 32, enumType: WorkerStatus::class)]
+    #[ORM\Column(type: Types::STRING, length: 32, enumType: WorkerStatus::class, options: ['default' => WorkerStatus::Idle->value])]
     private WorkerStatus $status = WorkerStatus::Idle;
 
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $label = null;
 
-    #[ORM\Column(type: Types::STRING, length: 64, enumType: TranscriptionProviderType::class)]
+    #[ORM\Column(type: Types::STRING, length: 64, enumType: TranscriptionProviderType::class, options: ['default' => TranscriptionProviderType::WhisperCpp->value])]
     private TranscriptionProviderType $provider = TranscriptionProviderType::WhisperCpp;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

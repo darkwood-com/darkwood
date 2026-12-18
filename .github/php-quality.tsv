@@ -18,7 +18,7 @@ library/content-kibono-flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	r
 library/content-laravel-pipeline	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-llm-game-of-life	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/content-mario-orquestration	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
-library/content-navi-key-management	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/content-navi-key-management	composer	deprecations	doctrine-schema	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/content-nolife-agency	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/content-nolife-language	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/content-nolife-local	composer
@@ -49,9 +49,9 @@ library/darkwood-php/src/Darkwood/Bundle/IaExceptionBundle	composer	deprecations
 library/darkwood-php/src/Darkwood/Bundle/MediaBundle	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp
 library/darkwood-php/src/Darkwood/Component/Flow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
 library/darkwood-php/src/Darkwood/Component/Navi	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
-library/darkwood-portal	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/darkwood-portal	composer	deprecations	doctrine-schema	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/darkwood-portal-app	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
-library/flowvox	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/flowvox	composer	deprecations	doctrine-schema	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/slide	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector
-library/uniflow	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
+library/uniflow	composer	deprecations	doctrine-schema	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp	twig-cs-fixer
 library/uniflow/library/uniflow-client-php	composer	deprecations	php-cs-fixer	phpstan	phpunit	rector	symfony-lsp

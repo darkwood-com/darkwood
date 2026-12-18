@@ -7,7 +7,7 @@ trap 'rm -f "$snapshot"' EXIT
 jq -er '
   .include | select(length > 0) | sort_by(.directory)[] |
   [.directory, "composer", (to_entries[] | select(.value == true) |
-     select(.key | IN("phpstan","php-cs-fixer","phpunit","symfony-lsp","rector","deprecations","twig-cs-fixer")) | .key)] |
+     select(.key | IN("doctrine-schema","phpstan","php-cs-fixer","phpunit","symfony-lsp","rector","deprecations","twig-cs-fixer")) | .key)] |
   [.[0]] + (.[1:] | sort) | @tsv
 ' > "$snapshot"
 if [[ "$baseline" == --print ]]; then cat "$snapshot"; else diff -u "$baseline" "$snapshot"; fi
