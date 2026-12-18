@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http;
 
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * Catch-all JSON 404. Framework X RouteHandler uses its own HTML ErrorHandler
@@ -13,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 final class NotFoundHandler
 {
-    public function __invoke(ServerRequestInterface $request): ResponseInterface
+    public function __invoke(): ResponseInterface
     {
         return JsonResponse::error(404, 'not_found', 'No route matched this request.');
     }

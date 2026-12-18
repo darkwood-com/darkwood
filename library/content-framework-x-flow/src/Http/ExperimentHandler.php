@@ -8,7 +8,6 @@ use App\Experiment\AsyncExecutionExperiment;
 use App\Flow\EmbeddedReactDriver;
 use App\Flow\EmbeddedReactFlowRunner;
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 use React\Promise\PromiseInterface;
 
 final readonly class ExperimentHandler
@@ -21,7 +20,7 @@ final readonly class ExperimentHandler
     /**
      * @return PromiseInterface<ResponseInterface>
      */
-    public function __invoke(ServerRequestInterface $request): PromiseInterface
+    public function __invoke(): PromiseInterface
     {
         $driver = new EmbeddedReactDriver();
         $runner = new EmbeddedReactFlowRunner($driver);

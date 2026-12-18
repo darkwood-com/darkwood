@@ -5,10 +5,7 @@ declare(strict_types=1);
 namespace App\Instrumentation;
 
 use Flow\Event;
-use Flow\Event\AsyncEvent;
-use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
-use Flow\Event\PushEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
@@ -30,7 +27,7 @@ final readonly class MetricsSubscriber implements EventSubscriberInterface
         ];
     }
 
-    public function onPush(PushEvent $event): void
+    public function onPush(): void
     {
         $this->ledger->recordPush();
     }
@@ -43,12 +40,12 @@ final readonly class MetricsSubscriber implements EventSubscriberInterface
         }
     }
 
-    public function onPop(PopEvent $event): void
+    public function onPop(): void
     {
         $this->ledger->recordPop();
     }
 
-    public function onAsync(AsyncEvent $event): void
+    public function onAsync(): void
     {
         $this->ledger->recordAsync();
     }

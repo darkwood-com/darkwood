@@ -8,38 +8,25 @@ use App\Flow\Event\CompleteEvent;
 use App\Flow\Event\ErrorEvent;
 use App\Flow\TerminalEvent;
 use Flow\Event;
-use Flow\Event\AsyncEvent;
-use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
-use Flow\Event\PushEvent;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 /**
  * Subscribes to Flow lifecycle + demo terminal events and feeds a CostLedger.
  */
-final readonly class CostLedgerSubscriber implements EventSubscriberInterface
+final readonly class CostLedgerSubscriber
 {
     public function __construct(
         private CostLedger $ledger,
     ) {}
 
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            Event::PUSH => ['onPush', -100],
-            Event::PULL => ['onPull', -100],
-            Event::POP => ['onPop', -100],
-            Event::ASYNC => ['onAsync', -100],
-            TerminalEvent::COMPLETE => ['onComplete', 0],
-            TerminalEvent::ERROR => ['onError', 0],
-        ];
-    }
-
-    public function onPush(PushEvent $event): void
+    #[AsEventListener(event: Event::PUSH, priority: -100)]
+    public function onPush(): void
     {
         $this->ledger->recordPush();
     }
 
+    #[AsEventListener(event: Event::PULL, priority: -100)]
     public function onPull(PullEvent $event): void
     {
         if ([] !== $event->getIps()) {
@@ -47,16 +34,19 @@ final readonly class CostLedgerSubscriber implements EventSubscriberInterface
         }
     }
 
-    public function onPop(PopEvent $event): void
+    #[AsEventListener(event: Event::POP, priority: -100)]
+    public function onPop(): void
     {
         $this->ledger->recordPop();
     }
 
-    public function onAsync(AsyncEvent $event): void
+    #[AsEventListener(event: Event::ASYNC, priority: -100)]
+    public function onAsync(): void
     {
         $this->ledger->recordAsync();
     }
 
+    #[AsEventListener(event: TerminalEvent::COMPLETE)]
     public function onComplete(CompleteEvent $event): void
     {
         $metrics = $event->getMetrics();
@@ -67,6 +57,7 @@ final readonly class CostLedgerSubscriber implements EventSubscriberInterface
         );
     }
 
+    #[AsEventListener(event: TerminalEvent::ERROR)]
     public function onError(ErrorEvent $event): void
     {
         $metrics = $event->getMetrics();

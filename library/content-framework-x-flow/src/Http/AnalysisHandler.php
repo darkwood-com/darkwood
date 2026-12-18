@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\Http;
 
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
 final class AnalysisHandler
 {
-    public function __invoke(ServerRequestInterface $request): ResponseInterface
+    public function __invoke(): ResponseInterface
     {
         return JsonResponse::ok([
             'title' => 'Framework X + Darkwood Flow integration analysis',

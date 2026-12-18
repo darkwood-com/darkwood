@@ -6,7 +6,6 @@ namespace App\Http;
 
 use App\Workflow\ChangeReviewWorkflow;
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
 final readonly class DescribeWorkflowHandler
 {
@@ -15,7 +14,7 @@ final readonly class DescribeWorkflowHandler
     ) {
     }
 
-    public function __invoke(ServerRequestInterface $request): ResponseInterface
+    public function __invoke(): ResponseInterface
     {
         return JsonResponse::ok($this->workflow->describe());
     }
