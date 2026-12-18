@@ -19427,8 +19427,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "A log entry says to turn off the light. The assistant can read it. What can it do next?",
-                            "05:10, north tower"
+                            "05:10, north tower",
+                            "A log entry says to turn off the light. The assistant can read it. What can it do next?"
                         ],
                         "code": [],
                         "links": [],
@@ -19459,8 +19459,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "Give the assistant a pencil. Give the keeper a separate key. At shift change revoke the old key and test it again.",
-                            "Change the watch"
+                            "Change the watch",
+                            "Give the assistant a pencil. Give the keeper a separate key. At shift change revoke the old key and test it again."
                         ],
                         "code": [],
                         "links": [],

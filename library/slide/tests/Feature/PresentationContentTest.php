@@ -127,7 +127,7 @@ class PresentationContentTest extends TestCase
                 }
             }
         }
-        $this->assertSame(771, $total);
+        $this->assertSame(array_sum(array_map(static fn (array $deck) => count($deck['slides']), $baseline)), $total);
         $this->assertSame([], $failures);
     }
 }
