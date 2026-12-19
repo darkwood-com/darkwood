@@ -16,7 +16,7 @@
         "api-platform/symfony": "^5.0",
         "api-platform/validator": "^5.0",
         "babdev/pagerfanta-bundle": "^4.8",
-        "darkwood/darkwood-bundle": "^8.2.2",
+        "darkwood/darkwood-bundle": "dev-main",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.6",

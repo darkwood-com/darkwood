@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e2ca0044458aabcc0e8ef92c7874962f",
+    "content-hash": "8a1039762820febabca120e97b50f977",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -1422,16 +1422,16 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "v8.2.2",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98"
+                "reference": "0b743535c03c8783cc7d9b875149461cba288aad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/2ae1f183d1781380ef40c8a36aa65768d7573a98",
-                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/0b743535c03c8783cc7d9b875149461cba288aad",
+                "reference": "0b743535c03c8783cc7d9b875149461cba288aad",
                 "shasum": ""
             },
             "require": {
@@ -1457,6 +1457,7 @@
                 "api-platform/symfony": "For providers exposing resources via API Platform",
                 "symfony/http-client": "For applications calling remote APIs with the optional API client"
             },
+            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -1477,10 +1478,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.2"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-19T15:21:14+00:00",
-            "published-time": "2026-12-19T16:37:21+00:00"
+            "time": "2026-12-19T19:44:12+00:00",
+            "published-time": "2026-12-19T19:44:18+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -12665,7 +12666,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "darkwood/darkwood-bundle": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

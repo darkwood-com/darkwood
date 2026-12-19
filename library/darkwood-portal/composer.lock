@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "08dba19712c95efdfd6d22391c829506",
+    "content-hash": "19766504d1d9d7c5736e844e4eeb4b49",
     "packages": [
         {
             "name": "ajgarlag/openid-connect-provider-bundle",
@@ -548,16 +548,16 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "v8.2.2",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98"
+                "reference": "0b743535c03c8783cc7d9b875149461cba288aad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/2ae1f183d1781380ef40c8a36aa65768d7573a98",
-                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/0b743535c03c8783cc7d9b875149461cba288aad",
+                "reference": "0b743535c03c8783cc7d9b875149461cba288aad",
                 "shasum": ""
             },
             "require": {
@@ -583,6 +583,7 @@
                 "api-platform/symfony": "For providers exposing resources via API Platform",
                 "symfony/http-client": "For applications calling remote APIs with the optional API client"
             },
+            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -603,10 +604,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.2"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-19T15:21:14+00:00",
-            "published-time": "2026-12-19T16:37:21+00:00"
+            "time": "2026-12-19T19:44:12+00:00",
+            "published-time": "2026-12-19T19:44:18+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",
@@ -662,16 +663,16 @@
         },
         {
             "name": "darkwood/navi",
-            "version": "v8.2.1",
+            "version": "dev-main",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-component-navi.git",
-                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9"
+                "reference": "e99c86f70f56e769185799b512d208bd476d5e10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/c82fbc6e0e5251a47078327f728e4e774c0c95c9",
-                "reference": "c82fbc6e0e5251a47078327f728e4e774c0c95c9",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-component-navi/zipball/e99c86f70f56e769185799b512d208bd476d5e10",
+                "reference": "e99c86f70f56e769185799b512d208bd476d5e10",
                 "shasum": ""
             },
             "require": {
@@ -688,6 +689,7 @@
             "conflict": {
                 "symfony/symfony": "*"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "symfony": {
@@ -706,10 +708,10 @@
             ],
             "description": "Public architectural layer for structured workflow execution.",
             "support": {
-                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/v8.2.1"
+                "source": "https://github.com/darkwood-com/darkwood-php-component-navi/tree/main"
             },
-            "time": "2026-12-14T16:55:57+00:00",
-            "published-time": "2026-12-14T16:57:34+00:00"
+            "time": "2026-12-19T15:22:21+00:00",
+            "published-time": "2026-12-19T15:22:26+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -17703,7 +17705,10 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "darkwood/darkwood-bundle": 20,
+        "darkwood/navi": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
