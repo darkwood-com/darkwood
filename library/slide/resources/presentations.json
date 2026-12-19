@@ -388,5 +388,10 @@
         "id": "01a29910-1900-7111-b501-127abca19005",
         "source_slug": "one-more-call",
         "title": "One More Call?"
+    },
+    {
+        "id": "bec6905f-1d4d-4439-8c13-489e55fafcb9",
+        "source_slug": "advent-19-seventh-stall",
+        "title": "The Seventh Stall"
     }
 ]

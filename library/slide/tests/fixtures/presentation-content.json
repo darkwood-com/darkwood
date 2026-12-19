@@ -19607,6 +19607,74 @@
                     }
                 }
             ]
+        },
+        "advent-19-seventh-stall": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-19-seventh-stall-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The Seventh Stall"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-19"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-19-seventh-stall-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Eight stalls compete for 100 minutes and 24 credits. Skip a stall or choose a brief or full feature. Three choices per stall give 6,561 plans.",
+                            "Set two limits"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-19-seventh-stall-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Price the extra place",
+                            "Six stalls earn 82 points. Shorten HeroClip to free 12 minutes and four credits. A full Page feature uses the 12 minutes and two credits. Seven stalls now earn 79 points."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-19-seventh-stall-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "At 95%, the floor is 78 whole points. Eight stalls can earn only 76. At 92%, the floor falls to 76 and all eight fit. The budget stays the same.",
+                            "Move the threshold"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
