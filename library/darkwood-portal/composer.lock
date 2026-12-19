@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "897ca0932ffa315b3de2b27d6065786d",
+    "content-hash": "08dba19712c95efdfd6d22391c829506",
     "packages": [
         {
             "name": "ajgarlag/openid-connect-provider-bundle",
@@ -548,7 +548,7 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "dev-main",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
@@ -583,7 +583,6 @@
                 "api-platform/symfony": "For providers exposing resources via API Platform",
                 "symfony/http-client": "For applications calling remote APIs with the optional API client"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -604,10 +603,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.2"
             },
             "time": "2026-12-19T15:21:14+00:00",
-            "published-time": "2026-12-19T15:21:19+00:00"
+            "published-time": "2026-12-19T16:37:21+00:00"
         },
         {
             "name": "darkwood/ia-exception-bundle",
@@ -17704,9 +17703,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "darkwood/darkwood-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

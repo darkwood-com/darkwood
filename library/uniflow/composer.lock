@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8a1039762820febabca120e97b50f977",
+    "content-hash": "e2ca0044458aabcc0e8ef92c7874962f",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -1422,7 +1422,7 @@
         },
         {
             "name": "darkwood/darkwood-bundle",
-            "version": "dev-main",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
@@ -1457,7 +1457,6 @@
                 "api-platform/symfony": "For providers exposing resources via API Platform",
                 "symfony/http-client": "For applications calling remote APIs with the optional API client"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
@@ -1478,10 +1477,10 @@
             ],
             "support": {
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
-                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
+                "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/v8.2.2"
             },
             "time": "2026-12-19T15:21:14+00:00",
-            "published-time": "2026-12-19T15:21:19+00:00"
+            "published-time": "2026-12-19T16:37:21+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -12666,9 +12665,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "darkwood/darkwood-bundle": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
