@@ -1,7 +1,7 @@
 {
   description = "Uniflow reproducible build environment";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/5ecfc77cd7d42f1165253dc5aefb149f096a2584";
 
   outputs = { nixpkgs, ... }:
     let

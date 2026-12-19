@@ -2,7 +2,7 @@
   description = "Darkwood Navi — shared PHP development shells and optional examples";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c";
+    nixpkgs.url = "github:NixOS/nixpkgs/5ecfc77cd7d42f1165253dc5aefb149f096a2584";
     flake-parts.url = "github:hercules-ci/flake-parts/c9afaba3dfa4085dbd2ccb38dfade5141e33d9d4";
     systems.url = "github:nix-systems/default";
   };

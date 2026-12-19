@@ -1,0 +1,43 @@
+name: 'Report a bug'
+description: 'Describe a reproducible problem.'
+title: '[bug] '
+body:
+  -
+    type: markdown
+    attributes:
+      value: 'Issues are public. Use examples without personal information, internal URLs, logs or credentials. [Report vulnerabilities privately](https://github.com/darkwood-com/darkwood/security/advisories/new).'
+  -
+    type: input
+    id: product
+    attributes:
+      label: Product
+    validations:
+      required: true
+  -
+    type: input
+    id: version
+    attributes:
+      label: 'Installed version, if known'
+    validations:
+      required: false
+  -
+    type: textarea
+    id: steps
+    attributes:
+      label: 'Steps to reproduce using sample data'
+    validations:
+      required: true
+  -
+    type: textarea
+    id: expected
+    attributes:
+      label: 'Expected behaviour'
+    validations:
+      required: true
+  -
+    type: textarea
+    id: observed
+    attributes:
+      label: 'Actual behaviour'
+    validations:
+      required: true

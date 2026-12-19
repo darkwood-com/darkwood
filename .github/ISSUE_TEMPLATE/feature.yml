@@ -1,0 +1,36 @@
+name: 'Suggest a feature'
+description: 'Explain what you want to achieve.'
+title: '[feature] '
+body:
+  -
+    type: markdown
+    attributes:
+      value: 'Issues are public. Use examples without personal information, internal URLs, logs or credentials. [Report vulnerabilities privately](https://github.com/darkwood-com/darkwood/security/advisories/new).'
+  -
+    type: input
+    id: product
+    attributes:
+      label: Product
+    validations:
+      required: true
+  -
+    type: input
+    id: version
+    attributes:
+      label: 'Installed version, if known'
+    validations:
+      required: false
+  -
+    type: textarea
+    id: need
+    attributes:
+      label: 'What are you trying to do?'
+    validations:
+      required: true
+  -
+    type: textarea
+    id: idea
+    attributes:
+      label: 'What change would help?'
+    validations:
+      required: true

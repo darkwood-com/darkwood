@@ -1,0 +1,36 @@
+name: 'Correct the documentation'
+description: 'Help other readers follow the instructions.'
+title: '[documentation] '
+body:
+  -
+    type: markdown
+    attributes:
+      value: 'Issues are public. Use examples without personal information, internal URLs, logs or credentials. [Report vulnerabilities privately](https://github.com/darkwood-com/darkwood/security/advisories/new).'
+  -
+    type: input
+    id: product
+    attributes:
+      label: Product
+    validations:
+      required: true
+  -
+    type: input
+    id: version
+    attributes:
+      label: 'Installed version, if known'
+    validations:
+      required: false
+  -
+    type: textarea
+    id: page
+    attributes:
+      label: 'Public documentation page or heading'
+    validations:
+      required: true
+  -
+    type: textarea
+    id: correction
+    attributes:
+      label: 'What is missing or incorrect?'
+    validations:
+      required: true
