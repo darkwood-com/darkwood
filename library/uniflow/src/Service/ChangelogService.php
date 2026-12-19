@@ -32,7 +32,7 @@ class ChangelogService
         $imported = array_column($entries, 'tag');
         foreach ($data as $row) {
             if (!in_array($row['tag'], $imported, true)) {
-                $row['url'] = 'https://github.com/uniflow-io/uniflow/releases/tag/' . $row['tag'];
+                $row['url'] = 'https://github.com/darkwood-com/darkwood/blob/main/library/uniflow/assets/docs/changelog.yaml';
                 $entries[] = $row;
             }
         }

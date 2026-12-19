@@ -71,12 +71,26 @@ class DarkwoodController extends AbstractController
         $local = 'darkwood-portal' === $product;
         $feed = ReleaseFeed::read($local ? $root : $root . '/var/catalogue/' . $product, $product);
 
+        $items = $feed->items;
+        // These two historical tags predate GitHub Releases.
+        if ('flowvox' === $product) {
+            $published = array_column($items, 'tag');
+            foreach ([
+                ['v1.0.1', '2026-05-17', 'Add native iOS support'],
+                ['v1.0.0', '2026-02-22', 'Integrate Whisper transcription Flow'],
+            ] as [$tag, $date, $label]) {
+                if (!in_array($tag, $published, true)) {
+                    $items[] = ['tag' => $tag, 'date' => $date, 'label' => $label, 'url' => 'https://github.com/darkwood-com/darkwood/tree/flowvox/' . $tag . '/library/flowvox'];
+                }
+            }
+        }
+
         return $this->render('darkwood/pages/changelog.html.twig', [
             'page' => $this->commonController->getPage($request, 'home'),
             'products' => $products,
             'product' => $product,
             'installed' => $local ? $feed->installed : null,
-            'releases' => $feed->items,
+            'releases' => $items,
         ]);
     }
 
