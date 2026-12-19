@@ -4,14 +4,19 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use Darkwood\Bundle\DarkwoodBundle\View\ReleaseFeed;
 use Symfony\Component\Yaml\Yaml;
+
+use function in_array;
 
 class ChangelogService
 {
     private readonly string $changelogPath;
+    private readonly ReleaseFeed $feed;
 
     public function __construct(string $kernelProjectDir)
     {
+        $this->feed = ReleaseFeed::read($kernelProjectDir, 'uniflow');
         $this->changelogPath = $kernelProjectDir . '/assets/docs/changelog.yaml';
     }
 
@@ -23,13 +28,20 @@ class ChangelogService
         // Sort by date in descending order (newest first)
         usort($data, static fn (array $a, array $b): int => strtotime((string) $b['date']) - strtotime((string) $a['date']));
 
-        return $data;
+        $entries = $this->feed->items;
+        $imported = array_column($entries, 'tag');
+        foreach ($data as $row) {
+            if (!in_array($row['tag'], $imported, true)) {
+                $row['url'] = 'https://github.com/uniflow-io/uniflow/releases/tag/' . $row['tag'];
+                $entries[] = $row;
+            }
+        }
+
+        return $entries;
     }
 
     public function getLatestVersion(): string
     {
-        $items = $this->getChangelogItems();
-
-        return $items[0]['tag'];
+        return $this->feed->installed ?? 'Changelog';
     }
 }

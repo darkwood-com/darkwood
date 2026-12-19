@@ -15,6 +15,7 @@ use App\Service\CommentService;
 use App\Service\DarkwoodGameService;
 use App\Service\UserService;
 use App\Validator\Constraints\PaginationDTO;
+use Darkwood\Bundle\DarkwoodBundle\View\ReleaseFeed;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -42,6 +43,27 @@ class DarkwoodController extends AbstractController
         private readonly UserService $userService,
         private readonly DarkwoodGameService $gameService,
     ) {}
+
+    #[Route(path: ['fr' => '/fr/changelog', 'en' => '/changelog', 'de' => '/de/changelog'], name: 'darkwood_changelog', methods: ['GET'])]
+    #[Route(path: ['fr' => '/fr/changelog/{product}', 'en' => '/changelog/{product}', 'de' => '/de/changelog/{product}'], name: 'darkwood_product_changelog', methods: ['GET'])]
+    public function changelog(Request $request, string $product = 'darkwood-portal'): Response
+    {
+        $products = ['darkwood-portal' => 'Darkwood Portal', 'darkwood-portal-app' => 'Darkwood Portal App', 'uniflow' => 'Uniflow', 'flowvox' => 'Flowvox', 'slide' => 'Slide'];
+        if (!isset($products[$product])) {
+            throw $this->createNotFoundException();
+        }
+        $root = (string) $this->getParameter('kernel.project_dir');
+        $local = 'darkwood-portal' === $product;
+        $feed = ReleaseFeed::read($local ? $root : $root . '/var/catalogue/' . $product, $product);
+
+        return $this->render('darkwood/pages/changelog.html.twig', [
+            'page' => $this->commonController->getPage($request, 'home'),
+            'products' => $products,
+            'product' => $product,
+            'installed' => $local ? $feed->installed : null,
+            'releases' => $feed->items,
+        ]);
+    }
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'darkwood_home', defaults: ['ref' => 'home'])]
     public function home(Request $request, $ref): Response

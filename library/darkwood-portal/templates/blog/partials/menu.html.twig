@@ -34,6 +34,7 @@
     </div>
 
     <div class="theme-nav__actions dw-header-actions col-md-auto">
+        {{ include('@Darkwood/components/community.html.twig', with_context: false) }}
         {{ include('@Darkwood/components/language-selector.html.twig', {urls: pageLinks}) }}
 
         {{ include('common/partials/account-navigation.html.twig', {currentRoute: currentRoute}, with_context: false) }}

@@ -1,0 +1,15 @@
+{% extends 'darkwood/base.html.twig' %}
+
+{% block seo %}
+    <title>Darkwood · Changelog</title>
+    <link rel="canonical" href="{{ url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Darkwood">
+        {% for key, name in products %}
+            <a href="{{ key == 'darkwood-portal' ? path('darkwood_changelog') : path('darkwood_product_changelog', {product: key}) }}"{% if key == product %} aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+    </nav>
+    {{ include('@Darkwood/components/changelog.html.twig', {product: products[product]}) }}
+{% endblock %}

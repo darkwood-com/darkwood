@@ -62,9 +62,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link dw-header-action dw-header-icon-button" href="https://github.com/uniflow-io/uniflow" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <twig:ux:icon name="bi:github" class="svg-inline--fa" />
-            </a>
+            {{ include('@Darkwood/components/community.html.twig', with_context: false) }}
         </li>
         <li class="nav-item">
             <a class="nav-link dw-header-action dw-header-icon-button" href="https://x.com/uniflow_io" target="_blank" rel="noopener noreferrer" aria-label="Uniflow · X">

@@ -15,6 +15,7 @@
 
         <!-- begin header navigation right -->
         <ul class="nav navbar-nav navbar-right dw-header-actions">
+            <li class="nav-item">{{ include('@Darkwood/components/community.html.twig', with_context: false) }}</li>
             {% set languageUrls = {} %}
             {% for locale in ['en', 'fr', 'de'] %}
                 {% set languageUrls = languageUrls|merge({(locale): path(app.current_route, app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({_locale: locale}))}) %}
