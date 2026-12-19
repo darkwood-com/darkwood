@@ -19539,6 +19539,74 @@
                     }
                 }
             ]
+        },
+        "one-more-call": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "one-more-call-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One More Call?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-19"
+                        ]
+                    }
+                },
+                {
+                    "id": "one-more-call-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Listen at dawn",
+                            "Two species fit the opening whistle. Your recorder has just enough power for a longer sample. What would change your mind?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "one-more-call-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A passing truck",
+                            "The leading score jumps as tyres hit the gravel. Mark this window noisy. A wide gap alone can mislead."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "one-more-call-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Keep the last call",
+                            "Save the clean trill for a second listener. Count the early mistakes as well as the minutes saved."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
