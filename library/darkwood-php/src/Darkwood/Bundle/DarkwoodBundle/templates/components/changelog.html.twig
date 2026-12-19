@@ -1,22 +1,26 @@
-{% set words = {
-    fr: ['Nouveautés', 'Version installée', 'Dernière publication', 'Comparer', 'Donner un avis public', 'Les tickets sont publics. Ne joignez aucune donnée privée.', 'Signaler une faille en privé'],
-    en: ['Changelog', 'Installed version', 'Latest release', 'Compare', 'Send public feedback', 'Issues are public. Do not include private data.', 'Report a vulnerability privately'],
-    de: ['Änderungen', 'Installierte Version', 'Neueste Veröffentlichung', 'Vergleichen', 'Öffentliches Feedback', 'Beiträge sind öffentlich. Keine privaten Daten angeben.', 'Sicherheitslücke vertraulich melden']
-}[app.request.locale]|default(null) %}
-{% set words = words ?? ['Changelog', 'Installed version', 'Latest release', 'Compare', 'Public feedback', 'Issues are public.', 'Report a vulnerability privately'] %}
-<h1>{{ product }} · {{ words[0] }}</h1>
-{% if installed %}<p>{{ words[1] }} <strong>{{ installed }}</strong></p>{% endif %}
-{% for item in releases %}
-    <article>
-        {% if loop.first %}<small>{{ words[2] }}</small>{% endif %}
-        <h2><a href="{{ item.url }}" rel="noreferrer">{{ item.tag }}</a> · {{ item.title|default('') }}</h2>
-        <time datetime="{{ item.date }}">{{ item.date }}</time>
-        <p>{{ item.label|nl2br }}</p>
-        {% if item.compare|default(null) %}<a href="{{ item.compare }}" rel="noreferrer">{{ words[3] }}</a>{% endif %}
-    </article>
-    <hr>
-{% else %}
-    <a href="https://github.com/darkwood-com/darkwood/releases" rel="noreferrer">GitHub Releases</a>
-{% endfor %}
-<p><a href="https://github.com/darkwood-com/darkwood/issues/new/choose" rel="noreferrer">{{ words[4] }}</a> · {{ words[5] }}</p>
-<a href="https://github.com/darkwood-com/darkwood/security/advisories/new" rel="noreferrer">{{ words[6] }}</a>
+<section class="section container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <h3>{{ heading|default({fr: 'Nouveautés', en: 'Changelog', de: 'Änderungen'}[app.request.locale]|default('Changelog')) }}</h3>
+            <ul class="timeline">
+                {% for item in releases %}
+                    <li>
+                        {% if item.url|default(null) %}
+                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.tag }}</a>
+                        {% else %}
+                            {{ item.tag }}
+                        {% endif %}
+                        {% if item.date|default(null) %}
+                            <time class="float-end" datetime="{{ item.date|date('Y-m-d') }}">{{ item.date|date(app.request.locale == 'en' ? 'F jS Y' : (app.request.locale == 'de' ? 'd.m.Y' : 'd/m/Y')) }}</time>
+                        {% endif %}
+                        {% if item.compare|default(null) %}
+                            <a href="{{ item.compare }}" target="_blank" rel="noopener noreferrer">{{ {fr: 'Comparer', de: 'Vergleichen'}[app.request.locale]|default('Compare') }}</a>
+                        {% endif %}
+                        <p>{{ item.label|nl2br }}</p>
+                        <hr>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
