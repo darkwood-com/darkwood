@@ -48,7 +48,22 @@ class DarkwoodController extends AbstractController
     #[Route(path: ['fr' => '/fr/changelog/{product}', 'en' => '/changelog/{product}', 'de' => '/de/changelog/{product}'], name: 'darkwood_product_changelog', methods: ['GET'])]
     public function changelog(Request $request, string $product = 'darkwood-portal'): Response
     {
-        $products = ['darkwood-portal' => 'Darkwood Portal', 'darkwood-portal-app' => 'Darkwood Portal App', 'uniflow' => 'Uniflow', 'flowvox' => 'Flowvox', 'slide' => 'Slide'];
+        $products = [
+            'darkwood-portal' => 'Darkwood Portal',
+            'darkwood-portal-app' => 'Darkwood Portal App',
+            'uniflow' => 'Uniflow',
+            'flowvox' => 'Flowvox',
+            'slide' => 'Slide',
+            'geo' => 'Geo',
+            'hellcats-over-the-pacific' => 'Hellcats over the Pacific',
+            'fury-of-the-furies' => 'Fury of the Furies',
+            'lgs' => 'LGS',
+            'chinesepuzzle' => 'Chinese Puzzle',
+            'darkwood-ai-php' => 'Darkwood AI PHP',
+            'content-darkwood-memory' => 'Darkwood Memory',
+            'content-darkwood-showreel' => 'Darkwood Showreel',
+            'content-publish-article-mcp-app' => 'Publish Article MCP App',
+        ];
         if (!isset($products[$product])) {
             throw $this->createNotFoundException();
         }
