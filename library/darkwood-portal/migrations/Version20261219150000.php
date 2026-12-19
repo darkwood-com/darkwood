@@ -65,7 +65,7 @@ final class Version20261219150000 extends AbstractMigration
             'idx_454d9673c7440455' => 'idx_dbeea7ebc7440455',
             'idx_b8dd7972c7440455' => 'idx_d1d87477c7440455',
         ] as $old => $new) {
-            $this->addSql("ALTER INDEX IF EXISTS public.$old RENAME TO $new");
+            $this->addSql("ALTER INDEX IF EXISTS public.{$old} RENAME TO {$new}");
         }
 
         // Retain the keys used by historical installations. Supply them on fresh databases.
