@@ -1426,12 +1426,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle.git",
-                "reference": "dfcdaeb60360765327598a91ce1af20c6e7b5f4f"
+                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/dfcdaeb60360765327598a91ce1af20c6e7b5f4f",
-                "reference": "dfcdaeb60360765327598a91ce1af20c6e7b5f4f",
+                "url": "https://api.github.com/repos/darkwood-com/darkwood-php-bundle-darkwood-bundle/zipball/2ae1f183d1781380ef40c8a36aa65768d7573a98",
+                "reference": "2ae1f183d1781380ef40c8a36aa65768d7573a98",
                 "shasum": ""
             },
             "require": {
@@ -1480,8 +1480,8 @@
                 "issues": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/issues",
                 "source": "https://github.com/darkwood-com/darkwood-php-bundle-darkwood-bundle/tree/main"
             },
-            "time": "2026-12-18T15:56:58+00:00",
-            "published-time": "2026-12-18T15:57:03+00:00"
+            "time": "2026-12-19T15:21:14+00:00",
+            "published-time": "2026-12-19T15:21:19+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
