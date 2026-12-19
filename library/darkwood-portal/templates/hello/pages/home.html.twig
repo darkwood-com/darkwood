@@ -33,6 +33,7 @@
                 </ul>
             </div>
             <div class="dw-header-actions ms-auto">
+                {{ include('common/partials/changelog.html.twig', with_context: false) }}
                 {% set localeUrls = {} %}
                 {% for locale in ['en', 'fr', 'de'] %}
                     {% set localeUrls = localeUrls|merge({(locale): path('hello_home', app.request.query.all|merge({_locale: locale}))}) %}

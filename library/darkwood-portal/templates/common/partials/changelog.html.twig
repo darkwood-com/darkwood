@@ -1,0 +1,4 @@
+{% set version = portal_releases.items[0].tag|default(null) %}
+{% if version %}
+    <a class="dw-release-link dw-header-action" href="{{ url('darkwood_changelog', {_locale: app.request.locale}) }}"{% if app.current_route == 'darkwood_changelog' %} aria-current="page"{% endif %}>{{ version }}</a>
+{% endif %}

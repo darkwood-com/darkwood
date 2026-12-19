@@ -15,7 +15,6 @@ use App\Service\CommentService;
 use App\Service\DarkwoodGameService;
 use App\Service\UserService;
 use App\Validator\Constraints\PaginationDTO;
-use Darkwood\Bundle\DarkwoodBundle\View\ReleaseFeed;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -45,53 +44,18 @@ class DarkwoodController extends AbstractController
     ) {}
 
     #[Route(path: ['fr' => '/fr/changelog', 'en' => '/changelog', 'de' => '/de/changelog'], name: 'darkwood_changelog', methods: ['GET'])]
-    #[Route(path: ['fr' => '/fr/changelog/{product}', 'en' => '/changelog/{product}', 'de' => '/de/changelog/{product}'], name: 'darkwood_product_changelog', methods: ['GET'])]
-    public function changelog(Request $request, string $product = 'darkwood-portal'): Response
+    public function changelog(Request $request): Response
     {
-        $products = [
-            'darkwood-portal' => 'Darkwood Portal',
-            'darkwood-portal-app' => 'Darkwood Portal App',
-            'uniflow' => 'Uniflow',
-            'flowvox' => 'Flowvox',
-            'slide' => 'Slide',
-            'geo' => 'Geo',
-            'hellcats-over-the-pacific' => 'Hellcats over the Pacific',
-            'fury-of-the-furies' => 'Fury of the Furies',
-            'lgs' => 'LGS',
-            'chinesepuzzle' => 'Chinese Puzzle',
-            'darkwood-ai-php' => 'Darkwood AI PHP',
-            'content-darkwood-memory' => 'Darkwood Memory',
-            'content-darkwood-showreel' => 'Darkwood Showreel',
-            'content-publish-article-mcp-app' => 'Publish Article MCP App',
-        ];
-        if (!isset($products[$product])) {
-            throw $this->createNotFoundException();
-        }
-        $root = (string) $this->getParameter('kernel.project_dir');
-        $local = 'darkwood-portal' === $product;
-        $feed = ReleaseFeed::read($local ? $root : $root . '/var/catalogue/' . $product, $product);
-
-        $items = $feed->items;
-        // These two historical tags predate GitHub Releases.
-        if ('flowvox' === $product) {
-            $published = array_column($items, 'tag');
-            foreach ([
-                ['v1.0.1', '2026-05-17', 'Add native iOS support'],
-                ['v1.0.0', '2026-02-22', 'Integrate Whisper transcription Flow'],
-            ] as [$tag, $date, $label]) {
-                if (!in_array($tag, $published, true)) {
-                    $items[] = ['tag' => $tag, 'date' => $date, 'label' => $label, 'url' => 'https://github.com/darkwood-com/darkwood/tree/flowvox/' . $tag . '/library/flowvox'];
-                }
-            }
-        }
-
         return $this->render('darkwood/pages/changelog.html.twig', [
             'page' => $this->commonController->getPage($request, 'home'),
-            'products' => $products,
-            'product' => $product,
-            'installed' => $local ? $feed->installed : null,
-            'releases' => $items,
         ]);
+    }
+
+    // Existing release articles linked here before histories became application-specific.
+    #[Route(path: ['fr' => '/fr/changelog/{product}', 'en' => '/changelog/{product}', 'de' => '/de/changelog/{product}'], name: 'darkwood_release_link', requirements: ['product' => 'uniflow|darkwood-portal-app|flowvox|slide|lgs|chinesepuzzle'], methods: ['GET'])]
+    public function releaseLink(string $product): Response
+    {
+        return $this->redirect('uniflow' === $product ? 'https://uniflow.io/changelog' : 'https://github.com/darkwood-com/darkwood/releases?q=' . rawurlencode($product . '/v'));
     }
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'darkwood_home', defaults: ['ref' => 'home'])]

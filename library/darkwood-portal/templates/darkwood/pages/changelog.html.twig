@@ -6,27 +6,5 @@
 {% endblock %}
 
 {% block content %}
-    <nav aria-label="Darkwood">
-        {% for key, name in products %}
-            <a href="{{ key == 'darkwood-portal' ? path('darkwood_changelog') : path('darkwood_product_changelog', {product: key}) }}"{% if key == product %} aria-current="page"{% endif %}>{{ name }}</a>
-        {% endfor %}
-    </nav>
-    {% set current = installed %}
-    {% set limit = min(5000, max(10, app.request.query.getInt('limit', 10))) %}
-    {{ include('@Darkwood/components/changelog.html.twig', {product: products[product], releases: releases|slice(0, limit), installed: current}) }}
-    {% if releases|length > limit %}
-        <p><a rel="next" href="?limit={{ limit + 10 }}">{{ {fr: 'Afficher plus de versions', en: 'Show more versions', de: 'Weitere Versionen anzeigen'}[app.request.locale]|default('Show more versions') }}</a></p>
-    {% endif %}
-    {% set labels = {
-        fr: ['Signaler un bug', 'Proposer une fonctionnalité', 'Donner un avis', 'Corriger la documentation'],
-        en: ['Report a bug', 'Request a feature', 'Share feedback', 'Correct documentation'],
-        de: ['Fehler melden', 'Funktion vorschlagen', 'Feedback geben', 'Dokumentation korrigieren']
-    } %}
-    <ul>
-        {% for form in ['bug', 'feature', 'feedback', 'documentation'] %}
-            {% set fields = {template: form ~ '.yml', product: products[product]} %}
-            {% if current %}{% set fields = fields|merge({version: current}) %}{% endif %}
-            <li><a rel="noreferrer" href="https://github.com/darkwood-com/darkwood/issues/new?{{ fields|url_encode }}">{{ (labels[app.request.locale] ?? labels.en)[loop.index0] }}</a></li>
-        {% endfor %}
-    </ul>
+    {{ include('@Darkwood/components/changelog.html.twig', {releases: portal_releases.items}, with_context: false) }}
 {% endblock %}

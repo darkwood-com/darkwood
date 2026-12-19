@@ -1,4 +1,6 @@
 twig:
+    globals:
+        portal_releases: '@portal.releases'
     file_name_pattern: '*.twig'
 
 when@test:

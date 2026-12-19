@@ -56,8 +56,8 @@
 
     <!-- Right Side Navigation -->
     <ul class="navbar-nav flex-row ms-auto dw-header-actions">
-        <li class="nav-item d-none d-md-block">
-            <a class="dw-nav-link dw-header-action{{ app.current_route == 'app_shop_changelog' ? ' active' : '' }}" href="{{ path('app_shop_changelog') }}">
+        <li class="nav-item">
+            <a class="dw-release-link dw-nav-link dw-header-action{{ app.current_route == 'app_shop_changelog' ? ' active' : '' }}" href="{{ path('app_shop_changelog') }}">
                 {{ display_version() }}
             </a>
         </li>

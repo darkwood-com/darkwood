@@ -7,7 +7,8 @@ namespace App\Service;
 use Darkwood\Bundle\DarkwoodBundle\View\ReleaseFeed;
 use Symfony\Component\Yaml\Yaml;
 
-use function in_array;
+use function is_array;
+use function is_string;
 
 class ChangelogService
 {
@@ -20,28 +21,28 @@ class ChangelogService
         $this->changelogPath = $kernelProjectDir . '/assets/docs/changelog.yaml';
     }
 
+    /** @return list<array<string, mixed>> */
     public function getChangelogItems(): array
     {
-        $yamlContent = file_get_contents($this->changelogPath);
-        $data = Yaml::parse($yamlContent);
-
-        // Sort by date in descending order (newest first)
-        usort($data, static fn (array $a, array $b): int => strtotime((string) $b['date']) - strtotime((string) $a['date']));
-
-        $entries = $this->feed->items;
-        $imported = array_column($entries, 'tag');
-        foreach ($data as $row) {
-            if (!in_array($row['tag'], $imported, true)) {
-                $row['url'] = 'https://github.com/darkwood-com/darkwood/blob/main/library/uniflow/assets/docs/changelog.yaml';
-                $entries[] = $row;
+        $entries = array_column($this->feed->items, null, 'tag');
+        $history = Yaml::parseFile($this->changelogPath);
+        if (is_array($history)) {
+            foreach ($history as $row) {
+                if (is_array($row) && is_string($row['tag'] ?? null) && is_string($row['date'] ?? null) && is_string($row['label'] ?? null)) {
+                    $entries[$row['tag']] ??= ['tag' => $row['tag'], 'date' => $row['date'], 'label' => $row['label'],
+                        'url' => 'https://github.com/darkwood-com/darkwood/blob/main/library/uniflow/assets/docs/changelog.yaml'];
+                }
             }
         }
+        uksort($entries, static fn (string $a, string $b): int => version_compare(substr($b, 1), substr($a, 1)));
 
-        return $entries;
+        return array_values($entries);
     }
 
     public function getLatestVersion(): string
     {
-        return $this->feed->installed ?? 'Changelog';
+        $version = $this->feed->items[0]['tag'] ?? $this->getChangelogItems()[0]['tag'] ?? '';
+
+        return is_string($version) ? $version : '';
     }
 }
