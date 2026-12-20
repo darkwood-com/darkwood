@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Flow\Event;
 
+use Flow\Internal\Signal;
 use Flow\Ip;
 use Flow\IpPool;
-use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @template T
  */
-final class PullEvent extends Event
+final class PullEvent extends Signal
 {
     /**
      * @var IpPool<T>

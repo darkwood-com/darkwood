@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Flow\Test\Driver;
 
 use Amp\Future;
+use Closure;
 use Exception;
 use Fiber;
 use Flow\DriverInterface;
@@ -14,6 +15,7 @@ use Flow\Exception\RuntimeException;
 use Flow\Ip;
 use PHPUnit\Framework\TestCase;
 use React\Promise\PromiseInterface;
+use ReflectionFunction;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
 /**
@@ -27,8 +29,9 @@ abstract class DriverTestCase extends TestCase
         $driver = $this->createDriver();
         $start = $driver->async(static fn (int $value): int => $value + 1);
         $result = $start(41);
-        if ($result instanceof \Closure) {
-            self::assertSame(1, (new \ReflectionFunction($result))->getNumberOfRequiredParameters());
+        if ($result instanceof Closure) {
+            self::assertSame(1, (new ReflectionFunction($result))->getNumberOfRequiredParameters());
+
             return;
         }
         if ($result instanceof Fiber) {

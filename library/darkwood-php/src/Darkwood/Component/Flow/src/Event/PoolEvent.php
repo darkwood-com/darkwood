@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Flow\Event;
 
+use Flow\Internal\Signal;
 use Flow\Ip;
-use Symfony\Contracts\EventDispatcher\Event;
 
 use function count;
 
 /**
  * @template T
  */
-final class PoolEvent extends Event
+final class PoolEvent extends Signal
 {
     /** @var list<array<Ip<T>>> */
     private array $chunks = [];

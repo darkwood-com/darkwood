@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Flow\Test\IpStrategy;
@@ -20,8 +21,9 @@ final class BurstTest extends TestCase
             yield [static function (int $i) use ($driver, &$entered, &$active, &$peak) {
                 $entered[] = $i;
                 $peak = max($peak, ++$active);
-                $driver->delay($i%2 ? 0.0003 : 0.00005);
-                --$active;
+                $driver->delay($i % 2 ? 0.0003 : 0.00005);
+                $active--;
+
                 return $i;
             }, null, new BurstIpStrategy(4)];
             yield [static function (int $i) use (&$done) {

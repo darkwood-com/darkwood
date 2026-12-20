@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Flow\IpStrategy;
 
 use Flow\Event;
+use Flow\Ip;
 use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
 use InvalidArgumentException;
@@ -13,6 +14,7 @@ use InvalidArgumentException;
  * FIFO admission. Use one instance per stage. Limit bounds active work, not the input queue.
  *
  * @template T
+ *
  * @extends LinearIpStrategy<T>
  */
 final class BurstIpStrategy extends LinearIpStrategy
@@ -35,17 +37,17 @@ final class BurstIpStrategy extends LinearIpStrategy
     /** @param PopEvent<T> $event */
     public function completed(PopEvent $event): void
     {
-        --$this->active;
+        $this->active--;
     }
 
     public function pull(PullEvent $event): void
     {
         while ($this->active < $this->limit) {
             $ip = $this->ipPool->shiftIp();
-            if (null === $ip) {
+            if (!$ip instanceof Ip) {
                 break;
             }
-            ++$this->active;
+            $this->active++;
             $event->addIp($ip);
         }
     }

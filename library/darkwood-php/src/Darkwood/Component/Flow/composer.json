@@ -15,12 +15,7 @@
         "php"
     ],
     "require": {
-        "php": "^8.6",
-        "symfony/config": "8.2.*",
-        "symfony/dependency-injection": "8.2.*",
-        "symfony/event-dispatcher": "8.2.*",
-        "symfony/http-kernel": "8.2.*",
-        "symfony/string": "8.2.*"
+        "php": "^8.6"
     },
     "require-dev": {
         "amphp/amp": "^3.1",
@@ -29,7 +24,12 @@
         "react/async": "^4.3",
         "spatie/async": "^1.8",
         "symfony/doctrine-messenger": "8.2.*",
-        "symfony/http-client": "8.2.*"
+        "symfony/http-client": "8.2.*",
+        "symfony/config": "8.2.*",
+        "symfony/dependency-injection": "8.2.*",
+        "symfony/event-dispatcher": "8.2.*",
+        "symfony/http-kernel": "8.2.*",
+        "symfony/string": "8.2.*"
     },
     "suggest": {
         "amphp/amp": "Provide asynchronous with AMP",
@@ -37,7 +37,12 @@
         "ext-openswoole": "Provide asynchronous with OpenSwoole",
         "react/async": "Provide asynchronous with ReactPHP",
         "symfony/messenger": "Provide Symfony Messenger support",
-        "spatie/async": "Provide asynchronous with Spatie"
+        "spatie/async": "Provide asynchronous with Spatie",
+        "symfony/config": "Symfony bundle integration",
+        "symfony/dependency-injection": "Symfony bundle integration",
+        "symfony/event-dispatcher": "Symfony subscribers and priorities",
+        "symfony/http-kernel": "Symfony bundle integration",
+        "symfony/string": "Lambda expressions"
     },
     "autoload": {
         "psr-4": {

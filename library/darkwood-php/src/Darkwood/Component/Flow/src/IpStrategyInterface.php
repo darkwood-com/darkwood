@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Flow;
 
 use Flow\Event\PoolEvent;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Flow\Internal\Subscriber;
 
 /**
  * @template T
  */
-interface IpStrategyInterface extends EventSubscriberInterface
+interface IpStrategyInterface extends Subscriber
 {
     /**
      * @param PoolEvent<T> $event

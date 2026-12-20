@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Flow\Event;
 
+use Flow\Internal\Signal;
 use Flow\Ip;
-use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @template T
  */
-final class PushEvent extends Event
+final class PushEvent extends Signal
 {
     /**
      * @param Ip<T> $ip

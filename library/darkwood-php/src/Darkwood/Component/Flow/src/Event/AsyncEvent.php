@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace Flow\Event;
 
 use Closure;
+use Flow\Internal\Signal;
 use Flow\Ip;
 use Flow\JobInterface;
-use Symfony\Contracts\EventDispatcher\Event;
 use Throwable;
 
 /**
  * @template T1
  */
-final class AsyncEvent extends Event
+final class AsyncEvent extends Signal
 {
     private ?Closure $failure = null;
 
