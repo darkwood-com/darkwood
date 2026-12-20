@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Flow\IpStrategy;
 
 use Flow\Event;
-use Flow\Ip;
 use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
+use Flow\Ip;
 use InvalidArgumentException;
 
 /**
