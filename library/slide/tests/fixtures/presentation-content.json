@@ -19743,6 +19743,74 @@
                     }
                 }
             ]
+        },
+        "advent-20-glow-ring": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-20-glow-ring-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "When the Lights Return"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-20"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-20-glow-ring-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Each lamp reads its left neighbor, itself and its right neighbor. One or three lights turn the center on. Zero or two turn it off. Update all 23 lamps together.",
+                            "Read three lamps"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-20-glow-ring-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Each lit lamp contributes to three neighborhoods. Removing pairs of contributions preserves parity. Starting with five lights, we can never reach zero.",
+                            "Watch what stays odd"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-20-glow-ring-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compare positions",
+                            "Sixteen different arrangements have five lights on. The exact starting pattern returns at tick 2,047. One complete cycle costs 23,529 lamp-ticks."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
