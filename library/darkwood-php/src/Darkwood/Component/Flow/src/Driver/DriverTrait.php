@@ -8,23 +8,22 @@ use Closure;
 use Flow\Event;
 use Flow\Event\AsyncEvent;
 use Flow\Event\PoolEvent;
+use Flow\Internal\Dispatcher;
 use Flow\Ip;
 use Flow\JobInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 
-use function count;
-
 trait DriverTrait
 {
     /**
-     * @param array<EventDispatcherInterface> $dispatchers
+     * @param array<Dispatcher|EventDispatcherInterface> $dispatchers
      */
     public function countIps(array $dispatchers): int
     {
         $count = 0;
         foreach ($dispatchers as $dispatcher) {
-            $count += count($dispatcher->dispatch(new PoolEvent(), Event::POOL)->getIps());
+            $count += $dispatcher->dispatch(new PoolEvent(), Event::POOL)->size();
         }
 
         return $count;
@@ -70,7 +69,7 @@ trait DriverTrait
     /**
      * @param AsyncEvent<mixed> $event
      */
-    private function dispatchAsyncEvent(EventDispatcherInterface $dispatcher, AsyncEvent $event): void
+    private function dispatchAsyncEvent(Dispatcher|EventDispatcherInterface $dispatcher, AsyncEvent $event): void
     {
         try {
             $dispatcher->dispatch($event, Event::ASYNC);

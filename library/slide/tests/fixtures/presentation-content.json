@@ -19699,8 +19699,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "Three uninterrupted phrases weigh 7, 8 and 6 MB. Each upload must stay at or below 15 MB in this exercise.",
-                            "A long interview"
+                            "A long interview",
+                            "Three uninterrupted phrases weigh 7, 8 and 6 MB. Each upload must stay at or below 15 MB in this exercise."
                         ],
                         "code": [],
                         "links": [],
@@ -19731,8 +19731,8 @@
                     "fragments": 0,
                     "payload": {
                         "text": [
-                            "The second plan leaves at least 1 MB per file. Export both pieces and check actual sizes before sending.",
-                            "Room for context"
+                            "Room for context",
+                            "The second plan leaves at least 1 MB per file. Export both pieces and check actual sizes before sending."
                         ],
                         "code": [],
                         "links": [],

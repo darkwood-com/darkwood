@@ -9,8 +9,8 @@ use Flow\Event\PoolEvent;
 use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
 use Flow\Event\PushEvent;
+use Flow\Internal\Dispatcher;
 use Flow\IpStrategyInterface;
-use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -25,7 +25,7 @@ class MaxIpStrategy implements IpStrategyInterface
      */
     private readonly IpStrategyInterface $ipStrategy;
 
-    private readonly EventDispatcherInterface $dispatcher;
+    private readonly Dispatcher|EventDispatcherInterface $dispatcher;
 
     private int $processing = 0;
 
@@ -38,7 +38,7 @@ class MaxIpStrategy implements IpStrategyInterface
         ?EventDispatcherInterface $dispatcher = null,
     ) {
         $this->ipStrategy = $ipStrategy ?? new LinearIpStrategy();
-        $this->dispatcher = $dispatcher ?? new EventDispatcher();
+        $this->dispatcher = $dispatcher ?? Dispatcher::create();
         $this->dispatcher->addSubscriber($this->ipStrategy);
     }
 
@@ -100,6 +100,6 @@ class MaxIpStrategy implements IpStrategyInterface
 
     public function pool(PoolEvent $event): void
     {
-        $event->addIps($this->dispatcher->dispatch($event, Event::POOL)->getIps());
+        $this->dispatcher->dispatch($event, Event::POOL);
     }
 }

@@ -12,17 +12,42 @@ Darkwood Flow is a PHP library for composing and running asynchronous pipelines.
 
 ## Installation
 
-Flow `v8.2.0` is the current stable release for PHP 8.5 and later. Install it with [Composer](https://getcomposer.org/).
+The last coordinated release is v8.2.2. For the stable release use:
 
-```bash
-composer require darkwood/flow:^8.2
+    composer require darkwood/flow:^8.2.2
+
+The following changes target the development branch. Use PHP 8.6 and lock the tested revision in your application.
+
+    composer require darkwood/flow:dev-main
+
+A basic pipeline requires only PHP. To keep Symfony bundle integration install symfony/config, symfony/dependency-injection, symfony/http-kernel and symfony/event-dispatcher explicitly. Use symfony/string for LambdaJob or LambdaFlow. Existing Symfony dispatchers remain supported. Without Symfony only simple named subscriber methods are supported. Applications relying on previously transitive dependencies should declare them directly.
+
+## First pipeline
+
+```php
+require 'vendor/autoload.php';
+
+$flow = (new Flow\FlowFactory())->create(static function () {
+    yield static fn (int $n): int => $n * 2;
+    yield static function (int $n): void { echo $n; };
+});
+$flow(new Flow\Ip(21));
+$flow->await();
 ```
 
-## Upgrade from Flow 8.1
+Use native argument and return types and PHPStan generics for step contracts. Validate external data on receipt. Dynamic generator branches cannot be exhaustively checked before execution.
 
-Flow `v8.2.0` has the same source code and dependency constraints as `v8.1.12`.
-Existing PHP 8.5 applications using `darkwood/flow: ^8.1.6` can install either release.
-The development branch requires PHP 8.6 and is reserved for the next major release. The PHP 8.6 examples below refer to that branch.
+## Choosing a strategy
+
+Linear remains the default. Stack favors the last input. Max caps active jobs. To admit several waiting inputs in FIFO order, replace a generator step with the following.
+
+```php
+yield [static fn (int $n): int => $n * 2, null, new Flow\IpStrategy\BurstIpStrategy(4)];
+```
+
+Use a fresh strategy per stage. The limit controls active jobs. Producers must bound their input windows separately. Completion order may differ from admission order. Avoid unbounded producers. Fairness between infinite streams is not guaranteed. Blocking calls still block a Fiber. Choose an event loop or cooperative I/O to overlap waits, and external workers for expensive independent computation.
+
+[Benchmarks, process workers and optional Laravel and Messenger examples](benchmarks/README.md)
 
 When upgrading an application to PHP 8.6, update its Composer PHP platform,
 resolve dependencies with the target binary, and run

@@ -16,12 +16,12 @@ use Flow\Exception\RuntimeException;
 use Flow\ExceptionInterface;
 use Flow\FlowFactory;
 use Flow\FlowInterface;
+use Flow\Internal\Dispatcher;
 use Flow\Ip;
 use Flow\IpStrategy\LinearIpStrategy;
 use Flow\IpStrategy\MaxIpStrategy;
 use Flow\IpStrategyInterface;
 use Flow\JobInterface;
-use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 
@@ -51,7 +51,7 @@ class Flow implements FlowInterface
      */
     private $errorJob;
 
-    private readonly EventDispatcherInterface $dispatcher;
+    private readonly Dispatcher|EventDispatcherInterface $dispatcher;
 
     /**
      * @var DriverInterface<T1,T2>
@@ -86,7 +86,7 @@ class Flow implements FlowInterface
             'job' => $this->job,
             'errorJob' => $this->errorJob,
         ];
-        $this->dispatcher = $dispatcher ?? new EventDispatcher();
+        $this->dispatcher = $dispatcher ?? Dispatcher::create();
         $this->ipStrategy = $ipStrategy ?? new LinearIpStrategy();
         $this->dispatcher->addSubscriber($this->ipStrategy);
         $this->dispatcher->addSubscriber($asyncHandler ?? new AsyncHandler());

@@ -22,7 +22,7 @@ class LinearIpStrategy implements IpStrategyInterface
     /**
      * @var IpPool<T>
      */
-    private readonly IpPool $ipPool;
+    protected readonly IpPool $ipPool;
 
     public function __construct()
     {

@@ -6,12 +6,12 @@ namespace Flow;
 
 use Flow\Event\AsyncEvent;
 use Flow\Event\PoolEvent;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Flow\Internal\Subscriber;
 
 /**
  * @template T
  */
-interface AsyncHandlerInterface extends EventSubscriberInterface
+interface AsyncHandlerInterface extends Subscriber
 {
     /**
      * @param AsyncEvent<T> $event
