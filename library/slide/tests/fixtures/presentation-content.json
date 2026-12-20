@@ -1,6 +1,236 @@
 {
     "referenceHead": "11953f30b3d635b921283800ad2a2ce9bfe0519a",
     "decks": {
+        "flow-verification": {
+            "count": 15,
+            "slides": [
+                {
+                    "id": "flow-verification-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/01.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/02.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/03.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/04.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/05.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/06.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/07.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-7",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/08.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-8",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/09.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-9",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/10.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-10",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/11.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-11",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/12.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-12",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/13.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-13",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/14.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "flow-verification-14",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/flow-verification/15.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                        ]
+                    }
+                }
+            ]
+        },
         "advent-01-inventory-rankings": {
             "count": 4,
             "slides": [
