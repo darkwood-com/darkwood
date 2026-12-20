@@ -19675,6 +19675,74 @@
                     }
                 }
             ]
+        },
+        "cut-between-words": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "cut-between-words-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Cut Between Words"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-20"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut-between-words-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Three uninterrupted phrases weigh 7, 8 and 6 MB. Each upload must stay at or below 15 MB in this exercise.",
+                            "A long interview"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut-between-words-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Cut after the second phrase for 15 and 6. Cut after the first for 7 and 14. Which leaves space in both files?",
+                            "Two legal cuts"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut-between-words-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The second plan leaves at least 1 MB per file. Export both pieces and check actual sizes before sending.",
+                            "Room for context"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
