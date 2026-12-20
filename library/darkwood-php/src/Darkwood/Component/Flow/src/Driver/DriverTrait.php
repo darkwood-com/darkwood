@@ -13,8 +13,6 @@ use Flow\JobInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 
-use function count;
-
 trait DriverTrait
 {
     /**
@@ -24,7 +22,7 @@ trait DriverTrait
     {
         $count = 0;
         foreach ($dispatchers as $dispatcher) {
-            $count += count($dispatcher->dispatch(new PoolEvent(), Event::POOL)->getIps());
+            $count += $dispatcher->dispatch(new PoolEvent(), Event::POOL)->size();
         }
 
         return $count;

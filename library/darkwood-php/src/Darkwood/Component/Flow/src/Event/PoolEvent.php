@@ -5,22 +5,22 @@ declare(strict_types=1);
 namespace Flow\Event;
 
 use Flow\Ip;
-use Flow\IpPool;
 use Symfony\Contracts\EventDispatcher\Event;
+
+use function count;
 
 /**
  * @template T
  */
 final class PoolEvent extends Event
 {
-    /**
-     * @var IpPool<T>
-     */
-    private readonly IpPool $ipPool;
+    /** @var list<array<Ip<T>>> */
+    private array $chunks = [];
+    private int $size = 0;
 
-    public function __construct()
+    public function size(): int
     {
-        $this->ipPool = new IpPool();
+        return $this->size;
     }
 
     /**
@@ -28,8 +28,9 @@ final class PoolEvent extends Event
      */
     public function addIps(array $ips): void
     {
-        foreach ($ips as $ip) {
-            $this->ipPool->addIp($ip);
+        if ($ips !== []) {
+            $this->chunks[] = $ips;
+            $this->size += count($ips);
         }
     }
 
@@ -38,6 +39,13 @@ final class PoolEvent extends Event
      */
     public function getIps(): array
     {
-        return $this->ipPool->getIps();
+        $result = [];
+        foreach ($this->chunks as $chunk) {
+            foreach ($chunk as $ip) {
+                $result[] = $ip;
+            }
+        }
+
+        return $result;
     }
 }

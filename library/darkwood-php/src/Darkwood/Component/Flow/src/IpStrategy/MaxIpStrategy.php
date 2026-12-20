@@ -100,6 +100,6 @@ class MaxIpStrategy implements IpStrategyInterface
 
     public function pool(PoolEvent $event): void
     {
-        $event->addIps($this->dispatcher->dispatch($event, Event::POOL)->getIps());
+        $this->dispatcher->dispatch($event, Event::POOL);
     }
 }
