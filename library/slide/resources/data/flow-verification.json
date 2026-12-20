@@ -1,0 +1,152 @@
+[
+  {
+    "section": "Flow",
+    "title": "Le code est devenu cheap.",
+    "points": [
+      "Mais qui vérifie ce que l’IA construit ?"
+    ],
+    "image": "01.png",
+    "alt": "Le code est devenu cheap.",
+    "notes": "Cette semaine, j’ai voulu accélérer Flow, mon composant PHP, avec Rust et Go. Le résultat le plus surprenant ? J’ai changé la manière de compter les éléments d’une file. En PHP. Avec l’aide de l’intelligence artificielle, j’ai réalisé plus de mille huit cents passages de benchmark. Sur mille tâches quasiment vides, une fois les entrées admises, l’orchestration a été plus de cinq fois plus rapide. Je vais vous montrer comment j’ai failli passer à côté. Cette présentation utilise ma photo animée et une voix de synthèse."
+  },
+  {
+    "section": "Flow",
+    "title": "Je n’avais pas accès à la base",
+    "points": [
+      "J’avais Firefox et un fichier CSV."
+    ],
+    "image": "02.png",
+    "alt": "Je n’avais pas accès à la base",
+    "notes": "Quand je travaillais en agence, il fallait reprendre en production des informations déjà saisies en préproduction. Je n’avais pas les droits sur la base. J’ai installé une extension Firefox qui s’appelait Chickenfoot. Elle permettait de piloter le navigateur en JavaScript. J’ai fait une démonstration aux collègues. Devant eux, les pages défilaient, les champs se remplissaient et les formulaires étaient validés. C’était assez jubilatoire. Mais imaginez que le bouton Valider envoie aussi un mail. Avant de le faire cliquer mille fois, vous aimeriez le savoir."
+  },
+  {
+    "section": "Flow",
+    "title": "Que vaut une démonstration ?",
+    "points": [
+      "Skydive, Freefall et OpenDive · 14 et 15 décembre 2026"
+    ],
+    "image": "03.png",
+    "alt": "Que vaut une démonstration ?",
+    "notes": "Le quatorze décembre, OpenAI a présenté Skydive. Vous parlez à votre ordinateur et vous le voyez agir à l’écran. Dès le lendemain, deux projets publics, Freefall et OpenDive, exploraient déjà des usages voisins sur Mac. Je peux dater des démonstrations. Je ne sais pas quand le travail a commencé, et personne n’a démontré que ces outils étaient interchangeables. Mais si une idée devient aussi facile à illustrer, qu’est-ce qui me donne envie de garder votre produit une fois que j’ai fermé la vidéo ?"
+  },
+  {
+    "section": "Flow",
+    "title": "Flow organise les étapes",
+    "points": [
+      "PHP prépare le travail et récupère le résultat."
+    ],
+    "image": "04.png",
+    "alt": "Flow organise les étapes",
+    "notes": "Je développe Darkwood en indépendant. J’ai repris une application pour iPhone que j’avais abandonnée depuis des années. Comment est-ce que je calcule le temps gagné sur un projet que je n’aurais jamais commencé ? Avec Flow, j’avais quelque chose de plus facile à mesurer. Prenons un exemple concret. Je veux télécharger des images, les transformer, puis écrire les résultats. Pendant que la première image voyage, je peux commencer à demander la suivante. Flow me permet de décrire ces étapes en PHP. Un pilote décide quand reprendre le travail en attente. Dans l’expérience, j’ai remplacé la transformation d’image par un calcul entier déterministe. Comme ça, je peux vérifier la réponse, et je ne risque pas de mesurer surtout la qualité d’une bibliothèque de traitement d’images."
+  },
+  {
+    "section": "Flow",
+    "title": "Laravel Rust et Laravel Go",
+    "points": [
+      "Deux frameworks en bêta. Avec Flow, PHP garde la main."
+    ],
+    "image": "05.png",
+    "alt": "Laravel Rust et Laravel Go",
+    "notes": "Dans sa lettre à la communauté, Laravel réaffirme son engagement pour PHP. Les deux nouveaux frameworks explorent Rust et Go dans leurs environnements respectifs. De mon côté, je voulais changer une étape sans réécrire mon application. Mon adaptateur ProcessJob envoie une ligne de données à un programme choisi à l’avance et vérifie sa réponse. Regardez les trois barres. Plus la barre est courte, moins le traitement a pris de temps. Pour ce calcul, j’obtiens un peu plus de quatre millisecondes en PHP. Un peu plus de deux avec Go, et environ une virgule six avec Rust. C’est la deuxième campagne, sur mon Mac. Si je m’arrête ici, je peux écrire que Rust est plus rapide et rentrer chez moi. Seulement, j’ai oublié de vous préciser une chose importante. Ces programmes étaient déjà démarrés."
+  },
+  {
+    "section": "Flow",
+    "title": "Le prix du premier appel",
+    "points": [
+      "Un nouveau processus pour chaque opération ?"
+    ],
+    "image": "06.png",
+    "alt": "Le prix du premier appel",
+    "notes": "Essayons d’imaginer ce qui se passe quand je lance un programme pour faire une addition. Je dois le démarrer, lui transmettre les nombres, lui laisser lire ma demande, attendre sa réponse et refermer le processus. Le calcul devient presque anecdotique. Pour le vérifier, on a utilisé les mêmes programmes de deux façons. Dans un cas, je les relance à chaque job. Dans l’autre, je garde le canal ouvert. Regardez maintenant les durées pour douze appels. Le simple fait de réutiliser le processus change la décision. Avec Rust, je passe de trente-quatre à dix-huit millisecondes environ. Avec Go, de quarante-cinq à vingt-quatre. Sur ce calcul, garder le processus ouvert change ma décision."
+  },
+  {
+    "section": "Flow",
+    "title": "Les Fibers ne suffisent pas",
+    "points": [
+      "24 requêtes locales · 157,77 ms puis 39,11 ms"
+    ],
+    "image": "07.png",
+    "alt": "Les Fibers ne suffisent pas",
+    "notes": "Sur vingt-quatre requêtes locales, je passe de près de cent cinquante-huit à trente-neuf millisecondes. Voici le graphique que j’aurais aimé avoir dès le premier jour. Une ligne correspond à une requête. À gauche, regardez le début de la ligne suivante. Il est pratiquement aligné avec la fin de la précédente. Pourtant, j’avais bien des Fibers. Le problème, c’est que j’avais demandé à PHP de lire la réponse avec une fonction qui attendait son retour. À droite, je rends la main pendant l’attente. Cette fois, le serveur voit quatre requêtes simultanées. Je peux vérifier la concurrence des deux côtés."
+  },
+  {
+    "section": "Flow",
+    "title": "Et si c’était Symfony ?",
+    "points": [
+      "Le cœur de Flow fonctionne désormais avec PHP seul."
+    ],
+    "image": "08.png",
+    "alt": "Et si c’était Symfony ?",
+    "notes": "J’avais un autre suspect. Flow utilise des événements pour demander aux étapes où elles en sont. Je me suis demandé combien coûtait le composant de Symfony qui les distribue. Je l’ai isolé. Dans mon ancien montage, les cinq composants et leurs dépendances occupaient vingt-deux places dans la liste des paquets. Aujourd’hui, je peux installer le cœur avec PHP seul. C’est très pratique. Mais en chronométrant la boucle, je suis passé de trente-neuf à quarante millisecondes environ. Autant dire que je cherchais au mauvais endroit."
+  },
+  {
+    "section": "Flow",
+    "title": "Que fait ce compteur ?",
+    "points": [
+      "Le compteur reconstruisait toute la file."
+    ],
+    "image": "09.png",
+    "alt": "Que fait ce compteur ?",
+    "notes": "Je vais vous montrer le problème en deux lignes. En haut, je demande toutes les entrées, puis j’appelle count. Ça semble anodin. Pour me donner cette liste, le code passait pourtant sur chaque élément et fabriquait même une fonction pour pouvoir le retirer. Or, je ne voulais retirer personne. Je voulais simplement savoir combien ils étaient. En bas, je demande directement le nombre. Si un autre utilisateur a vraiment besoin de la liste, il peut toujours la demander."
+  },
+  {
+    "section": "Flow",
+    "title": "Le résultat dans le composant",
+    "points": [
+      "1 000 jobs vides sur le même Mac."
+    ],
+    "image": "10.png",
+    "alt": "Le résultat dans le composant",
+    "notes": "Sur le même Mac, j’ai alterné les versions. Quinze mesures par variante. Le chronomètre commence quand les mille entrées sont déjà dans la file. La version stable prend trente-sept virgule zéro six millisecondes. Après optimisation, six virgule soixante-dix-neuf. Un facteur cinq virgule quarante-six. En retirant plusieurs entrées à la fois avec la stratégie Burst, j’arrive à six virgule quarante-deux. Imaginez maintenant que votre application attende une seconde la réponse d’une base de données. Cette seconde est toujours là."
+  },
+  {
+    "section": "Flow",
+    "title": "Le test peut se tromper",
+    "points": [
+      "Admettre A avant B ne garantit pas que A finira avant B."
+    ],
+    "image": "11.png",
+    "alt": "Le test peut se tromper",
+    "notes": "À ce stade, j’ai une implémentation plus rapide et des tests. Est-ce que c’est suffisant ? On avait écrit un contrôle qui comparait l’ordre de sortie à l’ordre d’entrée. Imaginez deux personnes à deux caisses différentes. La première arrive avant la seconde, mais elle a un caddie plein. On a confondu deux propriétés. Il faut relever l’ordre au moment où les tâches sont admises, puis vérifier séparément que tous les résultats arrivent une fois. Le test faisait une promesse que le moteur n’avait jamais faite."
+  },
+  {
+    "section": "Flow",
+    "title": "Rattle, les contrats et Z3",
+    "points": [
+      "Quelles hypothèses faut-il écrire avant le code ?"
+    ],
+    "image": "12.png",
+    "alt": "Rattle, les contrats et Z3",
+    "notes": "Une précondition décrit ce que j’accepte à l’entrée. Une postcondition, ce que je garantis à la sortie. Un invariant doit rester vrai à chaque étape. En lisant les travaux autour de Rattle, j’ai eu envie d’essayer une vérification plus formelle. Je précise que je n’ai pas exécuté Rattle. J’ai utilisé un solveur, Z trois, sur un petit modèle de la sélection. Je lui donne la capacité, le nombre de tâches en cours, la taille de la file et le plafond du lot. Je lui demande de trouver un cas où je dépasse la capacité. Puis je modifie volontairement la formule pour m’autoriser une place supplémentaire. Sur dix mille cas générés, la formule fausse a provoqué six mille trois cent quarante-huit violations. Le solveur a vérifié trois propriétés du modèle correct."
+  },
+  {
+    "section": "Flow",
+    "title": "Le contre-exemple de Z3",
+    "points": [
+      "Capacité nulle, deux entrées en attente, une admission."
+    ],
+    "image": "13.png",
+    "alt": "Le contre-exemple de Z3",
+    "notes": "Regardez cette situation. La capacité vaut zéro. Deux tâches attendent. Mon lot peut en prendre trois. La formule erronée en accepte une. Le solveur a trouvé une contradiction. Or, mon constructeur PHP refuse précisément la capacité zéro. Alors je peux aussi prendre une capacité de quatre et quatre tâches déjà en cours. Même erreur. Ce détail compte. Il faut examiner le domaine du modèle. La preuve porte sur les règles écrites dans ce modèle. Je dois encore vérifier que l’implémentation les respecte."
+  },
+  {
+    "section": "Flow",
+    "title": "Ce que je voudrais relier",
+    "points": [
+      "Une perspective pour Darkwood."
+    ],
+    "image": "14.png",
+    "alt": "Ce que je voudrais relier",
+    "notes": "À terme, j’aimerais pouvoir demander à Navi de proposer un traitement, l’examiner graphiquement dans Uniflow, puis l’exécuter avec Flow. C’est une direction de travail. Je voudrais surtout pouvoir désigner chaque étape et demander ce qui se passe si elle échoue. Est-ce qu’on peut recommencer ? Est-ce que l’action a déjà eu lieu ? Quand un worker tarde à répondre, la réponse la plus honnête est parfois que je n’en sais rien. C’est une information dont le produit doit tenir compte."
+  },
+  {
+    "section": "Flow",
+    "title": "Quelles idées méritent de survivre ?",
+    "points": [
+      "github.com/darkwood-com/darkwood-php-component-flow"
+    ],
+    "image": "15.png",
+    "alt": "Quelles idées méritent de survivre ?",
+    "notes": "Vous pouvez reproduire ces expériences. Utilisez la branche de développement de Flow sur GitHub. La dernière version stable reste la huit point deux point deux. Choisissez un vrai traitement et ouvrez une issue avec vos résultats. Il y a quelques années, j’aurais consacré plusieurs semaines à une seule de ces questions. Aujourd’hui, le code est devenu cheap. Les mauvaises idées aussi. La valeur du développeur réside peut-être dans sa capacité à savoir lesquelles méritent de survivre. L’innovation n’a peut-être jamais été aussi accessible. Et vous, quelle est votre excuse ?"
+  }
+]

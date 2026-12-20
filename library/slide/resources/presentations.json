@@ -403,5 +403,10 @@
         "id": "8a0097d6-1dfc-46bc-9395-e5075dfad7f7",
         "source_slug": "advent-20-glow-ring",
         "title": "When the Lights Return"
+    },
+    {
+        "id": "1992d4f6-0f69-4614-8c45-91d054330cd8",
+        "source_slug": "flow-verification",
+        "title": "🧠 Le code est devenu cheap. Mais qui vérifie ce que l'IA construit ?"
     }
 ]
