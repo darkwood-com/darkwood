@@ -20041,6 +20041,74 @@
                     }
                 }
             ]
+        },
+        "empty-suite": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "empty-suite-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Empty Suite"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-21"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-suite-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A clean report",
+                            "No errors. A green icon. Before approving the change, ask which checks actually ran."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-suite-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Expected login, export and refund. Received login, export and export. The count matches but refund is missing.",
+                            "The missing name"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-suite-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A negative control",
+                            "Break the refund example deliberately in isolation. If the run still passes, inspect the test selector before trusting the badge."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

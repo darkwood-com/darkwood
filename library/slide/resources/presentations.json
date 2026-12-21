@@ -408,5 +408,10 @@
         "id": "1992d4f6-0f69-4614-8c45-91d054330cd8",
         "source_slug": "flow-verification",
         "title": "🧠 Le code est devenu cheap. Mais qui vérifie ce que l'IA construit ?"
+    },
+    {
+        "id": "01a2b910-2100-7111-b501-127abca21005",
+        "source_slug": "empty-suite",
+        "title": "Empty Suite"
     }
 ]

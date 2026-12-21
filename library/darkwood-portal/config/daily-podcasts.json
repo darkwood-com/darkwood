@@ -33,5 +33,12 @@
         "file": "le-mot-reste-en-gare.mp3",
         "publishedAt": "2026-12-20T05:08:00+01:00",
         "duration": "00:00:32"
+    },
+    "01a2b910-2100-7111-b501-127abca21006": {
+        "title": "Le registre des bouées",
+        "description": "Quatre bouées, une nuit de brouillard et une page blanche. Fiction pédagogique Darkwood. Voix de synthèse française Piper SIWIS (corpus SIWIS, CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353).",
+        "file": "le-registre-des-bouees.mp3",
+        "publishedAt": "2026-12-21T05:03:00+01:00",
+        "duration": "00:00:32"
     }
 }
