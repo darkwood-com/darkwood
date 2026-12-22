@@ -418,5 +418,10 @@
         "id": "2f29aee1-9f42-47a7-9627-a84daa82c1e9",
         "source_slug": "advent-21-two-clues",
         "title": "Two Clues, One Market"
+    },
+    {
+        "id": "01a2c910-2200-7111-b501-127abca22005",
+        "source_slug": "second-signature",
+        "title": "Second Signature"
     }
 ]

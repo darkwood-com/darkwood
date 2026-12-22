@@ -20177,6 +20177,74 @@
                     }
                 }
             ]
+        },
+        "second-signature": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "second-signature-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Second Signature"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-22"
+                        ]
+                    }
+                },
+                {
+                    "id": "second-signature-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A print shop approves 80 blue posters for North Hall. Record the quantity, design version and address together.",
+                            "Seal the plan"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "second-signature-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Change the hall",
+                            "The venue changes to South Hall. Keep the approved plan intact and present the address change for a fresh decision."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "second-signature-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Before loading, compare the actual labels to the latest signed plan. Stop if anything differs.",
+                            "Stop at the door"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
