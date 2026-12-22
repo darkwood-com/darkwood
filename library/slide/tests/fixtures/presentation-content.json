@@ -20245,6 +20245,74 @@
                     }
                 }
             ]
+        },
+        "advent-22-lift-cost": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-22-lift-cost-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "What Does a Lift Cost?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-22"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-22-lift-cost-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Read the stack from the top",
+                            "Start with 5 7 8 | 6 2 1 4 3. Lift three gifts. The new order is 8 7 5 | 6 2 1 4 3. The lower five stay put."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-22-lift-cost-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Each stack is a vertex. A flip connects two vertices in both directions. Give the edge a cost of one to count gestures, or three to charge for those three gifts.",
+                            "Put a price on a move"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-22-lift-cost-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Compare two receipts",
+                            "Six flips lift 33 kg. Seven flips lift 25 kg. With an extra fee of eight units per flip, both plans cost 81 units. Which would you choose at a higher fee?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
