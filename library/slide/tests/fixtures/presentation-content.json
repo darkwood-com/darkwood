@@ -20381,6 +20381,74 @@
                     }
                 }
             ]
+        },
+        "advent-23-first-frame": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-23-first-frame-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The First Frame"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-23"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-23-first-frame-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Cover 32 panes with 16 frames. A1 can only pair with B1 or A2. A matching pair earns a point. Every pane must be covered.",
+                            "Start at the top left"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-23-first-frame-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Reflect across the main diagonal. The four pillars keep their positions as a set. Every horizontal opening has a vertical counterpart. Each gives 50 complete windows.",
+                            "Reflect the whole window"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Code Calendar"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-23-first-frame-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The glass stays in place",
+                            "The symbols do not share that symmetry. A1 and B1 are diamonds, while A2 is a circle. The horizontal opening can reach 11 points. The vertical one stops at 9."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Code Calendar"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
