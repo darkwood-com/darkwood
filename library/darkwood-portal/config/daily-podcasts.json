@@ -47,5 +47,12 @@
         "file": "la-derniere-levee.mp3",
         "publishedAt": "2026-12-22T05:03:00+01:00",
         "duration": "00:00:38"
+    },
+    "01a2d910-2300-7111-b501-127abca23006": {
+        "title": "Le tissu des silences",
+        "description": "Quatre rubans dans un atelier de théâtre expliquent le remplissage des séquences. Fiction pédagogique Darkwood. Voix de synthèse française Piper SIWIS (corpus SIWIS, CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353).",
+        "file": "le-tissu-des-silences.mp3",
+        "publishedAt": "2026-12-23T05:03:00+01:00",
+        "duration": "00:00:34"
     }
 }

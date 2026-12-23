@@ -20313,6 +20313,74 @@
                     }
                 }
             ]
+        },
+        "longest-row": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "longest-row-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Longest Row"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-23"
+                        ]
+                    }
+                },
+                {
+                    "id": "longest-row-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Lay out four rows",
+                            "Two, nine, three and eight tokens. In pairs, extend the shorter sequence to match the longer one."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "longest-row-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Count the gaps",
+                            "In arrival order the first pair needs seven padding slots. The next needs five. Total capacity is 34 slots for 22 tokens."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "longest-row-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Pair by length",
+                            "Pair two with three and eight with nine. Now only two slots are empty. Measure queue time before changing a live service."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
