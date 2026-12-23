@@ -21,7 +21,6 @@ final readonly class OidcUserClaimsSubscriber
 {
     public function __construct(
         private UserRepository $users,
-        // Ensures the custom "roles" claim set is registered on the ClaimExtractor.
     ) {}
 
     #[AsEventListener(event: UserClaimsResolveEvent::class)]
