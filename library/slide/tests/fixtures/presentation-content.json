@@ -20517,6 +20517,74 @@
                     }
                 }
             ]
+        },
+        "advent-24-bend-budget": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "advent-24-bend-budget-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One Clip per Bend"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-24"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-24-bend-budget-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Every route visits 24 windows in 23 steps. You have ten clips. Every change of direction costs one clip. Which way do you leave A5?",
+                            "Same length, different cost"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Midnight garland"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-24-bend-budget-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A5 → B5 → C5 uses no clips. A5 → B5 → B4 uses one. Keep the previous direction alongside your position and visited windows.",
+                            "Remember the last step"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Midnight garland"
+                        ]
+                    }
+                },
+                {
+                    "id": "advent-24-bend-budget-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Right → 7 routes, best 10 bends. Up ↑ 5 routes, best 11 bends. Only one of the twelve paths fits the box of ten clips.",
+                            "Split at the first move"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Midnight garland"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

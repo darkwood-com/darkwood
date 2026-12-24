@@ -443,5 +443,10 @@
         "id": "01a2e910-2400-7111-b501-127abca24005",
         "source_slug": "held-receipts",
         "title": "Held Receipts"
+    },
+    {
+        "id": "57d23c56-1ed3-4b74-9429-a4650350591f",
+        "source_slug": "advent-24-bend-budget",
+        "title": "One Clip per Bend"
     }
 ]
