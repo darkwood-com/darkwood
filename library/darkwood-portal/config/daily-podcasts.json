@@ -54,5 +54,12 @@
         "file": "le-tissu-des-silences.mp3",
         "publishedAt": "2026-12-23T05:03:00+01:00",
         "duration": "00:00:34"
+    },
+    "01a2e910-2400-7111-b501-127abca24006": {
+        "title": "La feuille muette",
+        "description": "Fiction sonore sans paroles. Dans un atelier, le cycle de la presse laisse place au bruit des pages. Création sonore synthétique.",
+        "file": "la-feuille-muette.mp3",
+        "publishedAt": "2026-12-24T05:10:00+01:00",
+        "duration": "00:00:36"
     }
 }

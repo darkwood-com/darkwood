@@ -20449,6 +20449,74 @@
                     }
                 }
             ]
+        },
+        "held-receipts": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "held-receipts-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Held Receipts"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-24"
+                        ]
+                    }
+                },
+                {
+                    "id": "held-receipts-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Read the order",
+                            "Sheets 41, 42, 43 and 47 belong to one order. The numbers are labels. Their position in this list defines the sequence."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "held-receipts-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Keep late evidence",
+                            "Receipts arrive for 43, 41 and 43 again. Only sheet 41 belongs to a fully confirmed prefix. Keep the receipt for 43."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "held-receipts-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Check the physical tray. Once 42 is confirmed, the checkpoint can cross 43 immediately. The next sheet is 47.",
+                            "Inspect sheet 42"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
