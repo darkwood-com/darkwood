@@ -476,3 +476,12 @@ podcasts.tagline: "Technologien und Ideen, die unsere Softwareentwicklung verän
 podcasts.listen: "Neueste Folge anhören"
 podcasts.latest: "Neueste Folgen"
 podcasts.platforms: "Hier gibt es den Podcast"
+
+article_tools:
+    issue: GitHub-Issue erstellen
+    actions: Lesehilfen
+    contents: Inhalt
+    copy: Kopieren
+    done: Kopiert
+    error: Text zum Kopieren auswählen
+    share: Teilen

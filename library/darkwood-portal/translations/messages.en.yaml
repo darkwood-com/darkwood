@@ -575,3 +575,12 @@ podcasts.tagline: "The technologies and ideas changing how we build software."
 podcasts.listen: "Listen to the latest episode"
 podcasts.latest: "Latest episodes"
 podcasts.platforms: "Listen on"
+
+article_tools:
+    issue: Open a GitHub issue
+    actions: Reading tools
+    contents: Contents
+    copy: Copy
+    done: Copied
+    error: Select text to copy
+    share: Share

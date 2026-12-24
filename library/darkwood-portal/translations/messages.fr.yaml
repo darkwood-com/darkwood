@@ -573,3 +573,12 @@ podcasts.tagline: "Les technologies et les idées qui changent notre façon de d
 podcasts.listen: "Écouter le dernier épisode"
 podcasts.latest: "Derniers épisodes"
 podcasts.platforms: "Retrouvez le podcast sur"
+
+article_tools:
+    issue: Créer une issue GitHub
+    actions: Outils de lecture
+    contents: Sommaire
+    copy: Copier
+    done: Copié
+    error: Sélectionner le texte pour le copier
+    share: Partager
