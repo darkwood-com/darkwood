@@ -231,6 +231,16 @@ await copyFile(resolve(sourceAssets, "mark.svg"), resolve(output, "assets/mark.s
 for (const { project, html } of detailPages) {
   const directory = resolve(output, "cards", project.id);
   await mkdir(directory, { recursive: true });
+  if (project.id === "content-noel-2026") {
+    const source = resolve(root, "library/content-noel-2026");
+    const template = await readFile(resolve(source, "index.html"), "utf8");
+    const url = new URL("cards/content-noel-2026/", siteUrl).href;
+    await writeFile(resolve(directory, "index.html"), template.replaceAll("{{cardUrl}}", escape(url)));
+    for (const asset of ["book.js", "book.css", "cover.jpg"]) {
+      await copyFile(resolve(source, asset), resolve(directory, asset));
+    }
+    continue;
+  }
   await writeFile(resolve(directory, "index.html"), html);
 }
 for (const [legacyId, canonicalId] of cardRedirects) {

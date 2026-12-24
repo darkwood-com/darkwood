@@ -892,6 +892,20 @@
       ]
     },
     {
+      "id": "content-noel-2026",
+      "path": "library/content-noel-2026",
+      "domain": "darkwood",
+      "description": "Light up a winter pop-up book and keep an illustrated Christmas card from the Darkwood blog.",
+      "kind": "content",
+      "status": "done",
+      "dependencies": [],
+      "topics": [
+        "christmas",
+        "javascript",
+        "svg"
+      ]
+    },
+    {
       "id": "content-adventofcode",
       "path": "library/content-adventofcode",
       "domain": "matyo91",
