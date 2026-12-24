@@ -144,7 +144,7 @@ const pageShell = ({ title, description, canonical, body, pageClass = "" }) => `
       <a class="dw-nav-link dw-nav-tab dw-nav-fill" href="${siteUrl}#projects" data-desktop-section="#projects" data-dw-text="projects">Projects</a>
       <a class="dw-nav-link dw-nav-tab dw-nav-fill" href="${siteUrl}#catalogue" data-desktop-section="#catalogue" data-dw-text="catalogue">Catalogue</a>
       <a class="dw-nav-link" href="${repositoryUrl}">GitHub ${icon("external")}</a>
-      <span data-dw-language-flags="${siteUrl}assets/images/flags/" data-dw-language-catalog="${siteUrl}assets/language.json?v=${assetRevision}"></span>
+      <div class="nav-item" data-dw-language-flags="${siteUrl}assets/images/flags/" data-dw-language-catalog="${siteUrl}assets/language.json?v=${assetRevision}"></div>
       <button class="theme-switcher dw-header-action dw-theme-toggle" type="button" data-theme-switcher aria-label="Change color theme"><span data-theme-icon aria-hidden="true">${themeIcons.light}</span></button>
     </nav>
   </header>
