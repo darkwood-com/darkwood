@@ -1,0 +1,32 @@
+;(() => {
+    const form = document.querySelector('.dw-analysis form');
+    if (!form || !window.fetch || new URL(form.action).origin !== location.origin) return;
+    const button = form.querySelector('button');
+    const output = document.getElementById('dw-analysis-output');
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        button.disabled = true;
+        output.textContent = 'Analyzing exception…';
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST', mode: 'same-origin', redirect: 'error', headers: {Accept: 'text/html'}
+            });
+            if (response.status === 404) {
+                output.textContent = 'This error context expired. Reproduce the exception to try again.';
+                form.hidden = true;
+                return;
+            }
+            if (!response.ok || !response.headers.get('Content-Type')?.startsWith('text/html')) throw Error();
+            const fragment = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const result = fragment.querySelector('body > .ai-analysis-section');
+            if (!result) throw Error();
+            output.replaceChildren(result);
+            if (!result.classList.contains('ai-analysis-fallback')) form.hidden = true;
+        } catch {
+            output.textContent = 'Analysis unavailable. The stack trace is still available below.';
+        } finally {
+            button.disabled = false;
+        }
+    });
+})();

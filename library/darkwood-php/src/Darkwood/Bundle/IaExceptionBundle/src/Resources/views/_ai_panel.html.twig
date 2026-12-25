@@ -1,0 +1,17 @@
+<section class="container dw-analysis" aria-label="AI analysis">
+    <div class="dw-analysis-card">
+        <div class="dw-analysis-heading">
+            <h2>AI analysis <span class="h2-badge">Debug</span></h2>
+            {% if url is defined %}
+                {% include '@DarkwoodIaException/_ai_analysis_action.html.twig' %}
+            {% endif %}
+        </div>
+        <div id="dw-analysis-output" aria-live="polite">
+            {% if url is defined %}
+                <p>Send the exception class and line number to the configured agent. Stack frame names may be included.</p>
+            {% else %}
+                {% include '@DarkwoodIaException/_ai_analysis_block.html.twig' %}
+            {% endif %}
+        </div>
+    </div>
+</section>

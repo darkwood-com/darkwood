@@ -7,7 +7,7 @@ Augments HTTP 500 errors with AI-based exception analysis using [Symfony AI](htt
 ## Requirements
 
 - PHP 8.6+
-- Symfony 8.x
+- Symfony 8.2.x
 - [symfony/ai-bundle](https://packagist.org/packages/symfony/ai-bundle) (with a configured platform and agent)
 
 ## Installation
@@ -57,7 +57,7 @@ darkwood_ia_exception:
 
 ### AI analysis on request
 
-Symfony renders the HTML error page. With both `kernel.debug` and `enabled` active, `async: true` adds a button that submits a POST to the bundle. The button needs no inline JavaScript or CSS. Symfony's renderer remains responsible for the error page's CSP nonces. If the app uses strict CSP, configure the renderer's nonces and allow same-origin forms.
+Symfony renders the HTML error page. With both `kernel.debug` and `enabled` active, `async: true` adds a button that submits a POST to the bundle. The panel sits between the exception summary and stack trace. It follows the native light and dark themes. Static enhancements reuse the renderer’s existing style and script blocks with their CSP nonces. Allow same-origin forms and connections. With JavaScript disabled the POST opens the response directly. With JavaScript enabled, failed requests can be retried in place. If the expected trace container is missing, the panel appears at the end of the page.
 
 Import the route loader in `config/routes.yaml`:
 

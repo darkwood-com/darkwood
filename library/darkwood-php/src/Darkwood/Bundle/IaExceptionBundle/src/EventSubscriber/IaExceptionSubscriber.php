@@ -69,20 +69,39 @@ final readonly class IaExceptionSubscriber implements EventSubscriberInterface
             if ($this->async) {
                 $url = $this->urls->generate('darkwood_ia_exception_async', ['error_id' => $errorId]);
                 $this->contextStore->store($errorId, $context);
-                $panel = $this->twig->render('@DarkwoodIaException/_ai_analysis_action.html.twig', ['url' => $url]);
+                $variables = ['url' => $url];
             } else {
                 $analysis = $this->analyzer->analyzeFromContext($context);
                 if (!$analysis instanceof ExceptionAiAnalysis) {
                     return;
                 }
 
-                $panel = $this->twig->render('@DarkwoodIaException/_ai_analysis_block.html.twig', [
+                $variables = [
                     'analysis' => $analysis,
                     'error_id' => $errorId,
-                ]);
+                ];
             }
 
-            $response = new Response(substr_replace($page, $panel, $bodyEnd, 0), $error->getStatusCode(), $error->getHeaders());
+            $panel = $this->twig->render('@DarkwoodIaException/_ai_panel.html.twig', $variables);
+            $trace = strpos($page, '<div class="container exception-content">');
+
+            // Insert from right to left to preserve offsets. Extend only the renderer's existing assets, preserving its CSP nonces.
+            // These templates are static. Never interpolate exception or model data here.
+            if ($trace !== false) {
+                $style = strpos($page, '</style>');
+                $script = strrpos($page, '</script>');
+                if ($this->async && $script !== false && $script > $trace && $script < $bodyEnd) {
+                    $page = substr_replace($page, $this->twig->render('@DarkwoodIaException/_ai_panel.js.twig'), $script, 0);
+                }
+                $page = substr_replace($page, $panel, $trace, 0);
+                if ($style !== false && $style < $trace) {
+                    $page = substr_replace($page, $this->twig->render('@DarkwoodIaException/_ai_panel.css.twig'), $style, 0);
+                }
+            } else {
+                $page = substr_replace($page, $panel, $bodyEnd, 0);
+            }
+
+            $response = new Response($page, $error->getStatusCode(), $error->getHeaders());
             $response->headers->set('Cache-Control', 'private, no-store');
             $response->headers->set('X-Robots-Tag', 'noindex');
             $event->setResponse($response);
