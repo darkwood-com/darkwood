@@ -577,6 +577,8 @@ podcasts.latest: "Latest episodes"
 podcasts.platforms: "Listen on"
 
 article_tools:
+    copy_link: Copy link
+    share_on: 'Share on %network%'
     issue: Open a GitHub issue
     actions: Reading tools
     contents: Contents

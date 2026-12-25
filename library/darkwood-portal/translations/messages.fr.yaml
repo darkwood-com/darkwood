@@ -575,6 +575,8 @@ podcasts.latest: "Derniers épisodes"
 podcasts.platforms: "Retrouvez le podcast sur"
 
 article_tools:
+    copy_link: Copier le lien
+    share_on: 'Partager sur %network%'
     issue: Créer une issue GitHub
     actions: Outils de lecture
     contents: Sommaire

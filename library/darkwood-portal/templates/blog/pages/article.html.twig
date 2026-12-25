@@ -1,8 +1,8 @@
 {% extends "blog/base.html.twig" %}
 
 {% block head_extra %}
-<link rel="stylesheet" href="{{ asset('blog/article-tools.css') }}">
-<script src="{{ asset('blog/article-tools.js') }}" defer></script>
+<link rel="stylesheet" href="{{ asset('blog/article-tools.css') }}?v=2">
+<script src="{{ asset('blog/article-tools.js') }}?v=2" defer></script>
 {% if safeMarkdown|default(false) or articleVideo|default(null) %}
 <link rel="stylesheet" href="{{ asset('blog/darkwood-embed.css') }}?v=8">
 <script src="{{ asset('blog/darkwood-embed.js') }}?v=1" defer></script>
@@ -66,13 +66,24 @@
 {% set bodyTooLarge = articleBody|length > 100000 or premiumBody|length > 100000 %}
 {% set shareUrl = url('blog_article', {_locale: articleTranslation.locale, slug: articleTranslation.slug})|url_encode %}
 <nav class="article-tools" aria-label="{{ 'article_tools.actions'|trans }}">
-    <select hidden aria-label="{{ 'article_tools.contents'|trans }}"><option value="">{{ 'article_tools.contents'|trans }}</option></select>
-    <button hidden type="button" data-ok="{{ 'article_tools.done'|trans }}" data-error="{{ 'article_tools.error'|trans }}">{{ 'article_tools.copy'|trans }}</button>
-    <details>
+    <details class="reading-toc" hidden>
+        <summary><span class="toc-title">{{ 'article_tools.contents'|trans }}</span><span class="toc-current"></span></summary>
+        <div class="reading-menu"><ol></ol></div>
+    </details>
+    <button class="copy-article" hidden type="button" data-ok="{{ 'article_tools.done'|trans }}" data-error="{{ 'article_tools.error'|trans }}">{{ 'article_tools.copy'|trans }}</button>
+    <details class="reading-share">
         <summary>{{ 'article_tools.share'|trans }}</summary>
-        <div>
-            {% for label, base in {'LinkedIn': 'https://www.linkedin.com/sharing/share-offsite/?url=', 'X': 'https://twitter.com/intent/tweet?url=', 'WhatsApp': 'https://wa.me/?text=', 'Facebook': 'https://www.facebook.com/sharer/sharer.php?u='} %}
-                <a target="_blank" rel="noopener noreferrer" href="{{ base }}{{ shareUrl }}">{{ label }}</a>
+        <div class="reading-menu">
+            <button type="button" class="copy-link" data-url="{{ canonicalUrl }}" data-ok="{{ 'article_tools.done'|trans }}" hidden>{{ 'article_tools.copy_link'|trans }}</button>
+            {% for label, base in {
+                'Bluesky': 'https://bsky.app/intent/compose?text=',
+                'Facebook': 'https://www.facebook.com/sharer/sharer.php?u=',
+                'LinkedIn': 'https://www.linkedin.com/sharing/share-offsite/?url=',
+                'Threads': 'https://www.threads.com/intent/post?text=',
+                'X': 'https://twitter.com/intent/tweet?url=',
+                'WhatsApp': 'https://wa.me/?text='
+            } %}
+                <a target="_blank" rel="noopener noreferrer" href="{{ base }}{{ shareUrl }}">{{ 'article_tools.share_on'|trans({'%network%': label}) }}</a>
             {% endfor %}
         </div>
     </details>

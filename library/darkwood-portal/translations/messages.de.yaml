@@ -478,6 +478,8 @@ podcasts.latest: "Neueste Folgen"
 podcasts.platforms: "Hier gibt es den Podcast"
 
 article_tools:
+    copy_link: Link kopieren
+    share_on: 'Auf %network% teilen'
     issue: GitHub-Issue erstellen
     actions: Lesehilfen
     contents: Inhalt
