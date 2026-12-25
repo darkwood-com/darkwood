@@ -61,5 +61,12 @@
         "file": "la-feuille-muette.mp3",
         "publishedAt": "2026-12-24T05:10:00+01:00",
         "duration": "00:00:36"
+    },
+    "01a2f910-2500-7111-b501-127abca25006": {
+        "title": "La branche sous la neige",
+        "description": "Fiction sonore synthétique sans paroles. Des pas font craquer une branche, la neige tombe en cascade et les oiseaux s’envolent. Le vent est resté.",
+        "file": "la-branche-sous-la-neige.mp3",
+        "publishedAt": "2026-12-25T05:06:00+01:00",
+        "duration": "00:00:34"
     }
 }

@@ -20585,6 +20585,74 @@
                     }
                 }
             ]
+        },
+        "sky-stays": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "sky-stays-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Sky Stays"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-25"
+                        ]
+                    }
+                },
+                {
+                    "id": "sky-stays-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "One change",
+                            "The artist paints the firs blue. The shore and the reflection both use the firs. The card combines those two layers."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "sky-stays-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Does the sky need a new render? Draw an arrow from each ingredient to the layer that reads it.",
+                            "Find the untouched layer"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "sky-stays-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The sky stays",
+                            "There is no arrow from the trees to the sky. Rebuild the shore and the reflection. Once both are ready, compose the card once."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
