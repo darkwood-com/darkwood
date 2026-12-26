@@ -68,5 +68,12 @@
         "file": "la-branche-sous-la-neige.mp3",
         "publishedAt": "2026-12-25T05:06:00+01:00",
         "duration": "00:00:34"
+    },
+    "01a30910-2600-7111-b501-127abca26006": {
+        "title": "La cloche du quai",
+        "description": "Fiction sonore synthétique sans paroles. Au port, la grue s’arrête. Une cloche persiste au large. Deux appels de remorqueur lui répondent.",
+        "file": "la-cloche-du-quai.mp3",
+        "publishedAt": "2026-12-26T05:07:47+01:00",
+        "duration": "00:00:36"
     }
 }

@@ -15,7 +15,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -30,7 +30,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -45,7 +45,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -60,7 +60,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -75,7 +75,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -90,7 +90,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -105,7 +105,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -120,7 +120,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -135,7 +135,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -150,7 +150,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -165,7 +165,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -180,7 +180,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -195,7 +195,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -210,7 +210,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 },
@@ -225,7 +225,7 @@
                         ],
                         "hooks": [],
                         "footer": [
-                            "Flow \u00b7 20 d\u00e9cembre 2026"
+                            "Flow · 20 décembre 2026"
                         ]
                     }
                 }
@@ -20643,6 +20643,74 @@
                         "text": [
                             "The sky stays",
                             "There is no arrow from the trees to the sky. Rebuild the shore and the reflection. Once both are ready, compose the card once."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
+        },
+        "empty-tray": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "empty-tray-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Empty Tray"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-26"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-tray-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "After dispatch",
+                            "Four tickets left the tray. One receipt came back. How many are still open?"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-tray-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "At minute 30, the three open tickets have waited 22, 6 and 10 minutes.",
+                            "Watch the clock"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "empty-tray-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Check the 22 and 10 minute waits first. Ask the crew before dispatching another tug.",
+                            "Two calls"
                         ],
                         "code": [],
                         "links": [],
