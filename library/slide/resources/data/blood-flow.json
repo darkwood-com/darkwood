@@ -1,0 +1,66 @@
+[
+  {
+    "section": "Blood × Flow",
+    "title": "Agent ou terminal ?",
+    "points": [],
+    "image": "01.png",
+    "alt": "Sur le site de Blood, deux onglets m’ont fait sourire. Je peux taper une commande, ou confier le travail à un agent.",
+    "notes": "Sur le site de Blood, deux onglets m’ont fait sourire. Je peux taper une commande, ou confier le travail à un agent."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Le septième travail",
+    "points": [],
+    "image": "02.png",
+    "alt": "Avec Flow, ma bibliothèque PHP, j’ai reçu six résultats dans l’ordre. Mais quand j’ai envoyé un septième travail, il est resté bloqué.",
+    "notes": "Avec Flow, ma bibliothèque PHP, j’ai reçu six résultats dans l’ordre. Mais quand j’ai envoyé un septième travail, il est resté bloqué."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Une place encore prise",
+    "points": [],
+    "image": "03.png",
+    "alt": "Sur vingt et un scénarios, treize donnaient les bons résultats en gardant une place occupée. Après correction, toutes les places étaient libres.",
+    "notes": "Sur vingt et un scénarios, treize donnaient les bons résultats en gardant une place occupée. Après correction, toutes les places étaient libres."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Qui teste quoi ?",
+    "points": [],
+    "image": "04.png",
+    "alt": "J’ai demandé à Blood de vérifier les observations produites par PHP. Avec deux tests de contrôle, j’avais vingt-trois tests au vert.",
+    "notes": "J’ai demandé à Blood de vérifier les observations produites par PHP. Avec deux tests de contrôle, j’avais vingt-trois tests au vert."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Retour du bug",
+    "points": [],
+    "image": "05.png",
+    "alt": "J’ai remis le bug sans refaire les mesures. Même avec le cache désactivé, les vingt-trois tests sont passés. Ils lisaient les anciennes données.",
+    "notes": "J’ai remis le bug sans refaire les mesures. Même avec le cache désactivé, les vingt-trois tests sont passés. Ils lisaient les anciennes données."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Dix-huit échecs",
+    "points": [],
+    "image": "06.png",
+    "alt": "En refaisant les mesures sur le code défectueux, j’ai retrouvé dix-huit échecs. Voilà pourquoi je veux garder la version du code avec chaque résultat.",
+    "notes": "En refaisant les mesures sur le code défectueux, j’ai retrouvé dix-huit échecs. Voilà pourquoi je veux garder la version du code avec chaque résultat."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "Le prix du démarrage",
+    "points": [],
+    "image": "07.png",
+    "alt": "J’ai aussi confié un calcul à Blood. Sur cinq mille tours, le simple fait de garder le processus ouvert a suffi à changer le classement face à PHP.",
+    "notes": "J’ai aussi confié un calcul à Blood. Sur cinq mille tours, le simple fait de garder le processus ouvert a suffi à changer le classement face à PHP."
+  },
+  {
+    "section": "Blood × Flow",
+    "title": "À vous de jouer",
+    "points": [],
+    "image": "08.png",
+    "alt": "Sur le site de Flow, j’ai repris ces deux onglets. Et si un agent vous annonce que tout passe, demandez-lui sur quelle version il a lancé le septième travail.",
+    "notes": "Sur le site de Flow, j’ai repris ces deux onglets. Et si un agent vous annonce que tout passe, demandez-lui sur quelle version il a lancé le septième travail."
+  }
+]

@@ -1,6 +1,131 @@
 {
     "referenceHead": "11953f30b3d635b921283800ad2a2ce9bfe0519a",
     "decks": {
+        "blood-flow": {
+            "count": 8,
+            "slides": [
+                {
+                    "id": "blood-flow-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/01.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/02.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/03.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/04.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-4",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/05.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-5",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/06.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-6",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/07.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                },
+                {
+                    "id": "blood-flow-7",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [],
+                        "code": [],
+                        "links": [
+                            "http://localhost/images/blood-flow/08.png"
+                        ],
+                        "hooks": [],
+                        "footer": [
+                            "Blood × Flow · 27 décembre 2026"
+                        ]
+                    }
+                }
+            ]
+        },
         "flow-verification": {
             "count": 15,
             "slides": [
