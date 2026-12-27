@@ -45,7 +45,22 @@ This is useful for implementing the [decorator design pattern](https://en.wikipe
 
 ## TransportFlow
 
-TransportFlow will interact with Flow with Producer and Sender.
+TransportFlow reads envelopes from a Symfony Messenger receiver, runs each one through the decorated flow, sends the result to a sender, then acknowledges it on the receiver. `pull($interval)` calls `get()` once per tick, so it reads the receiver's default batch size (one envelope for `InMemoryTransport` and Doctrine) every `$interval` seconds: at most one message per second with `pull(1)`, however fast the decorated flow is. `pull($interval, $batch)` reads on each tick until `$batch` envelopes are in flight (received, not yet acknowledged or rejected), which allows up to `$batch` messages per interval; it also bounds how many unacknowledged envelopes the process holds. An envelope still in flight is never emitted again, even if the receiver returns it again before it is acknowledged (as `InMemoryTransport` does).
+
+If the worker process dies, the envelopes it held in flight come back only after the receiver's redelivery delay (`redeliver_timeout` for Doctrine, 3600 seconds by default) and are processed again; an envelope that was sent but not yet acknowledged reaches the sender a second time. A larger `$batch` therefore means more envelopes delayed and processed again after a crash: with Doctrine on SQLite, killing the worker during a job left 1 envelope to redo by default, 4 with `pull(1, 4)` and 12 with `pull(1, 12)`, none lost.
+
+What happens to an envelope, measured with an instrumented transport (`dev-main`):
+
+| Situation | Result |
+|---|---|
+| Everything succeeds | sent, then acked |
+| `send()` throws an `Exception` | rejected without being sent: **the message is dropped** (no retry, no failure transport) |
+| `send()` throws an `Error` | neither acked nor rejected: stays in flight until the transport redelivers it |
+| `ack()` throws after a successful send | rejected; the target already has the message |
+| `ack()` and `reject()` both throw | stays in flight: a transport that redelivers it will **send it twice** |
+| A step of the decorated flow fails | neither acked nor rejected: stays in flight; the step's error is kept as the cause |
+
+Delivery is at least once at best, never exactly once. Make the target idempotent (the source stamps are copied to the sent envelope, so a stable id can be used to deduplicate). Pass `strict: true` to the decorated `Flow` so that `await()` reports envelopes left in flight by a failure.
 
 ## YFlow
 
