@@ -1,0 +1,29 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "darkwood/changelog.css" | relURL }}">
+{{ $rows := hugo.Data.flow_releases }}
+<section class="dw-log">
+  <h1 class="dw-log-title" data-dw-text="changelog">Changelog</h1>
+  <div class="dw-log-grid">
+    <nav data-dw-aria-label="versions" aria-label="Versions">
+      <strong><span data-dw-text="versions">Versions</span> · {{ len $rows }}</strong>
+      <div class="dw-log-index">
+        {{ range $rows }}<a href="#{{ .tag }}">{{ .tag }}</a>{{ end }}
+      </div>
+    </nav>
+    <div>
+      {{ range $i, $item := $rows }}
+        <article id="{{ .tag }}" tabindex="-1">
+          <div class="dw-log-meta">
+            <h2><a href="#{{ .tag }}">{{ .tag }} #</a></h2>
+            {{ if eq $i 0 }}<mark data-dw-text="latest_release">Latest release</mark>{{ end }}
+            <time datetime="{{ .date }}">{{ .date }}</time>
+          </div>
+          <div class="dw-log-notes">{{ .label }}</div>
+          <a href="https://github.com/darkwood-com/darkwood-php-component-flow/releases/tag/{{ .tag }}" rel="noopener noreferrer"><span data-dw-text="release">Release</span> ↗</a>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<script defer src="{{ "darkwood/changelog.js" | relURL }}"></script>
+{{ end }}

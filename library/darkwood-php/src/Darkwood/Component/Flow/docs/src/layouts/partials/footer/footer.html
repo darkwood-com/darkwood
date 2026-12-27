@@ -6,6 +6,7 @@
     <div>
       <p class="mb-1">{{ .Site.Params.footer | safeHTML }}</p>
       <ul class="list-inline mb-0">
+        {{ if not .IsHome }}<li class="list-inline-item"><a href="{{ "changelog/" | relURL }}" data-dw-text="changelog">Changelog</a></li>{{ end }}
         {{ range .Site.Menus.footer }}
           <li class="list-inline-item"><a href="{{ .URL }}">{{ .Name }}</a></li>
         {{ end }}

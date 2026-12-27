@@ -15,3 +15,7 @@ for (const directory of ['fonts', 'images', 'js', 'styles']) {
 const skill = 'skills/flow/SKILL.md';
 await mkdir(resolve(site, 'static/skills/flow'), { recursive: true });
 await copyFile(resolve(here, '..', skill), resolve(site, 'static', skill));
+
+for (const name of ['changelog.css', 'changelog.js']) {
+    await copyFile(resolve(bundle, 'templates/components', name), resolve(site, 'static/darkwood', name));
+}

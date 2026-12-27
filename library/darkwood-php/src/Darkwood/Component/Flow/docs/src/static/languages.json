@@ -1,5 +1,9 @@
 {
   "en": {
+    "changelog": "Changelog",
+    "versions": "Versions",
+    "latest_release": "Latest release",
+    "release": "Release",
     "Docs": "Docs",
     "Blog": "Blog",
     "open_menu": "Open main menu",
@@ -22,6 +26,10 @@
     "agent_prompt": "Read https://flow.darkwood.com/skills/flow/SKILL.md and test a pipeline for my PHP and Flow versions. Compare expected and actual output. Ask before changing dependencies."
   },
   "fr": {
+    "changelog": "Journal des versions",
+    "versions": "Versions",
+    "latest_release": "Dernière version",
+    "release": "Publication",
     "Docs": "Documentation",
     "Blog": "Blog",
     "open_menu": "Ouvrir le menu principal",
@@ -44,6 +52,10 @@
     "agent_prompt": "Lis https://flow.darkwood.com/skills/flow/SKILL.md puis teste un pipeline adapté à mes versions de PHP et de Flow. Compare le résultat à celui attendu. Demande mon accord avant de modifier les dépendances."
   },
   "de": {
+    "changelog": "Änderungsprotokoll",
+    "versions": "Versionen",
+    "latest_release": "Aktuelle Version",
+    "release": "Veröffentlichung",
     "Docs": "Dokumentation",
     "Blog": "Blog",
     "open_menu": "Hauptmenü öffnen",
