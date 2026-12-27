@@ -75,5 +75,12 @@
         "file": "la-cloche-du-quai.mp3",
         "publishedAt": "2026-12-26T05:07:47+01:00",
         "duration": "00:00:36"
+    },
+    "01a31910-2700-7111-b501-127abca27006": {
+        "title": "La bille et l’aiguillage",
+        "description": "Fiction sonore synthétique sans paroles. Dans un atelier, une bille tourne de cloche en cloche. Un levier la dévie vers le feutre.",
+        "file": "la-bille-et-laiguillage.mp3",
+        "publishedAt": "2026-12-27T05:08:26+01:00",
+        "duration": "00:00:32"
     }
 }

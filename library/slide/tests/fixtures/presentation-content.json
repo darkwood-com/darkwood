@@ -20721,6 +20721,74 @@
                     }
                 }
             ]
+        },
+        "same-desk": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "same-desk-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Same Desk"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-27"
+                        ]
+                    }
+                },
+                {
+                    "id": "same-desk-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A receives revision one, B adds a plan, A receives revision two. Is this a loop?",
+                            "One name twice"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "same-desk-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A2 hands the file to C2. C2 sends it back to A2. The same pair has returned.",
+                            "Add the revision"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "same-desk-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Change the route",
+                            "Pause at the second A2. Record the path and ask an owner to supply the missing evidence."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
