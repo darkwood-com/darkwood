@@ -1,5 +1,6 @@
 """Reproduce the Flow POP regression and the stale-fixture experiment."""
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -62,15 +63,20 @@ test "cap {cap} fault {fault}" {{
     (package / 'replay_tests.blood').write_text(code)
 
 
-def test(package, label, failures):
+def test(package, label, failures, bypass=False):
     subprocess.run(['blood', 'check'], cwd=package, check=True)
-    run = subprocess.run(['blood', 'test'], cwd=package, capture_output=True, text=True)
+    env = os.environ.copy()
+    if bypass:
+        env['BLOOD_NO_VERDICT_CACHE'] = '1'
+    run = subprocess.run(['blood', 'test'], cwd=package, capture_output=True, text=True, env=env)
     log = run.stdout + run.stderr
     lines = [line for line in log.splitlines() if 'executed=' in line]
     if not lines:
         raise RuntimeError(log)
     print(label, lines[-1])
     counts = dict(re.findall(r'(\w+)=(\d+)', lines[-1]))
+    if bypass and int(counts['executed']) != 23:
+        raise RuntimeError('Expected every stale fixture to run')
     if (int(counts['failed']) != failures or int(counts['passed']) != 23 - failures
             or bool(run.returncode) != bool(failures)):
         raise RuntimeError(log)
@@ -104,6 +110,7 @@ def run(root):
     if not timeout or last != [list(range(1, 7)), 1, 1]:
         raise RuntimeError('Expected the regression')
     test(package, 'stale', 0)
+    test(package, 'uncached', 0, bypass=True)
     generate(package, matrix(src))
     test(package, 'regenerated', 18)
 
