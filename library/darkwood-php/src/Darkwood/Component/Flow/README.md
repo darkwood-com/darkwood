@@ -276,3 +276,7 @@ catalogue and assets from the monorepo. For a standalone checkout of the Flow
 mirror, set `DARKWOOD_BUNDLE_DIR` to an available copy of DarkwoodBundle.
 The build stages files under Hugo's ignored directories; the shared sources
 come from the bundle. The canonical website is published to GitHub Pages.
+
+## Admission failures on dev-main
+
+Max and Burst reserve capacity per submission. An interrupted admission returns its slot even when a listener stops propagation. Reusing an Ip does not merge admissions. Linear has no capacity limit. Use strict mode to observe delivery exceptions in TransportFlow and make downstream effects idempotent. Local cleanup cannot guarantee redelivery. See the [failure table](docs/src/content/en/docs/getting-started/flow.md#transportflow) and [regression tests](tests/Flow/AdmissionTest.php). These changes are outside v8.2.2.

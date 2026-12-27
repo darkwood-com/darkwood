@@ -22,7 +22,7 @@ final class BurstIpStrategy extends LinearIpStrategy
 {
     private int $active = 0;
 
-    /** @var WeakMap<Ip<T>, true> IPs holding a slot; a repeated POP for one IP frees it once */
+    /** @var WeakMap<Ip<T>, object|true> IPs holding a slot; a repeated POP for one IP frees it once */
     private WeakMap $admitted;
 
     public function __construct(private readonly int $limit)
@@ -43,7 +43,8 @@ final class BurstIpStrategy extends LinearIpStrategy
     public function completed(PopEvent $event): void
     {
         $ip = $event->getIp();
-        if (isset($this->admitted[$ip])) {
+        $owner = $this->admitted[$ip] ?? null;
+        if ($owner === true || ($owner !== null && $owner === $event->owner)) {
             unset($this->admitted[$ip]);
             $this->active--;
         }
@@ -51,7 +52,8 @@ final class BurstIpStrategy extends LinearIpStrategy
 
     public function pull(PullEvent $event): void
     {
-        while ($this->active < $this->limit) {
+        $remaining = $event->limit;
+        while ($this->active < $this->limit && $remaining-- > 0) {
             $ip = $this->ipPool->shiftIp();
             if (!$ip instanceof Ip) {
                 break;
@@ -59,7 +61,7 @@ final class BurstIpStrategy extends LinearIpStrategy
             // An IP re-queued by an outer strategy after this one counted it is not counted twice.
             if (!isset($this->admitted[$ip])) {
                 $this->active++;
-                $this->admitted[$ip] = true;
+                $this->admitted[$ip] = $event->owner ?? true;
             }
             $event->addIp($ip);
         }

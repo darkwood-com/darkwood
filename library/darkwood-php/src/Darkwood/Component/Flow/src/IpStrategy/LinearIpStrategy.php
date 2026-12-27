@@ -43,7 +43,7 @@ class LinearIpStrategy implements IpStrategyInterface
      */
     public function push(PushEvent $event): void
     {
-        $this->ipPool->addIp($event->getIp());
+        $this->ipPool->enqueue($event->getIp());
     }
 
     /**

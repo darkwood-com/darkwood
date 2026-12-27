@@ -8,8 +8,6 @@ use Async\Future;
 use Async\FutureState;
 use Closure;
 use Flow\DriverInterface;
-use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use RuntimeException as NativeRuntimeException;
@@ -113,7 +111,7 @@ final class TrueAsyncDriver implements DriverInterface
 
         $loop = function () use (&$loop, &$stream, $async, $defer): void {
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                $nextIps = $this->pullIps($stream, $index);
                 foreach ($nextIps as $nextIp) {
                     $job = $stream['fnFlows'][$index]['job'];
 
@@ -122,7 +120,7 @@ final class TrueAsyncDriver implements DriverInterface
                 }
             }
 
-            if ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0) {
+            if ($this->hasWork($stream, $this->ticks)) {
                 $next = \Async\spawn($loop);
                 \Async\await($next);
             }

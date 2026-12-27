@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Flow\Event;
 
 use Closure;
+use Flow\Exception\LogicException;
 use Flow\Internal\Signal;
 use Flow\Ip;
 use Flow\JobInterface;
@@ -21,6 +22,8 @@ final class AsyncEvent extends Signal
 
     private bool $settled = false;
 
+    private bool $claimed = false;
+
     /**
      * @param Closure|JobInterface<mixed,mixed> $job
      * @param Ip<T1>                            $ip
@@ -32,6 +35,25 @@ final class AsyncEvent extends Signal
         private readonly Ip $ip,
         private readonly Closure $callback
     ) {}
+
+    /** @internal A batch handler has accepted responsibility for starting this event. */
+    public function claim(): void
+    {
+        $this->claimed = true;
+    }
+
+    /** @internal A late observer cannot release a job that is still running. */
+    public function interrupted(?Throwable $exception = null): void
+    {
+        if (!$this->claimed && !$this->settled) {
+            $this->fail($exception ?? new LogicException('ASYNC stopped before a handler accepted the IP.'));
+        } elseif ($exception instanceof Throwable) {
+            if (!$this->failure instanceof Closure) {
+                throw $exception;
+            }
+            ($this->failure)($exception, true);
+        }
+    }
 
     public function getAsync(): Closure
     {
@@ -71,6 +93,7 @@ final class AsyncEvent extends Signal
 
     public function execute(Closure $continuation, Closure $release): void
     {
+        $this->claimed = true;
         $this->release = $release;
 
         try {
@@ -87,7 +110,15 @@ final class AsyncEvent extends Signal
         }
 
         $this->settled = true;
-        $this->release();
+
+        try {
+            $this->release();
+        } catch (Throwable $exception) {
+            $this->settled = false;
+            $this->fail($exception);
+
+            return false;
+        }
 
         return true;
     }
@@ -97,7 +128,18 @@ final class AsyncEvent extends Signal
         $settled = $this->settled;
         $this->settled = true;
         $this->stopPropagation();
-        $this->release();
+
+        try {
+            $this->release();
+        } catch (Throwable $cleanup) {
+            if (!$this->failure instanceof Closure) {
+                throw $exception;
+            }
+            ($this->failure)($exception, $settled);
+            ($this->failure)($cleanup, true);
+
+            return;
+        }
 
         if ($this->failure instanceof Closure) {
             ($this->failure)($exception, $settled);

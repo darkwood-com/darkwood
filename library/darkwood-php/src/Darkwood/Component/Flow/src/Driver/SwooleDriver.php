@@ -7,8 +7,6 @@ namespace Flow\Driver;
 use Closure;
 use co;
 use Flow\DriverInterface;
-use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use OpenSwoole\Timer;
@@ -84,14 +82,14 @@ class SwooleDriver implements DriverInterface
         co::run(function () use (&$stream, $async, $defer): void {
             do {
                 foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                    $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                    $nextIps = $this->pullIps($stream, $index);
                     foreach ($nextIps as $nextIp) {
                         $event = $this->createAsyncEvent($stream, $async, $defer, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                         $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);
                     }
                 }
                 co::sleep(1);
-            } while ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0);
+            } while ($this->hasWork($stream, $this->ticks));
         });
     }
 

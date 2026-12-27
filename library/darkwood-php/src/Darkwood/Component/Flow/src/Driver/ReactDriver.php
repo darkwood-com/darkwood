@@ -7,7 +7,6 @@ namespace Flow\Driver;
 use Closure;
 use Flow\DriverInterface;
 use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use React\EventLoop\Loop;
@@ -142,7 +141,7 @@ class ReactDriver implements DriverInterface
             $scheduled = false;
             $admitted = false;
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                $nextIps = $this->pullIps($stream, $index);
                 foreach ($nextIps as $nextIp) {
                     $admitted = true;
                     $job = $stream['fnFlows'][$index]['job'];
@@ -152,7 +151,7 @@ class ReactDriver implements DriverInterface
                 }
             }
 
-            if ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0) {
+            if ($this->hasWork($stream, $this->ticks)) {
                 if ($admitted) {
                     $wake();
                 } else {

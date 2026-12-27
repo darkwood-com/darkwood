@@ -9,7 +9,6 @@ namespace Flow\Driver;
 use Closure;
 use Flow\Event;
 use Flow\Event\AsyncEvent;
-use Flow\Event\PullEvent;
 use Flow\Exception\LogicException;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
@@ -209,7 +208,7 @@ trait StreamDriverTrait
                 // Bounded, in case a strategy never runs out.
                 $nextIps = [];
                 for ($pulls = 0; $pulls < self::MAX_PULLS_PER_PASS; $pulls++) {
-                    $pulled = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                    $pulled = $this->pullIps($stream, $index, $nextIps);
                     if ($pulled === []) {
                         break;
                     }
@@ -258,7 +257,7 @@ trait StreamDriverTrait
                 // Runnable generators or sync completions — avoid busy spin
                 usleep(1000);
             }
-        } while ($this->countIps($stream['dispatchers']) > 0 || count($this->ticks) > 0 || $this->tasks !== []);
+        } while ($this->hasWork($stream, count($this->ticks)) || $this->tasks !== []);
     }
 
     /**

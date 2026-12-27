@@ -20,6 +20,16 @@ class IpPool
     private int $head = 0;
 
     /**
+     * @internal FIFO inputs never need a removal callback
+     *
+     * @param Ip<T> $ip
+     */
+    public function enqueue(Ip $ip): void
+    {
+        $this->ips[] = $ip;
+    }
+
+    /**
      * @param Ip<T> $ip
      *
      * @return callable A function that removes the added IP from the pool when called

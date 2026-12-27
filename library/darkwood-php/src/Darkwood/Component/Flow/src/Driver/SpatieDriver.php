@@ -8,8 +8,6 @@ namespace Flow\Driver;
 
 use Closure;
 use Flow\DriverInterface;
-use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use RuntimeException as NativeRuntimeException;
@@ -86,13 +84,13 @@ class SpatieDriver implements DriverInterface
 
         do {
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                $nextIps = $this->pullIps($stream, $index);
                 foreach ($nextIps as $nextIp) {
                     $event = $this->createAsyncEvent($stream, $async, $defer, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                     $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);
                 }
             }
-        } while ($this->countIps($stream['dispatchers']) > 0 || $this->ticks > 0);
+        } while ($this->hasWork($stream, $this->ticks));
     }
 
     public function delay(float $seconds): void

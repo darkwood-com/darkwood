@@ -17,6 +17,8 @@ final class PopEvent extends Signal
      */
     public function __construct(
         private readonly Ip $ip,
+        /** @internal Only the driver that reserved the slot may return it. */
+        public readonly ?object $owner = null,
     ) {}
 
     /**

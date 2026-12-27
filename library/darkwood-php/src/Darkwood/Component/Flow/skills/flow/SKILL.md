@@ -57,7 +57,9 @@ A job exception becomes a `Flow\Exception\RuntimeException` value. If the step h
 
 ## Symfony Messenger bridge
 
-`TransportFlow` is at least once, never exactly once. If `send()` throws an `Exception` the envelope is rejected and dropped; an `Error`, a failing decorated step, or a failing `ack()` plus `reject()` leaves it in flight, and a redelivering transport can send it twice. Make the target idempotent, and build the decorated `Flow` with `strict: true` to see these cases. Full table: `docs/src/content/en/docs/getting-started/flow.md`.
+On dev-main each bounded admission owns its reservation, even when reusing one Ip. Test interrupted PULL, stopped ASYNC and stopped POP, then submit another job on the same instance. Linear needs no permit. Do not infer this contract from stable v8.2.2.
+
+For TransportFlow use strict mode. A send Exception triggers rejection and remains observable. An Error bypasses rejection. Local tracking ends independently of broker settlement with a concrete Flow. Rejection may discard work and redelivery may duplicate it. Require idempotent handlers. See the table in docs/src/content/en/docs/getting-started/flow.md.
 
 `pull($interval)` reads one envelope per tick and `$interval` is in whole seconds, so it handles at most one message per second; on `dev-main`, pass `pull(1, $batch)` to keep up to `$batch` envelopes in flight. An envelope still being processed is not emitted again.
 

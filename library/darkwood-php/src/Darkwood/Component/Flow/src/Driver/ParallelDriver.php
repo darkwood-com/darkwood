@@ -6,8 +6,6 @@ namespace Flow\Driver;
 
 use Closure;
 use Flow\DriverInterface;
-use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\Ip;
 use Flow\JobInterface;
@@ -151,7 +149,7 @@ class ParallelDriver implements DriverInterface
             }
 
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                $nextIps = $this->pullIps($stream, $index);
                 foreach ($nextIps as $nextIp) {
                     $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async): Closure {
                         return $async(false)($job);
@@ -171,7 +169,7 @@ class ParallelDriver implements DriverInterface
             }
 
             $tick++;
-        } while ($this->countIps($stream['dispatchers']) > 0 || count($this->ticks) > 0);
+        } while ($this->hasWork($stream, count($this->ticks)));
     }
 
     public function delay(float $seconds): void

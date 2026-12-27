@@ -9,8 +9,6 @@ namespace Flow\Driver;
 use Closure;
 use Fiber;
 use Flow\DriverInterface;
-use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\Ip;
 use Flow\JobInterface;
@@ -117,9 +115,7 @@ class FiberDriver implements DriverInterface
 
                     return static function (Closure $callback) use ($isTick, &$next): void {
                         if ($isTick === false) {
-                            $next = static function ($return) use ($callback): void {
-                                $callback($return);
-                            };
+                            $next = $callback;
                         }
                     };
                 };
@@ -161,6 +157,8 @@ class FiberDriver implements DriverInterface
         };
 
         $fiberDatas = [];
+        $runJob = $async(false);
+        $deferJob = $defer(false);
         do {
             $now = $this->monotonicTime();
             $admitted = false;
@@ -184,21 +182,11 @@ class FiberDriver implements DriverInterface
 
             if (!$hasFailure()) {
                 foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                    try {
-                        $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
-                    } catch (Throwable $exception) {
-                        $reportFailure($exception);
-
-                        break;
-                    }
+                    $nextIps = $this->pullIps($stream, $index);
 
                     foreach ($nextIps as $nextIp) {
                         $admitted = true;
-                        $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async): Closure {
-                            return $async(false)($job);
-                        }, static function (Closure|JobInterface $job) use ($defer): Closure {
-                            return $defer(false)($job);
-                        }, $stream['fnFlows'][$index]['job'], $nextIp, $index);
+                        $event = $this->createAsyncEvent($stream, $runJob, $deferJob, $stream['fnFlows'][$index]['job'], $nextIp, $index);
                         $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);
                     }
                 }

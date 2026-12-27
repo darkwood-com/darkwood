@@ -9,7 +9,6 @@ use Amp\Future;
 use Closure;
 use Flow\DriverInterface;
 use Flow\Event;
-use Flow\Event\PullEvent;
 use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use Revolt\EventLoop;
@@ -158,13 +157,7 @@ class AmpDriver implements DriverInterface
             $admitted = false;
             if (!($stream['hasFailure'])()) {
                 foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                    try {
-                        $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
-                    } catch (Throwable $exception) {
-                        ($stream['reportFailure'])($exception);
-
-                        break;
-                    }
+                    $nextIps = $this->pullIps($stream, $index);
 
                     foreach ($nextIps as $nextIp) {
                         $admitted = true;

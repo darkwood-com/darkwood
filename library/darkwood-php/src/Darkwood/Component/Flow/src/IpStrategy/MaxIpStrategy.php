@@ -12,6 +12,7 @@ use Flow\Event\PushEvent;
 use Flow\Internal\Dispatcher;
 use Flow\IpStrategyInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Throwable;
 use WeakMap;
 
 /**
@@ -33,7 +34,7 @@ class MaxIpStrategy implements IpStrategyInterface
     /**
      * IPs holding a slot, so a duplicate POP for the same IP cannot free a second slot.
      *
-     * @var WeakMap<object, true>
+     * @var WeakMap<object, object|true>
      */
     private WeakMap $admitted;
 
@@ -79,12 +80,23 @@ class MaxIpStrategy implements IpStrategyInterface
             return;
         }
 
-        $ips = $this->dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
-        foreach ($ips as $ip) {
+        $inner = new PullEvent(min($event->limit, $this->max - $this->processing), $event->owner);
+
+        try {
+            $this->dispatcher->dispatch($inner, Event::PULL);
+        } catch (Throwable $exception) {
+            // Transfer even an incomplete batch to the driver's rollback path.
+            foreach ($inner->getIps() as $ip) {
+                $event->addIp($ip);
+            }
+
+            throw $exception;
+        }
+        foreach ($inner->getIps() as $ip) {
             if ($this->processing < $this->max) {
                 if (!isset($this->admitted[$ip])) {
                     $this->processing++;
-                    $this->admitted[$ip] = true;
+                    $this->admitted[$ip] = $event->owner ?? true;
                 }
                 $event->addIp($ip);
             } else {
@@ -98,14 +110,23 @@ class MaxIpStrategy implements IpStrategyInterface
      */
     public function pop(PopEvent $event): void
     {
-        // Free the slot on POP so it is freed even when another strategy wraps this one.
-        // Only an IP admitted here frees a slot, and only once.
-        $ip = $event->getIp();
-        if (isset($this->admitted[$ip])) {
-            unset($this->admitted[$ip]);
-            $this->release();
-        }
+        $this->releaseIp($event);
         $this->dispatcher->dispatch($event, Event::POP);
+    }
+
+    /**
+     * @internal roll back all built-in layers without replaying observers
+     *
+     * @param PopEvent<T> $event
+     */
+    public function abandon(PopEvent $event): void
+    {
+        $this->releaseIp($event);
+        if ($this->ipStrategy instanceof self) {
+            $this->ipStrategy->abandon($event);
+        } elseif ($this->ipStrategy instanceof BurstIpStrategy) {
+            $this->ipStrategy->completed($event);
+        }
     }
 
     /**
@@ -123,5 +144,17 @@ class MaxIpStrategy implements IpStrategyInterface
     public function pool(PoolEvent $event): void
     {
         $this->dispatcher->dispatch($event, Event::POOL);
+    }
+
+    /** @param PopEvent<T> $event */
+    private function releaseIp(PopEvent $event): void
+    {
+        // Only an IP admitted here frees a slot, and only once.
+        $ip = $event->getIp();
+        $owner = $this->admitted[$ip] ?? null;
+        if ($owner === true || ($owner !== null && $owner === $event->owner)) {
+            unset($this->admitted[$ip]);
+            $this->release();
+        }
     }
 }

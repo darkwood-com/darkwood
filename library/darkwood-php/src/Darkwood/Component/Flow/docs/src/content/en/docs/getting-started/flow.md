@@ -54,13 +54,17 @@ What happens to an envelope, measured with an instrumented transport (`dev-main`
 | Situation | Result |
 |---|---|
 | Everything succeeds | sent, then acked |
-| `send()` throws an `Exception` | rejected without being sent: **the message is dropped** (no retry, no failure transport) |
-| `send()` throws an `Error` | neither acked nor rejected: stays in flight until the transport redelivers it |
-| `ack()` throws after a successful send | rejected; the target already has the message |
-| `ack()` and `reject()` both throw | stays in flight: a transport that redelivers it will **send it twice** |
-| A step of the decorated flow fails | neither acked nor rejected: stays in flight; the step's error is kept as the cause |
+| `send()` throws an `Exception` | attempt rejection and report the failure. Delivery may have happened. |
+| `send()` throws an `Error` | propagate without acknowledging or rejecting |
+| `ack()` throws an `Exception` | attempt rejection after sending. The target may receive a duplicate. |
+| Rejection also fails | report the rejection with the first failure as its cause |
+| Decorated step fails | no acknowledgement or rejection by this stage |
 
-Delivery is at least once at best, never exactly once. Make the target idempotent (the source stamps are copied to the sent envelope, so a stable id can be used to deduplicate). Pass `strict: true` to the decorated `Flow` so that `await()` reports envelopes left in flight by a failure.
+These failure rules describe dev-main. Use `strict: true` to observe failures from `await()`, including a failed send followed by successful rejection. With a concrete Flow, an abandoned submission clears its own local tracking token. Third-party wrappers may lack terminal notifications. A local cleanup cannot settle a broker delivery. Rejection can discard a message and redelivery can repeat a side effect. Use a durable business key for idempotency.
+
+## Admission on dev-main
+
+Max and Burst account for submissions, including concurrent uses of the same Ip. A reservation belongs to one admission. Interrupted pulls and abandoned starts release it, as does completion even if a POP listener stops propagation. Do not rely on wrapper object identity, issue manual POPs or assume rollback requeues an input. Record failures before explicitly retrying. Linear uses no capacity counter. Run the admission tests with the Fiber driver and repeat the seventh input on the same instance when adapting a driver.
 
 ## YFlow
 

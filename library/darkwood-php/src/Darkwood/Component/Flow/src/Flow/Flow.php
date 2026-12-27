@@ -6,6 +6,7 @@ namespace Flow\Flow;
 
 use Closure;
 use Flow\AsyncHandler\AsyncHandler;
+use Flow\AsyncHandler\BatchAsyncHandler;
 use Flow\AsyncHandlerInterface;
 use Flow\Driver\FiberDriver;
 use Flow\DriverInterface;
@@ -22,7 +23,9 @@ use Flow\FlowFactory;
 use Flow\FlowInterface;
 use Flow\Internal\Dispatcher;
 use Flow\Ip;
+use Flow\IpStrategy\BurstIpStrategy;
 use Flow\IpStrategy\LinearIpStrategy;
+use Flow\IpStrategy\MaxIpStrategy;
 use Flow\IpStrategyInterface;
 use Flow\JobInterface;
 use ReflectionClass;
@@ -30,6 +33,7 @@ use ReflectionNamedType;
 use ReflectionObject;
 use ReflectionProperty;
 use ReflectionType;
+use stdClass;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 use TypeError;
@@ -130,6 +134,9 @@ class Flow implements FlowInterface
      */
     private readonly ?Closure $onUnhandledError;
 
+    /** @var null|WeakMap<Ip<mixed>, Closure> */
+    private ?WeakMap $receipts = null;
+
     /**
      * @param Closure(T1): T2|JobInterface<T1,T2>                                          $job
      * @param null|Closure(ExceptionInterface): void|JobInterface<ExceptionInterface,void> $errorJob
@@ -161,9 +168,13 @@ class Flow implements FlowInterface
         $this->dispatcher = $dispatcher ?? Dispatcher::create();
         $this->ipStrategy = $ipStrategy ?? new LinearIpStrategy();
         $this->dispatcher->addSubscriber($this->ipStrategy);
-        $this->dispatcher->addSubscriber($asyncHandler ?? new AsyncHandler());
+        $asyncHandler ??= new AsyncHandler();
+        $this->dispatcher->addSubscriber($asyncHandler);
+        $this->stream['handlers'][] = $asyncHandler;
         $this->stream['dispatchers'][] = $this->dispatcher;
         $this->stream['strategies'][] = $this->ipStrategy;
+        $this->stream['owner'] = new stdClass();
+        $this->stream['abandon'] = $this->abandon(...);
         $this->stream['complete'] = $this->completeIp(...);
         $this->stream['failIp'] = $this->failIp(...);
         $this->stream['reportFailure'] = $this->reportFailure(...);
@@ -173,7 +184,30 @@ class Flow implements FlowInterface
 
     public function __invoke(Ip $ip): void
     {
+        // Each bounded submission owns its own immutable wrapper, even for the same input.
+        if ($this->ipStrategy instanceof BurstIpStrategy || $this->ipStrategy instanceof MaxIpStrategy) {
+            $ip = clone $ip;
+        }
         $this->stream['dispatchers'][0]->dispatch(new PushEvent($ip), Event::PUSH);
+    }
+
+    /**
+     * @internal transportFlow supplies a fresh IP per delivery
+     *
+     * @param Ip<T1> $ip
+     */
+    public function submitTracked(Ip $ip, Closure $onFinish): void
+    {
+        $this->receipts ??= new WeakMap();
+        $this->receipts[$ip] = $onFinish;
+
+        try {
+            $this->stream['dispatchers'][0]->dispatch(new PushEvent($ip), Event::PUSH);
+        } catch (Throwable $exception) {
+            $this->finishReceipt($ip);
+
+            throw $exception;
+        }
     }
 
     public function fn(array|Closure|FlowInterface|JobInterface $flow): FlowInterface
@@ -219,6 +253,7 @@ class Flow implements FlowInterface
             'errorJob' => $flow->errorJob,
         ];
         $this->stream['dispatchers'][] = $flow->dispatcher;
+        $this->stream['handlers'][] = $flow->stream['handlers'][0];
         $this->stream['strategies'][] = $flow->ipStrategy;
 
         return $this;
@@ -250,6 +285,11 @@ class Flow implements FlowInterface
 
         if ($this->failure instanceof Throwable) {
             $failure = $this->failure;
+            foreach ($this->stream['handlers'] as $handler) {
+                if ($handler instanceof BatchAsyncHandler) {
+                    $handler->discardPending($failure);
+                }
+            }
             $this->failure = null;
 
             throw $failure;
@@ -257,6 +297,16 @@ class Flow implements FlowInterface
 
         if ($count > 0) {
             throw new UnhandledErrorsException($errors, $count);
+        }
+    }
+
+    /** @param Ip<mixed> $ip */
+    private function finishReceipt(Ip $ip): void
+    {
+        if (isset($this->receipts[$ip])) {
+            $finish = $this->receipts[$ip];
+            unset($this->receipts[$ip]);
+            $finish();
         }
     }
 
@@ -346,7 +396,12 @@ class Flow implements FlowInterface
                 if ($data instanceof RuntimeException && $this->stream['fnFlows'][$index]['errorJob'] !== null) {
                     $this->stream['fnFlows'][$index]['errorJob']($data);
                 } elseif (isset($this->stream['fnFlows'][$index + 1])) {
-                    $this->stream['dispatchers'][$index + 1]->dispatch(new PushEvent(new Ip($data)), Event::PUSH);
+                    $next = new Ip($data);
+                    $this->stream['dispatchers'][$index + 1]->dispatch(new PushEvent($next), Event::PUSH);
+                    if (isset($this->receipts[$ip])) {
+                        $this->receipts[$next] = $this->receipts[$ip];
+                        unset($this->receipts[$ip]);
+                    }
                 } elseif ($data instanceof RuntimeException) {
                     $this->unhandledError($this->errorOrigins[$data], $data, $this->errorCauses[$data] ?? null);
                 }
@@ -372,16 +427,29 @@ class Flow implements FlowInterface
      */
     private function finishIp(int $index, Ip $ip): void
     {
-        $event = new PopEvent($ip);
+        if ($this->receipts instanceof WeakMap) {
+            $this->finishReceipt($ip);
+        }
+        $event = new PopEvent($ip, $this->stream['owner']);
 
         try {
             $this->stream['dispatchers'][$index]->dispatch($event, Event::POP);
         } catch (Throwable $exception) {
             $this->reportFailure($exception);
-            // A listener failed, possibly before the strategy saw POP: deliver it to the strategy
-            // so its slot is freed. Strategies ignore an IP they have already released.
+            $this->redeliverPop($this->stream['strategies'][$index], $event);
+
+            return;
+        }
+        if ($event->isPropagationStopped()) {
             $this->redeliverPop($this->stream['strategies'][$index], $event);
         }
+    }
+
+    /** @param Ip<mixed> $ip */
+    private function abandon(int $index, Ip $ip): void
+    {
+        $this->finishReceipt($ip);
+        $this->redeliverPop($this->stream['strategies'][$index], new PopEvent($ip, $this->stream['owner']));
     }
 
     /**
@@ -390,6 +458,11 @@ class Flow implements FlowInterface
      */
     private function redeliverPop(IpStrategyInterface $strategy, PopEvent $event): void
     {
+        if ($strategy instanceof MaxIpStrategy) {
+            $strategy->abandon($event);
+
+            return;
+        }
         $listener = $strategy::getSubscribedEvents()[Event::POP] ?? null;
         $method = is_array($listener) ? $listener[0] : $listener;
         if (!is_string($method)) {

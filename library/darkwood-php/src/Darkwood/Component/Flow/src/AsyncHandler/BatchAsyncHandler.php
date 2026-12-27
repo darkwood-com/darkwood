@@ -9,6 +9,7 @@ use Flow\Event;
 use Flow\Event\AsyncEvent;
 use Flow\Event\PoolEvent;
 use Flow\Ip;
+use Throwable;
 
 use function array_map;
 use function array_shift;
@@ -51,6 +52,7 @@ final class BatchAsyncHandler implements AsyncHandlerInterface
 
     public function async(AsyncEvent $event): void
     {
+        $event->claim();
         $this->jobs[] = $event;
 
         if (!$this->shouldFlush()) {
@@ -79,6 +81,16 @@ final class BatchAsyncHandler implements AsyncHandlerInterface
             static fn (AsyncEvent $job): Ip => $job->getIp(),
             $this->jobs,
         ));
+    }
+
+    /** @internal Only jobs that have not yet been passed to the underlying handler. */
+    public function discardPending(Throwable $cause): void
+    {
+        $pending = $this->jobs;
+        $this->jobs = [];
+        foreach ($pending as $event) {
+            $event->fail($cause);
+        }
     }
 
     private function shouldFlush(): bool

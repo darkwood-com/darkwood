@@ -6,7 +6,6 @@ namespace Flow\Event;
 
 use Flow\Internal\Signal;
 use Flow\Ip;
-use Flow\IpPool;
 
 /**
  * @template T
@@ -14,21 +13,19 @@ use Flow\IpPool;
 final class PullEvent extends Signal
 {
     /**
-     * @var IpPool<T>
+     * @var list<Ip<T>>
      */
-    private readonly IpPool $ipPool;
+    private array $ips = [];
 
-    public function __construct()
-    {
-        $this->ipPool = new IpPool();
-    }
+    /** @internal Upper bound passed down by a wrapping strategy. */
+    public function __construct(public readonly int $limit = PHP_INT_MAX, public readonly ?object $owner = null) {}
 
     /**
      * @return Ip<T>[]
      */
     public function getIps(): array
     {
-        return $this->ipPool->getIps();
+        return $this->ips;
     }
 
     /**
@@ -36,6 +33,6 @@ final class PullEvent extends Signal
      */
     public function addIp(Ip $ip): void
     {
-        $this->ipPool->addIp($ip);
+        $this->ips[] = $ip;
     }
 }

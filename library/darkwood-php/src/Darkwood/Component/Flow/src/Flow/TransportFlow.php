@@ -12,10 +12,12 @@ use Flow\Exception\RuntimeException;
 use Flow\FlowInterface;
 use Flow\Ip;
 use InvalidArgumentException;
+use stdClass;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Stamp\TransportMessageIdStamp;
 use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 use Symfony\Component\Messenger\Transport\Sender\SenderInterface;
+use Throwable;
 
 use function count;
 
@@ -35,7 +37,7 @@ class TransportFlow extends FlowDecorator
     /**
      * Envelopes emitted and not yet acknowledged or rejected, by transport message id.
      *
-     * @var array<int|string, true>
+     * @var array<int|string, object>
      */
     private array $inFlight = [];
 
@@ -57,7 +59,7 @@ class TransportFlow extends FlowDecorator
         $this->fn(function (Envelope|RuntimeException $envelope): void {
             if ($envelope instanceof RuntimeException) {
                 // A step of the decorated flow failed: keep its error as the cause instead of a TypeError.
-                // The envelope is unknown here, so it is neither acked nor rejected and stays in flight.
+                // The envelope is unknown here, so it is neither acked nor rejected by this stage.
                 throw $envelope;
             }
 
@@ -72,8 +74,14 @@ class TransportFlow extends FlowDecorator
                     return $all;
                 }, [])));
                 $this->producer->ack($envelope);
-            } catch (Exception) {
-                $this->producer->reject($envelope);
+            } catch (Exception $failure) {
+                try {
+                    $this->producer->reject($envelope);
+                } catch (Throwable $rejection) {
+                    throw new RuntimeException('Transport rejection also failed: ' . $rejection->getMessage(), 0, $failure);
+                }
+
+                throw $failure;
             } finally {
                 if ($id !== null) {
                     unset($this->inFlight[$id]);
@@ -184,10 +192,27 @@ class TransportFlow extends FlowDecorator
                 if (isset($this->inFlight[$id])) {
                     continue;
                 }
-                $this->inFlight[$id] = true;
+                $token = $this->inFlight[$id] = new stdClass();
             }
             $emitted++;
-            ($this->flow)(new Ip($envelope));
+            $ip = new Ip($envelope);
+            if ($id !== null && $this->flow instanceof Flow) {
+                $this->flow->submitTracked($ip, function () use ($id, $token): void {
+                    if (($this->inFlight[$id] ?? null) === $token) {
+                        unset($this->inFlight[$id]);
+                    }
+                });
+            } else {
+                try {
+                    ($this->flow)($ip);
+                } catch (Throwable $exception) {
+                    if ($id !== null) {
+                        unset($this->inFlight[$id]);
+                    }
+
+                    throw $exception;
+                }
+            }
         }
 
         return $emitted;
