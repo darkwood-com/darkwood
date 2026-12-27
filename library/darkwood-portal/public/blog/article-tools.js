@@ -42,14 +42,18 @@
     function update() {
         queued = false;
         const bottom = tools.getBoundingClientRect().bottom;
+        const limit = tabs && getComputedStyle(tabs).position === 'fixed' ? tabs.getBoundingClientRect().top : innerHeight;
         if (tools.querySelector('[open]')) {
-            const limit = tabs && getComputedStyle(tabs).position === 'fixed' ? tabs.getBoundingClientRect().top : innerHeight;
             tools.style.setProperty('--room', Math.max(80, limit - bottom - 16) + 'px');
         }
         if (!links.length) return;
         const line = bottom + 32;
         const tops = headings.map(h => h.getBoundingClientRect().top);
-        const end = article.getBoundingClientRect().bottom <= innerHeight + 1;
+        const rect = article.getBoundingClientRect();
+        const end = rect.bottom <= limit + 1;
+        const distance = rect.height - (limit - bottom);
+        const progress = end ? 1 : Math.max(0, bottom - rect.top) / Math.max(1, distance);
+        tools.style.setProperty('--progress', progress * 100 + '%');
         const index = end ? links.length - 1 : tops.findLastIndex(top => top <= line);
         if (index !== active) {
             active = index;
