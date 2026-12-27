@@ -714,6 +714,134 @@ class FlowTest extends TestCase
     }
 
     /**
+     * Regression (EXP-017): a job that awaits a nested flow on the same React loop stops the outer loop;
+     * await() used to return normally with most IPs never processed.
+     */
+    public function testAwaitReportsIPsLeftQueuedWhenTheDriverStopsEarly(): void
+    {
+        if (!class_exists(StreamSelectLoop::class)) {
+            self::markTestSkipped('react/event-loop is required to stop the shared loop from a job');
+        }
+
+        // A private loop: stopping React's global loop mid-tick would break the React tests that run next.
+        $driver = new ReactDriver(new StreamSelectLoop());
+        $ran = 0;
+        $flow = (new FlowFactory($driver))->create(static function () use ($driver, &$ran) {
+            yield [static function (int $n) use ($driver, &$ran): int {
+                $inner = (new FlowFactory($driver))->create(static function () {
+                    yield static fn (int $x): int => $x;
+                });
+                $inner(new Ip(0));
+                $inner->await();
+                $ran++;
+
+                return $n;
+            }, null, new MaxIpStrategy(1)];
+        });
+        for ($i = 0; $i < 6; $i++) {
+            $flow(new Ip($i));
+        }
+
+        try {
+            $flow->await();
+            self::fail('await() returned although IPs were never processed');
+        } catch (IncompleteRunException $exception) {
+            self::assertLessThan(6, $ran);
+            self::assertGreaterThan(0, $exception->getPending());
+            self::assertLessThanOrEqual(6 - $ran, $exception->getPending(), 'only IPs that never ran are reported');
+        }
+    }
+
+    /**
+     * Regression (EXP-043): one strategy instance given to two stages kept a single queue, so each stage
+     * pulled the other's IPs; depending on the driver this exhausted memory, never returned, or passed data
+     * to the wrong job without any error. The pipeline is now refused when it is built, also when the shared
+     * instance is wrapped by another strategy (EXP-044).
+     */
+    public function testAStrategyOrDispatcherSharedBetweenStagesIsRefused(): void
+    {
+        $strategy = new MaxIpStrategy(2);
+
+        try {
+            (new FlowFactory())->create(static function () use ($strategy) {
+                yield [static fn (int $n): int => $n, null, $strategy];
+                yield [static fn (int $n): int => $n, null, $strategy];
+            });
+            self::fail('a strategy shared by two stages was accepted');
+        } catch (FlowLogicException $exception) {
+            self::assertStringContainsString('reuses the IP strategy Flow\IpStrategy\MaxIpStrategy of stage 0', $exception->getMessage());
+        }
+
+        // EXP-044: an inner strategy shared by two wrappers holds the queue as well.
+        $inner = new LinearIpStrategy();
+
+        try {
+            (new FlowFactory())->create(static function () use ($inner) {
+                yield [static fn (int $n): int => $n, null, new MaxIpStrategy(2, $inner)];
+                yield [static fn (int $n): int => $n, null, new MaxIpStrategy(3, $inner)];
+            });
+            self::fail('an inner strategy shared by two stages was accepted');
+        } catch (FlowLogicException $exception) {
+            self::assertStringContainsString('reuses the IP strategy Flow\IpStrategy\LinearIpStrategy of stage 0', $exception->getMessage());
+        }
+
+        $dispatcher = new EventDispatcher();
+        $this->expectException(FlowLogicException::class);
+        $this->expectExceptionMessage('reuses the event dispatcher of stage 0');
+        (new FlowFactory())->create(static function () use ($dispatcher) {
+            yield [static fn (int $n): int => $n, null, null, $dispatcher];
+            yield [static fn (int $n): int => $n, null, null, $dispatcher];
+        });
+    }
+
+    /**
+     * EXP-034: the IPs reported by IncompleteRunException resume on the next await(), each job running
+     * once and each result delivered once, including an IP whose job ended while the loop was stopping.
+     */
+    public function testAwaitResumesExactlyOnceAfterAnEarlyStop(): void
+    {
+        if (!class_exists(StreamSelectLoop::class)) {
+            self::markTestSkipped('react/event-loop is required to stop the shared loop from a job');
+        }
+
+        $driver = new ReactDriver(new StreamSelectLoop());
+        $runs = array_fill(0, 6, 0);
+        $delivered = array_fill(0, 6, 0);
+        $nest = true;
+        $flow = (new FlowFactory($driver))->create(static function () use ($driver, &$runs, &$delivered, &$nest) {
+            yield [static function (int $n) use ($driver, &$runs, &$nest): int {
+                $runs[$n]++;
+                if ($nest) { // @phpstan-ignore if.alwaysTrue (set to false by reference before the second await)
+                    $inner = (new FlowFactory($driver))->create(static function () {
+                        yield static fn (int $x): int => $x;
+                    });
+                    $inner(new Ip(0));
+                    $inner->await();
+                }
+
+                return $n;
+            }, null, new BurstIpStrategy(2)];
+            yield static function (int $n) use (&$delivered): void {
+                $delivered[$n]++;
+            };
+        });
+        for ($i = 0; $i < 6; $i++) {
+            $flow(new Ip($i));
+        }
+
+        try {
+            $flow->await();
+            self::fail('await() returned although IPs were never processed');
+        } catch (IncompleteRunException) {
+        }
+        $nest = false;
+        $flow->await();
+
+        self::assertSame(array_fill(0, 6, 1), $runs);
+        self::assertSame(array_fill(0, 6, 1), $delivered);
+    }
+
+    /**
      * Regression found by the lifecycle model (EXP-015): an outer MaxIpStrategy re-queues the IPs it cannot
      * take after the inner BurstIpStrategy counted them; counting them again on the next pull leaked slots.
      */
@@ -761,6 +889,130 @@ class FlowTest extends TestCase
 
         $flow->await();
         self::assertSame(['first', 'second'], $results);
+    }
+
+    /**
+     * New API (strict mode): job errors that reach the end are reported after every IP ran, with the stage that raised them.
+     */
+    public function testStrictModeReportsUnhandledErrorsAfterTheRun(): void
+    {
+        $results = [];
+        $flow = $this->failingEveryOther(['strict' => true], $results);
+
+        try {
+            $flow->await();
+            self::fail('Unhandled errors were not reported.');
+        } catch (UnhandledErrorsException $exception) {
+            self::assertSame(2, $exception->getTotal());
+            self::assertFalse($exception->isTruncated());
+            self::assertSame([0, 0], array_column($exception->getErrors(), 'stage'));
+            self::assertSame('odd 1', $exception->getPrevious()?->getMessage());
+        }
+        self::assertSame([0, 2], $results);
+
+        $flow(new Ip(2));
+        $flow->await();
+        self::assertSame([0, 2, 2], $results);
+    }
+
+    /**
+     * New API: the callback sees each unhandled error as it happens; without strict, await() keeps the historical contract.
+     */
+    public function testUnhandledErrorCallbackKeepsTheHistoricalContract(): void
+    {
+        $results = [];
+        $seen = [];
+        $flow = $this->failingEveryOther(['onUnhandledError' => static function (FlowRuntimeException $error, int $stage) use (&$seen): void {
+            $seen[] = [$stage, $error->getMessage()];
+        }], $results);
+
+        $flow->await();
+
+        self::assertSame([[0, 'odd 1'], [0, 'odd 3']], $seen);
+        self::assertSame([0, 2], $results);
+    }
+
+    /**
+     * Regression (EXP-018): a typed stage that receives an error value raises a TypeError; the report used
+     * to show that TypeError at the last stage instead of the error that started the cascade.
+     */
+    public function testStrictModeReportsTheErrorThatStartedATypedCascade(): void
+    {
+        $causes = [];
+        $flow = (new FlowFactory())->create(static function () {
+            yield static function (int $n): int {
+                if ($n === 1) {
+                    throw new LogicException('no customer');
+                }
+
+                return $n;
+            };
+            yield static fn (int $n): int => $n * 10;
+            yield static function (int $n): int {
+                if ($n === 20) {
+                    throw new LogicException('above the limit');
+                }
+
+                return $n;
+            };
+        }, ['strict' => true, 'onUnhandledError' => static function (FlowRuntimeException $error, int $stage, ?FlowRuntimeException $cause = null) use (&$causes): void {
+            $causes[] = [$stage, $cause?->getMessage()];
+        }]);
+        foreach ([0, 1, 2] as $n) {
+            $flow(new Ip($n));
+        }
+
+        try {
+            $flow->await();
+            self::fail('strict mode must report the errors');
+        } catch (UnhandledErrorsException $exception) {
+            $errors = $exception->getErrors();
+            usort($errors, static fn (array $a, array $b): int => $a['stage'] <=> $b['stage']);
+            self::assertSame(0, $errors[0]['stage']);
+            self::assertSame('no customer', $errors[0]['cause']?->getMessage());
+            self::assertInstanceOf(TypeError::class, $errors[0]['error']->getPrevious(), 'the error value itself is unchanged');
+            self::assertSame(2, $errors[1]['stage'], 'an error a typed stage raises itself keeps its own stage');
+            self::assertNull($errors[1]['cause']);
+            self::assertSame('above the limit', $errors[1]['error']->getMessage());
+        }
+        sort($causes);
+        self::assertSame([[0, 'no customer'], [2, null]], $causes);
+    }
+
+    /**
+     * New API: an errorJob consumes the error, and an infrastructure failure still wins over unhandled job errors.
+     */
+    public function testStrictModeIgnoresHandledErrorsAndLetsFailuresWin(): void
+    {
+        $handled = 0;
+        $flow = (new FlowFactory(new FiberDriver()))->create(static function () use (&$handled) {
+            yield [static function (int $value): int {
+                if ($value === 1) {
+                    throw new RuntimeException('handled');
+                }
+
+                return $value;
+            }, static function () use (&$handled): void {
+                $handled++;
+            }];
+        }, ['strict' => true]);
+        $flow(new Ip(0));
+        $flow(new Ip(1));
+        $flow->await();
+        self::assertSame(1, $handled);
+
+        $flow = (new FlowFactory(new FiberDriver()))->create(static function () {
+            yield [static function (int $value): int {
+                throw new RuntimeException('unhandled');
+            }];
+            yield [static fn ($value) => $value, static function (): never {
+                throw new LogicException('error job failed');
+            }];
+        }, ['strict' => true]);
+        $flow(new Ip(0));
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('error job failed');
+        $flow->await();
     }
 
     /**
@@ -844,5 +1096,36 @@ class FlowTest extends TestCase
                 $this->dispatcher->dispatch($event, Event::POOL);
             }
         };
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     * @param list<int>            $results
+     *
+     * @return FlowInterface<mixed>
+     */
+    private function failingEveryOther(array $config, array &$results): FlowInterface
+    {
+        $flow = (new FlowFactory(new FiberDriver()))->create(static function () use (&$results) {
+            yield [static function (int $value): int {
+                if ($value % 2 === 1) {
+                    throw new RuntimeException("odd {$value}");
+                }
+
+                return $value;
+            }];
+            yield [static function ($value) use (&$results) {
+                if (is_int($value)) {
+                    $results[] = $value;
+                }
+
+                return $value;
+            }];
+        }, $config);
+        for ($i = 0; $i < 4; $i++) {
+            $flow(new Ip($i));
+        }
+
+        return $flow;
     }
 }

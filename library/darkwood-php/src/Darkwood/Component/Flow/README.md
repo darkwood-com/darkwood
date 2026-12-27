@@ -143,6 +143,59 @@ as infrastructure exceptions. Jobs can opt into `StreamErrorMode::Exception`
 on streams they own. Their resulting `StreamException` is preserved as the
 previous exception in Flow's job error value.
 
+A job error value that reaches the end of the last step without an `errorJob`
+is dropped by default. To notice it, pass options to the factory (they are
+opt-in; `dev-main` only):
+
+```php
+use Flow\Exception\RuntimeException;
+use Flow\Exception\UnhandledErrorsException;
+use Flow\FlowFactory;
+use Flow\Ip;
+
+$flow = (new FlowFactory())->create(static function () {
+    yield static function (int $n): int {
+        if ($n === 2) {
+            throw new DomainException('two is not allowed');
+        }
+
+        return $n;
+    };
+}, [
+    'strict' => true,
+    'onUnhandledError' => static function (RuntimeException $error, int $stage): void {
+        // log it; $stage is the index of the step whose job raised it
+    },
+]);
+
+foreach ([1, 2, 3] as $n) {
+    $flow(new Ip($n));
+}
+
+try {
+    $flow->await();
+} catch (UnhandledErrorsException $e) {
+    echo $e->getTotal(); // displays "1"
+}
+```
+
+- `onUnhandledError` is called as each such error happens and keeps nothing,
+  so it suits long-running flows.
+- With `strict`, `await()` lets every queued IP finish, then throws
+  `UnhandledErrorsException` with the total and the first 20 errors. Results
+  already produced are kept. Errors consumed by an `errorJob` are not counted.
+- An infrastructure failure is thrown instead when both happen.
+- An error value that a later step turns into something else (for example an
+  untyped step that ignores it) is no longer an error and is not reported. A
+  typed step that receives an error value raises a `TypeError`; the report then
+  gives the error that started the cascade as `cause`, with its stage
+  (`onUnhandledError` receives it as a third argument).
+
+In every mode, `await()` throws `IncompleteRunException` if the driver returns
+while IPs are still queued, instead of returning as if the run had finished.
+This happens when a job awaits a nested flow on the same global event loop
+(the React or Amp loop); give the nested flow a `FiberDriver` or its own loop.
+
 ## Examples
 
 A working script is available in the bundled `examples` directory
