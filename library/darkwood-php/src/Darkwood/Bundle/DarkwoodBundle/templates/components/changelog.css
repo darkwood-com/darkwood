@@ -19,3 +19,4 @@
 .dw-log pre code{color:inherit;background:none;white-space:inherit}
 .dw-log [hidden]{display:none}
 @media(max-width:48rem){.dw-log-grid{display:block}.dw-log-grid>nav{position:static;margin-bottom:1rem}.dw-log .dw-log-index{max-height:8rem}.dw-log .dw-log-meta time{margin:0}}
+html:has(.dw-log){scroll-behavior:auto!important}
