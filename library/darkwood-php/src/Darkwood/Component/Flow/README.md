@@ -10,6 +10,18 @@ Darkwood Flow is a PHP library for composing and running asynchronous pipelines.
 
 [Flow documentation](https://flow.darkwood.com/) · [Uniflow workflow automation](https://uniflow.io/)
 
+## Why Flow
+
+Use Flow when an existing PHP application waits on many independent operations and must not start more than a fixed number at once. Flow overlaps the waits, enforces the limit and delivers each result once, without rewriting the application or adding a runtime dependency.
+
+    php examples/bounded-concurrency.php
+
+The example and `BurstIpStrategy` require `dev-main`; they are not in v8.2.2. The script runs 24 cooperative 5 ms waits one by one, then through Flow with four active jobs, and fails if a result is missing or duplicated or if the limit is exceeded. On one Apple M1 run it printed 164.68 ms sequentially and 30.51 ms with Flow. Compare the two lines of your own run rather than these numbers.
+
+Flow guarantees ordering of admission, the active-job limit and single delivery of each result inside one PHP process. It does not make external side effects idempotent: a payment, an email or a remote write still needs its own idempotency key. Measure before attributing a gain. In Flow's own campaign the largest speed-up came from counting pending inputs, not from moving work to Rust or Go. See [the benchmarks](benchmarks/README.md).
+
+AI agents can read [skills/flow/SKILL.md](skills/flow/SKILL.md) to choose a strategy and verify the result.
+
 ## Installation
 
 The last coordinated release is v8.2.2. For the stable release use:
@@ -122,7 +134,10 @@ $flow->await(); // LOW
 ## Native stream polling
 
 Use `new Flow\Driver\PollDriver()` for cooperative generator jobs that yield
-`waitReadable()`, `waitWritable()` or `waitDelay()`. PHP selects the native
+`waitReadable()`, `waitWritable()` or `waitDelay()`. These drivers run a job that returns a
+`Generator` and pass its return value to the next step; `FiberDriver`, `AmpDriver`
+and `ReactDriver` pass the `Generator` object itself, so such a pipeline is not
+portable between the two kinds of driver. PHP selects the native
 backend by default. Wait timeouts are expressed in seconds and return `false`
 on expiry. Flow uses a monotonic clock and passes a `Time\Duration` to PHP's
 polling API. Periodic callbacks use seconds, including fractional intervals. Jobs own their streams and perform non-blocking reads and writes.
@@ -200,6 +215,10 @@ This happens when a job awaits a nested flow on the same global event loop
 
 A working script is available in the bundled `examples` directory
 
+- Bounded concurrency with checked guarantees · `php examples/bounded-concurrency.php`
+- Measure strategies and capacities on a workload, then recommend one (prototype) · `php examples/flow-plan.php --wait=5 --cpu=0`
+- Check that step types fit together before running a pipeline (prototype) · `php examples/flow-check.php`
+- Follow each input through queued, admitted and finished, and catch impossible transitions (prototype) · `php examples/lifecycle-check.php`
 - Native closures with placeholders · `php examples/flow-partial-application.php`
 - Inventory aggregation and ranking · `php examples/inventory-intelligence.php`
 - Periodic greenhouse telemetry · `php examples/periodic-signal-processing.php`
@@ -232,7 +251,10 @@ nix --extra-experimental-features 'nix-command flakes' develop \
   --arg withOpenSwoole true
 composer install
 phpunit -c tools/phpunit/phpunit.dist.xml
+php tools/check-readme-examples.php
 ```
+
+The last command runs every complete PHP example of this README and fails if one exits with an error or misses its documented output. The PHPUnit suite runs it too, with the self-checking examples, in `tests/Examples/ExecutableDocumentationTest.php`.
 
 With Castor already available, use `composer env -- --with-open-swoole`.
 The OpenSwoole extension is optional for users of other drivers. An extracted

@@ -35,6 +35,7 @@ Versions from **1.3.0** onward follow the unified Darkwood release line
 - Fix `BurstIpStrategy` hanging when a POP listener fails before it: `Flow` redelivers POP to the stage strategy after a listener failure, and `MaxIpStrategy` / `BurstIpStrategy` free a slot once per IP
 - `MaxIpStrategy::release()` is now internal; custom strategies that override `MaxIpStrategy::pop()` must call the parent
 - Add opt-in reporting of job errors that reach the end of a flow without an `errorJob`: `strict` makes `await()` throw `UnhandledErrorsException` after every IP ran; `onUnhandledError` receives each error with the stage that raised it. The default behavior is unchanged
+- Run the README examples and the self-checking examples (`bounded-concurrency`, `lifecycle-check`, `flow-check`) in the PHPUnit suite, so CI fails when the documentation breaks
 - Make `IpPool` queue operations O(1): `shiftIp()` no longer uses `array_shift()` and removing an active IP no longer filters the whole pool; draining 90,000 queued IPs through a 3-step Fiber flow went from 6.8 s to 2.3 s (constant ~25 µs per IP instead of growing with the queue)
 - `TransportFlow`: a failing step of the decorated flow now keeps its error as the cause instead of raising a `TypeError`; document which failures drop, keep in flight or duplicate an envelope
 - Document the historical contract that job failures continue as `Flow\Exception\RuntimeException` values when no `errorJob` handles them
