@@ -20,7 +20,13 @@ The example and `BurstIpStrategy` require `dev-main`; they are not in v8.2.2. Th
 
 Flow guarantees ordering of admission, the active-job limit and single delivery of each result inside one PHP process. It does not make external side effects idempotent: a payment, an email or a remote write still needs its own idempotency key. Measure before attributing a gain. In Flow's own campaign the largest speed-up came from counting pending inputs, not from moving work to Rust or Go. See [the benchmarks](benchmarks/README.md).
 
-AI agents can read [skills/flow/SKILL.md](skills/flow/SKILL.md) to choose a strategy and verify the result.
+## Get started with an agent
+
+Give your coding agent the [Flow skill](skills/flow/SKILL.md) and this prompt:
+
+> Read the Flow skill. Check my PHP and darkwood/flow versions. Build a minimal compatible pipeline, run it and show the expected and actual output. Ask before changing dependencies.
+
+For work on Flow itself, see [AGENTS.md](AGENTS.md).
 
 ## Installation
 

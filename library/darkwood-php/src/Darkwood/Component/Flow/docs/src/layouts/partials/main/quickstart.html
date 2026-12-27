@@ -1,0 +1,23 @@
+{{ $copy := (readFile "static/languages.json" | transform.Unmarshal).en }}
+<div class="flow-start">
+  <div class="flow-start__bar" hidden>
+    <div role="group" aria-label="Setup" data-dw-aria-label="setup">
+      <button type="button" aria-controls="flow-agent" aria-pressed="true" data-dw-text="agent">{{ $copy.agent }}</button>
+      <button type="button" aria-controls="flow-terminal" aria-pressed="false">Terminal</button>
+    </div>
+    <button class="flow-start__copy" type="button">
+      <span data-dw-text="copy">{{ $copy.copy }}</span>
+      <span hidden data-dw-text="copied">{{ $copy.copied }}</span>
+      <span hidden data-dw-text="manual_copy">{{ $copy.manual_copy }}</span>
+    </button>
+  </div>
+  <div id="flow-agent">
+    <p data-copy-source data-dw-text="agent_prompt">{{ $copy.agent_prompt }}</p>
+    <a href="{{ "skills/flow/SKILL.md" | relURL }}" data-dw-text="read_skill">{{ $copy.read_skill }}</a>
+  </div>
+  <div id="flow-terminal">
+    <code data-copy-source>composer require darkwood/flow:^8.2.2</code>
+  </div>
+  <span class="visually-hidden" role="status"></span>
+</div>
+<script defer src="{{ "flow-start.js" | relURL }}"></script>

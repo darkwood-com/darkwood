@@ -11,3 +11,7 @@ await copyFile(resolve(bundle, 'data/identity.json'), resolve(site, 'data/darkwo
 for (const directory of ['fonts', 'images', 'js', 'styles']) {
     await cp(resolve(bundle, 'assets', directory), resolve(site, 'static/darkwood', directory), { recursive: true });
 }
+
+const skill = 'skills/flow/SKILL.md';
+await mkdir(resolve(site, 'static/skills/flow'), { recursive: true });
+await copyFile(resolve(here, '..', skill), resolve(site, 'static', skill));

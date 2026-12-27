@@ -1,0 +1,10 @@
+# Darkwood Flow
+
+> PHP library for asynchronous pipelines, bounded concurrency and cooperative waiting. Check composer.lock before selecting examples.
+
+## Start here
+
+- [Flow skill](https://flow.darkwood.com/skills/flow/SKILL.md): install, choose a strategy and driver, handle errors, verify a pipeline.
+- [Getting started](https://flow.darkwood.com/docs/getting-started/introduction/): introduction for developers.
+- [Pipeline semantics](https://flow.darkwood.com/docs/getting-started/flow/): execution and delivery guarantees.
+- [Source and examples](https://github.com/darkwood-com/darkwood-php-component-flow): PHP package darkwood/flow.
