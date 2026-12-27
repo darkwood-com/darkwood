@@ -19,11 +19,13 @@ use Flow\FlowInterface;
 use Flow\Internal\Dispatcher;
 use Flow\Ip;
 use Flow\IpStrategy\LinearIpStrategy;
-use Flow\IpStrategy\MaxIpStrategy;
 use Flow\IpStrategyInterface;
 use Flow\JobInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
+
+use function is_array;
+use function is_string;
 
 /**
  * @template T1
@@ -91,7 +93,7 @@ class Flow implements FlowInterface
         $this->dispatcher->addSubscriber($this->ipStrategy);
         $this->dispatcher->addSubscriber($asyncHandler ?? new AsyncHandler());
         $this->stream['dispatchers'][] = $this->dispatcher;
-        $this->stream['releases'][] = $this->releaseIp(...);
+        $this->stream['strategies'][] = $this->ipStrategy;
         $this->stream['complete'] = $this->completeIp(...);
         $this->stream['failIp'] = $this->failIp(...);
         $this->stream['reportFailure'] = $this->reportFailure(...);
@@ -113,7 +115,7 @@ class Flow implements FlowInterface
             'errorJob' => $flow->errorJob,
         ];
         $this->stream['dispatchers'][] = $flow->dispatcher;
-        $this->stream['releases'][] = $flow->releaseIp(...);
+        $this->stream['strategies'][] = $flow->ipStrategy;
 
         return $this;
     }
@@ -168,23 +170,34 @@ class Flow implements FlowInterface
      */
     private function finishIp(int $index, Ip $ip): void
     {
-        try {
-            ($this->stream['releases'][$index])();
-        } catch (Throwable $exception) {
-            $this->reportFailure($exception);
-        }
+        $event = new PopEvent($ip);
 
         try {
-            $this->stream['dispatchers'][$index]->dispatch(new PopEvent($ip), Event::POP);
+            $this->stream['dispatchers'][$index]->dispatch($event, Event::POP);
         } catch (Throwable $exception) {
             $this->reportFailure($exception);
+            // A listener failed, possibly before the strategy saw POP: deliver it to the strategy
+            // so its slot is freed. Strategies ignore an IP they have already released.
+            $this->redeliverPop($this->stream['strategies'][$index], $event);
         }
     }
 
-    private function releaseIp(): void
+    /**
+     * @param IpStrategyInterface<mixed> $strategy
+     * @param PopEvent<mixed>            $event
+     */
+    private function redeliverPop(IpStrategyInterface $strategy, PopEvent $event): void
     {
-        if ($this->ipStrategy instanceof MaxIpStrategy) {
-            $this->ipStrategy->release();
+        $listener = $strategy::getSubscribedEvents()[Event::POP] ?? null;
+        $method = is_array($listener) ? $listener[0] : $listener;
+        if (!is_string($method)) {
+            return;
+        }
+
+        try {
+            $strategy->{$method}($event);
+        } catch (Throwable $exception) {
+            $this->reportFailure($exception);
         }
     }
 

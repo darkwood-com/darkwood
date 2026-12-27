@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Flow\Test\Flow;
 
 use ArrayObject;
+use Countable;
 use Flow\AsyncHandler\AsyncHandler;
 use Flow\AsyncHandler\BatchAsyncHandler;
 use Flow\AsyncHandler\DeferAsyncHandler;
@@ -13,12 +14,21 @@ use Flow\Driver\FiberDriver;
 use Flow\Driver\ReactDriver;
 use Flow\DriverInterface;
 use Flow\Event;
+use Flow\Event\PoolEvent;
 use Flow\Event\PopEvent;
+use Flow\Event\PullEvent;
+use Flow\Event\PushEvent;
+use Flow\Exception\IncompleteRunException;
+use Flow\Exception\LogicException as FlowLogicException;
 use Flow\Exception\RuntimeException as FlowRuntimeException;
+use Flow\Exception\UnhandledErrorsException;
 use Flow\ExceptionInterface;
 use Flow\Flow\Flow;
 use Flow\FlowFactory;
+use Flow\FlowInterface;
+use Flow\Internal\Dispatcher;
 use Flow\Ip;
+use Flow\IpStrategy\BurstIpStrategy;
 use Flow\IpStrategy\LinearIpStrategy;
 use Flow\IpStrategy\MaxIpStrategy;
 use Flow\IpStrategy\StackIpStrategy;
@@ -27,8 +37,14 @@ use Flow\Job\ClosureJob;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use React\EventLoop\StreamSelectLoop;
+use ReflectionProperty;
 use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcher;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use TypeError;
+use function is_int;
+
 
 /**
  * @template T1
@@ -679,5 +695,154 @@ class FlowTest extends TestCase
                 }, null, $strategyBuilder()];
             }, null, 10],
         ]);
+    }
+
+    /**
+     * Regression: a strategy wrapping MaxIpStrategy hid it from Flow, its slots were never freed and the flow hung at capacity.
+     */
+    public function testWrappedMaxStrategyFreesItsSlots(): void
+    {
+        $this->assertBoundedRun(self::passThrough(new MaxIpStrategy(2)), 2);
+    }
+
+    /**
+     * Regression: the inner MaxIpStrategy of a nested pair was never released and the flow hung after its first IPs.
+     */
+    public function testNestedMaxStrategiesFreeTheirSlots(): void
+    {
+        $this->assertBoundedRun(new MaxIpStrategy(4, new MaxIpStrategy(2)), 2);
+    }
+
+    /**
+     * Regression found by the lifecycle model (EXP-015): an outer MaxIpStrategy re-queues the IPs it cannot
+     * take after the inner BurstIpStrategy counted them; counting them again on the next pull leaked slots.
+     */
+    public function testOuterMaxStrategyDoesNotLeakInnerBurstSlots(): void
+    {
+        $burst = new BurstIpStrategy(3);
+        $this->assertBoundedRun(new MaxIpStrategy(2, $burst), 2);
+        self::assertSame(0, (new ReflectionProperty($burst, 'active'))->getValue($burst));
+    }
+
+    /**
+     * Regression: a POP listener failing before BurstIpStrategy kept its slot taken and the next run hung.
+     */
+    public function testFailingPopListenerCannotKeepBurstStrategyAtCapacity(): void
+    {
+        $dispatcher = new EventDispatcher();
+        $fail = true;
+        $dispatcher->addListener(Event::POP, static function () use (&$fail): void {
+            if ($fail) {
+                $fail = false;
+
+                throw new LogicException('pop listener failed');
+            }
+        });
+        $results = [];
+        $flow = new Flow(
+            static function (string $value) use (&$results): void {
+                $results[] = $value;
+            },
+            null,
+            new BurstIpStrategy(1),
+            $dispatcher,
+            null,
+            new FiberDriver(),
+        );
+        $flow(new Ip('first'));
+        $flow(new Ip('second'));
+
+        try {
+            $flow->await();
+            self::fail('The POP listener exception was not propagated.');
+        } catch (LogicException $exception) {
+            self::assertSame('pop listener failed', $exception->getMessage());
+        }
+
+        $flow->await();
+        self::assertSame(['first', 'second'], $results);
+    }
+
+    /**
+     * @param IpStrategyInterface<int> $strategy
+     */
+    private function assertBoundedRun(IpStrategyInterface $strategy, int $capacity): void
+    {
+        $driver = new FiberDriver();
+        $active = 0;
+        $peak = 0;
+        $done = [];
+        $flow = new Flow(
+            static function (int $value) use ($driver, &$active, &$peak, &$done): void {
+                $peak = max($peak, ++$active);
+                $driver->delay(.001);
+                $active--;
+                $done[] = $value;
+            },
+            null,
+            $strategy,
+            null,
+            null,
+            $driver,
+        );
+        for ($i = 0; $i < 8; $i++) {
+            $flow(new Ip($i));
+        }
+        $flow->await();
+
+        sort($done);
+        self::assertSame(range(0, 7), $done);
+        self::assertSame($capacity, $peak);
+    }
+
+    /**
+     * A decorator like a user's metrics or tracing wrapper: it relays every event to the strategy it wraps.
+     *
+     * @param IpStrategyInterface<int> $inner
+     *
+     * @return IpStrategyInterface<int>
+     */
+    private static function passThrough(IpStrategyInterface $inner): IpStrategyInterface
+    {
+        return new class($inner) implements IpStrategyInterface {
+            private readonly Dispatcher|EventDispatcherInterface $dispatcher;
+
+            /** @param IpStrategyInterface<int> $inner */
+            public function __construct(IpStrategyInterface $inner)
+            {
+                $this->dispatcher = Dispatcher::create();
+                $this->dispatcher->addSubscriber($inner);
+            }
+
+            public static function getSubscribedEvents(): array
+            {
+                return [Event::PUSH => 'push', Event::PULL => 'pull', Event::POP => 'pop', Event::POOL => 'pool'];
+            }
+
+            /** @param PushEvent<int> $event */
+            public function push(PushEvent $event): void
+            {
+                $this->dispatcher->dispatch($event, Event::PUSH);
+            }
+
+            /** @param PullEvent<int> $event */
+            public function pull(PullEvent $event): void
+            {
+                foreach ($this->dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps() as $ip) {
+                    $event->addIp($ip);
+                }
+            }
+
+            /** @param PopEvent<int> $event */
+            public function pop(PopEvent $event): void
+            {
+                $this->dispatcher->dispatch($event, Event::POP);
+            }
+
+            public function pool(PoolEvent $event): void
+            {
+                $this->dispatcher->dispatch($event, Event::POOL);
+            }
+        };
     }
 }

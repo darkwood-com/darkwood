@@ -9,6 +9,7 @@ use Flow\Event\PopEvent;
 use Flow\Event\PullEvent;
 use Flow\Ip;
 use InvalidArgumentException;
+use WeakMap;
 
 /**
  * FIFO admission. Use one instance per stage. Limit bounds active work, not the input queue.
@@ -21,12 +22,16 @@ final class BurstIpStrategy extends LinearIpStrategy
 {
     private int $active = 0;
 
+    /** @var WeakMap<Ip<T>, true> IPs holding a slot; a repeated POP for one IP frees it once */
+    private WeakMap $admitted;
+
     public function __construct(private readonly int $limit)
     {
         if ($limit < 1) {
             throw new InvalidArgumentException('Burst capacity must be positive.');
         }
         parent::__construct();
+        $this->admitted = new WeakMap();
     }
 
     public static function getSubscribedEvents(): array
@@ -37,7 +42,11 @@ final class BurstIpStrategy extends LinearIpStrategy
     /** @param PopEvent<T> $event */
     public function completed(PopEvent $event): void
     {
-        $this->active--;
+        $ip = $event->getIp();
+        if (isset($this->admitted[$ip])) {
+            unset($this->admitted[$ip]);
+            $this->active--;
+        }
     }
 
     public function pull(PullEvent $event): void
@@ -47,7 +56,11 @@ final class BurstIpStrategy extends LinearIpStrategy
             if (!$ip instanceof Ip) {
                 break;
             }
-            $this->active++;
+            // An IP re-queued by an outer strategy after this one counted it is not counted twice.
+            if (!isset($this->admitted[$ip])) {
+                $this->active++;
+                $this->admitted[$ip] = true;
+            }
             $event->addIp($ip);
         }
     }

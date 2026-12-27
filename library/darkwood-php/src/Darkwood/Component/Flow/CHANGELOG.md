@@ -12,6 +12,10 @@ Versions from **1.3.0** onward follow the unified Darkwood release line
 - Fix `FiberDriver` sub-second timers, monotonic deadlines, timer cancellation and immediate `defer()` results
 - Drain incomplete `BatchAsyncHandler` batches, including with `MaxIpStrategy`
 - Release active IPs and emit one completion POP when callbacks, error jobs or downstream listeners fail
+- Fix `MaxIpStrategy` hanging at capacity when another strategy wraps it or when it wraps another `MaxIpStrategy`: it now frees its slot on the POP event instead of relying on a type check in `Flow`
+- Fix slot leaks when an outer `MaxIpStrategy` re-queues IPs that its inner `BurstIpStrategy` or `MaxIpStrategy` already counted: admission is now counted once per IP (found by an exhaustive model of the IP lifecycle)
+- Fix `BurstIpStrategy` hanging when a POP listener fails before it: `Flow` redelivers POP to the stage strategy after a listener failure, and `MaxIpStrategy` / `BurstIpStrategy` free a slot once per IP
+- `MaxIpStrategy::release()` is now internal; custom strategies that override `MaxIpStrategy::pop()` must call the parent
 - Make `IpPool` queue operations O(1): `shiftIp()` no longer uses `array_shift()` and removing an active IP no longer filters the whole pool; draining 90,000 queued IPs through a 3-step Fiber flow went from 6.8 s to 2.3 s (constant ~25 µs per IP instead of growing with the queue)
 - Document the historical contract that job failures continue as `Flow\Exception\RuntimeException` values when no `errorJob` handles them
 

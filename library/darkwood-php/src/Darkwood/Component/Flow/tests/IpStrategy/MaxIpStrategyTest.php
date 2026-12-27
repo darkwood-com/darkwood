@@ -87,4 +87,29 @@ class MaxIpStrategyTest extends TestCase
         $strategy->pop(new PopEvent($first));
         self::assertSame(1, $pops);
     }
+
+    /**
+     * Regression guard: a POP delivered twice for one IP (Flow redelivers POP after a listener failure) frees one slot only.
+     */
+    public function testRepeatedPopForOneIpFreesOneSlot(): void
+    {
+        $strategy = new MaxIpStrategy(1);
+        $strategy->push(new PushEvent(new Ip('first')));
+        $strategy->push(new PushEvent(new Ip('second')));
+        $strategy->push(new PushEvent(new Ip('third')));
+
+        $pull = new PullEvent();
+        $strategy->pull($pull);
+        $first = $pull->getIps()[0];
+        $strategy->pop(new PopEvent($first));
+
+        $pull = new PullEvent();
+        $strategy->pull($pull);
+        self::assertSame('second', $pull->getIps()[0]->data);
+
+        $strategy->pop(new PopEvent($first));
+        $pull = new PullEvent();
+        $strategy->pull($pull);
+        self::assertSame([], $pull->getIps());
+    }
 }
