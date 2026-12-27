@@ -15,6 +15,7 @@ use App\Service\CommentService;
 use App\Service\DarkwoodGameService;
 use App\Service\UserService;
 use App\Validator\Constraints\PaginationDTO;
+use Darkwood\Bundle\DarkwoodBundle\View\ReleaseFeed;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -53,9 +54,22 @@ class DarkwoodController extends AbstractController
 
     // Existing release articles linked here before histories became application-specific.
     #[Route(path: ['fr' => '/fr/changelog/{product}', 'en' => '/changelog/{product}', 'de' => '/de/changelog/{product}'], name: 'darkwood_release_link', requirements: ['product' => 'uniflow|darkwood-portal-app|flowvox|slide|lgs|chinesepuzzle'], methods: ['GET'])]
-    public function releaseLink(string $product): Response
+    public function releaseLink(Request $request, string $product): Response
     {
-        return $this->redirect('uniflow' === $product ? 'https://uniflow.io/changelog' : 'https://github.com/darkwood-com/darkwood/releases?q=' . rawurlencode($product . '/v'));
+        if ('uniflow' === $product) {
+            return $this->redirect('https://uniflow.io/changelog');
+        }
+
+        $feed = ReleaseFeed::read($this->getParameter('kernel.project_dir') . '/var/catalog/' . $product, $product);
+        if (!$feed->items) {
+            return $this->redirect('https://github.com/darkwood-com/darkwood/releases?q=' . rawurlencode($product . '/v'));
+        }
+
+        return $this->render('darkwood/pages/changelog.html.twig', [
+            'page' => $this->commonController->getPage($request, 'home'),
+            'product' => $product,
+            'releases' => $feed->items,
+        ]);
     }
 
     #[Route(path: ['fr' => '/fr', 'en' => '/', 'de' => '/de'], name: 'darkwood_home', defaults: ['ref' => 'home'])]

@@ -1,10 +1,10 @@
 {% extends 'darkwood/base.html.twig' %}
 
 {% block seo %}
-    <title>Darkwood · Changelog</title>
+    <title>{{ product|default('Darkwood') }} · Changelog</title>
     <link rel="canonical" href="{{ url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">
 {% endblock %}
 
 {% block content %}
-    {{ include('@Darkwood/components/changelog.html.twig', {releases: portal_releases.items}, with_context: false) }}
+    {{ include('@Darkwood/components/changelog.html.twig', {heading: product|default(null), releases: releases|default(portal_releases.items)}, with_context: false) }}
 {% endblock %}
