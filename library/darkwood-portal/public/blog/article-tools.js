@@ -21,8 +21,12 @@
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             toc.open = false;
+            destination = index;
+            anchorScroll = null;
+            activate(index);
             heading.tabIndex = -1;
             heading.focus({preventScroll: true});
+            requestAnimationFrame(alignDestination);
         });
         item.append(link);
         list.append(item);
@@ -38,6 +42,15 @@
         track();
     }
     let active = -1;
+    let destination = -1;
+    let anchorScroll = null;
+    function alignDestination() {
+        if (destination < 0) return;
+        const offset = parseFloat(article.style.getPropertyValue('--heading-offset'));
+        const delta = headings[destination].getBoundingClientRect().top - offset;
+        window.scrollBy({top: delta, behavior: 'instant'});
+        anchorScroll = window.scrollY;
+    }
     let queued = false;
     function update() {
         queued = false;
@@ -54,21 +67,23 @@
         const distance = rect.height - (limit - bottom);
         const progress = end ? 1 : Math.max(0, bottom - rect.top) / Math.max(1, distance);
         tools.style.setProperty('--progress', progress * 100 + '%');
-        const index = end ? links.length - 1 : tops.findLastIndex(top => top <= line);
-        if (index !== active) {
-            active = index;
-            current.textContent = links[index]?.textContent || '';
-            links.forEach((link, i) => {
-                link.parentElement.classList.toggle('read', i <= index);
-                if (i === index) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-                link.parentElement.style.setProperty('--read', i < index ? '100%' : '0%');
-            });
-        }
+        const index = destination >= 0 ? destination : end ? links.length - 1 : tops.findLastIndex(top => top <= line);
+        activate(index);
         if (index >= 0 && index + 1 < links.length) {
             const fraction = (line - tops[index]) / Math.max(1, tops[index + 1] - tops[index]);
             links[index].parentElement.style.setProperty('--read', Math.min(100, Math.max(0, fraction * 100)) + '%');
         }
+    }
+    function activate(index) {
+        if (index === active) return;
+        active = index;
+        current.textContent = links[index]?.textContent || '';
+        links.forEach((link, i) => {
+            link.parentElement.classList.toggle('read', i <= index);
+            if (i === index) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+            link.parentElement.style.setProperty('--read', i < index ? '100%' : '0%');
+        });
     }
     function track() {
         if (!queued) requestAnimationFrame(update);
@@ -76,8 +91,15 @@
     }
     if (links.length) {
         toc.hidden = false;
-        new ResizeObserver(track).observe(article);
-        window.addEventListener('scroll', track, {passive: true});
+        // Media above a clicked heading can resize after native fragment navigation.
+        new ResizeObserver(() => {
+            alignDestination();
+            track();
+        }).observe(article);
+        window.addEventListener('scroll', () => {
+            if (anchorScroll !== null && window.scrollY !== anchorScroll) destination = -1;
+            track();
+        }, {passive: true});
     }
     const sizes = new ResizeObserver(layout);
     sizes.observe(tools);

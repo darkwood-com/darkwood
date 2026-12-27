@@ -54,7 +54,14 @@ const nav = twig.match(/<nav class="article-tools"[\s\S]*?<\/nav>/)[0]
                 return percent > 20 && percent < 80;
             });
             assert.equal(await links.first().getAttribute('aria-current'), 'location');
-            await links.last().click();
+            await page.addStyleTag({content: 'html { scroll-padding-top: 85px; }'});
+            await links.last().evaluate(a => {
+                a.click();
+                if (a.getAttribute('aria-current') !== 'location' || document.querySelector('.toc-current').textContent !== 'Last') {
+                    throw new Error('The active title must change synchronously');
+                }
+            });
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
             await page.waitForFunction(() => document.querySelector('.toc-current').textContent === 'Last');
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
                 document.querySelector('nav').getBoundingClientRect().top === 104 &&
