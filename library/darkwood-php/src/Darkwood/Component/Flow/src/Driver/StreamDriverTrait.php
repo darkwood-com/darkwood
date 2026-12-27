@@ -16,6 +16,7 @@ use Flow\JobInterface;
 use Generator;
 use Throwable;
 
+use function array_push;
 use function count;
 use function hrtime;
 use function is_array;
@@ -32,6 +33,8 @@ trait StreamDriverTrait
     private const TOKEN_STREAM = 'stream';
 
     private const TOKEN_DELAY = 'delay';
+
+    private const MAX_PULLS_PER_PASS = 1024;
 
     /**
      * @var array<int, array{interval: float, next: float, callback: Closure}>
@@ -193,7 +196,17 @@ trait StreamDriverTrait
             }
 
             foreach ($stream['dispatchers'] as $index => $dispatcher) {
-                $nextIps = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                // Admit everything the strategy hands out now, not one IP per pass: each pass may
+                // sleep, so a single pull per pass throttled Linear to ~80 admissions/s (EXP-027).
+                // Bounded, in case a strategy never runs out.
+                $nextIps = [];
+                for ($pulls = 0; $pulls < self::MAX_PULLS_PER_PASS; $pulls++) {
+                    $pulled = $dispatcher->dispatch(new PullEvent(), Event::PULL)->getIps();
+                    if ($pulled === []) {
+                        break;
+                    }
+                    array_push($nextIps, ...$pulled);
+                }
                 foreach ($nextIps as $nextIp) {
                     unset($event);
                     $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async, &$event): Closure {

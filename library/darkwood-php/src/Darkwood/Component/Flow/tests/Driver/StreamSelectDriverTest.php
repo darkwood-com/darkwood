@@ -11,6 +11,7 @@ use Flow\Ip;
 use Flow\IpStrategy\MaxIpStrategy;
 use Generator;
 
+
 /**
  * @template T1
  * @template T2
@@ -67,5 +68,29 @@ class StreamSelectDriverTest extends DriverTestCase
     protected function createDriver(): DriverInterface
     {
         return new StreamSelectDriver();
+    }
+
+    /**
+     * Without a strategy limit, every waiting job starts at once: the driver used to admit one IP
+     * per loop pass and sleep between passes, so 200 jobs of 0.2 s took about 2.5 s (EXP-027).
+     */
+    public function testWaitingJobsAreAllAdmittedInTheSamePass(): void
+    {
+        $driver = new StreamSelectDriver();
+        $flow = (new FlowFactory($driver))->create(static function () use ($driver) {
+            yield static function (int $n) use ($driver): Generator {
+                yield $driver->waitDelay(0.2);
+
+                return $n;
+            };
+        });
+
+        for ($i = 0; $i < 200; $i++) {
+            $flow(new Ip($i));
+        }
+        $start = hrtime(true);
+        $flow->await();
+
+        self::assertLessThan(1.0, (hrtime(true) - $start) / 1e9);
     }
 }
