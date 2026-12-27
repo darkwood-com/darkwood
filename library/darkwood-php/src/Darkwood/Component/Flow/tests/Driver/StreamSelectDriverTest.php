@@ -93,4 +93,36 @@ class StreamSelectDriverTest extends DriverTestCase
 
         self::assertLessThan(1.0, (hrtime(true) - $start) / 1e9);
     }
+
+    /**
+     * Each admitted IP used to leave a reference cycle (the event's async closure held the event),
+     * which only PHP's cycle collector reclaimed: 2,000 IPs through 2 stages left 24,000 values to collect and
+     * the collector made per-IP cost grow with the queue (EXP-056). Counted, not timed.
+     */
+    public function testAdmittedIpsLeaveNoReferenceCycles(): void
+    {
+        $driver = new StreamSelectDriver();
+        $flow = (new FlowFactory($driver))->create(static function () {
+            yield static fn (int $n): int => $n + 1;
+            yield static fn (int $n): int => $n + 1;
+        });
+
+        for ($i = 0; $i < 2000; $i++) {
+            $flow(new Ip($i));
+        }
+        gc_collect_cycles();
+        $enabled = gc_enabled();
+        gc_disable();
+
+        try {
+            $flow->await();
+            $collected = gc_collect_cycles();
+        } finally {
+            if ($enabled) {
+                gc_enable();
+            }
+        }
+
+        self::assertLessThan(100, $collected);
+    }
 }

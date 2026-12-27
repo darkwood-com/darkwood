@@ -15,6 +15,7 @@ use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use Generator;
 use Throwable;
+use WeakReference;
 
 use function array_push;
 use function count;
@@ -34,7 +35,7 @@ trait StreamDriverTrait
 
     private const TOKEN_DELAY = 'delay';
 
-    private const MAX_PULLS_PER_PASS = 1024;
+    private const MAX_PULLS_PER_PASS = 256;
 
     /**
      * @var array<int, array{interval: float, next: float, callback: Closure}>
@@ -42,6 +43,12 @@ trait StreamDriverTrait
     private array $ticks = [];
 
     private int $nextTickId = 0;
+
+    /** Next key of $tasks: monotonic, so admission does not scan the keys of running tasks. */
+    private int $nextTaskKey = 0;
+
+    /** Whether a pull loop stopped at MAX_PULLS_PER_PASS this pass: then the pass must not sleep. */
+    private bool $admissibleLeft = false;
 
     /**
      * @var array<int, array{
@@ -148,7 +155,7 @@ trait StreamDriverTrait
 
                     $next = static function ($return): void {};
 
-                    $taskKey = count($this->tasks) > 0 ? max(array_keys($this->tasks)) + 1 : 0;
+                    $taskKey = $this->nextTaskKey++;
                     $isGenerator = $result instanceof Generator;
                     $this->tasks[$taskKey] = [
                         'generator' => $isGenerator ? $result : null,
@@ -190,6 +197,7 @@ trait StreamDriverTrait
         };
 
         do {
+            $this->admissibleLeft = false;
             $now = hrtime(true) / 1_000_000_000;
             foreach (array_keys($this->ticks) as $id) {
                 $this->dispatchTick($id, $now, $async);
@@ -207,14 +215,26 @@ trait StreamDriverTrait
                     }
                     array_push($nextIps, ...$pulled);
                 }
+                if ($pulls === self::MAX_PULLS_PER_PASS) {
+                    // Stopped by the bound, not by the strategy: more IPs are admissible now (EXP-057).
+                    $this->admissibleLeft = true;
+                }
                 foreach ($nextIps as $nextIp) {
-                    unset($event);
-                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async, &$event): Closure {
+                    // The event's own async closure must not hold the event strongly: that made one
+                    // reference cycle per IP, left to PHP's cycle collector (EXP-056). The task keeps
+                    // the event alive while it runs.
+                    $self = null;
+                    $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async, &$self): Closure {
+                        /** @var null|WeakReference<AsyncEvent<mixed>> $self */
+                        $event = $self?->get();
+
                         return $async(false, $event)($job);
                     }, static function (Closure|JobInterface $job) use ($defer): Closure {
                         return $defer(false)($job);
                     }, $stream['fnFlows'][$index]['job'], $nextIp, $index);
+                    $self = WeakReference::create($event);
                     $this->dispatchAsyncEvent($stream['dispatchers'][$index], $event);
+                    unset($event, $self);
                 }
             }
 
@@ -430,8 +450,12 @@ trait StreamDriverTrait
             $timeoutSeconds = min($timeoutSeconds ?? $slice, $slice);
         }
 
+        if ($this->admissibleLeft) {
+            $timeoutSeconds = 0.0;
+        }
+
         if ($this->streamWaits === []) {
-            if ($timeoutSeconds !== null) {
+            if ($timeoutSeconds !== null && $timeoutSeconds > 0) {
                 usleep((int) clamp($timeoutSeconds * 1_000_000, 1, 200_000));
             }
 
