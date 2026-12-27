@@ -43,8 +43,8 @@ use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use TypeError;
-use function is_int;
 
+use function is_int;
 
 /**
  * @template T1
@@ -504,7 +504,7 @@ class FlowTest extends TestCase
      * @param array<mixed>           $jobs
      */
     #[DataProvider('provideJobCases')]
-    public function testJob(DriverInterface $driver, array $jobs, int $resultNumber)
+    public function testJob(DriverInterface $driver, array $jobs, int $resultNumber): void
     {
         $count = 0;
         $flow = array_reduce(
@@ -547,7 +547,7 @@ class FlowTest extends TestCase
      * @param array<mixed>           $jobs
      */
     #[DataProvider('provideJobCases')]
-    public function testTick(DriverInterface $driver, array $jobs, int $resultNumber)
+    public function testTick(DriverInterface $driver, array $jobs, int $resultNumber): void
     {
         $cancel = $driver->tick(1, static function () use (&$flow): void {
             $ip = new Ip(new ArrayObject(['number' => 0]));
@@ -657,7 +657,7 @@ class FlowTest extends TestCase
      * @param array<mixed>           $config
      */
     #[DataProvider('provideDoCases')]
-    public function testDo(DriverInterface $driver, callable $callable, ?array $config, int $resultNumber)
+    public function testDo(DriverInterface $driver, callable $callable, ?array $config, int $resultNumber): void
     {
         $ip = new Ip(new ArrayObject(['number' => 0]));
         $flow = (new FlowFactory())->create($callable, [
@@ -1013,6 +1013,88 @@ class FlowTest extends TestCase
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('error job failed');
         $flow->await();
+    }
+
+    /**
+     * The guard against a shared strategy now reflects each strategy class once and skips properties whose
+     * type cannot hold a strategy (EXP-106: building and awaiting a small pipeline had become 8 % slower).
+     * A custom wrapper that keeps its inner strategy in an untyped or a concretely typed property is still seen.
+     */
+    public function testCustomWrappersAreStillSeenByTheSharedStrategyGuard(): void
+    {
+        $inner = new LinearIpStrategy();
+        $untyped = new class($inner) extends LinearIpStrategy {
+            /** @var mixed */
+            public $inner;
+
+            public function __construct(mixed $inner)
+            {
+                parent::__construct();
+                $this->inner = $inner;
+            }
+        };
+        $concrete = new class($inner) extends LinearIpStrategy {
+            /**
+             * @param LinearIpStrategy<mixed> $inner
+             */
+            public function __construct(public readonly LinearIpStrategy $inner)
+            {
+                parent::__construct();
+            }
+        };
+
+        $this->expectException(FlowLogicException::class);
+        $this->expectExceptionMessage('reuses the IP strategy Flow\IpStrategy\LinearIpStrategy of stage 0');
+        (new FlowFactory())->create(static function () use ($untyped, $concrete) {
+            yield [static fn (int $n): int => $n, null, $untyped];
+            yield [static fn (int $n): int => $n, null, $concrete];
+        });
+    }
+
+    /**
+     * A wrapper may keep its inner strategy in a property typed by another interface that the strategy also
+     * implements; the guard must still see it (EXP-107: the first type filter of EXP-106 skipped such
+     * properties, so a strategy shared through them was accepted).
+     */
+    public function testAStrategyHeldThroughAnotherInterfaceIsStillSeen(): void
+    {
+        $inner = new class extends LinearIpStrategy implements Countable {
+            public function count(): int
+            {
+                return 0;
+            }
+        };
+        $wrapper = new class($inner) extends LinearIpStrategy {
+            public function __construct(public readonly Countable $inner)
+            {
+                parent::__construct();
+            }
+        };
+
+        $this->expectException(FlowLogicException::class);
+        $this->expectExceptionMessage('reuses the IP strategy');
+        (new FlowFactory())->create(static function () use ($inner, $wrapper) {
+            yield [static fn (int $n): int => $n, null, $inner];
+            yield [static fn (int $n): int => $n, null, $wrapper];
+        });
+    }
+
+    /**
+     * The guard indexes the stages by strategy and dispatcher instead of comparing each new stage with every
+     * earlier one, which made building a 256-stage pipeline 3.8 times slower (EXP-112). A strategy of the root
+     * stage reused far down the pipeline is still refused, and the message names the root stage.
+     */
+    public function testAStrategyOfTheRootStageReusedLaterIsRefused(): void
+    {
+        $strategy = new LinearIpStrategy();
+        $flow = new Flow(static fn (int $n): int => $n, null, $strategy);
+        for ($i = 0; $i < 4; $i++) {
+            $flow = $flow->fn(static fn (int $n): int => $n);
+        }
+
+        $this->expectException(FlowLogicException::class);
+        $this->expectExceptionMessage('Stage 5 reuses the IP strategy Flow\IpStrategy\LinearIpStrategy of stage 0');
+        $flow->fn([static fn (int $n): int => $n, null, $strategy]);
     }
 
     /**

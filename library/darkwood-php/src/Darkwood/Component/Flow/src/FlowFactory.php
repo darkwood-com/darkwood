@@ -11,9 +11,13 @@ use Generator;
 
 use function array_key_exists;
 use function is_array;
+use function is_int;
 
 class FlowFactory
 {
+    /** Flow constructor parameters, in order, for steps given as positional arrays. */
+    private const STEP_PARAMETERS = ['job', 'errorJob', 'ipStrategy', 'dispatcher', 'asyncHandler', 'driver', 'strict', 'onUnhandledError'];
+
     /**
      * @param null|DriverInterface<mixed,mixed> $driver
      */
@@ -103,7 +107,18 @@ class FlowFactory
         }
         if (is_array($flow)) {
             if (array_key_exists(0, $flow) || array_key_exists('job', $flow)) {
-                return new Flow(...[...$flow, ...['driver' => $this->driver], ...($config ?? [])]);
+                // Positional entries are named first, so that the factory's driver is a default that the step
+                // overrides, and the config overrides both, without "Named parameter overwrites" (EXP-094, EXP-095).
+                $step = [];
+                foreach ($flow as $key => $value) {
+                    $step[is_int($key) ? (self::STEP_PARAMETERS[$key] ?? $key) : $key] = $value;
+                }
+                if (($step['driver'] ?? null) === null) {
+                    // A null driver means "the default", which here is the factory's.
+                    unset($step['driver']);
+                }
+
+                return new Flow(...[...['driver' => $this->driver], ...$step, ...($config ?? [])]);
             }
 
             return $this->createFlowMap($flow);

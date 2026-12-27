@@ -25,7 +25,11 @@ use Flow\Ip;
 use Flow\IpStrategy\LinearIpStrategy;
 use Flow\IpStrategyInterface;
 use Flow\JobInterface;
+use ReflectionClass;
+use ReflectionNamedType;
 use ReflectionObject;
+use ReflectionProperty;
+use ReflectionType;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Throwable;
 use TypeError;
@@ -53,6 +57,28 @@ class Flow implements FlowInterface
         'fnFlows' => [],
         'dispatchers' => [],
     ];
+
+    /**
+     * Stage that first used each strategy layer, by object id: the guard costs one lookup per layer instead of a
+     * comparison with every earlier stage, which made building a pipeline quadratic (EXP-112).
+     *
+     * @var array<int, int>
+     */
+    private array $strategyOwners = [];
+
+    /**
+     * Stage that first used each event dispatcher, by object id (EXP-112).
+     *
+     * @var array<int, int>
+     */
+    private array $dispatcherOwners = [];
+
+    /**
+     * Non-static properties of each strategy class and its parents, reflected once per class (EXP-106).
+     *
+     * @var array<class-string, list<ReflectionProperty>>
+     */
+    private static array $strategyProperties = [];
 
     /**
      * @var Closure(T1): T2|JobInterface<T1,T2>
@@ -156,13 +182,37 @@ class Flow implements FlowInterface
         // A strategy or dispatcher keeps one queue: shared by two stages, each stage pulls the other's IPs,
         // which crashed, hung or silently mixed data depending on the driver (EXP-043).
         // Strategies wrapped by another one (MaxIpStrategy(2, $inner)) hold the queue too (EXP-044).
-        $layers = self::strategyLayers($flow->ipStrategy);
-        foreach ($this->stream['strategies'] as $index => $strategy) {
-            $shared = array_uintersect(self::strategyLayers($strategy), $layers, static fn (object $a, object $b): int => spl_object_id($a) <=> spl_object_id($b));
-            if ($shared !== [] || $this->stream['dispatchers'][$index] === $flow->dispatcher) {
-                throw new LogicException(sprintf('Stage %d reuses the %s of stage %d: give each stage its own instance.', count($this->stream['strategies']), $shared !== [] ? 'IP strategy ' . reset($shared)::class : 'event dispatcher', $index));
+        if ($this->strategyOwners === []) {
+            // The stages already present (the root, or a flow given to the constructor) are indexed on the first fn().
+            foreach ($this->stream['strategies'] as $stage => $strategy) {
+                foreach (self::strategyLayers($strategy) as $layer) {
+                    $this->strategyOwners[spl_object_id($layer)] ??= $stage;
+                }
+                $this->dispatcherOwners[spl_object_id($this->stream['dispatchers'][$stage])] ??= $stage;
             }
         }
+        $index = count($this->stream['strategies']);
+        $layers = self::strategyLayers($flow->ipStrategy);
+        $owner = null;
+        $shared = null;
+        foreach ($layers as $layer) {
+            $stage = $this->strategyOwners[spl_object_id($layer)] ?? null;
+            if ($stage !== null && ($owner === null || $stage < $owner)) {
+                $owner = $stage;
+                $shared = $layer;
+            }
+        }
+        if ($shared !== null) {
+            throw new LogicException(sprintf('Stage %d reuses the IP strategy %s of stage %d: give each stage its own instance.', $index, $shared::class, $owner));
+        }
+        $dispatcherOwner = $this->dispatcherOwners[spl_object_id($flow->dispatcher)] ?? null;
+        if ($dispatcherOwner !== null) {
+            throw new LogicException(sprintf('Stage %d reuses the event dispatcher of stage %d: give each stage its own instance.', $index, $dispatcherOwner));
+        }
+        foreach ($layers as $layer) {
+            $this->strategyOwners[spl_object_id($layer)] ??= $index;
+        }
+        $this->dispatcherOwners[spl_object_id($flow->dispatcher)] = $index;
 
         $this->stream['fnFlows'][] = [
             'job' => $flow->job,
@@ -226,16 +276,49 @@ class Flow implements FlowInterface
                 continue;
             }
             $layers[] = $layer;
-            for ($class = new ReflectionObject($layer); $class !== false; $class = $class->getParentClass()) {
-                foreach ($class->getProperties() as $property) {
-                    if (!$property->isStatic() && $property->isInitialized($layer) && ($value = $property->getValue($layer)) instanceof IpStrategyInterface) {
-                        $pending[] = $value;
+            if (!isset(self::$strategyProperties[$layer::class])) {
+                $properties = [];
+                for ($class = new ReflectionObject($layer); $class !== false; $class = $class->getParentClass()) {
+                    foreach ($class->getProperties() as $property) {
+                        if (!$property->isStatic() && self::mayHoldStrategy($property->getType())) {
+                            $properties[] = $property;
+                        }
                     }
+                }
+                self::$strategyProperties[$layer::class] = $properties;
+            }
+            foreach (self::$strategyProperties[$layer::class] as $property) {
+                if ($property->isInitialized($layer) && ($value = $property->getValue($layer)) instanceof IpStrategyInterface) {
+                    $pending[] = $value;
                 }
             }
         }
 
         return $layers;
+    }
+
+    /**
+     * Whether a property of this type can hold a strategy. Only scalar built-in types, enumerations and final
+     * classes that are not strategies are ruled out: an interface or a class that can be extended may hold an
+     * object that is also a strategy (EXP-107). Unions and intersections are checked at run time.
+     */
+    private static function mayHoldStrategy(?ReflectionType $type): bool
+    {
+        if (!$type instanceof ReflectionNamedType) {
+            return true;
+        }
+        $name = $type->getName();
+        if ($type->isBuiltin()) {
+            return in_array($name, ['mixed', 'object'], true);
+        }
+        if (enum_exists($name)) {
+            return false;
+        }
+        if (!class_exists($name) || is_a($name, IpStrategyInterface::class, true)) {
+            return true;
+        }
+
+        return !(new ReflectionClass($name))->isFinal();
     }
 
     /**
