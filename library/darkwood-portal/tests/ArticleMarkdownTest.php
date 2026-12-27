@@ -90,7 +90,7 @@ final class ArticleMarkdownTest extends TestCase
     public function testEditorialYoutubePlayerPrecedesTheFreeAndSubscriberBodies(): void
     {
         $template = (string) file_get_contents(__DIR__ . '/../templates/blog/pages/article.html.twig');
-        self::assertSame(1, preg_match('~<div class="show_links">.*?</div>~s', $template, $body));
+        self::assertSame(1, preg_match('~<div class="show_links"[^>]*>.*?</div>~s', $template, $body));
         $renderer = $this->renderer(new Translator('fr'));
         $twig = new Environment(new \Twig\Loader\ArrayLoader(['body' => $body[0]]));
         $twig->addExtension(new StringLoaderExtension());
