@@ -81,7 +81,7 @@ class TransportFlow extends FlowDecorator
             }
 
             // A slot is free: read now instead of waiting for the next tick.
-            if ($this->refill !== null) {
+            if ($this->refill instanceof Closure) {
                 ($this->refill)();
             }
         });

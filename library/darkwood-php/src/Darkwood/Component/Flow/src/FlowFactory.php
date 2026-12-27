@@ -16,7 +16,7 @@ use function is_int;
 class FlowFactory
 {
     /** Flow constructor parameters, in order, for steps given as positional arrays. */
-    private const STEP_PARAMETERS = ['job', 'errorJob', 'ipStrategy', 'dispatcher', 'asyncHandler', 'driver', 'strict', 'onUnhandledError'];
+    private const array STEP_PARAMETERS = ['job', 'errorJob', 'ipStrategy', 'dispatcher', 'asyncHandler', 'driver', 'strict', 'onUnhandledError'];
 
     /**
      * @param null|DriverInterface<mixed,mixed> $driver

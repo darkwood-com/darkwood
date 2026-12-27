@@ -37,14 +37,14 @@ class FiberDriver implements DriverInterface
      * deadline the loop does not know: each pull is then late by up to this value, and the lateness adds up
      * (EXP-115). 20 ms keeps that lateness small for about 0.2 % of a core when idle (EXP-116).
      */
-    private const MAX_SLEEP = 0.02;
+    private const float MAX_SLEEP = 0.02;
 
     /**
      * The OS may wake a sleeper late by up to half the requested time (macOS timer leeway: 5 ms
      * late for a 10 ms sleep), so the loop sleeps half of what remains and spins the last
      * millisecond (EXP-031).
      */
-    private const SPIN_BELOW = 0.001;
+    private const float SPIN_BELOW = 0.001;
 
     /**
      * @var array<mixed>
@@ -240,7 +240,7 @@ class FiberDriver implements DriverInterface
     {
         $deadline = $this->monotonicTime() + $seconds;
         $fiber = Fiber::getCurrent();
-        if ($fiber === null) {
+        if (!$fiber instanceof Fiber) {
             while (($remaining = $deadline - $this->monotonicTime()) > 0) {
                 if ($remaining > self::SPIN_BELOW) {
                     usleep((int) ($remaining / 2 * 1_000_000));

@@ -219,13 +219,14 @@ class TransportFlowTest extends TestCase
         for ($worker = 0; $worker < 4; $worker++) {
             $driver = new FiberDriver();
             $source = new InMemoryTransport();
-            $reads = [];
+            /** @var ArrayObject<int, float> $reads */
+            $reads = new ArrayObject();
             $started = hrtime(true);
             $receiver = new class($source, $reads, $started) implements ReceiverInterface {
                 /**
-                 * @param list<float> $reads
+                 * @param ArrayObject<int, float> $reads
                  */
-                public function __construct(private InMemoryTransport $inner, private array &$reads, private int $started) {}
+                public function __construct(private InMemoryTransport $inner, private ArrayObject $reads, private int $started) {}
 
                 public function get(): iterable
                 {
@@ -242,7 +243,7 @@ class TransportFlowTest extends TestCase
             $transport = new TransportFlow($flow, $receiver, new InMemoryTransport(), $driver);
             $cancelPull = $transport->pull(1);
             $cancelWatch = null;
-            $cancelWatch = $driver->tick(.01, static function () use (&$cancelWatch, &$reads, $cancelPull): void {
+            $cancelWatch = $driver->tick(.01, static function () use (&$cancelWatch, $reads, $cancelPull): void {
                 if (count($reads) >= 2) {
                     $cancelPull();
                     $cancelWatch();

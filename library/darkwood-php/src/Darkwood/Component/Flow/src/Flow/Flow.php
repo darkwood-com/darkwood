@@ -405,7 +405,7 @@ class Flow implements FlowInterface
 
     private function unhandledError(int $stage, RuntimeException $error, ?RuntimeException $cause): void
     {
-        if ($this->onUnhandledError !== null) {
+        if ($this->onUnhandledError instanceof Closure) {
             ($this->onUnhandledError)($error, $stage, $cause);
         }
 

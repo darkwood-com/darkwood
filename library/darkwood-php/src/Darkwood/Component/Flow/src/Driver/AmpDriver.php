@@ -36,7 +36,7 @@ class AmpDriver implements DriverInterface
      * which the OS may end up to half the timeout late (macOS: 5 ms late for 10 ms); short idle
      * wakes keep timers within ~0.5 ms for ~2 % CPU (EXP-031: 10 ms gave 5 ms of lateness).
      */
-    private const IDLE_WAKE = 0.002;
+    private const float IDLE_WAKE = 0.002;
 
     private int $ticks = 0;
 

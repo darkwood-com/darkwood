@@ -12,6 +12,7 @@ use Flow\Exception\RuntimeException;
 use Flow\JobInterface;
 use React\EventLoop\Loop;
 use React\EventLoop\LoopInterface;
+use React\EventLoop\TimerInterface;
 use React\Promise\Deferred;
 use React\Promise\Promise;
 use RuntimeException as NativeRuntimeException;
@@ -36,7 +37,7 @@ class ReactDriver implements DriverInterface
      * which the OS may end up to half the timeout late (macOS: 5 ms late for 10 ms); short idle
      * wakes keep timers within ~0.5 ms for ~2 % CPU (EXP-031: 10 ms gave 5 ms of lateness).
      */
-    private const IDLE_WAKE = 0.002;
+    private const float IDLE_WAKE = 0.002;
 
     private int $ticks = 0;
 
@@ -176,7 +177,7 @@ class ReactDriver implements DriverInterface
         } finally {
             $finished = true;
             $this->wake = $previousWake;
-            if ($idleTimer !== null) {
+            if ($idleTimer instanceof TimerInterface) {
                 $this->eventLoop->cancelTimer($idleTimer);
             }
         }
