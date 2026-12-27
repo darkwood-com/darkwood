@@ -5,6 +5,7 @@ Versions from **1.3.0** onward follow the unified Darkwood release line
 
 ## Unreleased (next major)
 
+- `FiberDriver`: the idle sleep is capped at 20 ms instead of 200 ms. A strategy that waits for its own clock in its PULL listener (a receiver polled once a second) was served up to 200 ms late on each pull, and the lateness added up; idle CPU stays about 0.2 % of a core.
 - Require PHP 8.6 and add `PollDriver` for cooperative stream waits using native `Io\Poll`.
 - Document partial function application for pipeline stages and add an executable example.
 - Add `StreamSelectDriver`: Generator jobs + native `stream_select()` via yieldable `waitReadable()` / `waitWritable()` / `waitDelay()` (generic stream readiness — not an HTTP client; no Fibers)
@@ -12,6 +13,8 @@ Versions from **1.3.0** onward follow the unified Darkwood release line
 - Fix `FiberDriver` sub-second timers, monotonic deadlines, timer cancellation and immediate `defer()` results
 - Drain incomplete `BatchAsyncHandler` batches, including with `MaxIpStrategy`
 - Release active IPs and emit one completion POP when callbacks, error jobs or downstream listeners fail
+- `AmpDriver` and `ReactDriver` no longer keep a CPU core busy while jobs wait or only timers are pending: the loop reschedules itself when a job ends or a timer fires instead of on every pass (1 s of wait: 1.0 s → 0.02 s of CPU; timers stay within ~0.5 ms)
+- `FiberDriver` no longer keeps a CPU core busy while jobs wait in `delay()` or only timers are pending: the loop sleeps half of the time left and spins the last millisecond, so timers stay precise despite OS wake-up leeway (1 s of wait: 1.0 s → 0.002 s of CPU, lateness under 0.1 ms); `delay()` called outside a Fiber now sleeps instead of throwing `FiberError`
 - `TransportFlow::pull($interval, $batch)` tops the batch up once half of it has been acknowledged or rejected instead of waiting for the next tick: 40 messages of 20 ms with a batch of 4 went from 10 s to 1.3 s (InMemory and Doctrine/SQLite), for about one receiver read per two envelopes (one per four with a batch of 8). A batch of about twice the flow's capacity keeps every slot busy. `pull()` without a batch is unchanged
 - `TransportFlow::pull()` makes its first read after a random fraction of the interval: workers started together no longer read at the same instants (on SQLite, two workers without a batch delivered no more than one, because DoctrineReceiver returns nothing when it loses the lock: 14 → 30 messages in 15 s)
 - A pipeline that gives the same IP strategy (also when wrapped, as in `new MaxIpStrategy(2, $inner)`) or event dispatcher instance to two stages is refused with a `LogicException` when it is built: the stages shared one queue and pulled each other's IPs, which exhausted memory or never returned on Fiber and StreamSelect, and passed data to the wrong job on React

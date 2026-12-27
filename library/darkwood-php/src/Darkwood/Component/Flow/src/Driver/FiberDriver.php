@@ -18,6 +18,9 @@ use InvalidArgumentException;
 use Throwable;
 
 use function count;
+use function min;
+use function spl_object_id;
+use function usleep;
 
 /**
  * @template TArgs
@@ -30,11 +33,33 @@ class FiberDriver implements DriverInterface
     use DriverTrait;
 
     /**
+     * Longest idle sleep. A strategy may wait for its own clock in PULL (a receiver polled once a second), a
+     * deadline the loop does not know: each pull is then late by up to this value, and the lateness adds up
+     * (EXP-115). 20 ms keeps that lateness small for about 0.2 % of a core when idle (EXP-116).
+     */
+    private const MAX_SLEEP = 0.02;
+
+    /**
+     * The OS may wake a sleeper late by up to half the requested time (macOS timer leeway: 5 ms
+     * late for a 10 ms sleep), so the loop sleeps half of what remains and spins the last
+     * millisecond (EXP-031).
+     */
+    private const SPIN_BELOW = 0.001;
+
+    /**
      * @var array<mixed>
      */
     private array $ticks = [];
 
     private int $nextTickId = 0;
+
+    /**
+     * Deadline of each fiber parked in delay(), by fiber object id: the loop does not resume it
+     * earlier, and sleeps when every pending fiber is parked (EXP-028).
+     *
+     * @var array<int, float>
+     */
+    private array $wakeAt = [];
 
     public function async(Closure|JobInterface $callback): Closure
     {
@@ -135,6 +160,7 @@ class FiberDriver implements DriverInterface
         $fiberDatas = [];
         do {
             $now = $this->monotonicTime();
+            $admitted = false;
             foreach ($this->ticks as $id => [
                 'interval' => $interval,
                 'nextRun' => $nextRun,
@@ -164,6 +190,7 @@ class FiberDriver implements DriverInterface
                     }
 
                     foreach ($nextIps as $nextIp) {
+                        $admitted = true;
                         $event = $this->createAsyncEvent($stream, static function (Closure|JobInterface $job) use ($async): Closure {
                             return $async(false)($job);
                         }, static function (Closure|JobInterface $job) use ($defer): Closure {
@@ -177,6 +204,9 @@ class FiberDriver implements DriverInterface
             foreach ($fiberDatas as $i => $fiberData) { // @phpstan-ignore-line see https://github.com/phpstan/phpstan/issues/11468
                 try {
                     if (!$fiberData['fiber']->isTerminated() && $fiberData['fiber']->isSuspended()) {
+                        if (($this->wakeAt[spl_object_id($fiberData['fiber'])] ?? 0.0) > $now) {
+                            continue;
+                        }
                         $fiberData['fiber']->resume();
                     } else {
                         $data = $fiberData['fiber']->getReturn();
@@ -196,14 +226,36 @@ class FiberDriver implements DriverInterface
 
                 continue;
             }
+
+            if (!$admitted) {
+                $this->sleepUntilNextDeadline($fiberDatas);
+            }
         } while ($this->countIps($stream['dispatchers']) > 0 || count($this->ticks) > 0);
     }
 
     public function delay(float $seconds): void
     {
         $deadline = $this->monotonicTime() + $seconds;
-        while ($this->monotonicTime() < $deadline) {
-            Fiber::suspend();
+        $fiber = Fiber::getCurrent();
+        if ($fiber === null) {
+            while (($remaining = $deadline - $this->monotonicTime()) > 0) {
+                if ($remaining > self::SPIN_BELOW) {
+                    usleep((int) ($remaining / 2 * 1_000_000));
+                }
+            }
+
+            return;
+        }
+
+        $id = spl_object_id($fiber);
+        $this->wakeAt[$id] = $deadline;
+
+        try {
+            while ($this->monotonicTime() < $deadline) {
+                Fiber::suspend();
+            }
+        } finally {
+            unset($this->wakeAt[$id]);
         }
     }
 
@@ -229,6 +281,37 @@ class FiberDriver implements DriverInterface
             $cancelled = true;
             unset($this->ticks[$i]);
         };
+    }
+
+    /**
+     * Sleep until the nearest delay or tick deadline, only when every pending fiber is parked in
+     * delay(): a fiber suspended for another reason expects to be resumed on the next pass.
+     *
+     * @param array<mixed> $fiberDatas
+     */
+    private function sleepUntilNextDeadline(array $fiberDatas): void
+    {
+        $now = $this->monotonicTime();
+        $next = null;
+        foreach ($fiberDatas as $fiberData) {
+            $fiber = $fiberData['fiber'];
+            if ($fiber->isTerminated() || !$fiber->isSuspended()) {
+                return;
+            }
+            $wakeAt = $this->wakeAt[spl_object_id($fiber)] ?? null;
+            if ($wakeAt === null || $wakeAt <= $now) {
+                return;
+            }
+            $next = $next === null ? $wakeAt : min($next, $wakeAt);
+        }
+        foreach ($this->ticks as $tick) {
+            $next = $next === null ? $tick['nextRun'] : min($next, $tick['nextRun']);
+        }
+        if ($next === null || $next - $now <= self::SPIN_BELOW) {
+            return;
+        }
+
+        usleep((int) (min(($next - $now) / 2, self::MAX_SLEEP) * 1_000_000));
     }
 
     private function monotonicTime(): float

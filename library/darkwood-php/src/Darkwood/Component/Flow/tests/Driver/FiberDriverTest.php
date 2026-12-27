@@ -7,6 +7,12 @@ namespace Flow\Test\Driver;
 use Fiber;
 use Flow\Driver\FiberDriver;
 use Flow\DriverInterface;
+use Flow\Event;
+use Flow\Event\PoolEvent;
+use Flow\Event\PullEvent;
+use Flow\Flow\Flow;
+use Flow\Ip;
+use Flow\IpStrategyInterface;
 
 /**
  * @template T1
@@ -16,6 +22,8 @@ use Flow\DriverInterface;
  */
 class FiberDriverTest extends DriverTestCase
 {
+    use IdleCpuTrait;
+
     public function testDeferPreservesAnImmediateResolution(): void
     {
         $driver = new FiberDriver();
@@ -73,6 +81,71 @@ class FiberDriverTest extends DriverTestCase
         $elapsed = (hrtime(true) - $start) / 1_000_000_000;
         self::assertGreaterThanOrEqual(0.005, $elapsed);
         self::assertLessThan(0.2, $elapsed);
+    }
+
+    public function testWaitingDoesNotSpinTheProcessor(): void
+    {
+        self::assertWaitingDoesNotSpin(new FiberDriver());
+    }
+
+    public function testDelaysStayPreciseWhileTheLoopSleeps(): void
+    {
+        self::assertDelaysStayPrecise(new FiberDriver());
+    }
+
+    /**
+     * A strategy may wait for its own clock in PULL (flowvox polls a receiver once a second), a deadline the
+     * loop does not know. With a 200 ms idle sleep each such pull came up to 200 ms late, and the lateness
+     * added up (EXP-115, A-056); the idle sleep is now capped at 20 ms (EXP-116).
+     */
+    public function testAStrategyWaitingForItsOwnClockIsServedOnTime(): void
+    {
+        $driver = new FiberDriver();
+        $start = hrtime(true) / 1e9;
+        // Due 300 ms after the first pull: between two wake-ups of a 200 ms sleep, so a long sleep shows.
+        $strategy = new class implements IpStrategyInterface {
+            public bool $emitted = false;
+
+            private ?float $due = null;
+
+            public static function getSubscribedEvents(): array
+            {
+                return [Event::PULL => 'pull', Event::POOL => 'pool'];
+            }
+
+            /** @param PullEvent<mixed> $event */
+            public function pull(PullEvent $event): void
+            {
+                $this->due ??= hrtime(true) / 1e9 + 0.3;
+                if (!$this->emitted && hrtime(true) / 1e9 >= $this->due) {
+                    $this->emitted = true;
+                    $event->addIp(new Ip($this->due));
+                }
+            }
+
+            /** @param PoolEvent<mixed> $event */
+            public function pool(PoolEvent $event): void
+            {
+                if (!$this->emitted) {
+                    $event->addIps([new Ip()]);
+                }
+            }
+        };
+        $lateness = null;
+        $flow = new Flow(static function (float $due) use (&$lateness): void {
+            $lateness = hrtime(true) / 1e9 - $due;
+        }, null, $strategy, null, null, $driver);
+        // One timer, as in a worker: its 1 s deadline is the only one the loop knows.
+        $cancel = null;
+        $cancel = $driver->tick(1.0, static function () use (&$lateness, &$cancel, $start): void {
+            if ($lateness !== null || hrtime(true) / 1e9 > $start + 5.0) {
+                $cancel();
+            }
+        });
+        $flow->await();
+
+        self::assertNotNull($lateness);
+        self::assertLessThan(0.06, $lateness);
     }
 
     /**
