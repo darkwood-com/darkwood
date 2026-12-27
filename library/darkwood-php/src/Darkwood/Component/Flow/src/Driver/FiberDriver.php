@@ -129,7 +129,7 @@ class FiberDriver implements DriverInterface
         $defer = static function ($isTick) use (&$fiberDatas): Closure {
             return static function (Closure|JobInterface $job) use ($isTick, &$fiberDatas): Closure {
                 return static function (Closure $next) use ($isTick, $job, &$fiberDatas): void {
-                    $fiber = new Fiber(static function () use ($isTick, $job, $next) {
+                    $fiber = new Fiber(static function () use ($isTick, $job, $next): void {
                         try {
                             $job(static function ($return) use ($isTick, $next): void {
                                 if ($isTick === false) {
@@ -139,7 +139,10 @@ class FiberDriver implements DriverInterface
                                 $fn($next);
                             });
                         } catch (Throwable $exception) {
-                            return new RuntimeException($exception->getMessage(), $exception->getCode(), $exception);
+                            // Complete the IP with the error value, otherwise it never ends and await() waits forever (EXP-077).
+                            if ($isTick === false) {
+                                $next(new RuntimeException($exception->getMessage(), $exception->getCode(), $exception));
+                            }
                         }
                     });
 

@@ -9,6 +9,7 @@ use Flow\Event;
 use Flow\Event\AsyncEvent;
 use Flow\Event\PoolEvent;
 use Flow\Exception\LogicException;
+use Flow\Exception\RuntimeException;
 use Flow\IpPool;
 
 /**
@@ -48,8 +49,8 @@ final readonly class DeferAsyncHandler implements AsyncHandlerInterface
                 return;
             }
 
-            [$data] = $result;
-            $event->getCallback()($data);
+            // A failing deferred callback gives an error value: pass it on like any job error (EXP-076).
+            $event->getCallback()($result instanceof RuntimeException ? $result : $result[0]);
         };
 
         $event->execute(static function () use ($job, $ip, $event, $complete): void {

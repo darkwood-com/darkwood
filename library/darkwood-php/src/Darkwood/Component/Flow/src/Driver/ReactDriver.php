@@ -184,7 +184,15 @@ class ReactDriver implements DriverInterface
 
     public function delay(float $seconds): void
     {
-        delay($seconds);
+        // The loop wakes about 0.5 ms late (macOS timer leeway): wait until 1 ms before the
+        // deadline, then yield to the loop until it passes, so other jobs keep running (EXP-062; margin from EXP-064).
+        $deadline = hrtime(true) / 1_000_000_000 + $seconds;
+        if ($seconds > 0.001) {
+            delay($seconds - 0.001);
+        }
+        while (hrtime(true) / 1_000_000_000 < $deadline) {
+            delay(0);
+        }
     }
 
     public function tick($interval, Closure $callback): Closure

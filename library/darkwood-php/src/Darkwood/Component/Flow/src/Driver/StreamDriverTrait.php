@@ -427,6 +427,17 @@ trait StreamDriverTrait
         }
     }
 
+    private function hasCompletedTask(): bool
+    {
+        foreach ($this->tasks as $task) {
+            if ($task['done']) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** @param array<mixed> $stream */
     private function resumeStreamWaits(array $stream): void
     {
@@ -443,6 +454,12 @@ trait StreamDriverTrait
             $timeoutSeconds = min($timeoutSeconds ?? $remaining, $remaining);
         }
 
+        if ($timeoutSeconds !== null) {
+            // macOS wakes sleepers late (about 0.5 ms at best, several ms for longer sleeps): sleep half
+            // the time left and poll without sleeping in the last millisecond, as FiberDriver does (EXP-061).
+            $timeoutSeconds = $timeoutSeconds <= 0.001 ? 0.0 : $timeoutSeconds / 2;
+        }
+
         $hasRunnableTasks = count($this->tasks) > count($this->streamWaits) + count($this->delayWaits);
         $hasQueuedIps = $this->countIps($stream['dispatchers']) > count($this->tasks);
         if ($hasRunnableTasks || $hasQueuedIps) {
@@ -450,7 +467,8 @@ trait StreamDriverTrait
             $timeoutSeconds = min($timeoutSeconds ?? $slice, $slice);
         }
 
-        if ($this->admissibleLeft) {
+        if ($this->admissibleLeft || $this->hasCompletedTask()) {
+            // Completed tasks are collected right after this call: sleeping first only delays them (EXP-060).
             $timeoutSeconds = 0.0;
         }
 

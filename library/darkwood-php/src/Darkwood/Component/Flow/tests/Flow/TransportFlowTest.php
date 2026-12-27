@@ -19,8 +19,8 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 use Throwable;
-use function count;
 
+use function count;
 
 /**
  * @template T1
@@ -31,44 +31,59 @@ class TransportFlowTest extends TestCase
     use FlowTrait;
 
     /**
+     * EXP-074: re-enabled (it was skipped as "temporarily disabled"). As written it could only hang:
+     * its jobs expected the message while TransportFlow emits envelopes, its stop step came after
+     * TransportFlow's own void step, and a no-op error job hid both TypeErrors (EXP-072, EXP-073).
+     * Failures now end the pull and fail the test instead of keeping the loop alive.
+     *
      * @param DriverInterface<T1,T2> $driver
      * @param array<mixed>           $jobs
      */
     #[DataProvider('provideJobsCases')]
-    public function testJobs(DriverInterface $driver, array $jobs, int $resultNumber)
+    public function testJobs(DriverInterface $driver, array $jobs, int $resultNumber): void
     {
-        self::markTestSkipped('Transport flow test is temporarily disabled.');
+        $errors = [];
+        $seen = [];
+        /** @var Closure(): void $stop replaced once the pull is started */
+        $stop = static function (): void {};
+        $flow = null;
+        foreach ($jobs as [$job, $ipStrategy]) {
+            $step = new Flow($job, static function (Throwable $error) use (&$errors, &$stop): void {
+                $errors[] = $error;
+                $stop();
+            }, $ipStrategy, null, null, $driver);
+            $flow = $flow === null ? $step : $flow->fn($step);
+        }
+        self::assertInstanceOf(Flow::class, $flow);
+        $flow->fn(static function (Envelope $envelope) use (&$seen, &$stop): Envelope {
+            $message = $envelope->getMessage();
+            self::assertInstanceOf(ArrayObject::class, $message);
+            $seen[] = $message['number'];
+            $stop();
 
-        /*$flow = array_reduce(
-            array_map(static function ($args) use ($driver) {
-                [$job, $ipStrategy] = $args;
-
-                return new Flow($job, static function () {}, $ipStrategy, null, null, $driver);
-            }, $jobs),
-            static fn ($flow, $flowIt) => $flow ? $flow->fn($flowIt) : $flowIt
-        );
-        $flow->fn(static function (ArrayObject $data) use ($resultNumber) {
-            self::assertSame(ArrayObject::class, $data::class);
-            self::assertSame($resultNumber, $data['number']);
-
-            return $data;
+            return $envelope;
         });
 
-        $producerTransport = new InMemoryTransport();
-        $consumerTransport = new InMemoryTransport();
-        $transportFlow = new TransportFlow($flow, $producerTransport, $consumerTransport, $driver);
-        $cancel = $transportFlow->pull(1);
-
-        $envelope = new Envelope(new ArrayObject(['number' => 0]));
-        $producerTransport->send($envelope);
-
-        $flow->fn(static function (ArrayObject $data) use ($cancel) {
-            $cancel();
-
-            return $data;
+        $producer = new InMemoryTransport();
+        $consumer = new InMemoryTransport();
+        $transport = new TransportFlow($flow, $producer, $consumer, $driver);
+        $cancelPull = $transport->pull(1);
+        $cancelGuard = $driver->tick(5, static function () use (&$stop, &$errors): void {
+            $errors[] = new DomainException('no envelope reached the end of the flow within 5 s');
+            $stop();
         });
+        $stop = static function () use ($cancelPull, &$cancelGuard): void {
+            $cancelPull();
+            $cancelGuard();
+        };
+        $producer->send(new Envelope(new ArrayObject(['number' => 0])));
 
-        $flow->await();*/
+        $transport->await();
+
+        self::assertSame([], array_map(static fn (Throwable $e): string => ($e->getPrevious() ?? $e)->getMessage(), $errors));
+        self::assertSame([$resultNumber], $seen);
+        self::assertCount(1, $consumer->getSent());
+        self::assertCount(1, $producer->getAcknowledged());
     }
 
     /**
@@ -77,16 +92,16 @@ class TransportFlowTest extends TestCase
     public static function provideJobsCases(): iterable
     {
         return self::matrix(static fn (DriverInterface $driver, $strategyBuilder) => [
-            'job' => [[[static function (ArrayObject $data) {
-                $data['number'] = 1;
+            'job' => [[[static function (Envelope $envelope): Envelope {
+                $envelope->getMessage()['number'] = 1;
 
-                return $data;
+                return $envelope;
             }, $strategyBuilder()]], 1],
-            'asyncJob' => [[[static function (ArrayObject $data) use ($driver) {
+            'asyncJob' => [[[static function (Envelope $envelope) use ($driver): Envelope {
                 $driver->delay(1 / 1000);
-                $data['number'] = 5;
+                $envelope->getMessage()['number'] = 5;
 
-                return $data;
+                return $envelope;
             }, $strategyBuilder()]], 5],
         ]);
     }
