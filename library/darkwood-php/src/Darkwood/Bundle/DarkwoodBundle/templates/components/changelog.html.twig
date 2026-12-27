@@ -1,26 +1,61 @@
-<section class="section container-fluid">
-    <div class="row">
-        <div class="col-md-12">
-            <h3>{{ heading|default({fr: 'Nouveautés', en: 'Changelog', de: 'Änderungen'}[app.request.locale]|default('Changelog')) }}</h3>
-            <ul class="timeline">
+{% set lang = app.request.locale|split('_')|first %}
+{% set t = {
+    fr: ['Journal des versions', 'Dernière version', 'Publication', 'Comparer', 'Aucune version disponible.', 'Copier', 'Copié', 'Copiez la sélection', 'Versions'],
+    de: ['Änderungsprotokoll', 'Aktuelle Version', 'Veröffentlichung', 'Vergleichen', 'Keine Version verfügbar.', 'Kopieren', 'Kopiert', 'Auswahl kopieren', 'Versionen'],
+    en: ['Changelog', 'Latest release', 'Release', 'Compare', 'No releases available.', 'Copy', 'Copied', 'Copy selection', 'Versions'],
+} %}
+{% set text = t[lang]|default(t.en) %}
+<style>{{ source('@Darkwood/components/changelog.css')|raw }}</style>
+<section class="dw-log">
+    <h1 class="dw-log-title">{{ heading|default(text[0]) }}</h1>
+    {% if releases is empty %}
+        <p role="status">{{ text[4] }}</p>
+    {% else %}
+        <div class="dw-log-grid">
+            <nav aria-label="{{ text[8] }}">
+                <strong>{{ text[8] }} · {{ releases|length }}</strong>
+                <div class="dw-log-index">
+                    {% for item in releases %}
+                        <a href="#{{ item.tag }}">{{ item.tag }}</a>
+                    {% endfor %}
+                </div>
+            </nav>
+            <div>
                 {% for item in releases %}
-                    <li>
-                        {% if item.url|default(null) %}
-                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.tag }}</a>
-                        {% else %}
-                            {{ item.tag }}
-                        {% endif %}
-                        {% if item.date|default(null) %}
-                            <time class="float-end" datetime="{{ item.date|date('Y-m-d') }}">{{ item.date|date(app.request.locale == 'en' ? 'F jS Y' : (app.request.locale == 'de' ? 'd.m.Y' : 'd/m/Y')) }}</time>
-                        {% endif %}
-                        {% if item.compare|default(null) %}
-                            <a href="{{ item.compare }}" target="_blank" rel="noopener noreferrer">{{ {fr: 'Comparer', de: 'Vergleichen'}[app.request.locale]|default('Compare') }}</a>
-                        {% endif %}
-                        <p>{{ item.label|nl2br }}</p>
-                        <hr>
-                    </li>
+                    <article id="{{ item.tag }}" tabindex="-1">
+                        <div class="dw-log-meta">
+                            <h2><a href="#{{ item.tag }}">{{ item.tag }} #</a></h2>
+                            {% if loop.first %}<mark>{{ text[1] }}</mark>{% endif %}
+                            {% if item.date|default(null) %}
+                                <time datetime="{{ item.date|date('Y-m-d') }}">{{ item.date|date(lang == 'en' ? 'M j, Y' : (lang == 'de' ? 'd.m.Y' : 'd/m/Y')) }}</time>
+                            {% endif %}
+                        </div>
+                        {% for part in item.label|split('```') %}
+                            {% if loop.index is odd %}
+                                {% for line in part|trim|split("\n") %}
+                                    {% if line starts with '##' %}
+                                        <h3>{{ line|trim('# ') }}</h3>
+                                    {% elseif line|trim %}
+                                        <p class="dw-log-notes">{{ line }}</p>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                <pre><code>{{ part|split("\n")|slice(1)|join("\n")|trim }}</code></pre>
+                                <button type="button" hidden data-copy="{{ text[6] }}" data-manual="{{ text[7] }}">{{ text[5] }}</button>
+                                <span role="status"></span>
+                            {% endif %}
+                        {% endfor %}
+                        <div class="dw-log-meta">
+                            {% for url in [item.url|default(''), item.compare|default('')] %}
+                                {% if url starts with 'https://github.com/darkwood-com/darkwood/' %}
+                                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ loop.first ? text[2] : text[3] }} ↗</a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </article>
                 {% endfor %}
-            </ul>
+            </div>
         </div>
-    </div>
+    {% endif %}
 </section>
+<script>{{ source('@Darkwood/components/changelog.js')|raw }}</script>

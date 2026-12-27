@@ -1,0 +1,21 @@
+.dw-log{max-width:68rem;margin:clamp(2rem,6vw,5rem) auto;padding:0 clamp(1rem,3vw,2rem);line-height:1.6;overflow-wrap:anywhere;--rule:color-mix(in srgb,currentColor 22%,transparent);--wash:color-mix(in srgb,currentColor 6%,transparent)}
+.dw-log .dw-log-title{font:inherit;font-weight:750;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 1.5rem;color:inherit}
+.dw-log .dw-log-index{display:flex;flex-wrap:wrap;gap:.45rem;max-height:14rem;overflow:auto;padding:.45rem}
+.dw-log :is(a,button){color:inherit;text-underline-offset:.2em}
+.dw-log .dw-log-index a,.dw-log button,.dw-log mark{display:inline-flex;align-items:center;font:600 .9rem/1.35 system-ui;padding:.58rem .8rem;border:1px solid var(--rule);border-radius:.5rem;background:transparent;color:inherit;text-decoration:none}
+.dw-log .dw-log-index :is(a:hover,[aria-current]),.dw-log button:hover,.dw-log mark{background:var(--wash);border-color:currentColor}
+.dw-log :is(a,button,article):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.dw-log-grid{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:clamp(1rem,4vw,4rem)}
+.dw-log-grid>nav{position:sticky;top:7rem;align-self:start}
+.dw-log article{scroll-margin-top:8rem;border-top:1px solid var(--rule);padding:1.8rem 0 2.4rem}
+.dw-log article:first-child,.dw-log article:target{border-top:3px solid currentColor}
+.dw-log .dw-log-meta,.dw-log footer.dw-log-links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:none;padding:0;margin:0}
+.dw-log .dw-log-meta h2{color:inherit;font:700 clamp(1.4rem,3vw,2rem)/1.2 system-ui;margin:0}
+.dw-log .dw-log-meta h2 a{text-decoration:none}
+.dw-log .dw-log-meta h2 a:hover{text-decoration:underline}
+.dw-log .dw-log-meta time{font-variant-numeric:tabular-nums;margin-inline-start:auto}
+.dw-log .dw-log-notes{margin:1.35rem 0;white-space:pre-wrap;max-width:70ch}
+.dw-log pre{white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;background:var(--wash);padding:1rem;border-radius:.5rem}
+.dw-log pre code{color:inherit;background:none;white-space:inherit}
+.dw-log [hidden]{display:none}
+@media(max-width:48rem){.dw-log-grid{display:block}.dw-log-grid>nav{position:static;margin-bottom:1rem}.dw-log .dw-log-index{max-height:8rem}.dw-log .dw-log-meta time{margin:0}}
