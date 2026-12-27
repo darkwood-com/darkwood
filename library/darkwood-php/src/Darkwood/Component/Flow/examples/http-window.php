@@ -9,13 +9,19 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-require getenv('FLOW_AUTOLOAD') ?: dirname(__DIR__).'/vendor/autoload.php';
+require getenv('FLOW_AUTOLOAD') ?: dirname(__DIR__) . '/vendor/autoload.php';
 
 // Inject one shared HttpClient for trusted URLs in an application.
+/**
+ * @param list<string> $urls
+ *
+ * @return Generator<int, string>
+ */
 function readWindow(HttpClientInterface $client, array $urls, int $width): Generator
 {
     foreach (array_chunk($urls, $width, true) as $window) {
         $pending = [];
+
         try {
             foreach ($window as $key => $url) {
                 $pending[$key] = $client->request('GET', $url, [
@@ -26,14 +32,14 @@ function readWindow(HttpClientInterface $client, array $urls, int $width): Gener
             foreach ($client->stream($pending) as $response => $chunk) {
                 $key = $response->getInfo('user_data');
                 if ($chunk->isTimeout()) {
-                    throw new RuntimeException("Idle timeout for request $key");
+                    throw new RuntimeException("Idle timeout for request {$key}");
                 }
                 if ($chunk->isFirst() && 200 !== $response->getStatusCode()) {
-                    throw new RuntimeException("Unexpected HTTP status for request $key");
+                    throw new RuntimeException("Unexpected HTTP status for request {$key}");
                 }
-                $bodies[$key] = ($bodies[$key] ?? '').$chunk->getContent();
+                $bodies[$key] = ($bodies[$key] ?? '') . $chunk->getContent();
                 if (strlen($bodies[$key]) > 65536) {
-                    throw new LengthException("Response $key too large");
+                    throw new LengthException("Response {$key} too large");
                 }
                 if ($chunk->isLast()) {
                     unset($pending[$key]);
@@ -57,6 +63,7 @@ $pipeline = (new FlowFactory())->create(static function () use (&$totals) {
         $totals[$quote[0]] = $quote[1] * 2;
     };
 });
+
 try {
     foreach (readWindow($client, array_fill(0, 7, 'https://example.invalid/quote'), 3) as $id => $body) {
         $pipeline(new Ip([$id, $body]));
