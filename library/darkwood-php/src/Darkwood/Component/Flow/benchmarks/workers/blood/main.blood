@@ -1,0 +1,36 @@
+namespace flowworker
+
+@derive(std.Json)
+struct Request { v: u64, id: u64, op: str, data: u64 }
+
+fn cpu(n: u64) -> u64 {
+    let x: u64 = 1
+    for _ in 0..n {
+        x = (x * 48271 + 17) % 1000000007
+    }
+    x
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let input = std.bytes.Bytes.new()
+    let line = std.bytes.Bytes.new()
+    while std.sys.Stdio.read_in(mut input)? > 0 {
+        for byte in input.view_of() {
+            if byte == 10 {
+                let req = std.json.decode<Request>(line.to_str()?)?
+                if req.v != 1 || req.op != "cpu" || req.data > 100000000 { return }
+                let result = cpu(req.data)
+                let id = req.id
+                std.sys.Stdio.write_out("{\"v\":1,\"id\":$id,\"result\":$result,\"error\":null}\n")?
+                line.clear()
+            } else {
+                if line.len() >= 4096 { return }
+                line.push_byte(byte)
+            }
+        }
+        input.clear()
+    }
+}
+
+test "seed" { assert cpu(1) == 48288 }
+test "benchmark" { assert cpu(500000) == 886924435 }

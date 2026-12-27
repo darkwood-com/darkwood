@@ -1,0 +1,5 @@
+Package {
+    name: "flowworker"
+    version: "0.1.0"
+    entry: "flowworker.main"
+}
