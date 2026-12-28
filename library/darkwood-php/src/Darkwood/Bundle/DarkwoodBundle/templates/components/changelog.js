@@ -58,6 +58,13 @@
     window.addEventListener('resize', invalidate);
     window.addEventListener('scroll', schedule, {passive:true});
     window.addEventListener('pageshow', invalidate);
+    // Flow translates the static page after the browser has aligned its fragment.
+    new MutationObserver(() => {
+        const target = articles[active];
+        if (target?.matches(':target')) {
+            target.scrollIntoView({block: 'start', behavior: 'instant'});
+        }
+    }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
     window.addEventListener('hashchange', () => {
         // History restoration can return to the focused link instead of the release.
         const target = document.getElementById(location.hash.slice(1));
