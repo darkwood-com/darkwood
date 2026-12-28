@@ -1,0 +1,21 @@
+{{ $copy := (readFile "static/languages.json" | transform.Unmarshal).en }}
+<section id="benchmarks">
+  <div>
+    <small>Flow · FiberDriver</small>
+    <h2 data-dw-text="results">{{ $copy.results }}</h2>
+    <p data-dw-text="method">{{ $copy.method }}</p>
+    <a href="/pipelines.csv" data-dw-text="full">{{ $copy.full }}</a> · <a href="/pipeline.php.txt">PHP ↗</a>
+  </div>
+  <div class="lab-demo">
+    {{ range hugo.Data.timings }}
+      {{ if .isolated }}<hr><small data-dw-text="isolated">{{ $copy.isolated }}</small>{{ end }}
+      <h3>{{ .title }}</h3>
+      {{ range .bars }}
+        <div class="lab-bar">
+          <a href="https://github.com/darkwood-com/darkwood-php-component-flow/commit/{{ .rev }}">{{ .rev }}</a>
+          <span style="width:{{ .width }}%"></span><strong>{{ printf "%.2f" (float .ms) }} ms</strong>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

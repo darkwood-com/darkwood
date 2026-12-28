@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Linear  \u00b7 1000",
+    "isolated": false,
+    "bars": [
+      {
+        "rev": "6792858",
+        "ms": 8.81,
+        "width": 100.0
+      },
+      {
+        "rev": "d865717",
+        "ms": 8.33,
+        "width": 94.55
+      }
+    ]
+  },
+  {
+    "title": "Burst 16 \u00b7 1000",
+    "isolated": false,
+    "bars": [
+      {
+        "rev": "6792858",
+        "ms": 8.08,
+        "width": 99.88
+      },
+      {
+        "rev": "d865717",
+        "ms": 8.09,
+        "width": 100.0
+      }
+    ]
+  },
+  {
+    "title": "Linear  \u00b7 100000",
+    "isolated": false,
+    "bars": [
+      {
+        "rev": "6792858",
+        "ms": 1267.88,
+        "width": 100.0
+      },
+      {
+        "rev": "d865717",
+        "ms": 1259.62,
+        "width": 99.35
+      }
+    ]
+  },
+  {
+    "title": "Burst 4 \u00b7 100000",
+    "isolated": false,
+    "bars": [
+      {
+        "rev": "6792858",
+        "ms": 1042.6,
+        "width": 90.67
+      },
+      {
+        "rev": "d865717",
+        "ms": 1149.92,
+        "width": 100.0
+      }
+    ]
+  },
+  {
+    "title": "Burst 4 \u00b7 100000",
+    "isolated": true,
+    "bars": [
+      {
+        "rev": "6792858",
+        "ms": 640.37,
+        "width": 100.0
+      },
+      {
+        "rev": "d865717",
+        "ms": 622.89,
+        "width": 97.27
+      }
+    ]
+  }
+]

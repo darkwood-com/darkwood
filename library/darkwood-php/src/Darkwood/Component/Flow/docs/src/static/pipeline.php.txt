@@ -1,0 +1,34 @@
+<?php
+// php pipeline.php /path/to/installed/flow Burst 100000 4 1
+// Linear 1000 0 3 or Burst 1000 16 3: retain the last line. Warm-up: 50 inputs.
+use Flow\Ip;
+use Flow\Flow\Flow;
+use Flow\IpStrategy\{BurstIpStrategy as B,MaxIpStrategy as M,LinearIpStrategy as L};
+use Flow\Event\{PushEvent,PullEvent,PopEvent};
+[, $root,$mode,$n,$c,$repeat]=$argv;
+require $root.'/vendor/autoload.php';
+$n=(int)$n;$c=(int)$c;
+for($r=-1;$r<$repeat;++$r){
+ gc_collect_cycles();memory_reset_peak_usage();
+ $s=match($mode){'Max'=>new M($c),'Nested'=>new M($c,new B($c)),'Linear'=>new L,default=>new B($c)};
+ $m=$r<0?50:$n;$count=$err=0;$lat=[];
+ $f=new Flow(static function($x)use(&$count,&$lat,$mode){
+   if($count%100===0)$lat[]=hrtime(true)-$x;
+   ++$count;if($mode=='Error')throw new DomainException('failure');
+ },static function($e)use(&$err){++$err;},$s);
+ $t=hrtime(true);
+ if($mode==='Pair'){
+ for($i=0;$i<$m;++$i){
+  $s->push(new PushEvent(new Ip($i)));$s->pull($ev=new PullEvent());
+  foreach($ev->getIps() as $ip){++$count;$s->completed(new PopEvent($ip));}
+ }
+ }else{
+ for($i=0;$i<$m;++$i)$f(new Ip(hrtime(true)));
+ $f->await();
+ }
+ $ms=(hrtime(true)-$t)/1e6;$peak=memory_get_peak_usage();
+ if($count!==$m||$err!==($mode==='Error'?$m:0))throw new Exception('invalid');
+ sort($lat);$p95=$lat?($lat[(int)floor((count($lat)-1)*.95)]/1e6):null;
+ if($r>=0) echo json_encode(compact('mode','n','c','r','ms','peak','p95','count','err'))."\n";
+ unset($f,$s);
+}
