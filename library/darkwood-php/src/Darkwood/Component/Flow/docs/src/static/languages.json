@@ -49,9 +49,12 @@
     "bridge": "Where does the queue end?",
     "integration": "Messenger owns acknowledgements and retries. Keep handlers idempotent. In Laravel, the CountJob example separates dispatch from execution by the worker.",
     "results": "How long does a pipeline take?",
-    "method": "Mac · PHP 8.6.1 · 2026-12-27 UTC · dev-main. Median wall time for enqueue and await, in ms. Shorter is faster. Nine runs in rotating order, then 16 separate alternating pairs on Burst 4. Local results vary with load.",
+    "method": "Mac · PHP 8.6.1 · 2026-12-27 · dev-main. Median wall time for enqueue and await, in ms. Shorter is faster. Nine runs in rotating order, then 16 separate alternating pairs on Burst 4. Local results vary with load.",
     "full": "Full results (CSV)",
-    "isolated": "Separate run"
+    "isolated": "Separate run",
+    "compare": "Compare",
+    "stable": "Stable",
+    "checksums": "Checksums"
   },
   "fr": {
     "changelog": "Journal des versions",
@@ -103,9 +106,12 @@
     "bridge": "Où s’arrête la file ?",
     "integration": "Messenger gère les acquittements et les nouvelles tentatives. Gardez les traitements idempotents. Avec Laravel, l’exemple CountJob distingue l’envoi de l’exécution par le worker.",
     "results": "Combien de temps prend un pipeline ?",
-    "method": "Mac · PHP 8.6.1 · 27/12/2026 UTC · dev-main. Temps médian en ms pour soumettre puis attendre les résultats. Plus court est préférable. Neuf passages en ordre tournant, puis 16 paires alternées à part sur Burst 4. La charge du Mac influe sur ces résultats.",
+    "method": "Mac · PHP 8.6.1 · 27/12/2026 · dev-main. Temps médian en ms pour soumettre puis attendre les résultats. Plus court est préférable. Neuf passages en ordre tournant, puis 16 paires alternées à part sur Burst 4. La charge du Mac influe sur ces résultats.",
     "full": "Résultats complets (CSV)",
-    "isolated": "Campagne isolée"
+    "isolated": "Campagne isolée",
+    "compare": "Comparer",
+    "stable": "Stable",
+    "checksums": "Empreintes"
   },
   "de": {
     "changelog": "Änderungsprotokoll",
@@ -157,8 +163,11 @@
     "bridge": "Wo endet die Warteschlange?",
     "integration": "Messenger verwaltet Bestätigungen und Wiederholungen. Handler sollten idempotent sein. In Laravel trennt das CountJob-Beispiel den Versand von der Ausführung im Worker.",
     "results": "Wie lange läuft eine Pipeline?",
-    "method": "Mac · PHP 8.6.1 · 27.12.2026 UTC · dev-main. Median in ms für Einreihung und Warten. Kürzer ist besser. Neun Läufe in wechselnder Reihenfolge, danach 16 separate Wechselpaare für Burst 4. Die Last beeinflusst die Messungen.",
+    "method": "Mac · PHP 8.6.1 · 27.12.2026 · dev-main. Median in ms für Einreihung und Warten. Kürzer ist besser. Neun Läufe in wechselnder Reihenfolge, danach 16 separate Wechselpaare für Burst 4. Die Last beeinflusst die Messungen.",
     "full": "Alle Ergebnisse (CSV)",
-    "isolated": "Separate Messung"
+    "isolated": "Separate Messung",
+    "compare": "Vergleichen",
+    "stable": "Stabil",
+    "checksums": "Prüfsummen"
   }
 }

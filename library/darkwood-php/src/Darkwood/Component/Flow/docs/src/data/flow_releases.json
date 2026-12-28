@@ -2,161 +2,244 @@
   {
     "tag": "v8.2.2",
     "date": "2026-12-19",
-    "label": "- ✨ Extend the collection of runnable Flow examples with routing, scheduling and batch processing scenarios\n- 🚀 Modernize asynchronous handlers and refresh the documentation build"
+    "commit": "9d0ee49b311a8d2ae7429d1d3c0b5c657e077715",
+    "label": "- ✨ Extend the collection of runnable Flow examples with routing, scheduling and batch processing scenarios\n- 🚀 Modernize asynchronous handlers and refresh the documentation build",
+    "compatibility": "PHP ^8.6 · symfony/http-kernel 8.2.*",
+    "previous": "v8.2.1"
   },
   {
     "tag": "v8.2.1",
     "date": "2026-12-14",
-    "label": "- ✨ Add a PollDriver for cooperative jobs using PHP’s native descriptor polling\n- ♻️ Share stream scheduling logic between the polling and stream_select drivers\n- 🐘 Require PHP 8.6 and target Symfony 8.2 components\n- 📦 Refresh the documentation dependency lockfile"
+    "commit": "f9bb694894a5d11b1bfa05e5080005ac3f2faf07",
+    "label": "- ✨ Add a PollDriver for cooperative jobs using PHP’s native descriptor polling\n- ♻️ Share stream scheduling logic between the polling and stream_select drivers\n- 🐘 Require PHP 8.6 and target Symfony 8.2 components\n- 📦 Refresh the documentation dependency lockfile",
+    "compatibility": "PHP ^8.6 · symfony/http-kernel 8.2.*"
   },
   {
     "tag": "v8.2.0",
     "date": "2026-11-29",
-    "label": "This maintenance release aligns Flow's stable version number with the Darkwood PHP 8.2 release series. It points to the same source commit as v8.1.12 and contains no code or dependency changes.\n\nFlow v8.2.0 supports PHP 8.5 and has been validated with Symfony 8.2. MediaBundle's existing Flow constraint already accepts this release. The development line on `main` requires PHP 8.6 and is reserved for the next major release."
+    "commit": "6ac47fa34c5e1d4428fb5b66d581758ddeecb555",
+    "label": "This maintenance release aligns Flow's stable version number with the Darkwood PHP 8.2 release series. It points to the same source commit as v8.1.12 and contains no code or dependency changes.\n\nFlow v8.2.0 supports PHP 8.5 and has been validated with Symfony 8.2. MediaBundle's existing Flow constraint already accepts this release. The development line on `main` requires PHP 8.6 and is reserved for the next major release.",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.6"
   },
   {
     "tag": "v8.1.6",
     "date": "2026-09-01",
-    "label": ""
+    "commit": "f3102a75850040da4cba89b09b01af96cb912c1c",
+    "label": "",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.5"
   },
   {
     "tag": "v8.1.5",
     "date": "2026-08-27",
-    "label": ""
+    "commit": "75df5c86dcb883ee83c227f91fdc0ccd3556e3fa",
+    "label": "",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.3"
   },
   {
     "tag": "v8.1.3",
     "date": "2026-07-30",
-    "label": ""
+    "commit": "67c8f5ad59c163cc49da4218f5eb612815bfd757",
+    "label": "",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.2"
   },
   {
     "tag": "v8.1.2",
     "date": "2026-07-29",
-    "label": ""
+    "commit": "eac760077619199786c1109cf3d32b832905492e",
+    "label": "",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.1"
   },
   {
     "tag": "v8.1.1",
     "date": "2026-06-28",
-    "label": "* v8.1.1 (2026-06-28)\n\n * :arrow_up: to symfony v8.1.1\n * :arrow_up: upgrade symfony/flex, symfony/ai, php-cs-fixer, rector, phpstan, and phpunit\n * :sparkles: [Flow] Add TrueAsyncDriver"
+    "commit": "1ca2c025c7813bf2c7632fc343826c6031cde6f9",
+    "label": "* v8.1.1 (2026-06-28)\n\n * :arrow_up: to symfony v8.1.1\n * :arrow_up: upgrade symfony/flex, symfony/ai, php-cs-fixer, rector, phpstan, and phpunit\n * :sparkles: [Flow] Add TrueAsyncDriver",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.1.0"
   },
   {
     "tag": "v8.1.0",
     "date": "2026-06-07",
-    "label": "* v8.1.0 (2026-06-07)\n\n * :arrow_up: to symfony v8.1.0\n * :sparkles: add rector to tools"
+    "commit": "201b9fa54d7d4fb1d58e0fdc61faa720455c2035",
+    "label": "* v8.1.0 (2026-06-07)\n\n * :arrow_up: to symfony v8.1.0\n * :sparkles: add rector to tools",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.1",
+    "previous": "v8.0.13"
   },
   {
     "tag": "v8.0.13",
     "date": "2026-05-27",
-    "label": "* v8.0.13 (2026-05-28)\n\n * :arrow_up: to symfony v8.0.13\n * :sparkles: Move monorepo packages under `src/Darkwood/`\n * :fire: Cleanup"
+    "commit": "bdc2bf6c92882d76c57812d82bb73c15db269e61",
+    "label": "* v8.0.13 (2026-05-28)\n\n * :arrow_up: to symfony v8.0.13\n * :sparkles: Move monorepo packages under `src/Darkwood/`\n * :fire: Cleanup",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.0"
   },
   {
     "tag": "v1.3.0",
     "date": "2026-05-21",
-    "label": "* 1.3.0 (2026-05-21)\n\n * feature Introduce unified global versioning for all Darkwood packages (monorepo + satellites)\n * feature Add root `composer.json` meta-package `darkwood/darkwood` with `replace` aliases\n * feature Add release tooling (`scripts/splitsh-run.sh`, `scripts/release.sh`) and `RELEASING.md`\n * feature Add monorepo CI matrix (Fabbot, PHP CS Fixer, PHPStan, PHPUnit per package)\n * feature Add `splitsh.json` and subtree split workflow to satellite repositories\n * feature [Navi] Migrate from MySQL to PostgreSQL\n * feature [Navi] Add Castor-based QA tools and Nix environment for PHP 8.5\n * feature [Navi] Update namespace from App to Navi\n * feature [MediaBundle] Add Seedance 2.0 fast preset and video pipeline updates\n * feature [MediaBundle] Enhance configuration with `when@dev` support\n * feature [IaExceptionBundle] Render AI exception analysis asynchronously\n * bug [IaExceptionBundle] Replace default Bootstrap danger icon with AI danger icon\n * bug Align inter-package Composer constraints to `^1.3` (unified line)"
+    "commit": "1e3f89648b1c830ebd6372c20276146876b6f7e1",
+    "label": "* 1.3.0 (2026-05-21)\n\n * feature Introduce unified global versioning for all Darkwood packages (monorepo + satellites)\n * feature Add root `composer.json` meta-package `darkwood/darkwood` with `replace` aliases\n * feature Add release tooling (`scripts/splitsh-run.sh`, `scripts/release.sh`) and `RELEASING.md`\n * feature Add monorepo CI matrix (Fabbot, PHP CS Fixer, PHPStan, PHPUnit per package)\n * feature Add `splitsh.json` and subtree split workflow to satellite repositories\n * feature [Navi] Migrate from MySQL to PostgreSQL\n * feature [Navi] Add Castor-based QA tools and Nix environment for PHP 8.5\n * feature [Navi] Update namespace from App to Navi\n * feature [MediaBundle] Add Seedance 2.0 fast preset and video pipeline updates\n * feature [MediaBundle] Enhance configuration with `when@dev` support\n * feature [IaExceptionBundle] Render AI exception analysis asynchronously\n * bug [IaExceptionBundle] Replace default Bootstrap danger icon with AI danger icon\n * bug Align inter-package Composer constraints to `^1.3` (unified line)",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.0"
   },
   {
     "tag": "v1.2.6",
     "date": "2026-03-08",
-    "label": "- Update to Open Swoole 26.2.0\n- Remove symfony messenger"
+    "commit": "393dc4264f4b365b176172be72ccd181f5aa92e3",
+    "label": "- Update to Open Swoole 26.2.0\n- Remove symfony messenger",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.0",
+    "previous": "v1.2.5"
   },
   {
     "tag": "v1.2.5",
     "date": "2025-12-21",
-    "label": "- Update to PHP 8.5 and Symfony 8.0\n- Add exemples/httpchunkflow.php"
+    "commit": "3860919c339920db535b608b10ff1363ae72c764",
+    "label": "- Update to PHP 8.5 and Symfony 8.0\n- Add exemples/httpchunkflow.php",
+    "compatibility": "PHP >=8.5 · symfony/http-kernel ^8.0",
+    "previous": "v1.2.4"
   },
   {
     "tag": "v1.2.4",
     "date": "2025-03-22",
-    "label": "- Add Flow\\Flow\\LambdaFlow"
+    "commit": "879c21a71d4ee2cf380e5065e9ef997c2bc311e5",
+    "label": "- Add Flow\\Flow\\LambdaFlow",
+    "compatibility": "PHP >=8.3",
+    "previous": "v1.2.3"
   },
   {
     "tag": "v1.2.3",
     "date": "2024-12-24",
-    "label": "- Add event Event::POOL occurs when Flow needs to count IPs to process.\n- Add Flow\\IpPool for managing pools of Ips.\n- Update Flow\\Event\\PullEvent to pull multiple Ips instead one.\n- Move Flow::do to FlowFactory::create\n- Add Flow\\Driver\\ParallelDriver"
+    "commit": "c8b06704494530c74d0657f5fccd5d3f3ece11e5",
+    "label": "- Add event Event::POOL occurs when Flow needs to count IPs to process.\n- Add Flow\\IpPool for managing pools of Ips.\n- Update Flow\\Event\\PullEvent to pull multiple Ips instead one.\n- Move Flow::do to FlowFactory::create\n- Add Flow\\Driver\\ParallelDriver",
+    "compatibility": "PHP >=8.3",
+    "previous": "v1.2.2"
   },
   {
     "tag": "v1.2.2",
     "date": "2024-08-30",
-    "label": "- Flow can now use `Flow\\JobInterface` as job input\n- Add Symfony Bridge\n    - new `Flow\\Attribute\\AsJob` attribute allows cast job on function or class and embed it's name and description"
+    "commit": "af333ff8011c3d0fdac6282d9d3c62c9b8daa52d",
+    "label": "- Flow can now use `Flow\\JobInterface` as job input\n- Add Symfony Bridge\n    - new `Flow\\Attribute\\AsJob` attribute allows cast job on function or class and embed it's name and description",
+    "compatibility": "PHP >=8.3",
+    "previous": "v1.2.1"
   },
   {
     "tag": "v1.2.1",
     "date": "2024-08-19",
-    "label": "- Add new Interface Flow\\AsyncHandlerInterface to control the Event::SYNC step when processing an IP\n    - Add Flow\\AsyncHandler\\AsyncHandler the default handler when Event::SYNC is dispatched\n    - Add Batch IP with Flow\\AsyncHandler\\BatchAsyncHandler from\n        - https://speakerdeck.com/alli83/symfony-messenger-et-ses-messages-a-la-queleuleu-dot-dot-dot-et-sil-etait-temps-de-grouper\n        - https://wolfgang-klinger.medium.com/how-to-handle-messages-in-batches-with-symfony-messenger-c91b5aa1c8b1\n        - https://github.com/wazum/symfony-messenger-batch\n    - Add Flow\\AsyncHandler\\DeferAsyncHandler to gain granular control on the async Event::SYNC step event\n- Flow\\Flow\\YFlow rework\n- Add more exemples in `examples/yflow.php` to play with Y-Combinators\n- Update DX for Flow\\DriverInterface : add `defer` to gain much granular control on asynchronous callbacks"
+    "commit": "1e385bfa85722a05c97a89c1fabe348ed5564020",
+    "label": "- Add new Interface Flow\\AsyncHandlerInterface to control the Event::SYNC step when processing an IP\n    - Add Flow\\AsyncHandler\\AsyncHandler the default handler when Event::SYNC is dispatched\n    - Add Batch IP with Flow\\AsyncHandler\\BatchAsyncHandler from\n        - https://speakerdeck.com/alli83/symfony-messenger-et-ses-messages-a-la-queleuleu-dot-dot-dot-et-sil-etait-temps-de-grouper\n        - https://wolfgang-klinger.medium.com/how-to-handle-messages-in-batches-with-symfony-messenger-c91b5aa1c8b1\n        - https://github.com/wazum/symfony-messenger-batch\n    - Add Flow\\AsyncHandler\\DeferAsyncHandler to gain granular control on the async Event::SYNC step event\n- Flow\\Flow\\YFlow rework\n- Add more exemples in `examples/yflow.php` to play with Y-Combinators\n- Update DX for Flow\\DriverInterface : add `defer` to gain much granular control on asynchronous callbacks",
+    "compatibility": "PHP >=8.3",
+    "previous": "v1.2.0"
   },
   {
     "tag": "v1.2.0",
     "date": "2024-04-15",
-    "label": "- Add event system for processing IpStrategy\n- Remove start and stop in favor of await for Flow\\DriverInterface"
+    "commit": "2ea00d2a76d327208b3fb6ed1861f736ac2658b6",
+    "label": "- Add event system for processing IpStrategy\n- Remove start and stop in favor of await for Flow\\DriverInterface",
+    "compatibility": "PHP >=8.3",
+    "previous": "v1.1.5"
   },
   {
     "tag": "v1.1.5",
     "date": "2023-12-01",
-    "label": "- Add Flow\\FlowInterface::do notation from https://github.com/fp4php/functional\n- Update Flow\\FlowInterface::fn to accept as first argument\n    - Closure : it's the job itself\n    - array : constructor arguments for Flow instanciation\n    - array (view as shape) : configuration for Flow instanciation\n    - FlowInterface : the FlowInterface instance itself\n- Update to Symfony 7.0"
+    "commit": "6e04824cb3cf1c67483e3ede9e67ef994621baa5",
+    "label": "- Add Flow\\FlowInterface::do notation from https://github.com/fp4php/functional\n- Update Flow\\FlowInterface::fn to accept as first argument\n    - Closure : it's the job itself\n    - array : constructor arguments for Flow instanciation\n    - array (view as shape) : configuration for Flow instanciation\n    - FlowInterface : the FlowInterface instance itself\n- Update to Symfony 7.0",
+    "compatibility": "PHP >=8.2",
+    "previous": "v1.1.4"
   },
   {
     "tag": "v1.1.4",
     "date": "2023-09-18",
-    "label": "- Add generic templating\n- Add Flow\\Driver\\RevoltDriver\n- Add Flow\\Driver\\SpatieDriver\n- Add more quality tools from https://github.com/IngeniozIT/php-skeleton"
+    "commit": "bda3a8c62ad0ec32e526c693b0af13fd97f3033d",
+    "label": "- Add generic templating\n- Add Flow\\Driver\\RevoltDriver\n- Add Flow\\Driver\\SpatieDriver\n- Add more quality tools from https://github.com/IngeniozIT/php-skeleton",
+    "compatibility": "PHP >=8.2",
+    "previous": "v1.1.3"
   },
   {
     "tag": "v1.1.3",
     "date": "2023-09-04",
-    "label": "- Update DX for Flow\\DriverInterface\n  - Update `async` that now $onResolve get called with async $callback result or Flow\\Exception as first argument\n  - Update `tick` that now return a Closure to cleanup tick interval\n- Add Fiber Driver from https://github.com/jolicode/castor/blob/main/src/functions.php\n- Upgrade to Symfony 6.3 and PHPUnit 10.3\n- Refactor docs structure\n- Refactor tooling from https://github.com/jolicode/castor"
+    "commit": "b74d3867a14cabfb06b3c44f34865f0c29879c44",
+    "label": "- Update DX for Flow\\DriverInterface\n  - Update `async` that now $onResolve get called with async $callback result or Flow\\Exception as first argument\n  - Update `tick` that now return a Closure to cleanup tick interval\n- Add Fiber Driver from https://github.com/jolicode/castor/blob/main/src/functions.php\n- Upgrade to Symfony 6.3 and PHPUnit 10.3\n- Refactor docs structure\n- Refactor tooling from https://github.com/jolicode/castor",
+    "compatibility": "PHP ^8.2",
+    "previous": "v1.1.2"
   },
   {
     "tag": "v1.1.2",
     "date": "2023-01-08",
-    "label": "- Update to PHP 8.2\n- Upgrade from amphp/amp v2 to amphp/amp v3 that use PHP Fibers\n- Upgrade from react/event-loop v1 to reactphp/async v4 that use PHP Fibers\n- Upgrade from Swoole v5 to Openswoole v22\n- Rename function `corouting` to `async` in Flow\\DriverInterface\n- Add function `sleep` in Flow\\DriverInterface"
+    "commit": "b446e6581078f7282c3c294274a7b3dc402f8d4f",
+    "label": "- Update to PHP 8.2\n- Upgrade from amphp/amp v2 to amphp/amp v3 that use PHP Fibers\n- Upgrade from react/event-loop v1 to reactphp/async v4 that use PHP Fibers\n- Upgrade from Swoole v5 to Openswoole v22\n- Rename function `corouting` to `async` in Flow\\DriverInterface\n- Add function `sleep` in Flow\\DriverInterface",
+    "compatibility": "PHP ^8.2",
+    "previous": "v1.1.1"
   },
   {
     "tag": "v1.1.1",
     "date": "2022-12-24",
-    "label": "- Rename entire project from `Railway FBP` to `Flow`\n- Bundle `Flow` to PHP monorepository\n- Merge from `packages/symfony` to `packages/php` and make Flow [Symfony](https://symfony.com) friendly\n- New DX interface `Flow\\FlowInterface`\n- Error managment is now integrated to Flow\n- Remove context associated with processing IP\n- Deprecate `Flow\\Flow\\SequenceFlow` in favor for `Flow\\Flow\\Flow`\n- Deprecate `Flow\\Flow\\ErrorFlow` in favor for `Flow\\Flow\\Flow`\n- Update `Flow\\Flow\\YFlow` and make it plain native\n- Update `Flow\\IP` that use readonly object\n- New Flow logo"
+    "commit": "0d2ef447292ec15c0548a31a71bfb9ba998d9069",
+    "label": "- Rename entire project from `Railway FBP` to `Flow`\n- Bundle `Flow` to PHP monorepository\n- Merge from `packages/symfony` to `packages/php` and make Flow [Symfony](https://symfony.com) friendly\n- New DX interface `Flow\\FlowInterface`\n- Error managment is now integrated to Flow\n- Remove context associated with processing IP\n- Deprecate `Flow\\Flow\\SequenceFlow` in favor for `Flow\\Flow\\Flow`\n- Deprecate `Flow\\Flow\\ErrorFlow` in favor for `Flow\\Flow\\Flow`\n- Update `Flow\\Flow\\YFlow` and make it plain native\n- Update `Flow\\IP` that use readonly object\n- New Flow logo",
+    "compatibility": "PHP ^8.1",
+    "previous": "v1.1.0"
   },
   {
     "tag": "v1.1.0",
     "date": "2022-07-31",
-    "label": "- Release MIT License\n- Update dependencies to PHP 8.1"
+    "commit": "9256de9ad57074c283fd926208b4f056483a4327",
+    "label": "- Release MIT License\n- Update dependencies to PHP 8.1",
+    "previous": "v1.0.9"
   },
   {
     "tag": "v1.0.9",
     "date": "2021-11-15",
-    "label": "- Add RFBP\\Rail\\LambdaRail that allows introduce recursivity into Railway-FBP language approach."
+    "commit": "59198afad51a236154d4bacbdd3319a477f597e4",
+    "label": "- Add RFBP\\Rail\\LambdaRail that allows introduce recursivity into Railway-FBP language approach.",
+    "previous": "v1.0.8"
   },
   {
     "tag": "v1.0.8",
     "date": "2021-09-28",
-    "label": "Add code of conduct"
+    "commit": "656ead9666d6ed72e904558ea7daf4f8120fd058",
+    "label": "Add code of conduct",
+    "previous": "v1.0.5"
   },
   {
     "tag": "v1.0.5",
     "date": "2021-05-04",
-    "label": "- Add Symfony integration\n- Define monoids"
+    "commit": "0f095d3a9254e9a915ee651e0df2fab9e3d4f609",
+    "label": "- Add Symfony integration\n- Define monoids",
+    "previous": "v1.0.4"
   },
   {
     "tag": "v1.0.4",
     "date": "2021-04-29",
-    "label": "- Refactor code structure\n- Decouple and remove Symfony dependencies"
+    "commit": "eab46020160aad798b7ba6170a922c11f3efed4a",
+    "label": "- Refactor code structure\n- Decouple and remove Symfony dependencies",
+    "previous": "v1.0.3"
   },
   {
     "tag": "v1.0.3",
     "date": "2021-04-29",
-    "label": "Introducing Ip Strategy  that allow sequencing the order of processing Ips."
+    "commit": "352680ad71ef5548dcf16b6f535fc9254ee73b60",
+    "label": "Introducing Ip Strategy  that allow sequencing the order of processing Ips.",
+    "previous": "v1.0.2"
   },
   {
     "tag": "v1.0.2",
     "date": "2021-04-15",
-    "label": "Add Drivers :\n- RFBP\\Driver\\AmpDriver\n- RFBP\\Driver\\ReactDriver\n- RFBP\\Driver\\SwooleDriver\n-"
+    "commit": "c1f96c391faf8276ce4687ce8b8e2f91f1fee051",
+    "label": "Add Drivers :\n- RFBP\\Driver\\AmpDriver\n- RFBP\\Driver\\ReactDriver\n- RFBP\\Driver\\SwooleDriver\n-",
+    "previous": "v1.0.1"
   },
   {
     "tag": "v1.0.1",
     "date": "2021-04-11",
-    "label": "Add Collection\n\n- Add RFBP\\Producer\\CollectionConsumer\n- Add RFBP\\Producer\\CollectionProducer\n- Add RFBP\\Transport\\CollectionTransport"
+    "commit": "33a8105b441b5917cd5a1e02e05096f6af220114",
+    "label": "Add Collection\n\n- Add RFBP\\Producer\\CollectionConsumer\n- Add RFBP\\Producer\\CollectionProducer\n- Add RFBP\\Transport\\CollectionTransport",
+    "previous": "v1.0.0"
   },
   {
     "tag": "v1.0.0",
     "date": "2021-04-07",
+    "commit": "98abcf936f62ad3790c2875ceeb65e03e752fc5f",
     "label": "This is the base release of Railway Flow Based Programming in PHP.\n\nIt include :\n- Rail\n- Supervisor\n- Client\n\nAnd a CI, tests and examples."
   }
 ]

@@ -18,8 +18,25 @@
             {{ if eq $i 0 }}<mark data-dw-text="latest_release">Latest release</mark>{{ end }}
             <time datetime="{{ .date }}">{{ .date }}</time>
           </div>
+          {{ $repo := "https://github.com/darkwood-com/darkwood-php-component-flow" }}
+          <div class="dw-log-meta dw-log-details">
+            <span data-dw-text="stable">Stable</span>
+            {{ if .breaking }}<mark>Breaking</mark>{{ end }}
+            {{ with .commit }}<a href="{{ $repo }}/commit/{{ . }}">commit {{ substr . 0 7 }}</a>{{ end }}
+            <a href="{{ $repo }}/releases/tag/{{ .tag }}"><span data-dw-text="release">Release</span> ↗</a>
+            {{ with .previous }}<a href="{{ $repo }}/compare/{{ . }}...{{ $item.tag }}"><span data-dw-text="compare">Compare</span> ↗</a>{{ end }}
+          </div>
+          {{ with .compatibility }}<small>Composer · {{ . }}</small>{{ end }}
+          {{ with .assets }}
+            <details><summary data-dw-text="checksums">Checksums</summary>
+              {{ range . }}
+                <a href="{{ $repo }}/releases/download/{{ $item.tag }}/{{ .name }}">{{ .name }}</a> · SHA-256
+                <pre><code>{{ .sha256 }}</code></pre>
+                <button hidden data-copy="Copied" data-manual="Copy selection" data-dw-text="copy">Copy</button><span role="status"></span>
+              {{ end }}
+            </details>
+          {{ end }}
           <div class="dw-log-notes">{{ .label }}</div>
-          <a href="https://github.com/darkwood-com/darkwood-php-component-flow/releases/tag/{{ .tag }}" rel="noopener noreferrer"><span data-dw-text="release">Release</span> ↗</a>
         </article>
       {{ end }}
     </div>
