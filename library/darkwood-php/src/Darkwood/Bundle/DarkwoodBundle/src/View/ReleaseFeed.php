@@ -24,6 +24,7 @@ final readonly class ReleaseFeed
         $path = $directory . '/var/releases/public.json';
         $data = is_readable($path) ? json_decode((string) file_get_contents($path), true) : null;
         $items = [];
+        $verified = [];
         if (is_array($data) && ($data['product'] ?? '') === $product && is_array($data['items'] ?? null)) {
             foreach ($data['items'] as $row) {
                 if (!is_array($row) || !is_string($row['tag'] ?? null) || !preg_match('/^v\d+\.\d+\.\d+$/D', $row['tag'])
@@ -33,6 +34,22 @@ final readonly class ReleaseFeed
                 $tag = $row['tag'];
                 $items[$tag] = ['tag' => $tag, 'date' => $row['date'], 'title' => is_string($row['title'] ?? null) ? $row['title'] : '', 'label' => self::notes($row['label']),
                     'url' => 'https://github.com/darkwood-com/darkwood/releases/tag/' . $product . '/' . $tag];
+                if (is_string($row['commit'] ?? null) && preg_match('/^[a-f0-9]{40}$/D', $row['commit'])) {
+                    $items[$tag]['commit'] = $row['commit'];
+                    $verified[$tag] = $row['previous'] ?? null;
+                    $items[$tag]['status'] = 'stable';
+                    $items[$tag]['breaking'] = true === ($row['breaking'] ?? false) || 1 === preg_match('/^#{1,4} breaking changes?\s*$/im', $row['label']);
+                    foreach (is_array($row['assets'] ?? null) ? $row['assets'] : [] as $asset) {
+                        if (is_string($asset['name'] ?? null) && preg_match('/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/D', $asset['name'])
+                            && is_string($asset['sha256'] ?? null) && preg_match('/^[a-f0-9]{64}$/D', $asset['sha256'])) {
+                            $items[$tag]['assets'][] = [
+                                'name' => $asset['name'],
+                                'sha256' => $asset['sha256'],
+                                'url' => "https://github.com/darkwood-com/darkwood/releases/download/{$product}/{$tag}/" . $asset['name'],
+                            ];
+                        }
+                    }
+                }
             }
         }
         if ('github+markdown' === $source) {
@@ -43,12 +60,10 @@ final readonly class ReleaseFeed
         }
 
         uksort($items, self::newestFirst(...));
-        $previous = null;
-        foreach (array_reverse(array_keys($items)) as $tag) {
-            // Historical notes without GitHub Releases have no guaranteed Git tag.
-            if (isset($items[$tag]['date'])) {
-                $items[$tag]['compare'] = $previous ? "https://github.com/darkwood-com/darkwood/compare/{$product}/{$previous}...{$product}/{$tag}" : null;
-                $previous = $tag;
+        foreach ($verified as $tag => $previous) {
+            if (is_string($previous) && isset($items[$tag]['commit'], $items[$previous]['commit'])
+                && version_compare(substr($previous, 1), substr($tag, 1), '<') && $items[$previous]['date'] <= $items[$tag]['date']) {
+                $items[$tag]['compare'] = "https://github.com/darkwood-com/darkwood/compare/{$product}/{$previous}...{$product}/{$tag}";
             }
         }
 

@@ -26,3 +26,4 @@ html:has(.dw-log){scroll-behavior:auto!important}
 .dw-log article:before{inset-inline-start:-2.25rem;top:calc(1.5rem + clamp(1.3rem,2.6vw,1.7rem) * .625 - 10px);width:20px;height:20px;border-radius:50%;border:3px solid var(--pipe);background:var(--bg-color,var(--dw-background,Canvas))}
 .dw-log article[data-current]:before,.dw-log:not(:has([data-current])) article:target:before{background:var(--pipe);box-shadow:0 0 0 4px color-mix(in srgb,var(--pipe) 18%,transparent)}
 @media(prefers-reduced-motion:no-preference){.dw-log article:before{transition:background-color .15s,box-shadow .15s}}
+.dw-log .dw-log-details{font-size:.92rem;margin:.5rem 0;gap:.45rem 1rem}.dw-log .dw-log-details:empty{display:none}.dw-log mark{padding:.25rem .55rem}

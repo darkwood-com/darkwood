@@ -30,6 +30,37 @@
                                 <time datetime="{{ item.date|date('Y-m-d') }}">{{ item.date|date(lang == 'en' ? 'M j, Y' : (lang == 'de' ? 'd.m.Y' : 'd/m/Y')) }}</time>
                             {% endif %}
                         </div>
+                        <div class="dw-log-meta dw-log-details">
+                            {% if item.status|default('') == 'stable' %}{{ lang == 'de' ? 'Stabil' : 'Stable' }}{% endif %}
+                            {% if item.breaking|default(false) %}<mark>Breaking</mark>{% endif %}
+                            {% if item.commit|default('') matches '/^[a-f0-9]{40}$/D' and item.url|default('') starts with 'https://github.com/darkwood-com/darkwood/releases/tag/' %}
+                                <a href="https://github.com/darkwood-com/darkwood/commit/{{ item.commit }}">commit {{ item.commit|slice(0, 7) }}</a>
+                            {% endif %}
+                            {% for url in [item.url|default(''), item.compare|default('')] %}
+                                {% if url starts with 'https://github.com/darkwood-com/darkwood/' %}
+                                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ loop.first ? text[2] : text[3] }} ↗</a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% if item.compatibility|default('') %}<small>{{ item.compatibility }}</small>{% endif %}
+                        {% if item.assets|default([]) %}
+                            <details>
+                                <summary>{{ {fr: 'Empreintes', de: 'Prüfsummen'}[lang]|default('Checksums') }}</summary>
+                                {% for asset in item.assets %}
+                                    {% if asset.url starts with 'https://github.com/darkwood-com/darkwood/releases/download/' and asset.sha256 matches '/^[a-f0-9]{64}$/D' %}
+                                        <a href="{{ asset.url }}">{{ asset.name }}</a> · SHA-256
+                                        <pre><code>{{ asset.sha256 }}</code></pre>
+                                        <button type="button" hidden data-copy="{{ text[6] }}" data-manual="{{ text[7] }}">{{ text[5] }}</button>
+                                        <span role="status"></span>
+                                    {% endif %}
+                                {% endfor %}
+                            </details>
+                        {% endif %}
+                        {% if item.updateCommand|default('') %}
+                            <pre><code>{{ item.updateCommand }}</code></pre>
+                            <button type="button" hidden data-copy="{{ text[6] }}" data-manual="{{ text[7] }}">{{ text[5] }}</button>
+                            <span role="status"></span>
+                        {% endif %}
                         {% for part in item.label|split('```') %}
                             {% if loop.index is odd %}
                                 {% for line in part|trim|split("\n") %}
@@ -45,13 +76,6 @@
                                 <span role="status"></span>
                             {% endif %}
                         {% endfor %}
-                        <div class="dw-log-meta">
-                            {% for url in [item.url|default(''), item.compare|default('')] %}
-                                {% if url starts with 'https://github.com/darkwood-com/darkwood/' %}
-                                    <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ loop.first ? text[2] : text[3] }} ↗</a>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
                     </article>
                 {% endfor %}
             </div>
