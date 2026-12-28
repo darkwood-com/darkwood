@@ -1,5 +1,5 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "darkwood/changelog.css" | relURL }}">
+<link rel="stylesheet" href="{{ (resources.FromString "darkwood/changelog.css" (readFile "static/darkwood/changelog.css") | resources.Fingerprint "sha256").RelPermalink }}">
 {{ $rows := hugo.Data.flow_releases }}
 <section class="dw-log">
   <h1 class="dw-log-title" data-dw-text="changelog">Changelog</h1>
@@ -42,5 +42,5 @@
     </div>
   </div>
 </section>
-<script defer src="{{ "darkwood/changelog.js" | relURL }}"></script>
+<script defer src="{{ (resources.FromString "darkwood/changelog.js" (readFile "static/darkwood/changelog.js") | resources.Fingerprint "sha256").RelPermalink }}"></script>
 {{ end }}

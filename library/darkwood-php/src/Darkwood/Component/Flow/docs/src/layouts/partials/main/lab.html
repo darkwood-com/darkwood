@@ -1,6 +1,6 @@
 {{ $repo := "https://github.com/darkwood-com/darkwood-php-component-flow/blob/main/" }}
 {{ $copy := (readFile "static/languages.json" | transform.Unmarshal).en }}
-<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="{{ (resources.FromString "lab.css" (readFile "static/lab.css") | resources.Fingerprint "sha256").RelPermalink }}">
 <div class="flow-lab">
 {{ range $i, $pair := slice (slice "steps" "intro" "README.md") (slice "limit" "queue" "examples/bounded-concurrency.php") (slice "engine" "drivers" "skills/flow/SKILL.md") (slice "windows" "httpdesc" "examples/http-window.php") (slice "workers" "workerdesc" "benchmarks/README.md") (slice "seven" "recover" "skills/flow/SKILL.md") (slice "bridge" "integration" "benchmarks/bridges/CountJob.php") }}
   {{ $key := index $pair 0 }}{{ $body := index $pair 1 }}
@@ -54,4 +54,4 @@ $flow->await();</code></pre>
 {{ end }}
   {{ partial "main/timings.html" . }}
 </div>
-<script src="/lab.js" defer></script>
+<script src="{{ (resources.FromString "lab.js" (readFile "static/lab.js") | resources.Fingerprint "sha256").RelPermalink }}" defer></script>
