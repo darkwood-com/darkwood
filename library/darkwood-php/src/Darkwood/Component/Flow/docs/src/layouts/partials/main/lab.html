@@ -1,0 +1,56 @@
+{{ $repo := "https://github.com/darkwood-com/darkwood-php-component-flow/blob/main/" }}
+{{ $copy := (readFile "static/languages.json" | transform.Unmarshal).en }}
+<link rel="stylesheet" href="/lab.css">
+<div class="flow-lab">
+{{ range $i, $pair := slice (slice "steps" "intro" "README.md") (slice "limit" "queue" "examples/bounded-concurrency.php") (slice "engine" "drivers" "skills/flow/SKILL.md") (slice "windows" "httpdesc" "examples/http-window.php") (slice "workers" "workerdesc" "benchmarks/README.md") (slice "seven" "recover" "skills/flow/SKILL.md") (slice "bridge" "integration" "benchmarks/bridges/CountJob.php") }}
+  {{ $key := index $pair 0 }}{{ $body := index $pair 1 }}
+  <section id="{{ $key }}">
+    <div>
+      <small>0{{ add $i 1 }} / Flow · dev-main</small>
+      <h2 data-dw-text="{{ $key }}">{{ index $copy $key }}</h2>
+      <p data-dw-text="{{ $body }}">{{ index $copy $body }}</p>
+      <a href="{{ $repo }}{{ index $pair 2 }}">{{ index $pair 2 }} ↗</a>
+    </div>
+    <div class="lab-demo">
+    {{ if eq $key "steps" }}
+      <pre><code>$flow = (new Flow\FlowFactory())->create(static function () {
+    yield static fn (int $n): int => $n * 2;
+    yield static function (int $n): void { echo $n; };
+});
+$flow(new Flow\Ip(21));
+$flow->await();</code></pre>
+      <label><input id="quantity" type="number" min="-999" max="999" value="21" aria-label="n" disabled> × 2 → <output for="quantity">42</output></label>
+    {{ else if eq $key "limit" }}
+      <strong data-dw-text="sim">{{ $copy.sim }}</strong>
+      <div id="capacity" hidden>{{ range slice 1 2 4 8 }}<button data-size="{{ . }}">{{ . }}</button>{{ end }}<button data-size="12" data-dw-text="free">{{ $copy.free }}</button></div>
+      <div id="jobs" aria-hidden="true"></div>
+      <p role="status">{{ range slice "waiting" "active" "done" }}<span data-dw-text="{{ . }}">{{ index $copy . }}</span> <b id="num-{{ . }}">–</b> {{ end }}</p>
+      <div id="advance" hidden><button data-dw-text="next">{{ $copy.next }}</button> <button data-dw-text="reset">{{ $copy.reset }}</button></div>
+    {{ else if eq $key "engine" }}
+      {{ range $name, $dep := dict "Fiber" "PHP" "Amp" "amphp/amp" "React" "react/async" "Poll" "PHP 8.6 · Io\\Poll" "StreamSelect" "stream_select" "Spatie" "spatie/async" "Swoole" "ext-openswoole" "Parallel" "ext-parallel · ZTS" "TrueAsync" "ext-async" }}
+        <details name="drivers" {{ if eq $name "Fiber" }}open{{ end }}><summary>{{ $name }}Driver · {{ $dep }}</summary><pre><code>new Flow\FlowFactory(new Flow\Driver\{{ $name }}Driver());</code></pre></details>
+      {{ end }}
+    {{ else if eq $key "windows" }}
+      <strong>HTTP → 3 + 3 + 1 → Flow</strong>
+      <pre><code>foreach (readWindow($client, $urls, 3) as $body) {
+    $flow(new Flow\Ip($body));
+}
+$flow->await();</code></pre>
+    {{ else if eq $key "workers" }}
+      <strong>PHP → ProcessJob → Go → PHP</strong>
+      <pre><code>→ {"v":1,"id":1,"op":"cpu","data":1}
+← {"v":1,"id":1,"result":48288,"error":null}</code></pre>
+    {{ else if eq $key "seven" }}
+      <p data-dw-text="fault">{{ $copy.fault }}</p>
+      <button id="seven-run" hidden data-dw-text="submit7">{{ $copy.submit7 }}</button>
+      <div role="status"><strong hidden data-dw-text="accepted">{{ $copy.accepted }}</strong></div>
+      <a id="blood-story" href="https://blog.darkwood.com/article/what-if-programming-languages-were-no-longer-designed-for-us">Blood ↗</a>
+    {{ else }}
+      <a href="{{ $repo }}benchmarks/README.md">Laravel · Symfony Messenger ↗</a>
+      <p>TransportFlow → send → ack / reject</p>
+    {{ end }}
+    </div>
+  </section>
+{{ end }}
+</div>
+<script src="/lab.js" defer></script>

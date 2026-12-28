@@ -1,0 +1,21 @@
+.flow-lab{max-width:72rem;margin:auto;padding:0 1.3rem;overflow-wrap:anywhere;--ink:var(--primary-color,var(--dw-primary,#0875e1));--line:color-mix(in srgb,currentColor 22%,transparent)}
+.flow-lab section{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,6rem);padding:clamp(3rem,7vw,7rem) 0;border-top:1px solid var(--line);align-items:center;scroll-margin-top:6rem}
+.flow-lab section>div{min-width:0}
+.flow-lab h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.07;letter-spacing:-.03em;margin:.6rem 0 1rem}
+.flow-lab small,.flow-lab strong,.flow-lab output{font:600 .94rem/1.6 ui-monospace,monospace}
+.flow-lab a{color:inherit;text-underline-offset:.25rem;text-decoration:underline}
+.lab-demo{border-inline-start:3px solid var(--ink);background:color-mix(in srgb,currentColor 4%,transparent);padding:clamp(.85rem,2vw,2rem)}
+.lab-demo pre{white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;background:none;padding:0;margin:1.2rem 0;font-size:.88rem}
+.lab-demo code{color:inherit;white-space:inherit}
+.lab-demo summary{cursor:pointer;padding:.46rem 0;border-bottom:1px solid var(--line)}
+.lab-demo button,.lab-demo input{font:inherit;background:transparent;color:inherit;border:1px solid currentColor;border-radius:.45rem;padding:.45rem .8rem;margin:.5rem .15rem .5rem 0}
+.lab-demo input{width:6rem}
+.lab-demo button[aria-pressed=true],.lab-demo button:hover{color:Canvas;background:CanvasText}
+.lab-demo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.flow-lab [hidden]{display:none}
+#jobs{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin:1rem 0}
+#jobs span{padding:.35rem 0;text-align:center;border:1px dashed currentColor;border-radius:.3rem}
+#jobs .active{border:2px solid currentColor;background:color-mix(in srgb,var(--ink) 24%,transparent)}
+#jobs .done{border:1px solid transparent}
+@media(min-width:850px){.flow-lab section:nth-child(even){grid-template-columns:6fr 5fr}.flow-lab section:nth-child(even) .lab-demo{grid-area:1/1}}
+@media(max-width:849px){.flow-lab section{grid-template-columns:100%}}
