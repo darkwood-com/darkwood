@@ -24,3 +24,6 @@
 .lab-bar span{height:.65rem;background:currentColor;border-radius:0 1rem 1rem 0}
 .lab-bar+.lab-bar span{background:var(--ink)}
 .lab-bar strong{text-align:right;font-size:.86rem}
+.meta .flow-star{vertical-align:top;color:inherit;border:1px solid currentColor}
+.meta .flow-star:is(:hover,:focus-visible){color:inherit;text-decoration:underline;text-underline-offset:.18em;background:color-mix(in srgb,currentColor 8%,transparent)}
+.meta .flow-star:focus-visible{outline:2px solid currentColor;outline-offset:3px}
