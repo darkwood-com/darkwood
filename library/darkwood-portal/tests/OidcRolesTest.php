@@ -20,7 +20,7 @@ final class OidcRolesTest extends KernelTestCase
         $subject = Uuid::v4()->toRfc4122();
         $user = new User();
         $user->setRoles(['ROLE_SUPER_ADMIN']);
-        $users = $this->createStub(UserRepository::class);
+        $users = self::createStub(UserRepository::class);
         $users->method('findOneByUuid')->willReturnMap([[$subject, $user]]);
         $container->set(UserRepository::class, $users);
 
