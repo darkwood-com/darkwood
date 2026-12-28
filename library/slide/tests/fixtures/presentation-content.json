@@ -20914,6 +20914,74 @@
                     }
                 }
             ]
+        },
+        "two-clocks": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "two-clocks-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Two Clocks"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-28"
+                        ]
+                    }
+                },
+                {
+                    "id": "two-clocks-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Blue moves after one second. Orange takes three seconds to wind up.",
+                            "Watch the start"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "two-clocks-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Blue needs eight seconds on the track. Orange needs four. Which one would you pick?",
+                            "Start a second clock"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "two-clocks-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Return to zero",
+                            "Start both clocks at the signal. Blue finishes at nine seconds. Orange crosses at seven."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
