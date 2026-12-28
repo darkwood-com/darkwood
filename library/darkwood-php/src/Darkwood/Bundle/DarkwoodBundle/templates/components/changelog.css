@@ -1,5 +1,5 @@
 .dw-log{max-width:68rem;margin:clamp(2rem,6vw,5rem) auto;padding:0 clamp(1rem,3vw,2rem);line-height:1.6;overflow-wrap:anywhere;--rule:color-mix(in srgb,currentColor 22%,transparent);--wash:color-mix(in srgb,currentColor 6%,transparent)}
-.dw-log .dw-log-title{font:inherit;font-weight:750;font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 1.5rem;color:inherit}
+.dw-log .dw-log-title{font:600 clamp(1.7rem,3vw,2.4rem)/1.2 var(--dw-font-sans,system-ui);text-align:center;margin:0 0 1.5rem;color:inherit}
 .dw-log .dw-log-index{display:flex;flex-wrap:wrap;gap:.45rem;max-height:14rem;overflow:auto;padding:.45rem}
 .dw-log :is(a,button){color:inherit;text-underline-offset:.2em}
 .dw-log .dw-log-index a,.dw-log button,.dw-log mark{display:inline-flex;align-items:center;font:600 .9rem/1.35 system-ui;padding:.58rem .8rem;border:1px solid var(--rule);border-radius:.5rem;background:transparent;color:inherit;text-decoration:none}
@@ -7,10 +7,10 @@
 .dw-log :is(a,button,article):focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .dw-log-grid{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:clamp(1rem,4vw,4rem)}
 .dw-log-grid>nav{position:sticky;top:7rem;align-self:start}
-.dw-log article{scroll-margin-top:8rem;border-top:1px solid var(--rule);padding:1.8rem 0 2.4rem}
-.dw-log article:first-child,.dw-log article:target{border-top:3px solid currentColor}
-.dw-log .dw-log-meta,.dw-log footer.dw-log-links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:none;padding:0;margin:0}
-.dw-log .dw-log-meta h2{color:inherit;font:700 clamp(1.4rem,3vw,2rem)/1.2 system-ui;margin:0}
+.dw-log article{scroll-margin-top:8rem;border-top:1px solid var(--rule);padding:1.5rem 0 2rem;position:relative}
+
+.dw-log .dw-log-meta,.dw-log footer.dw-log-links{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;background:none;padding:0;margin:0}
+.dw-log .dw-log-meta h2{color:inherit;font:600 clamp(1.3rem,2.6vw,1.7rem)/1.25 var(--dw-font-sans,system-ui);margin:0}
 .dw-log .dw-log-meta h2 a{text-decoration:none}
 .dw-log .dw-log-meta h2 a:hover{text-decoration:underline}
 .dw-log .dw-log-meta time{font-variant-numeric:tabular-nums;margin-inline-start:auto}
@@ -20,3 +20,9 @@
 .dw-log [hidden]{display:none}
 @media(max-width:48rem){.dw-log-grid{display:block}.dw-log-grid>nav{position:static;margin-bottom:1rem}.dw-log .dw-log-index{max-height:8rem}.dw-log .dw-log-meta time{margin:0}}
 html:has(.dw-log){scroll-behavior:auto!important}
+.dw-log-grid>div{position:relative;padding-inline-start:2.25rem;--pipe:var(--primary-color,var(--dw-primary,#0875e1))}
+.dw-log-grid>div:before,.dw-log article:before{content:"";position:absolute;box-sizing:border-box}
+.dw-log-grid>div:before{inset-block:0;inset-inline-start:9px;width:2px;background:var(--secondary-color,currentColor);opacity:.5}
+.dw-log article:before{inset-inline-start:-2.25rem;top:calc(1.5rem + clamp(1.3rem,2.6vw,1.7rem) * .625 - 10px);width:20px;height:20px;border-radius:50%;border:3px solid var(--pipe);background:var(--bg-color,var(--dw-background,Canvas))}
+.dw-log article[data-current]:before,.dw-log:not(:has([data-current])) article:target:before{background:var(--pipe);box-shadow:0 0 0 4px color-mix(in srgb,var(--pipe) 18%,transparent)}
+@media(prefers-reduced-motion:no-preference){.dw-log article:before{transition:background-color .15s,box-shadow .15s}}

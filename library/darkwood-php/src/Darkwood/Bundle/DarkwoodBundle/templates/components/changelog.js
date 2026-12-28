@@ -3,8 +3,12 @@
     if (!log) return;
     const links = Array.from(log.querySelectorAll('.dw-log-index a'));
     const articles = Array.from(log.querySelectorAll('article[id]'));
+    let current;
     function activate(article) {
-        if (!article) return;
+        if (!article || current === article) return;
+        current?.removeAttribute('data-current');
+        current = article;
+        current.setAttribute('data-current', '');
         for (const link of links) {
             if (link.hash === '#' + article.id) {
                 if (link.hasAttribute('aria-current')) continue;
@@ -20,16 +24,30 @@
     follow();
     window.addEventListener('hashchange', follow);
     for (const link of links) link.addEventListener('click', () => activate(document.getElementById(link.hash.slice(1))));
-    let frame;
-    window.addEventListener('scroll', () => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-            frame = null;
-            const target = articles.find(a => '#' + a.id === location.hash);
-            if (target && scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && target.getBoundingClientRect().top >= 0) return activate(target);
-            activate(articles.filter(a => a.getBoundingClientRect().top <= 145).pop() || articles[0]);
-        });
-    }, {passive:true});
+    let frame, positions = [];
+    function update() {
+        frame = null;
+        if (!positions.length) positions = articles.map(a => a.getBoundingClientRect().top + scrollY);
+        const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (bottom && target && articles.includes(target) && target.getBoundingClientRect().top >= 0) return activate(target);
+        const index = positions.findLastIndex(top => top <= scrollY + 145);
+        activate(articles[bottom && scrollY > 0 ? articles.length - 1 : Math.max(0, index)]);
+    }
+    function schedule() {
+        if (!frame) frame = requestAnimationFrame(update);
+    }
+    function invalidate() {
+        positions = [];
+        schedule();
+    }
+    if (window.ResizeObserver) {
+        const observer = new ResizeObserver(invalidate);
+        [document.body, log, ...articles].forEach(element => observer.observe(element));
+    }
+    window.addEventListener('resize', invalidate);
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('pageshow', invalidate);
     for (const button of log.querySelectorAll('button[data-copy]')) {
         if (!navigator.clipboard) continue;
         button.hidden = false;
