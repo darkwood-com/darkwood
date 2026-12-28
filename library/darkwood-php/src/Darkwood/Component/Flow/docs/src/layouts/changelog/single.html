@@ -3,16 +3,10 @@
 {{ $rows := hugo.Data.flow_releases }}
 <section class="dw-log">
   <h1 class="dw-log-title" data-dw-text="changelog">Changelog</h1>
-  <div class="dw-log-grid">
-    <nav data-dw-aria-label="versions" aria-label="Versions">
-      <strong><span data-dw-text="versions">Versions</span> · {{ len $rows }}</strong>
-      <div class="dw-log-index">
-        {{ range $rows }}<a href="#{{ .tag }}">{{ .tag }}</a>{{ end }}
-      </div>
-    </nav>
-    <div>
-      {{ range $i, $item := $rows }}
-        <article id="{{ .tag }}" tabindex="-1">
+  <div class="dw-log-track" role="group" data-dw-aria-label="versions" aria-label="Versions">
+    {{ range $i, $item := $rows }}
+      <article id="{{ .tag }}" tabindex="-1">
+        <div class="dw-log-version">
           <div class="dw-log-meta">
             <h2><a href="#{{ .tag }}">{{ .tag }} #</a></h2>
             {{ if eq $i 0 }}<mark data-dw-text="latest_release">Latest release</mark>{{ end }}
@@ -27,6 +21,8 @@
             {{ with .previous }}<a href="{{ $repo }}/compare/{{ . }}...{{ $item.tag }}"><span data-dw-text="compare">Compare</span> ↗</a>{{ end }}
           </div>
           {{ with .compatibility }}<small>Composer · {{ . }}</small>{{ end }}
+        </div>
+        <div class="dw-log-body">
           {{ with .assets }}
             <details><summary data-dw-text="checksums">Checksums</summary>
               {{ range . }}
@@ -37,9 +33,9 @@
             </details>
           {{ end }}
           <div class="dw-log-notes">{{ .label }}</div>
-        </article>
-      {{ end }}
-    </div>
+        </div>
+      </article>
+    {{ end }}
   </div>
 </section>
 <script defer src="{{ (resources.FromString "darkwood/changelog.js" (readFile "static/darkwood/changelog.js") | resources.Fingerprint "sha256").RelPermalink }}"></script>

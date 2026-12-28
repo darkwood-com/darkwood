@@ -1,53 +1,72 @@
 (() => {
     const log = document.querySelector('.dw-log');
     if (!log) return;
-    const links = Array.from(log.querySelectorAll('.dw-log-index a'));
-    const articles = Array.from(log.querySelectorAll('article[id]'));
-    let current;
-    function activate(article) {
-        if (!article || current === article) return;
-        current?.removeAttribute('data-current');
-        current = article;
-        current.setAttribute('data-current', '');
-        for (const link of links) {
-            if (link.hash === '#' + article.id) {
-                if (link.hasAttribute('aria-current')) continue;
-                link.setAttribute('aria-current', 'location');
-                const list = link.parentElement;
-                if (link.getBoundingClientRect().top < list.getBoundingClientRect().top || link.getBoundingClientRect().bottom > list.getBoundingClientRect().bottom) {
-                    list.scrollTop += link.getBoundingClientRect().top - list.getBoundingClientRect().top;
-                }
-            } else link.removeAttribute('aria-current');
-        }
-    }
-    const follow = () => activate(articles.find(a => '#' + a.id === location.hash) || articles[0]);
-    follow();
-    window.addEventListener('hashchange', follow);
-    for (const link of links) link.addEventListener('click', () => activate(document.getElementById(link.hash.slice(1))));
-    let frame, positions = [];
+    const track = log.querySelector('.dw-log-track');
+    if (!track) return;
+    const articles = Array.from(track.querySelectorAll('article[id]'));
+    const header = document.querySelector('.theme-menu, .dw-navbar--sticky, .sticky-lg-top');
+    let frame, positions, active = -1;
     function update() {
         frame = null;
-        if (!positions.length) positions = articles.map(a => a.getBoundingClientRect().top + scrollY);
-        const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-        const target = location.hash && document.getElementById(location.hash.slice(1));
-        if (bottom && target && articles.includes(target) && target.getBoundingClientRect().top >= 0) return activate(target);
-        const index = positions.findLastIndex(top => top <= scrollY + 145);
-        activate(articles[bottom && scrollY > 0 ? articles.length - 1 : Math.max(0, index)]);
+        if (!positions) {
+            const pinned = header && ['fixed', 'sticky'].includes(getComputedStyle(header).position);
+            const offset = (pinned ? header.getBoundingClientRect().height : 0) + 12;
+            log.style.setProperty('--pin', offset + 'px');
+            positions = articles.map(a => a.offsetTop);
+        }
+        const rect = track.getBoundingClientRect();
+        const top = parseFloat(log.style.getPropertyValue('--pin'));
+        const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const line = top + 16 - rect.top;
+        // The last few anchors may share a scroll position on a tall screen.
+        const target = (end || scrollY === 0) && location.hash && document.getElementById(location.hash.slice(1));
+        const selected = target && articles.includes(target) ? target.getBoundingClientRect() : null;
+        const anchored = selected && selected.top >= -1 && selected.top < innerHeight;
+        let index = Math.max(0, positions.findLastIndex(y => y <= line));
+        if (end) index = articles.length - 1;
+        if (anchored) {
+            index = articles.indexOf(target);
+        }
+        // Fill the visible rail proportionally, like the blog reading indicator.
+        // A fill ending exactly at the sticky title would scroll out of sight.
+        const passed = Math.max(0, top - rect.top);
+        const viewport = Math.max(1, innerHeight - top);
+        const progress = Math.min(1, passed / Math.max(1, rect.height - viewport));
+        const read = end ? rect.height : Math.min(rect.height, passed + viewport * progress);
+        track.style.setProperty('--read', read + 'px');
+        if (index === active) return;
+        active = index;
+        articles.forEach((article, i) => {
+            article.toggleAttribute('data-read', i < index);
+            article.toggleAttribute('data-current', i === index);
+            const anchor = article.querySelector('h2 a');
+            if (i === index) anchor?.setAttribute('aria-current', 'location');
+            else anchor?.removeAttribute('aria-current');
+        });
     }
     function schedule() {
         if (!frame) frame = requestAnimationFrame(update);
     }
     function invalidate() {
-        positions = [];
+        positions = null;
         schedule();
     }
     if (window.ResizeObserver) {
         const observer = new ResizeObserver(invalidate);
-        [document.body, log, ...articles].forEach(element => observer.observe(element));
+        [track, header, ...articles].forEach(el => { if (el) observer.observe(el); });
     }
     window.addEventListener('resize', invalidate);
     window.addEventListener('scroll', schedule, {passive:true});
     window.addEventListener('pageshow', invalidate);
+    window.addEventListener('hashchange', () => {
+        // History restoration can return to the focused link instead of the release.
+        const target = document.getElementById(location.hash.slice(1));
+        if (articles.includes(target)) {
+            requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+        }
+        schedule();
+    });
+    update();
     for (const button of log.querySelectorAll('button[data-copy]')) {
         if (!navigator.clipboard) continue;
         button.hidden = false;

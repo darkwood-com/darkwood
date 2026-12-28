@@ -1,29 +1,109 @@
-.dw-log{max-width:68rem;margin:clamp(2rem,6vw,5rem) auto;padding:0 clamp(1rem,3vw,2rem);line-height:1.6;overflow-wrap:anywhere;--rule:color-mix(in srgb,currentColor 22%,transparent);--wash:color-mix(in srgb,currentColor 6%,transparent)}
-.dw-log .dw-log-title{font:600 clamp(1.7rem,3vw,2.4rem)/1.2 var(--dw-font-sans,system-ui);text-align:center;margin:0 0 1.5rem;color:inherit}
-.dw-log .dw-log-index{display:flex;flex-wrap:wrap;gap:.45rem;max-height:14rem;overflow:auto;padding:.45rem}
-.dw-log :is(a,button){color:inherit;text-underline-offset:.2em}
-.dw-log .dw-log-index a,.dw-log button,.dw-log mark{display:inline-flex;align-items:center;font:600 .9rem/1.35 system-ui;padding:.58rem .8rem;border:1px solid var(--rule);border-radius:.5rem;background:transparent;color:inherit;text-decoration:none}
-.dw-log .dw-log-index :is(a:hover,[aria-current]),.dw-log button:hover,.dw-log mark{background:var(--wash);border-color:currentColor}
-.dw-log :is(a,button,article):focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.dw-log-grid{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:clamp(1rem,4vw,4rem)}
-.dw-log-grid>nav{position:sticky;top:7rem;align-self:start}
-.dw-log article{scroll-margin-top:8rem;border-top:1px solid var(--rule);padding:1.5rem 0 2rem;position:relative}
-
-.dw-log .dw-log-meta,.dw-log footer.dw-log-links{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;background:none;padding:0;margin:0}
-.dw-log .dw-log-meta h2{color:inherit;font:600 clamp(1.3rem,2.6vw,1.7rem)/1.25 var(--dw-font-sans,system-ui);margin:0}
-.dw-log .dw-log-meta h2 a{text-decoration:none}
-.dw-log .dw-log-meta h2 a:hover{text-decoration:underline}
-.dw-log .dw-log-meta time{font-variant-numeric:tabular-nums;margin-inline-start:auto}
-.dw-log .dw-log-notes{margin:1.35rem 0;white-space:pre-wrap;max-width:70ch}
-.dw-log pre{white-space:pre-wrap;overflow-wrap:anywhere;color:inherit;background:var(--wash);padding:1rem;border-radius:.5rem}
-.dw-log pre code{color:inherit;background:none;white-space:inherit}
-.dw-log [hidden]{display:none}
-@media(max-width:48rem){.dw-log-grid{display:block}.dw-log-grid>nav{position:static;margin-bottom:1rem}.dw-log .dw-log-index{max-height:8rem}.dw-log .dw-log-meta time{margin:0}}
-html:has(.dw-log){scroll-behavior:auto!important}
-.dw-log-grid>div{position:relative;padding-inline-start:2.25rem;--pipe:var(--primary-color,var(--dw-primary,#0875e1))}
-.dw-log-grid>div:before,.dw-log article:before{content:"";position:absolute;box-sizing:border-box}
-.dw-log-grid>div:before{inset-block:0;inset-inline-start:9px;width:2px;background:var(--secondary-color,currentColor);opacity:.5}
-.dw-log article:before{inset-inline-start:-2.25rem;top:calc(1.5rem + clamp(1.3rem,2.6vw,1.7rem) * .625 - 10px);width:20px;height:20px;border-radius:50%;border:3px solid var(--pipe);background:var(--bg-color,var(--dw-background,Canvas))}
-.dw-log article[data-current]:before,.dw-log:not(:has([data-current])) article:target:before{background:var(--pipe);box-shadow:0 0 0 4px color-mix(in srgb,var(--pipe) 18%,transparent)}
-@media(prefers-reduced-motion:no-preference){.dw-log article:before{transition:background-color .15s,box-shadow .15s}}
-.dw-log .dw-log-details{font-size:.92rem;margin:.5rem 0;gap:.45rem 1rem}.dw-log .dw-log-details:empty{display:none}.dw-log mark{padding:.25rem .55rem}
+.dw-log {
+    --accent: var(--portal-original-active-color, var(--dw-primary-hover, var(--bs-link-color, #1976ee)));
+    --rule: color-mix(in srgb, currentColor 22%, transparent);
+    --wash: color-mix(in srgb, currentColor 6%, transparent);
+    --paper: var(--theme-layout-background-color, var(--bg-color, var(--dw-background, Canvas)));
+    --pin: 4.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem clamp(1rem, 3vw, 3rem) 4rem;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+.theme-content-top > .dw-log { padding: 0 0 4rem; }
+.dw-log .dw-log-title {
+    margin: 0 0 1.25rem;
+    color: inherit;
+    font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.2 var(--dw-font-sans, system-ui);
+    text-align: center;
+}
+.dw-log-track {
+    position: relative;
+    padding-inline-start: 2rem;
+}
+.dw-log-track::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 7px;
+    width: 2px;
+    background: linear-gradient(var(--accent) var(--read, 0%), var(--rule) var(--read, 0%));
+}
+.dw-log article {
+    display: grid;
+    grid-template-columns: minmax(14rem, 26%) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-block: 1.25rem 1.75rem;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: var(--pin);
+}
+.dw-log-version {
+    position: sticky;
+    top: var(--pin);
+    align-self: start;
+}
+.dw-log .dw-log-meta {
+    display: flex;
+    align-items: center;
+    gap: .45rem .75rem;
+    flex-wrap: wrap;
+    margin: 0;
+}
+.dw-log .dw-log-version > .dw-log-meta:first-child::before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    inset-inline-start: -2rem;
+    top: .55rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--paper);
+}
+.dw-log article:is([data-read], [data-current]) .dw-log-meta:first-child::before,
+.dw-log:not(:has([data-current])) article:target .dw-log-meta:first-child::before {
+    background: var(--accent);
+}
+.dw-log article[data-current] .dw-log-meta:first-child::before {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.dw-log :is(a, button) { color: inherit; text-underline-offset: .2em; }
+.dw-log :is(a,button,article):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.dw-log .dw-log-meta h2 { font: 600 clamp(1.3rem, 2vw, 1.7rem)/1.25 var(--dw-font-sans, system-ui); margin: 0; color: inherit; }
+.dw-log .dw-log-meta h2 a { text-decoration: none; }
+.dw-log .dw-log-meta h2 a:hover { text-decoration: underline; }
+.dw-log time { flex-basis: 100%; font-variant-numeric: tabular-nums; }
+.dw-log button, .dw-log mark {
+    font: 600 .86rem/1.35 var(--dw-font-sans, system-ui);
+    border: 1px solid var(--rule);
+    background: var(--wash);
+    color: inherit;
+    border-radius: .45rem;
+    padding: .25rem .55rem;
+}
+.dw-log .dw-log-details { font-size: .92rem; margin: .55rem 0; }
+.dw-log .dw-log-details:empty, .dw-log [hidden] { display: none; }
+.dw-log .dw-log-notes { margin: 0 0 1rem; white-space: pre-wrap; }
+.dw-log-body > :first-child { margin-top: 0; }
+.dw-log-body > :last-child { margin-bottom: 0; }
+.dw-log pre { white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; background: var(--wash); padding: 1rem; border-radius: .5rem; }
+.dw-log pre code { color: inherit; background: none; white-space: inherit; }
+@media (max-width: 48rem) {
+    .dw-log article { display: block; padding-top: .5rem; }
+    .dw-log-version { display: contents; }
+    .dw-log .dw-log-version > .dw-log-meta:first-child {
+        position: sticky;
+        top: calc(var(--pin) - 12px);
+        z-index: 1;
+        background: var(--paper);
+        padding-block: .5rem;
+    }
+    .dw-log .dw-log-version > .dw-log-meta:first-child::before { top: .85rem; }
+    .dw-log time { flex-basis: auto; font-size: .88rem; }
+    .dw-log-body { margin-top: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .dw-log .dw-log-meta::before { transition: background-color .15s, box-shadow .15s; }
+}
+html:has(.dw-log) { scroll-behavior: auto !important; }

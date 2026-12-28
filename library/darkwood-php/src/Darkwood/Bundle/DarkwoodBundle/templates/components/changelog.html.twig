@@ -11,18 +11,10 @@
     {% if releases is empty %}
         <p role="status">{{ text[4] }}</p>
     {% else %}
-        <div class="dw-log-grid">
-            <nav aria-label="{{ text[8] }}">
-                <strong>{{ text[8] }} · {{ releases|length }}</strong>
-                <div class="dw-log-index">
-                    {% for item in releases %}
-                        <a href="#{{ item.tag }}">{{ item.tag }}</a>
-                    {% endfor %}
-                </div>
-            </nav>
-            <div>
-                {% for item in releases %}
-                    <article id="{{ item.tag }}" tabindex="-1">
+        <div class="dw-log-track" role="group" aria-label="{{ text[8] }}">
+            {% for item in releases %}
+                <article id="{{ item.tag }}" tabindex="-1">
+                    <div class="dw-log-version">
                         <div class="dw-log-meta">
                             <h2><a href="#{{ item.tag }}">{{ item.tag }} #</a></h2>
                             {% if loop.first %}<mark>{{ text[1] }}</mark>{% endif %}
@@ -43,6 +35,8 @@
                             {% endfor %}
                         </div>
                         {% if item.compatibility|default('') %}<small>{{ item.compatibility }}</small>{% endif %}
+                    </div>
+                    <div class="dw-log-body">
                         {% if item.assets|default([]) %}
                             <details>
                                 <summary>{{ {fr: 'Empreintes', de: 'Prüfsummen'}[lang]|default('Checksums') }}</summary>
@@ -76,9 +70,9 @@
                                 <span role="status"></span>
                             {% endif %}
                         {% endfor %}
-                    </article>
-                {% endfor %}
-            </div>
+                    </div>
+                </article>
+            {% endfor %}
         </div>
     {% endif %}
 </section>
