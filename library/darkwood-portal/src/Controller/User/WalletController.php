@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
-use App\Commerce\CommerceAudit;
 use App\Commerce\CreditLedger;
 use App\Commerce\WalletAccess;
 use App\Controller\CommonController;
 use App\Controller\PortalUser;
-use Darkwood\Bundle\DarkwoodBundle\Api\Credit\CreditBalance;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,22 +23,26 @@ final class WalletController extends AbstractController
     use PortalUser;
 
     #[Route(path: ['fr' => '/fr/compte/portefeuille', 'de' => '/de/konto/guthaben', 'en' => '/account/credits'], name: 'portal_wallet', methods: ['GET'])]
-    public function wallet(Request $request, WalletAccess $access, CommonController $common, CreditLedger $ledger, Connection $db, CommerceAudit $audit): Response
+    public function wallet(Request $request, WalletAccess $access, CommonController $common, CreditLedger $ledger, Connection $db): Response
     {
         if (!$access->eligible()) {
             throw $this->createNotFoundException();
         }
         $user = $this->portalUser() ?? throw $this->createNotFoundException();
         $owner = $user->getUuid();
+        $db->executeStatement("INSERT INTO darkwood_portal_wallet(owner,created)
+            SELECT uuid, timezone('UTC',clock_timestamp()) FROM darkwood_portal_user
+            WHERE uuid=? AND enabled AND (is_verified OR NOT email_verification_required)
+            ON CONFLICT (owner) DO NOTHING", [$owner]);
         $page = clamp($request->query->getInt('p', 1), 1, 1000000);
         $rows = $db->fetchAllAssociative('SELECT created, operation, units, bucket FROM darkwood_portal_credit_movement WHERE owner=? ORDER BY created DESC,reference LIMIT 21 OFFSET ' . (($page - 1) * 20), [$owner]);
         $response = $this->render('commerce/wallet.html.twig', [
             'page' => $common->getPage($request, 'home'),
-            'balance' => new CreditBalance(...$ledger->balance($owner)),
+            'balance' => $ledger->balance($owner, 'promo'),
+            'paid' => $ledger->balance($owner),
             'rows' => array_slice($rows, 0, 20),
             'number' => $page,
             'next' => count($rows) > 20,
-            'issues' => $request->query->getBoolean('audit') ? $audit->inspect() : null,
             'symbol' => getenv('CREDIT_SYMBOL') ?: '◈',
             'single' => getenv('CREDIT_NAME') ?: 'Dark',
             'plural' => getenv('CREDIT_PLURAL') ?: 'Darks',

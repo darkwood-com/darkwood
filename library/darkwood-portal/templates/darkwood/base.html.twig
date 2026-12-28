@@ -35,7 +35,7 @@
                 <div class="row theme-menu">
                     <div class="col-md-12">
                     {{ include('darkwood/partials/menu.html.twig', {
-                        pageLinks: app.current_route == 'darkwood_changelog' ? {fr: url('darkwood_changelog', {_locale: 'fr'}), en: url('darkwood_changelog', {_locale: 'en'}), de: url('darkwood_changelog', {_locale: 'de'})} : page_links(page.page.ref, entity|default(null)),
+                        pageLinks: app.current_route in ['darkwood_changelog', 'portal_wallet'] ? {fr: url(app.current_route, {_locale: 'fr'}), en: url(app.current_route, {_locale: 'en'}), de: url(app.current_route, {_locale: 'de'})} : page_links(page.page.ref, entity|default(null)),
                         currentRoute: app.request.attributes.get('_route'),
                         currentMode: app.request.query.get('mode'),
                     }) }}

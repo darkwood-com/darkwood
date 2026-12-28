@@ -1,29 +1,41 @@
 {% extends 'darkwood/base.html.twig' %}
 {% block content %}
     {% set labels = {
-        fr: ['Mon portefeuille', 'Disponibles', 'Réservés', 'Historique', 'Aucun mouvement', 'Contrôle du registre', 'Précédent', 'Suivant', 'Anomalies'],
-        en: ['My wallet', 'Available', 'Reserved', 'History', 'No transactions', 'Check ledger', 'Previous', 'Next', 'Issues'],
-        de: ['Meine Geldbörse', 'Verfügbar', 'Reserviert', 'Verlauf', 'Keine Buchungen', 'Register prüfen', 'Zurück', 'Weiter', 'Abweichungen']
+        fr: ['Mon portefeuille', 'Disponibles', 'Réservés', 'Historique', 'Aucun mouvement sur cette page.', 'Les Darks sont des crédits internes à Darkwood. Pour le moment, vous pouvez consulter votre solde. Aucune mission, dépense ou vente de Darks n’est ouverte.', 'Précédent', 'Suivant', 'Promotion', 'Achat', 'Votre premier mouvement apparaîtra ici.'],
+        en: ['My wallet', 'Available', 'Reserved', 'History', 'No transactions on this page.', 'Darks are internal Darkwood credits. You can check your balance here. Missions, spending and purchases are currently unavailable.', 'Previous', 'Next', 'Promotion', 'Purchase', 'Your first transaction will appear here.'],
+        de: ['Meine Geldbörse', 'Verfügbar', 'Reserviert', 'Verlauf', 'Keine Buchungen auf dieser Seite.', 'Darks sind interne Darkwood-Guthaben. Hier sehen Sie Ihren Kontostand. Missionen, Ausgaben und Käufe sind derzeit nicht verfügbar.', 'Zurück', 'Weiter', 'Aktion', 'Kauf', 'Ihre erste Buchung erscheint hier.']
     }[app.request.locale] %}
-    <section class="container py-4">
-        <h1>{{ labels[0] }}</h1>
-        <div class="row g-3">
-            {% for i, amount in [balance.available, balance.reserved] %}
-                <div class="col-12 col-md-6"><div class="card p-3">{{ labels[i + 1] }}<strong class="fs-3">{{ symbol }} {{ amount }} {{ amount == 1 ? single : plural }}</strong></div></div>
-            {% endfor %}
-        </div>
+    {% set operations = {
+        fr: ['Crédit', 'Ajustement positif', 'Dépense', 'Réservation', 'Dépense confirmée', 'Réservation annulée', 'Réservation expirée', 'Crédit remboursé', 'Ajustement négatif', 'Dépense annulée'],
+        en: ['Credit', 'Positive adjustment', 'Spent', 'Reserved', 'Spending confirmed', 'Reservation released', 'Reservation expired', 'Credit refunded', 'Negative adjustment', 'Spending reversed'],
+        de: ['Gutschrift', 'Erhöhung', 'Ausgabe', 'Reservierung', 'Ausgabe bestätigt', 'Reservierung aufgehoben', 'Reservierung abgelaufen', 'Erstattung', 'Abzug', 'Ausgabe storniert']
+    }[app.request.locale] %}
+    {% set types = {grant: 0, increase: 1, consume: 2, reserve: 3, confirm: 4, release: 5, expire: 6, refund: 7, decrease: 8, restore: 9} %}
+    <section class="container py-4" aria-labelledby="wallet-title">
+        <h1 id="wallet-title">{{ labels[0] }}</h1>
+        {% for bucket, totals in {promo: balance, paid: paid} %}
+            {% if bucket == 'promo' or totals.available or totals.reserved %}
+                <h2 class="h5 mt-3">{{ labels[bucket == 'promo' ? 8 : 9] }}</h2>
+                <div class="row g-3">
+                    {% for i, amount in [totals.available, totals.reserved] %}
+                        <div class="col-12 col-md-6"><div class="card p-3">{{ labels[i + 1] }}<strong class="fs-3"><span aria-hidden="true">{{ symbol }}</span> {{ amount }} {{ amount == 1 ? single : plural }}</strong></div></div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endfor %}
+        <p class="mt-3">{{ labels[5] }}</p>
         <h2 class="mt-4">{{ labels[3] }}</h2>
         {% for row in rows %}
-            <p>{{ row.created }} · {{ row.operation }} · {{ row.bucket }} · {{ row.units }}</p>
+            <div class="d-flex flex-wrap justify-content-between gap-2 border-bottom py-2">
+                <div>{{ operations[types[row.operation]] }} · {{ labels[row.bucket == 'promo' ? 8 : 9] }}
+                    <br><small>Darkwood · <time datetime="{{ row.created|replace({' ': 'T'}) }}Z">{{ row.created }} UTC</time></small>
+                </div>
+                <strong>{{ row.operation in ['consume', 'reserve', 'confirm', 'refund', 'decrease'] ? '−' : '+' }}{{ row.units }} {{ row.units == 1 ? single : plural }}{% if row.operation == 'confirm' %} ({{ labels[2] }}){% endif %}</strong>
+            </div>
         {% else %}
-            <p>{{ labels[4] }}</p>
+            <p>{{ labels[number == 1 ? 10 : 4] }}</p>
         {% endfor %}
-        {% if number > 1 %}<a href="?p={{ number - 1 }}">{{ labels[6] }}</a>{% endif %}
-        {% if next %}<a href="?p={{ number + 1 }}">{{ labels[7] }}</a>{% endif %}
-        <p><a href="?audit=1">{{ labels[5] }}</a></p>
-        {% if issues is not null %}
-            <h2>{{ labels[8] }}</h2>
-            {% for check, count in issues %}<p>{{ check }} · {{ count }}</p>{% endfor %}
-        {% endif %}
+        {% if number > 1 %}<a rel="prev" href="?p={{ number - 1 }}">{{ labels[6] }}</a>{% endif %}
+        {% if next %}<a rel="next" href="?p={{ number + 1 }}">{{ labels[7] }}</a>{% endif %}
     </section>
 {% endblock %}

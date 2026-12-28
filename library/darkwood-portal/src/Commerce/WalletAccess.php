@@ -24,13 +24,20 @@ final readonly class WalletAccess
 
     public function eligible(): bool
     {
-        $uid = ($_ENV['PORTAL_WALLET_UID'] ?? getenv('PORTAL_WALLET_UID'));
-        if (!self::enabled() || !is_string($uid) || !Uuid::isValid($uid) || !$this->security->isGranted('IS_AUTHENTICATED_FULLY') || !$this->security->isGranted('ROLE_SUPER_ADMIN')) {
+        if (!self::enabled() || !$this->security->isGranted('IS_AUTHENTICATED_FULLY') || !$this->security->isGranted('ROLE_USER')) {
             return false;
         }
         $user = $this->security->getUser();
+        if (!$user instanceof User || !$user->canAuthenticate() || !Uuid::isValid($user->getUuid())) {
+            return false;
+        }
+        if (($_ENV['PORTAL_WALLET_PLAYERS'] ?? getenv('PORTAL_WALLET_PLAYERS')) === '1') {
+            return true;
+        }
 
-        return $user instanceof User && $user->isEnabled() && hash_equals($uid, $user->getUuid());
+        $uid = $_ENV['PORTAL_WALLET_UID'] ?? getenv('PORTAL_WALLET_UID');
+
+        return is_string($uid) && hash_equals($uid, $user->getUuid()) && $this->security->isGranted('ROLE_SUPER_ADMIN');
     }
 
     #[AsEventListener(priority: -1024)]
@@ -56,7 +63,7 @@ final readonly class WalletAccess
         if (!$me instanceof User) {
             return null;
         }
-        $amount = $this->ledger->balance($me->getUuid())['available'];
+        $amount = $this->ledger->balance($me->getUuid(), 'promo')['available'];
 
         return ['amount' => $amount, 'label' => $amount === 1 ? (getenv('CREDIT_NAME') ?: 'Dark') : (getenv('CREDIT_PLURAL') ?: 'Darks'), 'symbol' => getenv('CREDIT_SYMBOL') ?: '◈'];
     }
