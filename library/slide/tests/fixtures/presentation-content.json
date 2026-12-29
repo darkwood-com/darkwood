@@ -20982,6 +20982,74 @@
                     }
                 }
             ]
+        },
+        "parcel-ledger": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "parcel-ledger-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Parcel Ledger"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-29"
+                        ]
+                    }
+                },
+                {
+                    "id": "parcel-ledger-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Dispatch P9 to dock A and keep its receipt.",
+                            "One label"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "parcel-ledger-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Lost reply",
+                            "P9 arrives again for dock A. Return the receipt without dispatching a second parcel."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "parcel-ledger-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Different dock",
+                            "P9 now says dock B. Stop and investigate before you ship."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

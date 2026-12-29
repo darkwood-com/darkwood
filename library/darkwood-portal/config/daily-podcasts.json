@@ -89,5 +89,12 @@
         "file": "deux-ressorts-une-arrivee.mp3",
         "publishedAt": "2026-12-28T05:15:15+01:00",
         "duration": "00:00:31"
+    },
+    "01a33910-2900-7111-b501-127abca29006": {
+        "title": "Un seul tampon",
+        "description": "Fiction sonore synthétique sans paroles. Dans le centre de tri, le carton glisse, le tampon tombe, le tapis repart.",
+        "file": "un-seul-tampon.mp3",
+        "publishedAt": "2026-12-29T05:15:15+01:00",
+        "duration": "00:00:31"
     }
 }
