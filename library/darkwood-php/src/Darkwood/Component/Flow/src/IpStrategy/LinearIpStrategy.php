@@ -44,6 +44,7 @@ class LinearIpStrategy implements IpStrategyInterface
     public function push(PushEvent $event): void
     {
         $this->ipPool->enqueue($event->getIp());
+        $event->accepted = true;
     }
 
     /**

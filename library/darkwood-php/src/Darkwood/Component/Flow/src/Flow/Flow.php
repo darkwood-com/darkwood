@@ -201,10 +201,17 @@ class Flow implements FlowInterface
         $this->receipts ??= new WeakMap();
         $this->receipts[$ip] = $onFinish;
 
+        $event = new PushEvent($ip);
+
         try {
-            $this->stream['dispatchers'][0]->dispatch(new PushEvent($ip), Event::PUSH);
+            $this->stream['dispatchers'][0]->dispatch($event, Event::PUSH);
+            if (!$event->accepted && $event->isPropagationStopped()) {
+                throw new LogicException('Transport admission stopped before enqueue.');
+            }
         } catch (Throwable $exception) {
-            $this->finishReceipt($ip);
+            if (!$event->accepted) {
+                $this->finishReceipt($ip);
+            }
 
             throw $exception;
         }
@@ -301,12 +308,17 @@ class Flow implements FlowInterface
     }
 
     /** @param Ip<mixed> $ip */
-    private function finishReceipt(Ip $ip): void
+    private function finishReceipt(Ip $ip, bool $delivered = false): void
     {
         if (isset($this->receipts[$ip])) {
             $finish = $this->receipts[$ip];
             unset($this->receipts[$ip]);
-            $finish();
+
+            try {
+                $finish($delivered);
+            } catch (Throwable $failure) {
+                $this->reportFailure($failure);
+            }
         }
     }
 
@@ -397,10 +409,26 @@ class Flow implements FlowInterface
                     $this->stream['fnFlows'][$index]['errorJob']($data);
                 } elseif (isset($this->stream['fnFlows'][$index + 1])) {
                     $next = new Ip($data);
-                    $this->stream['dispatchers'][$index + 1]->dispatch(new PushEvent($next), Event::PUSH);
                     if (isset($this->receipts[$ip])) {
+                        $push = new PushEvent($next);
+
+                        try {
+                            $this->stream['dispatchers'][$index + 1]->dispatch($push, Event::PUSH);
+                            if (!$push->accepted && $push->isPropagationStopped()) {
+                                throw new LogicException('Pipeline admission stopped before enqueue.');
+                            }
+                        } catch (Throwable $failure) {
+                            if ($push->accepted) {
+                                $this->receipts[$next] = $this->receipts[$ip];
+                                unset($this->receipts[$ip]);
+                            }
+
+                            throw $failure;
+                        }
                         $this->receipts[$next] = $this->receipts[$ip];
                         unset($this->receipts[$ip]);
+                    } else {
+                        $this->stream['dispatchers'][$index + 1]->dispatch(new PushEvent($next), Event::PUSH);
                     }
                 } elseif ($data instanceof RuntimeException) {
                     $this->unhandledError($this->errorOrigins[$data], $data, $this->errorCauses[$data] ?? null);
@@ -410,7 +438,7 @@ class Flow implements FlowInterface
             }
         }
 
-        $this->finishIp($index, $ip);
+        $this->finishIp($index, $ip, !$data instanceof RuntimeException);
     }
 
     /**
@@ -425,10 +453,10 @@ class Flow implements FlowInterface
     /**
      * @param Ip<mixed> $ip
      */
-    private function finishIp(int $index, Ip $ip): void
+    private function finishIp(int $index, Ip $ip, bool $delivered = false): void
     {
         if ($this->receipts instanceof WeakMap) {
-            $this->finishReceipt($ip);
+            $this->finishReceipt($ip, $delivered && !$this->failure instanceof Throwable && !isset($this->stream['fnFlows'][$index + 1]));
         }
         $event = new PopEvent($ip, $this->stream['owner']);
 

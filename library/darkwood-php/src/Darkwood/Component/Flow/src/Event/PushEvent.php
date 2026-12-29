@@ -12,6 +12,9 @@ use Flow\Ip;
  */
 final class PushEvent extends Signal
 {
+    /** @internal Built-in queues mark the transfer before subsequent observers run. */
+    public bool $accepted = false;
+
     /**
      * @param Ip<T> $ip
      */

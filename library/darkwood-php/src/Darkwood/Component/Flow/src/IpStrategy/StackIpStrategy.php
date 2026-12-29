@@ -44,6 +44,7 @@ class StackIpStrategy implements IpStrategyInterface
     public function push(PushEvent $event): void
     {
         $this->ipPool->addIp($event->getIp());
+        $event->accepted = true;
     }
 
     /**

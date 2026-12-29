@@ -11,15 +11,13 @@ use Flow\DriverInterface;
 use Flow\Exception\RuntimeException;
 use Flow\FlowInterface;
 use Flow\Ip;
+use Generator;
 use InvalidArgumentException;
-use stdClass;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Stamp\TransportMessageIdStamp;
 use Symfony\Component\Messenger\Transport\Receiver\ReceiverInterface;
 use Symfony\Component\Messenger\Transport\Sender\SenderInterface;
 use Throwable;
-
-use function count;
 
 /**
  * @template T1
@@ -35,11 +33,18 @@ class TransportFlow extends FlowDecorator
     private readonly DriverInterface $driver;
 
     /**
-     * Envelopes emitted and not yet acknowledged or rejected, by transport message id.
+     * Envelopes emitted and not yet acknowledged, by transport message id.
      *
-     * @var array<int|string, object>
+     * @var array<int|string, true>
      */
     private array $inFlight = [];
+
+    private int $occupied = 0;
+    private bool $reading = false;
+    private bool $advance = false;
+
+    /** @var null|Generator<int, Envelope> One response, suspended before fetching the next item. */
+    private ?Generator $pending = null;
 
     /**
      * Tops the batch up again; set while a batch pull() runs (EXP-036).
@@ -83,13 +88,16 @@ class TransportFlow extends FlowDecorator
 
                 throw $failure;
             } finally {
-                if ($id !== null) {
-                    unset($this->inFlight[$id]);
+                if (!$this->flow instanceof Flow && $this->occupied > 0) {
+                    $this->occupied--;
+                    if ($id !== null) {
+                        unset($this->inFlight[$id]);
+                    }
                 }
             }
 
-            // A slot is free: read now instead of waiting for the next tick.
-            if ($this->refill instanceof Closure) {
+            // Concrete flows release through their receipt, including failures before this stage.
+            if (!$this->flow instanceof Flow && $this->refill instanceof Closure) {
                 ($this->refill)();
             }
         });
@@ -105,7 +113,7 @@ class TransportFlow extends FlowDecorator
      *
      * @param int      $interval seconds between two reads of the receiver
      * @param null|int $batch    null: one get() per tick (historical behaviour); N: keep N envelopes in flight, reading on
-     *                           each tick and again once half of the batch has been acknowledged or rejected (one read
+     *                           each tick and again once half of the batch has been acknowledged (one read
      *                           then fetches several envelopes); a batch of about twice the flow's capacity keeps it busy
      *
      * The first read happens after a random fraction of the interval, so that workers started together
@@ -119,32 +127,30 @@ class TransportFlow extends FlowDecorator
             throw new InvalidArgumentException('The batch size must be at least 1.');
         }
 
+        $active = true;
+        $refill = function () use ($batch, &$active): void {
+            $this->read($batch, $active);
+        };
         if ($batch === null) {
-            return $this->phasedTick($interval, function (): void {
-                $this->emitNew($this->producer->get());
-            });
+            $cancel = $this->phasedTick($interval, $refill);
+
+            return static function () use ($cancel, &$active): void {
+                $active = false;
+                $cancel();
+            };
         }
 
-        $refill = function () use ($batch): void {
-            // Receivers that ignore the requested size return their default; read again while new envelopes come.
-            for ($reads = 0; $reads < $batch && count($this->inFlight) < $batch; $reads++) {
-                // The size is the `int $fetchSize` that Symfony receivers accept before the interface declares it.
-                // @phpstan-ignore arguments.count
-                if ($this->emitNew($this->producer->get($batch - count($this->inFlight))) === 0) {
-                    break;
-                }
-            }
-        };
         // After an acknowledgement, wait until half the batch is free so that one read fetches several envelopes.
         $onSettled = function () use ($batch, $refill): void {
-            if (count($this->inFlight) <= intdiv($batch, 2)) {
+            if ($this->occupied <= intdiv($batch, 2)) {
                 $refill();
             }
         };
         $this->refill = $onSettled;
         $cancel = $this->phasedTick($interval, $refill);
 
-        return function () use ($cancel, $onSettled): void {
+        return function () use ($cancel, $onSettled, &$active): void {
+            $active = false;
             $cancel();
             if ($this->refill === $onSettled) {
                 $this->refill = null;
@@ -178,43 +184,105 @@ class TransportFlow extends FlowDecorator
         };
     }
 
-    /**
-     * @param iterable<Envelope> $envelopes
-     *
-     * @return int number of envelopes emitted
-     */
-    private function emitNew(iterable $envelopes): int
+    /** A receiver may stop this subscription while fetching the next item. */
+    private function cancelled(bool &$active): bool
     {
-        $emitted = 0;
-        foreach ($envelopes as $envelope) {
-            $id = $envelope->last(TransportMessageIdStamp::class)?->getId();
-            if ($id !== null) {
-                if (isset($this->inFlight[$id])) {
+        return !$active;
+    }
+
+    private function read(?int $batch, bool &$active): void
+    {
+        if ($this->reading) {
+            return;
+        }
+        $this->reading = true;
+
+        try {
+            // Charge the scan budget for duplicate IDs too, even on an infinite response.
+            $scan = $batch === null ? PHP_INT_MAX : $batch - $this->occupied;
+            $read = false;
+            while ($scan > 0) {
+                if ($this->cancelled($active)) {
+                    break;
+                }
+                if (!$this->pending instanceof Generator) {
+                    if ($read && $batch === null) {
+                        break;
+                    }
+                    $read = true;
+                    $this->pending = $this->response($batch === null ? null : $batch - $this->occupied);
+                    $this->advance = false;
+                }
+                $first = !$this->advance;
+                if ($this->advance) {
+                    $this->pending->next();
+                    $this->advance = false;
+                }
+                if (!$this->pending->valid()) {
+                    $this->pending = null;
+                    if ($first) {
+                        break;
+                    }
+
                     continue;
                 }
-                $token = $this->inFlight[$id] = new stdClass();
-            }
-            $emitted++;
-            $ip = new Ip($envelope);
-            if ($id !== null && $this->flow instanceof Flow) {
-                $this->flow->submitTracked($ip, function () use ($id, $token): void {
-                    if (($this->inFlight[$id] ?? null) === $token) {
-                        unset($this->inFlight[$id]);
-                    }
-                });
-            } else {
-                try {
-                    ($this->flow)($ip);
-                } catch (Throwable $exception) {
-                    if ($id !== null) {
-                        unset($this->inFlight[$id]);
-                    }
-
-                    throw $exception;
+                if ($this->cancelled($active)) {
+                    break;
                 }
+                $this->advance = true;
+                $scan--;
+                $this->emit($this->pending->current());
             }
+        } finally {
+            if ($this->pending instanceof Generator && !$this->pending->valid()) {
+                $this->pending = null;
+            }
+            $this->reading = false;
+        }
+    }
+
+    /** @return Generator<int, Envelope> */
+    private function response(?int $size): Generator
+    {
+        // @phpstan-ignore arguments.count
+        $items = $size === null ? $this->producer->get() : $this->producer->get($size);
+        foreach ($items as $item) {
+            yield $item;
+        }
+    }
+
+    private function emit(Envelope $envelope): void
+    {
+        $id = $envelope->last(TransportMessageIdStamp::class)?->getId();
+        if ($id !== null && isset($this->inFlight[$id])) {
+            return;
+        }
+        $this->occupied++;
+        if ($id !== null) {
+            $this->inFlight[$id] = true;
+        }
+        $ip = new Ip($envelope);
+        $finish = function (bool $delivered) use ($id): void {
+            $this->occupied--;
+            if ($id !== null) {
+                unset($this->inFlight[$id]);
+            }
+            if ($delivered && $this->refill instanceof Closure) {
+                ($this->refill)();
+            }
+        };
+        if ($this->flow instanceof Flow) {
+            $this->flow->submitTracked($ip, $finish);
+
+            return;
         }
 
-        return $emitted;
+        try {
+            ($this->flow)($ip);
+        } catch (Throwable $failure) {
+            $finish(false);
+
+            throw $failure;
+        }
     }
 }
