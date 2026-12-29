@@ -20,9 +20,21 @@ use Flow\IpStrategy\BurstIpStrategy;
 
 require getenv('FLOW_AUTOLOAD') ?: dirname(__DIR__) . '/vendor/autoload.php';
 
-$jobs = (int) ($argv[1] ?? 24);
-$capacity = (int) ($argv[2] ?? 4);
-$wait = ((float) ($argv[3] ?? 5)) / 1000;
+$positive = static function (string $input): int {
+    $value = filter_var($input, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($value === false) {
+        throw new InvalidArgumentException('Expected a positive integer.');
+    }
+
+    return $value;
+};
+$jobs = $positive($argv[1] ?? '24');
+$capacity = $positive($argv[2] ?? '4');
+$waitMs = filter_var($argv[3] ?? '5', FILTER_VALIDATE_FLOAT);
+if ($waitMs === false || !is_finite($waitMs) || $waitMs <= 0 || $waitMs > PHP_INT_MAX / 1000) {
+    throw new InvalidArgumentException('Expected a positive delay in milliseconds.');
+}
+$wait = $waitMs / 1000;
 
 $driver = new FiberDriver();
 
@@ -56,13 +68,18 @@ $start = hrtime(true);
 $flow->await();
 $flowMs = (hrtime(true) - $start) / 1e6;
 
-sort($received);
-if ($received !== range(0, $jobs - 1)) {
-    throw new LogicException('Each result must be received exactly once.');
-}
-if ($peakActive > $capacity) {
-    throw new LogicException("Capacity exceeded: {$peakActive} active jobs for a limit of {$capacity}.");
+/** @param list<int> $received */
+function verifyRun(array $received, int $jobs, int $peakActive, int $capacity): void
+{
+    sort($received);
+    if ($received !== range(0, $jobs - 1)) {
+        throw new LogicException('Each result must be received exactly once.');
+    }
+    if ($peakActive > $capacity) {
+        throw new LogicException("Capacity exceeded: {$peakActive} active jobs for a limit of {$capacity}.");
+    }
 }
 
+verifyRun($received, $jobs, $peakActive, $capacity);
 printf("sequential  %7.2f ms\n", $sequentialMs);
 printf("flow        %7.2f ms  (capacity %d, peak active %d, %d results, each once)\n", $flowMs, $capacity, $peakActive, count($received));
