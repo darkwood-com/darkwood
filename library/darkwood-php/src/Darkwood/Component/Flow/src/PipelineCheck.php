@@ -26,7 +26,7 @@ final class PipelineCheck
      */
     public static function inspect(Closure $steps, ?DriverInterface $driver = null): array
     {
-        $runsGenerators = $driver === null ? null : in_array(StreamDriverTrait::class, class_uses($driver), true);
+        $runsGenerators = $driver instanceof DriverInterface ? in_array(StreamDriverTrait::class, class_uses($driver), true) : null;
         $types = [];
         foreach ($steps() as $index => $step) {
             $job = is_array($step) ? ($step[0] ?? null) : $step;
