@@ -11,6 +11,7 @@ use RuntimeException;
 use Throwable;
 
 use function array_key_exists;
+use function function_exists;
 use function is_array;
 use function is_resource;
 use function strlen;
@@ -28,6 +29,7 @@ final class ProcessJob implements JobInterface
     /** @var array<int,true> */
     private array $busy = [];
     private int $sequence = 0;
+    private bool $checked = false;
     private bool $closed = false;
 
     /**
@@ -75,6 +77,14 @@ final class ProcessJob implements JobInterface
 
         try {
             if (!isset($this->workers[$slot])) {
+                if (!$this->checked) {
+                    foreach (['proc_open', 'proc_get_status', 'proc_terminate', 'proc_close', 'stream_set_blocking', 'stream_select', 'fwrite', 'fread', 'feof', 'fclose'] as $function) {
+                        if (!function_exists($function)) {
+                            throw new RuntimeException('Worker requires ' . $function);
+                        }
+                    }
+                    $this->checked = true;
+                }
                 $process = proc_open($this->command, [['pipe', 'r'], ['pipe', 'w'], ['file', 'php://stderr', 'a']], $pipes);
                 if (!is_resource($process)) {
                     throw new RuntimeException('Worker startup failed');
@@ -128,7 +138,11 @@ final class ProcessJob implements JobInterface
 
             return ($this->decode)($reply['result']);
         } catch (Throwable $e) {
-            $this->stop($slot);
+            try {
+                $this->stop($slot);
+            } catch (Throwable $cleanup) {
+                error_log('Worker cleanup failed: ' . $cleanup->getMessage());
+            }
 
             throw $e;
         } finally {
@@ -168,9 +182,13 @@ final class ProcessJob implements JobInterface
             fclose($in);
         }
         fclose($out);
-        if (proc_get_status($process)['running']) {
-            proc_terminate($process, 9);
+
+        try {
+            if (proc_get_status($process)['running']) {
+                proc_terminate($process, 9);
+            }
+        } finally {
+            proc_close($process);
         }
-        proc_close($process);
     }
 }
