@@ -18,11 +18,11 @@ declare(strict_types=1);
  */
 
 use Flow\Driver\FiberDriver;
-use Flow\Driver\StreamDriverTrait;
 use Flow\Driver\StreamSelectDriver;
 use Flow\DriverInterface;
 use Flow\FlowFactory;
 use Flow\Ip;
+use Flow\PipelineCheck;
 
 require getenv('FLOW_AUTOLOAD') ?: dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -34,64 +34,7 @@ require getenv('FLOW_AUTOLOAD') ?: dirname(__DIR__) . '/vendor/autoload.php';
  */
 function checkPipeline(Closure $steps, ?DriverInterface $driver = null): array
 {
-    $runsGenerators = $driver === null ? null : in_array(StreamDriverTrait::class, class_uses($driver), true);
-    $types = [];
-    foreach ($steps() as $index => $step) {
-        $job = is_array($step) ? ($step[0] ?? null) : $step;
-        $number = $index + 1;
-        if (!$job instanceof Closure) {
-            $types[] = [$number, null, null, 'not a closure'];
-
-            continue;
-        }
-        $reflection = new ReflectionFunction($job);
-        $parameter = $reflection->getParameters()[0] ?? null;
-        $types[] = [$number, typeName($parameter?->getType()), typeName($reflection->getReturnType()), null];
-    }
-
-    $errors = [];
-    $unchecked = [];
-    foreach ($types as [$number, , , $reason]) {
-        if ($reason !== null) {
-            $unchecked[] = "step {$number}: {$reason}";
-        }
-    }
-    for ($i = 0; $i + 1 < count($types); $i++) {
-        [$from, , $returns] = $types[$i];
-        [$to, $accepts] = $types[$i + 1];
-        if ($types[$i][3] !== null || $types[$i + 1][3] !== null) {
-            continue;
-        }
-        if ($returns === Generator::class && $runsGenerators !== false) {
-            $unchecked[] = "step {$from} → {$to}: step {$from} returns a Generator; " . ($runsGenerators === null
-                ? 'StreamSelectDriver and PollDriver pass on its return value, other drivers the Generator itself: give the driver'
-                : 'this driver passes on its return value, whose type is not declared');
-        } elseif ($returns === 'void' || $returns === 'never') {
-            $errors[] = "step {$from} returns {$returns}, but step {$to} expects a value";
-        } elseif ($returns === null || $accepts === null) {
-            $unchecked[] = "step {$from} → {$to}: " . ($returns === null ? "step {$from} has no single return type" : "step {$to} has no single parameter type");
-        } elseif (!fits($returns, $accepts)) {
-            $errors[] = "step {$from} returns {$returns}, but step {$to} expects {$accepts}";
-        }
-    }
-
-    return ['errors' => $errors, 'unchecked' => $unchecked];
-}
-
-function typeName(?ReflectionType $type): ?string
-{
-    if (!$type instanceof ReflectionNamedType || $type->allowsNull() || $type->getName() === 'mixed') {
-        return null;
-    }
-
-    return $type->getName();
-}
-
-function fits(string $returns, string $accepts): bool
-{
-    return $returns === $accepts
-        || ($returns === 'int' && $accepts === 'float')
-        || (class_exists($returns) || interface_exists($returns)) && is_a($returns, $accepts, true);
+    return PipelineCheck::inspect($steps, $driver);
 }
 
 final class D1
