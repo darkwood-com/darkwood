@@ -75,3 +75,9 @@ For TransportFlow use strict mode. A send Exception triggers rejection and remai
 - Guarantees cover one PHP process: admission order, the active-job limit and single delivery of each result.
 - Blocking I/O inside a Fiber is not overlapped. Use non-blocking streams, `PollDriver` or an event-loop driver.
 - Remote side effects are not made idempotent by Flow.
+
+## Development checkout only — preparing jobs and reading a transport
+
+Run `php examples/job-catalogue.php` and `php examples/flow-check.php`. Map names to trusted closures with JobCatalogue. Inspect errors and unchecked links before prepare(). Supply allowed effects from the host, never from the plan. Use a fresh pipeline for each independent run and reuse a prepared pipeline only after await(). Bound plan length and capacity at the application boundary.
+
+Use one active pull per TransportFlow. With a concrete Flow, pull(interval, batch) counts local receipts even without a transport ID. Cancel reads, drain accepted work and resume on the same adapter for buffered surplus. A late PUSH exception can follow a successful enqueue. Do not retry blindly. Check the broker's recovery policy separately. ProcessJob checks process functions before the first spawn and keeps the original error on cleanup failure.

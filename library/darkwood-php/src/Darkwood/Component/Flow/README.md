@@ -286,3 +286,7 @@ Max and Burst reserve capacity per submission. An interrupted admission returns 
 With optional Symfony HttpClient installed, run `php examples/http-window.php` on dev-main. The example uses simulated responses only. Reuse one client across windows so its transport can reuse connections. Start the requests before consuming `stream()`. A window bounds outstanding requests, but its slowest response delays the next window. No polling loop is needed.
 
 For independent reads, consume the generator directly. The sample hands completed responses to a separate Flow pipeline for decoding and pricing, preserving input keys and draining each result before reading further. It intentionally prioritizes backpressure over CPU parallelism. It cancels outstanding requests on failure, checks HTTP status and caps buffered data per response. For large downloads write chunks to a stream instead. Only use persistent process workers when measured CPU savings justify serialization and startup costs. Neither retries nor a client dependency are added to Flow.
+
+## Preparing a plan (development checkout)
+
+Run `php examples/job-catalogue.php` for a plan prepared once and reused with two inputs. The application registers trusted closures, including first-class method callables. Only registered names are accepted in the JSON step list. See the [preparation and delivery guide](docs/src/content/en/docs/getting-started/preparing-jobs.md) for unknown types, permissions, receiver windows and worker requirements. These additions are absent from v8.2.2.
