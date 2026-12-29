@@ -39,6 +39,7 @@ final class ReadWindowTest extends TestCase
             public int $received = 0;
             public int $acked = 0;
             public int $reads = 0;
+            public Closure $stop;
 
             public function __construct(private readonly bool $lazy) {}
 
@@ -56,7 +57,9 @@ final class ReadWindowTest extends TestCase
             private function items(int $size): iterable
             {
                 for ($i = 0; $i <= $size; $i++) {
-                    $this->received++;
+                    if (++$this->received === 1) {
+                        ($this->stop)();
+                    }
                     yield new Envelope(new stdClass());
                 }
             }
@@ -73,6 +76,11 @@ final class ReadWindowTest extends TestCase
         };
         $target = new InMemoryTransport();
         $transport = new TransportFlow(new Flow(static fn (Envelope $item): Envelope => $item, null, null, null, null, $driver), $source, $target, $driver);
+        $source->stop = $transport->pull(1, $size);
+        ($driver->read)();
+        $transport->await();
+        self::assertSame(0, $source->acked);
+        self::assertCount(0, $target->getSent());
         foreach ([$size, $size + 1] as $expected) {
             $stop = $transport->pull(1, $size);
             ($driver->read)();
