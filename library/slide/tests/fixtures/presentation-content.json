@@ -21050,6 +21050,74 @@
                     }
                 }
             ]
+        },
+        "split-ballot": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "split-ballot-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Split Ballot"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-30"
+                        ]
+                    }
+                },
+                {
+                    "id": "split-ballot-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Four cases. Both judges accept half. How often do they agree?",
+                            "Two yes votes each"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "split-ballot-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Read by case. The first ballot is 1100 and the second is 1010. One means yes.",
+                            "Reveal the votes"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "split-ballot-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Both accept case 1. Both decline case 4. Review cases 2 and 3. Agreement is two out of four.",
+                            "Compare by column"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

@@ -96,5 +96,12 @@
         "file": "un-seul-tampon.mp3",
         "publishedAt": "2026-12-29T05:06:11+01:00",
         "duration": "00:00:31"
+    },
+    "01a34910-3000-7111-b501-127abca30006": {
+        "title": "Le jury invisible",
+        "description": "Fiction sonore synthétique sans paroles. Dans la salle, deux cloches de timbres différents rendent leur verdict.",
+        "file": "le-jury-invisible.mp3",
+        "publishedAt": "2026-12-30T05:12:50+01:00",
+        "duration": "00:00:31"
     }
 }
