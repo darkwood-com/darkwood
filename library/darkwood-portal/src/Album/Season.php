@@ -26,6 +26,11 @@ final readonly class Season
 
         return match ($this->option('AUDIENCE')) {
             'all' => true,
+            'cohort' => hash_equals($this->option('UID'), $me->getUuid()) || crc32($me->getUuid()) % 100 < match ($this->option('PERCENT')) {
+                '5' => 5,
+                '25' => 25,
+                default => 0,
+            },
             'pilot' => hash_equals($this->option('UID'), $me->getUuid()),
             default => false,
         };

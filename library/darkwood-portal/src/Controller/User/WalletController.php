@@ -35,7 +35,7 @@ final class WalletController extends AbstractController
             WHERE uuid=? AND enabled AND (is_verified OR NOT email_verification_required)
             ON CONFLICT (owner) DO NOTHING", [$owner]);
         $page = clamp($request->query->getInt('p', 1), 1, 1000000);
-        $rows = $db->fetchAllAssociative('SELECT created, operation, units, bucket FROM darkwood_portal_credit_movement WHERE owner=? ORDER BY created DESC,reference LIMIT 21 OFFSET ' . (($page - 1) * 20), [$owner]);
+        $rows = $db->fetchAllAssociative('SELECT created, operation, units, bucket, actor FROM darkwood_portal_credit_movement WHERE owner=? ORDER BY created DESC,reference LIMIT 21 OFFSET ' . (($page - 1) * 20), [$owner]);
         $response = $this->render('commerce/wallet.html.twig', [
             'page' => $common->getPage($request, 'home'),
             'balance' => $ledger->balance($owner, 'promo'),

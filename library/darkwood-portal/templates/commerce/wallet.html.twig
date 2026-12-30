@@ -11,12 +11,20 @@
         de: ['Gutschrift', 'Erhöhung', 'Ausgabe', 'Reservierung', 'Ausgabe bestätigt', 'Reservierung aufgehoben', 'Reservierung abgelaufen', 'Erstattung', 'Abzug', 'Ausgabe storniert']
     }[app.request.locale] %}
     {% set types = {grant: 0, increase: 1, consume: 2, reserve: 3, confirm: 4, release: 5, expire: 6, refund: 7, decrease: 8, restore: 9} %}
+    {% set n = {fr: 0, en: 1, de: 2}[app.request.locale] %}
+    {% set season = season_enabled('BOOK') %}
+    {% set sources = {
+        's0.game': ['Combat', 'Battle', 'Kampf'],
+        's0.pack': ['Booster', 'Pack', 'Pack'],
+        's0.finish': ['Finition', 'Finish', 'Stil'],
+        's0.return': ['Restitution du booster', 'Pack refund', 'Pack-Erstattung']
+    } %}
     <section class="container py-4" aria-labelledby="wallet-title">
-        {% if season_enabled("BOOK") %}<a href="{{ path("portal_album") }}">Grimoire →</a>{% endif %}
+        {% if season %}<a href="{{ path("portal_album") }}">Grimoire →</a>{% endif %}
         <h1 id="wallet-title">{{ labels[0] }}</h1>
         {% for bucket, totals in {promo: balance, paid: paid} %}
             {% if bucket == 'promo' or totals.available or totals.reserved %}
-                <h2 class="h5 mt-3">{{ labels[bucket == 'promo' ? 8 : 9] }}</h2>
+                <h2 class="h5 mt-3">{{ season and bucket == 'promo' ? ['Jeu et promotions', 'Game and promotions', 'Spiel und Aktionen'][n] : labels[bucket == 'promo' ? 8 : 9] }}</h2>
                 <div class="row g-3">
                     {% for i, amount in [totals.available, totals.reserved] %}
                         <div class="col-12 col-md-6"><div class="card p-3">{{ labels[i + 1] }}<strong class="fs-3"><span aria-hidden="true">{{ symbol }}</span> {{ amount }} {{ amount == 1 ? single : plural }}</strong></div></div>
@@ -24,11 +32,11 @@
                 </div>
             {% endif %}
         {% endfor %}
-        <p class="mt-3">{{ labels[5] }}</p>
+        <p class="mt-3">{{ season ? ['La boutique indique le solde utilisable en jeu. Les Darks ne sont pas en vente.', 'The shop shows your eligible game balance. Darks are not for sale.', 'Der Shop zeigt das verfügbare Spielguthaben. Darks sind nicht käuflich.'][n] : labels[5] }}</p>
         <h2 class="mt-4">{{ labels[3] }}</h2>
         {% for row in rows %}
             <div class="d-flex flex-wrap justify-content-between gap-2 border-bottom py-2">
-                <div>{{ operations[types[row.operation]] }} · {{ labels[row.bucket == 'promo' ? 8 : 9] }}
+                <div>{{ operations[types[row.operation]] }} · {{ sources[row.actor|default('')][n]|default(labels[row.bucket == 'promo' ? 8 : 9]) }}
                     <br><small>Darkwood · <time datetime="{{ row.created|replace({' ': 'T'}) }}Z">{{ row.created }} UTC</time></small>
                 </div>
                 <strong>{{ row.operation in ['consume', 'reserve', 'confirm', 'refund', 'decrease'] ? '−' : '+' }}{{ row.units }} {{ row.units == 1 ? single : plural }}{% if row.operation == 'confirm' %} ({{ labels[2] }}){% endif %}</strong>
