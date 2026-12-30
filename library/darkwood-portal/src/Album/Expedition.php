@@ -20,7 +20,6 @@ use function in_array;
 
 final readonly class Expedition
 {
-    public const array PRICES = ['bronze' => 5, 'silver' => 10, 'gold' => 20, 'holo' => 40, 'animated' => 60, 'prestige' => 100];
     public const array LEVELS = [0, 50, 150, 300, 600, 1000, 1600, 2500, 4000, 6000];
 
     public function __construct(private Connection $db, private EntityManagerInterface $em, private Season $season, private GameCredits $ledger, private DarkwoodGameService $game, private ClockInterface $clock) {}
@@ -33,7 +32,7 @@ final readonly class Expedition
     public function state(User $user): array
     {
         $id = $user->getUuid();
-        $cards = $this->db->fetchAllAssociative('SELECT e.id,e.title,e.image_name,e.life,e.armor,e.damagemin,e.damagemax,e.xp,e.gold,e.hitluck,d.position,d.tier,c.acquired,c.origin,c.favorite,c.finish,
+        $cards = $this->db->fetchAllAssociative('SELECT e.id,e.title,e.image_name,e.life,e.armor,e.damagemin,e.damagemax,e.xp,e.gold,e.hitluck,d.position,d.tier,c.acquired,c.origin,c.favorite,
             coalesce(v.wins,0) wins FROM album_edition d JOIN darkwood_portal_game_enemy e ON e.id=d.enemy
             LEFT JOIN album_card c ON c.owner=? AND c.edition=d.edition AND c.enemy=d.enemy
             LEFT JOIN (SELECT enemy,count(*) wins FROM album_battle WHERE owner=? AND won AND edition=1 GROUP BY enemy) v ON v.enemy=e.id
@@ -46,20 +45,20 @@ final readonly class Expedition
         $stats['rank'] = $this->db->fetchOne('SELECT 1+count(*) FROM darkwood_portal_game_player WHERE user_uid IS NOT NULL AND xp>?', [$user->getPlayer()?->getXp() ?? 0]);
         $stats['rpg'] = $user->getPlayer()?->getXp() ?? 0;
 
-        return ['art' => $this->season->enabled('ART'), 'missions' => $this->season->enabled('MISSIONS'), 'cosmetics' => $this->season->enabled('FINISH'), 'cards' => $cards, 'stats' => $stats, 'prices' => self::PRICES, 'levels' => self::LEVELS,
-            'day' => $date->format('Y-m-d'), 'items' => $this->db->fetchAllAssociative('SELECT enemy,finish FROM album_item WHERE owner=? AND edition=1', [$id]),
+        return ['art' => $this->season->enabled('ART'), 'missions' => $this->season->enabled('MISSIONS'), 'cards' => $cards, 'stats' => $stats, 'levels' => self::LEVELS,
+            'day' => $date->format('Y-m-d'),
             'balance' => $this->ledger->total($id)];
     }
 
-    public function act(User $user, string $action, int $enemy, string $finish): array
+    public function act(User $user, string $action, int $enemy): array
     {
         $this->guard();
         if ($action !== 'favorite') {
-            $this->season->guard('FINISH');
+            throw new DomainException('Unsupported card action');
         }
         $id = $user->getUuid();
 
-        return $this->db->transactional(function (Connection $db) use ($id, $action, $enemy, $finish): array {
+        return $this->db->transactional(static function (Connection $db) use ($id, $action, $enemy): array {
             $db->executeStatement('SELECT pg_advisory_xact_lock(hashtextextended(?,0))', ['credit:' . $id]);
             if (!$db->fetchOne('SELECT 1 FROM darkwood_portal_user WHERE uuid=? AND enabled AND (is_verified OR NOT email_verification_required) FOR UPDATE', [$id])) {
                 throw new DomainException();
@@ -69,22 +68,10 @@ final readonly class Expedition
             if (!$row) {
                 throw new DomainException();
             }
-            if ($action === 'favorite') {
-                $db->executeStatement('UPDATE album_card SET favorite=false WHERE owner=? AND favorite', [$id]);
-                $db->executeStatement('UPDATE album_card SET favorite=true WHERE owner=? AND enemy=? AND edition=1', $params);
-            } elseif ($action === 'buy' && isset(self::PRICES[$finish])) {
-                $ref = "album:1:{$id}:{$enemy}:{$finish}";
-                if (!$this->ledger->spend($id, $ref, self::PRICES[$finish], 'album.' . $finish)) {
-                    throw new DomainException();
-                }
-                $db->insert('album_item', ['owner' => $id, 'enemy' => $enemy, 'finish' => $finish, 'reference' => $ref]);
-            } elseif ($action === 'equip' && ($finish === 'original' || $db->fetchOne('SELECT 1 FROM album_item WHERE owner=? AND enemy=? AND edition=1 AND finish=?', [$id, $enemy, $finish]))) {
-                $db->executeStatement('UPDATE album_card SET finish=? WHERE owner=? AND enemy=? AND edition=1', [$finish === 'original' ? null : $finish, $id, $enemy]);
-            } else {
-                throw new DomainException();
-            }
+            $db->executeStatement('UPDATE album_card SET favorite=false WHERE owner=? AND favorite', [$id]);
+            $db->executeStatement('UPDATE album_card SET favorite=true WHERE owner=? AND enemy=? AND edition=1', $params);
 
-            return ['action' => $action, 'enemy' => $enemy, 'finish' => $finish];
+            return ['action' => $action, 'enemy' => $enemy];
         });
     }
 

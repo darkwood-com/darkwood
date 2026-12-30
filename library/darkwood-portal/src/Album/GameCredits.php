@@ -51,7 +51,7 @@ SQL, [$id]);
 
     public function spend(string $id, string $ref, int $units, string $reason): bool
     {
-        return $this->locked($id, fn (): bool => $units <= $this->total($id) && $this->ledger->post($id, $ref, 'consume', $units, actor: str_starts_with($ref, 'pack:') ? 's0.pack' : 's0.finish', reason: $reason, bucket: 'promo'));
+        return $this->locked($id, fn (): bool => $units <= $this->total($id) && $this->ledger->post($id, $ref, 'consume', $units, actor: 's0.pack', reason: $reason, bucket: 'promo'));
     }
 
     public function issue(string $id, string $ref, int $gain, string $reason): bool

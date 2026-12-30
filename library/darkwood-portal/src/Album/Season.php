@@ -20,7 +20,7 @@ final readonly class Season
     public function enabled(string $flag): bool
     {
         $me = $this->security->getUser();
-        if ($this->option('COMMERCIAL') === '1' || !in_array($flag, ['BOOK', 'BATTLE', 'MISSIONS', 'FINISH', 'FREE', 'PACKS', 'ART'], true) || $this->option($flag) !== '1' || !$me instanceof User || !$this->wallet->eligible()) {
+        if ($this->option('COMMERCIAL') === '1' || !in_array($flag, ['BOOK', 'BATTLE', 'MISSIONS', 'FREE', 'PACKS', 'ART'], true) || $this->option($flag) !== '1' || !$me instanceof User || !$this->wallet->eligible()) {
             return false;
         }
 

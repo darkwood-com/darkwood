@@ -23,6 +23,9 @@ final class AlbumController extends AbstractController
         if ($request->isMethod('GET') && $request->query->getInt('tab') === 1) {
             return $this->redirectToRoute('darkwood_play', ['_locale' => $request->getLocale(), 'state' => 'combat']);
         }
+        if ($request->isMethod('GET') && $request->query->getInt('tab') === 4) {
+            return $this->redirectToRoute('portal_album', ['_locale' => $request->getLocale(), 'tab' => 2]);
+        }
         $user = $this->getUser();
         $session = $request->getSession();
         $data = null;
@@ -33,7 +36,7 @@ final class AlbumController extends AbstractController
             $form = $request->request;
 
             try {
-                $notice = $expedition->act($user, $form->getString('action'), $form->getInt('enemy'), $form->getString('finish'));
+                $notice = $expedition->act($user, $form->getString('action'), $form->getInt('enemy'));
             } catch (DomainException) {
                 $notice = ['action' => 'refused'];
             }
