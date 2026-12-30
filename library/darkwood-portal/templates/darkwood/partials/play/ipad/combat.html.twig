@@ -73,7 +73,7 @@
 </table>
 
 <p id="actions">
-    {% if data.info.player.lifeMin >= 0 and data.session.enemy_current_life >= 0 %}
+    {% if data.info.player.lifeMin > 0 and data.session.enemy_current_life > 0 %}
         <a id="action_fight" class="go icon right" data-state="combat" data-mode="combat" data-action-fight="true">{{ 'darkwood.play.label.attack'|trans }}</a>
         <a id="action_use_potion" class="go icon right" data-state="combat" data-mode="combat" data-action-use-potion="true">{{ 'darkwood.play.label.use_potion'|trans }}</a>
     {% else %}
@@ -116,6 +116,7 @@
     <a id="action_return" class="go icon left">{{ 'darkwood.play.label.return'|trans }}</a>
 </p>
 {% elseif mode == 'player_win' %}
+{% if data.reward is defined %}{{ include('darkwood/partials/play/reward.html.twig') }}{% endif %}
 <table>
     <colgroup>
         <col class="col-4" />

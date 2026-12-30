@@ -12,6 +12,7 @@
     }[app.request.locale] %}
     {% set types = {grant: 0, increase: 1, consume: 2, reserve: 3, confirm: 4, release: 5, expire: 6, refund: 7, decrease: 8, restore: 9} %}
     <section class="container py-4" aria-labelledby="wallet-title">
+        {% if season_enabled("BOOK") %}<a href="{{ path("portal_album") }}">Grimoire →</a>{% endif %}
         <h1 id="wallet-title">{{ labels[0] }}</h1>
         {% for bucket, totals in {promo: balance, paid: paid} %}
             {% if bucket == 'promo' or totals.available or totals.reserved %}

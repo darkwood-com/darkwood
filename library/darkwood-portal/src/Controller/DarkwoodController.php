@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Album\Expedition;
+use App\Album\Season;
 use App\Entity\Article;
 use App\Entity\CommentPage;
 use App\Entity\User;
@@ -144,10 +146,13 @@ class DarkwoodController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/jouer/{display}', 'en' => '/play/{display}', 'de' => '/de/spiel/{display}'], name: 'darkwood_play', defaults: ['ref' => 'play', 'display' => null])]
-    public function play(Request $request, $ref = 'play', $display = null)
+    public function play(Request $request, Expedition $expedition, Season $season, $ref = 'play', $display = null)
     {
         $page = $this->commonController->getPage($request, $ref);
-        $parameters = $this->gameService->play($request, null, $this->portalUser(), $display);
+        $user = $this->portalUser();
+        $parameters = $user instanceof User && $request->query->get('state') === 'combat' && $season->enabled('BATTLE')
+            ? $expedition->playCombat($user, $request, $display)
+            : $this->gameService->play($request, null, $user, $display);
         if ($parameters instanceof Response) {
             return $parameters;
         }

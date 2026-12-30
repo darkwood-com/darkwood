@@ -1,0 +1,33 @@
+{% extends 'darkwood/base.html.twig' %}
+{% set isBook = app.current_route == 'portal_album' %}
+{% set isShop = not isBook %}
+{% set commerceQuery = isBook ? {tab: app.request.query.getInt('tab')} : (isShop ? {shop: 1} : {}) %}
+{% set labels = {fr: ['Grimoire', 'Portefeuille', 'Boutique', 'Finitions'], en: ['Grimoire', 'Wallet', 'Shop', 'Finishes'], de: ['Grimoire', 'Guthaben', 'Shop', 'Stile']}[app.request.locale] %}
+{% block seo %}
+    <title>{{ labels[isShop or (isBook and commerceQuery.tab == 4) ? 2 : (isBook ? 0 : 1)] }} · Darkwood</title>
+    <meta name="robots" content="noindex,nofollow">
+{% endblock %}
+{% block head_extra %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('album/album.css') }}">
+    <link rel="stylesheet" href="{{ asset('album/darks.css') }}">
+{% endblock %}
+{% block javascript %}{{ encore_entry_script_tags('app') }}{% endblock %}
+{% block content %}
+<section class="dw-economy">
+{% if app.user %}
+    <div class="economy-bar">
+    {{ include('commerce/nav.html.twig', {label: 'Darkwood', items: [
+        {label: labels[0], href: path('portal_album'), active: isBook and commerceQuery.tab != 4},
+        {label: labels[1], href: path('portal_wallet'), active: false},
+        {label: labels[2], href: path('portal_darks', {shop: 1}), active: isShop or (isBook and commerceQuery.tab == 4)}
+    ]}, with_context: false) }}
+    </div>
+    {% if isShop or (isBook and commerceQuery.tab == 4) %}
+        <h1>{{ labels[2] }}</h1>
+        <div class="flex shop-links">{% if season_enabled("FINISH") %}<a href="{{ path('portal_album', {tab: 4}) }}">{{ labels[3] }}</a>{% endif %}<a href="{{ path('portal_darks', {shop: 1, _fragment: 'packs'}) }}">Boosters</a></div>
+    {% endif %}
+{% endif %}
+{% block economy %}{% endblock %}
+</section>
+{% endblock %}

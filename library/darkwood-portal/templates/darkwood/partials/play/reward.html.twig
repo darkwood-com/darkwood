@@ -1,0 +1,17 @@
+{% set reward = data.reward %}
+{% set enemy = data.result.enemy %}
+{% set n = {fr: 0, en: 1, de: 2}[app.request.locale] %}
+<section class="text-center my-3" id="game-reward" role="status" data-balance="{{ reward.balance }}">
+    <h2 class="text-center">
+        {% if reward.added %}{{ ['Nouvelle carte', 'New card', 'Neue Karte'][n] }}
+        {% elseif reward.owned %}{{ ['Carte déjà obtenue', 'Card already owned', 'Karte bereits erhalten'][n] }}
+        {% else %}{{ ['Ennemi déjà vaincu', 'Enemy already defeated', 'Gegner bereits besiegt'][n] }}{% endif %}
+    </h2>
+    <a href="{{ path('portal_album', {tab: 2, enemy: reward.enemy}) }}">
+        {% if season_enabled("ART") %}<img src="{{ asset(vich_uploader_asset(enemy, 'image')) }}" height="100" alt=""><br>{% endif %}
+        <strong>{{ enemy.title }}</strong> · {{ ['Voir le Grimoire', 'View Grimoire', 'Im Grimoire ansehen'][n] }} →
+    </a>
+    {% if reward.xp or reward.gain %}<p>+{{ reward.xp }} XP · Grimoire {% if reward.gain %} · +{{ reward.gain }} Darks{% endif %}</p>{% endif %}
+    {% if reward.refund %}<p>+{{ reward.refund }} ◈ · {{ ['Restitution du booster', 'Pack refund', 'Pack-Erstattung'][n] }}</p>{% endif %}
+    {% if reward.first and season_enabled('FREE') %}<a href="{{ path('portal_darks', {pack: 'Mission', _fragment: 'packs'}) }}">Booster Mission →</a>{% endif %}
+</section>

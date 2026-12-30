@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller\User;
+
+use App\Album\GameCredits;
+use App\Album\Season;
+use App\Commerce\Booster;
+use App\Commerce\BoosterCatalog;
+use App\Controller\CommonController;
+use App\Entity\User;
+use DomainException;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class DarksController extends AbstractController
+{
+    #[Route('/{_locale}/darks', name: 'portal_darks', requirements: ['_locale' => 'fr|de|en'], host: '%darkwood_host%', methods: ['GET', 'POST'])]
+    public function shop(Request $request, CommonController $common, Season $season, GameCredits $credits, Booster $booster): Response
+    {
+        $user = $this->getUser();
+        if (!$user instanceof User || (!$season->enabled('BOOK') && !$season->enabled('FREE') && !$season->enabled('PACKS'))) {
+            throw $this->createNotFoundException();
+        }
+        $uid = $user->getUuid();
+        $session = $request->getSession();
+        $key = 's0.' . $uid;
+        if ($request->isMethod('POST')) {
+            $form = $request->request;
+            if (!$this->isCsrfTokenValid($key, $form->getString('token'))) {
+                throw $this->createAccessDeniedException();
+            }
+            $ref = $form->getString('ref');
+
+            try {
+                if ($form->getString('action') === 'open') {
+                    $booster->open($uid, $ref);
+                    $notice = 'opened';
+                } else {
+                    $pack = $form->getString('pack');
+                    $season->guard($pack === 'Mission' ? 'FREE' : 'PACKS');
+                    $notice = $booster->buy($uid, $pack, $ref);
+                }
+            } catch (DomainException) {
+                $notice = 'refused';
+            }
+            $session->set($key, $notice);
+
+            return $this->redirectToRoute('portal_darks', ['_locale' => $request->getLocale(), 'show' => $notice === 'opened' ? $ref : null], 303);
+        }
+        $balance = $credits->total($uid);
+        $offers = [];
+        foreach (BoosterCatalog::packs() as $name => $offer) {
+            if ($season->enabled($name === 'Mission' ? 'FREE' : 'PACKS')) {
+                $offers[$name] = $offer + $booster->offer($uid, $name);
+            }
+        }
+        $response = $this->render('commerce/darks.html.twig', [
+            'page' => $common->getPage($request, 'home'), 'offers' => $offers, 'balance' => $balance,
+            'sealed' => $booster->sealed($uid), 'notice' => $session->remove($key), 'key' => $key,
+            'opened' => $request->query->has('show') ? $booster->receipt($uid, $request->query->getString('show')) : [],
+        ]);
+        $response->setPrivate();
+        $response->headers->addCacheControlDirective('no-store');
+
+        return $response;
+    }
+}

@@ -1,0 +1,10 @@
+{% extends 'commerce/shell.html.twig' %}
+{% block economy %}
+{% if album %}
+<form method="post" id="command" hidden>
+<input name="token" value="{{ csrf_token('album.' ~ app.user.uuid) }}">
+</form>
+<div id="app" data-play="{{ path('darkwood_play') }}" data-state="{{ album|json_encode|e('html_attr') }}" data-name="{{ app.user.username }}" data-wallet="{{ path('portal_wallet', {_locale: app.request.locale}) }}"></div>
+<script src="/album/album.js" defer></script>
+{% endif %}
+{% endblock %}

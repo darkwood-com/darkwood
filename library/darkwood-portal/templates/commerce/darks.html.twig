@@ -1,0 +1,64 @@
+{% extends 'commerce/shell.html.twig' %}
+{% block economy %}
+{% set n = {fr: 0, en: 1, de: 2}[app.request.locale] %}
+{% if notice %}<p role="status">{{ {refused: ['Action refusée, vérifie le solde et la collection.', 'Action refused, check balance and collection.', 'Aktion abgelehnt, prüfe Guthaben und Sammlung.'], sealed: ['Booster scellé', 'Sealed pack', 'Versiegeltes Pack'], opened: ['Acquisition enregistrée', 'Added', 'Erhalten']}[notice][n] }}</p>{% endif %}
+{% set rarity = [['Commune', 'Peu commune', 'Rare', 'Épique', 'Légendaire', 'Mythique'], ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'], ['Gewöhnlich', 'Ungewöhnlich', 'Selten', 'Episch', 'Legendär', 'Mythisch']][n] %}
+{% if opened %}
+<section id="reveal" class="panel">
+    <div class="flex space">
+        <h2>+ {{ opened|filter(c => not c.acquired)|length }} · {{ ['Dernier booster', 'Last pack', 'Letztes Pack'][n] }}</h2>
+        <button type="button" class="btn btn-outline-secondary" id="skip" hidden>{{ ['Tout révéler', 'Reveal all', 'Alle aufdecken'][n] }}</button>
+    </div>
+    <div class="deck">
+    {% for card in opened %}
+        <div class="tile" data-tier="{{ card.tier }}" style="--i:{{ loop.index }}">
+            {% if season_enabled('ART') %}<img src="/media/enemies/{{ card.image_name }}" alt="">{% else %}✦ {% endif %}<b>{{ card.title }}</b>
+            <small>{{ rarity[card.tier] }} · № {{ card.position }}</small>
+            <button type="button" class="back" hidden aria-label="{{ ['Révéler la carte', 'Reveal card', 'Karte aufdecken'][n] }} {{ loop.index }}">✦<strong>DW</strong>✦</button>
+        </div>
+    {% endfor %}
+    </div>
+    <p><a href="{{ path('portal_album', {tab: 2}) }}">{{ ['Voir ma collection', 'View collection', 'Sammlung ansehen'][n] }} →</a> · <a href="{{ path('portal_darks', {shop: 1, _fragment: 'packs'}) }}">Boosters →</a></p>
+</section>
+{% endif %}
+{% if sealed %}
+<section class="panel packet" id="sealed">
+    <div class="wrapper-art" aria-hidden="true" draggable="true">✦<strong>DW</strong>✦</div>
+    <div>
+        <h2>{{ sealed.remaining }} {{ ['à ouvrir', 'unopened', 'ungeöffnet'][n] }} · {{ sealed.pack }}</h2>
+        <p>{{ ['Ouvre le paquet, puis retourne les cartes dans l’ordre de ton choix.', 'Open the pack, then flip the cards in any order.', 'Öffne das Pack und drehe die Karten in beliebiger Reihenfolge um.'][n] }}</p>
+        <form method="post"><input type="hidden" name="token" value="{{ csrf_token(key) }}"><input type="hidden" name="ref" value="{{ sealed.ref }}"><button class="btn btn-primary" name="action" value="open">{{ ['Ouvrir mon booster', 'Open my pack', 'Pack öffnen'][n] }}</button></form>
+    </div>
+</section>
+{% endif %}
+<section id="packs">
+{% if not opened %}<a href="{{ path('portal_darks', {show: ''}) }}">{{ ['Revoir le dernier booster ouvert', 'Review last opened pack', 'Letztes geöffnetes Pack ansehen'][n] }}</a>{% endif %}
+<h2>Boosters · {{ balance }} ◈</h2>
+<p>{{ ['Seuls les Darks gagnés en combat sont utilisables.', 'Only Darks earned in battle qualify.', 'Nur im Kampf verdiente Darks zählen.'][n] }}</p>
+{% set names = {'Mission': ['Mission', 'Mission', 'Mission'], 'Découverte': ['Découverte', 'Discovery', 'Entdeckung'], 'Aventure': ['Aventure', 'Adventure', 'Abenteuer'], 'Bestiaire': ['Bestiaire', 'Bestiary', 'Bestiarium'], 'Épique': ['Épique', 'Epic', 'Episch'], 'Prestige': ['Prestige', 'Prestige', 'Prestige']} %}
+<p>{{ ['Une rare ou mieux par booster. Si une victoire livre une carte réservée, sa part du prix est restituée.', 'One rare or better per pack. A reserved card delivered by battle refunds its share of the price.', 'Eine seltene Karte oder besser pro Pack. Für vorab im Kampf erhaltene Karten wird der Preisanteil erstattet.'][n] }}</p>
+<div class="season-offers">
+{% for name, o in offers %}
+<article class="panel">
+<div class="wrapper-art" aria-hidden="true">✦<strong>DW</strong>✦</div>
+<h3>{{ names[name][n] }}</h3>
+{% if o.best|default(false) %}<strong>{{ ['Meilleur prix unitaire', 'Best unit price', 'Bester Stückpreis'][n] }}</strong>{% endif %}
+<p>{{ o.count }} Booster{{ n != 2 and o.count > 1 ? 's' : '' }} · {{ o.cards }} {{ ['cartes', 'cards', 'Karten'][n] }}</p>
+{% if o.price %}
+<b>{{ o.price }} ◈</b> · {{ o.unit }} ◈ / Booster
+<p>{{ ['Économie', 'Savings', 'Ersparnis'][n] }} {{ o.saving }} ◈ · {{ o.saving ? "−" : "" }}{{ o.discount|number_format(2, n == 1 ? '.' : ',', '') }} %</p>
+{% else %}<p>{{ ['Gratuit · Première victoire', 'Free · First win', 'Kostenlos · Erster Sieg'][n] }}</p>{% endif %}
+{% if o.available and balance >= o.price %}
+<form method="post">
+<input type="hidden" name="token" value="{{ csrf_token(key) }}">
+<input type="hidden" name="pack" value="{{ name }}">
+<input type="hidden" name="ref" value="{{ o.ref }}">
+<p>{{ ['Solde après achat', 'Balance after purchase', 'Guthaben danach'][n] }} · {{ balance - o.price }} ◈</p>
+<button class="btn btn-primary">{{ ['Confirmer', 'Confirm', 'Bestätigen'][n] }} · {{ o.price }} ◈</button>
+</form>
+{% else %}<p>{{ (not o.capacity ? ['Pas assez de cartes ou de rares disponibles', 'Not enough cards or rares available', 'Nicht genug Karten oder seltene Karten'] : (o.price ? ['Solde insuffisant', 'Insufficient balance', 'Zu wenig Guthaben'] : ['Indisponible', 'Unavailable', 'Nicht verfügbar']))[n] }}</p>{% endif %}
+</article>
+{% endfor %}
+</div></section>
+<script src="{{ asset('album/darks.js') }}" defer></script>
+{% endblock %}

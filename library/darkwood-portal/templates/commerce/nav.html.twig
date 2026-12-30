@@ -1,0 +1,5 @@
+<nav class="dw-commerce-nav" aria-label="{{ label }}">
+    {% for item in items %}
+        <a href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+</nav>
