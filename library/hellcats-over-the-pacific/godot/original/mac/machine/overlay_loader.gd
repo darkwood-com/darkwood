@@ -93,7 +93,10 @@ func _attach(entry: int) -> void:
 	segments.link_overlay(port)
 	segments.register_address(IMAGE_BASE + entry, func(args: Array) -> int:
 		var saved: int = port.a7
-		port.a7 = machine.free_stack()
+		var sp: int = machine.free_stack()
+		if sp == machine.STACK_EXHAUSTED:
+			return 0
+		port.a7 = sp
 		port.overlay_main_entry(args[0], args[1])
 		port.a7 = saved
 		return 0)
@@ -154,7 +157,10 @@ func _hook(address: int) -> Callable:
 	if WRITTEN.has(address):
 		return func(args: Array) -> int:
 			var saved: int = port.a7
-			port.a7 = machine.free_stack()
+			var sp: int = machine.free_stack()
+			if sp == machine.STACK_EXHAUSTED:
+				return 0
+			port.a7 = sp
 			machine.cover_key("runtime:overlay+0x%x" % address)
 			var r: int = call(WRITTEN[address])
 			port.a7 = saved
@@ -175,7 +181,10 @@ func _hook(address: int) -> Callable:
 			if list[k] == null:
 				list[k] = 0
 		var saved: int = port.a7
-		port.a7 = machine.free_stack()
+		var sp: int = machine.free_stack()
+		if sp == machine.STACK_EXHAUSTED:
+			return 0
+		port.a7 = sp
 		var result = port.callv(method, list)
 		port.a7 = saved
 		return 0 if result == null else int(result)

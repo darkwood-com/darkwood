@@ -108,7 +108,7 @@ Lower sound numbers have priority **[STRONG INFERENCE]**.
 ### Sound slots [PROVEN]
 
 `load_game_sounds` takes the `'snd '` names from A5 initial data (DATA 0 in
-`artifacts/reverse-engineering/resources/resource_dasm_Hellcats_app/`; A5-x
+`sources/resedit-1-0-3/DATA/0.md`, with `0.bin`/`0.json` beside it; A5-x
 is at DATA offset size − (x − 0xba0), checked on 13 names).
 
 | Slot / sound | Name | Overlay trigger |

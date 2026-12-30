@@ -39,6 +39,12 @@ func _comparator(trace: Array) -> bool:
 	changed[5]["globals"] = "x"
 	var ok := Assertions.assert_equal(StateTrace.first_divergence(trace, changed),
 		{"tick": int(trace[3]["tick"]), "field": "rng", "expected": trace[3]["rng"], "actual": "00"}, "first changed field")
+	var visual := trace.duplicate(true)
+	visual[0]["screen"] = "different"
+	ok = Assertions.assert_true(StateTrace.first_divergence(trace, visual).get("field") == "screen", "default checks pixels") and ok
+	ok = Assertions.assert_true(StateTrace.first_divergence(trace, visual, StateTrace.FIELDS, false).is_empty(), "optional pixel exclusion") and ok
+	visual[0]["palette"] = "different"
+	ok = Assertions.assert_true(StateTrace.first_divergence(trace, visual, StateTrace.FIELDS, false).get("field") == "palette", "palette remains checked") and ok
 	var missing := StateTrace.first_divergence(trace, trace.slice(0, 4))
 	ok = Assertions.assert_equal([missing["tick"], missing["field"]], [int(trace[4]["tick"]), "tick"], "missing entry") and ok
 	return ok

@@ -8,7 +8,7 @@ revalidated here.
 
 | Original symbol | Recovered name | Confidence | Evidence |
 |---|---|---|---|
-| `FUN_00000048` (ID09) | `sysenvirons_glue_fallback` | STRONG INFERENCE | entry dispatcher at file 0x20-0x46 calls `$A090` (_SysEnvirons) only when GetOSTrapAddress($90) ≠ GetToolTrapAddress($9F _Unimplemented) or falls into 0x48; body fills SysEnvRec from documented low-memory globals and returns 0xea84 (−5500 envNotPresent). Lookup table proven at file 0x54..0x58. Trap/global names from Apple docs, not validated against Apple glue. See `ID09_SYSENVIRONS_ANALYSIS.md`. |
+| `FUN_00000048` (ID09) | `sysenvirons_glue_fallback` | STRONG INFERENCE | entry dispatcher at file 0x20-0x46 calls `$A090` (_SysEnvirons) only when GetOSTrapAddress($90) ≠ GetToolTrapAddress($9F _Unimplemented) or falls into 0x48; body fills SysEnvRec from documented low-memory globals and returns 0xea84 (−5500 envNotPresent). Lookup table proven at file 0x54..0x58. Trap/global names from Apple docs, not validated against Apple glue. See [topics/ID09_GLUE.md](../topics/ID09_GLUE.md). |
 | `FUN_000002a6` (ID09) | `fsopen_glue` | STRONG INFERENCE | file 0x2a6..0x2dc LINK −0x32 IOParam; +0x12←long arg, +0x16←word arg, clears +0x1a/+0x1b/+0x1c; `$A000` (_Open); +0x18→VAR arg; D0→result; pops 10 bytes = FSOpen(fileName, vRefNum, VAR refNum): OSErr. Trap/field names from Inside Macintosh. |
 | `FUN_000003c2` (ID09) | `swapmmumode_glue` | STRONG INFERENCE | file 0x3c2..0x3d4 loads byte via VAR ptr into D0, `$A05D` (_SwapMMUMode), stores D0.B back, pops 4 bytes = SwapMMUMode(VAR mode: SignedByte). Trap name from Inside Macintosh. |
 | `FUN_00000006` (ID07) | `load_str129_string_table` | STRONG INFERENCE | ID07.bin 0x06..0x18e GetResource('STR#',0x81) `$A9A0`, HLock via JT `$272(A5)`, in-place \\p/escape processing, stores 120 string pointers to A5−0xf46[1..120]. Sole caller `FUN_00000190` (ID07). |
@@ -43,7 +43,7 @@ revalidated here.
 | `FUN_00003dd0` (ID02) | `init_sound_system` | STRONG INFERENCE | builds channel queues, silence buffer, installs routine into low-memory $0196 (saved in A5−0xc36). |
 | `FUN_000039a8` / `FUN_00003aae` / `FUN_00003bc4` (ID02) | `vbl_sound_handler_ch0_unrolled` / `vbl_sound_handler_ch0_variant` / `vbl_sound_handler_two_channel` | STRONG INFERENCE | Lvl1DT[1] VBL hooks; in-code A5 cache; RTS-chain to previous vector; resample into SoundBase. |
 | `FUN_00003db8` (ID02) | `select_two_channel_sound_handler` | STRONG INFERENCE | arg == 1 → $0196 = A5−0x35c. |
-| `FUN_00003f54` (ID02) | `play_sample_on_channel` | STRONG INFERENCE | queue sample on ch 0..1 with optional sustain loop; see SOUND_SYSTEM.md. |
+| `FUN_00003f54` (ID02) | `play_sample_on_channel` | STRONG INFERENCE | queue sample on ch 0..1 with optional sustain loop; see [SOUND_SYSTEM.md](../topics/SOUND_SYSTEM.md). |
 | `FUN_00004050` (ID02) | `enqueue_sample_on_channel` | STRONG INFERENCE (purpose HYPOTHESIS; its service slot is never called by the overlay) | queues nodes like play_sample_on_channel but leaves channel head unchanged. |
 | `FUN_0000412e` (ID02) | `set_sound_playback_rate` | STRONG INFERENCE | 16.16 rate → step/len globals. |
 | `FUN_000041a6` (ID02) | `release_channel_loop` | STRONG INFERENCE | breaks sustain self-loops, ends in silence. |
@@ -99,7 +99,7 @@ revalidated here.
 | `FUN_000003c2` (ID04) | `run_with_temporary_window` | STRONG INFERENCE mechanics | "Hellcats" window around ID02 0x2db8. |
 | `FUN_000004f0` / `00000516` / `00000560` (ID04) | `ask_save_changes` / `confirm_end_mission` / `confirm_erase_high_scores` | STRONG INFERENCE | CautionAlert 257 / 259 / 260 (texts from DITL dump). |
 | `FUN_00000588` (ID04) | `compute_pilot_score` | STRONG INFERENCE | Σ record +0x28 tallies × A5−0xf5e weights. |
-| `FUN_00000f4e` / `00001106` / `00001a0e` (ID04) | `rank_pilots_by_score` / `reset_pilot_record` / `build_rank_and_name_string` | STRONG INFERENCE | See PILOT_ROSTER.md. |
+| `FUN_00000f4e` / `00001106` / `00001a0e` (ID04) | `rank_pilots_by_score` / `reset_pilot_record` / `build_rank_and_name_string` | STRONG INFERENCE | See [PILOT_ROSTER.md](../topics/PILOT_ROSTER.md). |
 | `FUN_000031aa` (ID04) | `conclude_mission` | STRONG INFERENCE | mission-over flag + pilot status write; JT $da. |
 | `FUN_00003124` / `FUN_00003178` (ID04) | `play_named_sound_async` / `stop_named_sound` | STRONG INFERENCE | Sound Manager 'snd ' by name (A5−0x2128); channel A5−0x2152, handle A5−0x2156. |
 | `FUN_00002de6` (ID04) | `show_mission_summary_dialog` | STRONG INFERENCE | DLOG 133 "Mission Summary". |
@@ -616,7 +616,7 @@ revalidated here.
 | HEL1 127 / HEL1 128 | "Hellcats Saved Settings" / "Player and Score Data" | PROVEN (dump names) | — |
 | ALRT 258 "Error" ("^1 ^0.") | used by ID02 show_caution_alert_with_number | PROVEN (dump) | — |
 | ID04 file 0x432 (unexported) | panel-store failure report (proposed) | PROVEN bytes | flag A5−0x14a0 → JT $462 + alert slot 1. |
-| STR# 129 text | `artifacts/reverse-engineering/resources/resource_dasm_Hellcats_app/` | PROVEN (dump) | Files 0-based; game slot n ↔ file n−1. Slot 93 = out-of-memory message; slot 65 = ALTITUDE. |
+| STR# 129 text | `sources/resedit-1-0-3/STR#/129.md` (slot table) | PROVEN (dump) | Slots are 1-based, as the game numbers them. Slot 93 = out-of-memory message; slot 65 = ALTITUDE. |
 | ID02 `FUN_0000001e` | `abs_long` (renamed ) | PROVEN (C) | JT $4da; used by nearest_palette_index_rgb. |
 | A5−0x1614 / A5−0x161c | QuickDraw globals `white` / `black` patterns | STRONG INFERENCE | Standard QD global order below thePort (A5−0x160c). |
 | low-memory $0196 | `Lvl1DT[1]` (VBL level-1 interrupt vector) | STRONG INFERENCE | Saved in A5−0xc36; replaced by A5−0x360 handler. |
@@ -651,7 +651,7 @@ revalidated here.
 | `FUN_00000560` (ID05) | `run_protection_dialog` | STRONG INFERENCE | DLOG 1000 challenge/response loop; Alert 1001 ($A985, corrected ); called from ID08 0x298 (JT $572). |
 | `FUN_000008d6` (ID05) | `pick_random_protection_challenge` | STRONG INFERENCE | random entry of table *(A5−0xba)[A5−0xb6] → 3 words. |
 | `FUN_000008b8` (ID05, not decompiled) | `init_protection_table` (proposed) | STRONG INFERENCE | ansi_srand(arg3); A5−0xba = arg1; A5−0xb6 = arg2; called from ID08 0x25c (JT $542) with (A5−0x1cc4, 56, TickCount). |
-| A5−0x1cc4 | protection challenge table (56 × 12 bytes) | STRONG INFERENCE | Passed to init_protection_table; entries {ptr, len, w1, w2, w3}. See COPY_PROTECTION_FLOW.md. |
+| A5−0x1cc4 | protection challenge table (56 × 12 bytes) | STRONG INFERENCE | Passed to init_protection_table; entries {ptr, len, w1, w2, w3}. See [COPY_PROTECTION_FLOW.md](../topics/COPY_PROTECTION_FLOW.md). |
 | A5−0x1680..−0x167a | QuickDraw `screenBits.bounds` (top,left,bottom,right) | STRONG INFERENCE | Used as screen rect in ID05 0x06/0xc8. |
 | ID05 file 0x964 (unexported) | protection entry matcher (HYPOTHESIS) | PROVEN bytes | Counts matching entries of table *(A5−0xba)[A5−0xb6] into A5−0xc0; string de-obfuscated with key A5−0x2c. |
 | ID02 local 0x2eaa (unexported) | `quit_application` (proposed) | STRONG INFERENCE | confirm (seg4 0x516 == 2), save prompt (seg4 0x4f0), HideWindow, ExitToShell. Menu 2 item 13 and fatal MENU-missing path. |

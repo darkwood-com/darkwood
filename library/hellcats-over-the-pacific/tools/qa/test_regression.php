@@ -127,7 +127,7 @@ function checkRunnerLayout(): void
     $twice = array_keys(array_filter(array_count_values($paths), static fn (int $count): bool => $count > 1));
     sort($twice, SORT_STRING);
     $missing = array_filter($paths, static fn (string $path): bool => !is_file(GODOT.'/'.preg_replace('~res://~', '', $path, 1)));
-    $onDisk = array_map(static fn (string $path): string => 'res://'.substr($path, strlen(GODOT) + 1),
+    $onDisk = array_map(static fn (string $path): string => str_replace('\\', '/', 'res://'.substr($path, strlen(GODOT) + 1)),
         treeFiles(GODOT.'/tests', 'test_*.gd'));
     $unlisted = array_diff($onDisk, $paths);
     expect($twice === [] && $missing === [] && $unlisted === [], 'run_all.gd TEST_PATHS: listed twice '.listText($twice)
@@ -157,7 +157,7 @@ function checkGameScenes(): void
     $main = readFile(GODOT.'/launcher/Main.tscn');
     expect(str_contains($main, 'path="res://original/Game.tscn"'), 'launcher/Main.tscn must instance res://original/Game.tscn');
     $project = readFile(GODOT.'/project.godot');
-    expect(str_contains($project, 'run/main_scene="res://launcher/Main.tscn"'), 'project.godot main scene must be res://launcher/Main.tscn');
+    expect(str_contains($project, 'run/main_scene="res://native/Game.tscn"'), 'project.godot main scene must be res://native/Game.tscn');
     foreach (['hellcats', 'docs', 'data/mission_01', 'tests/unit', 'tests/integration'] as $path) {
         expect(!file_exists(GODOT.'/'.$path), "godot/$path belongs to the removed MVP prototype or the old layout");
     }

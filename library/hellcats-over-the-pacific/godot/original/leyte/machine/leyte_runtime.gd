@@ -59,7 +59,10 @@ func _g(offset: int) -> int:
 
 func _run(port, method: String, args: Array = []) -> int:
 	var saved: int = port.a7
-	port.a7 = machine.free_stack()
+	var sp: int = machine.free_stack()
+	if sp == machine.STACK_EXHAUSTED:
+		return 0
+	port.a7 = sp
 	var r = port.callv(method, args)
 	port.a7 = saved
 	return 0 if r == null else int(r)
@@ -72,6 +75,8 @@ func _jt(offset: int, args: Array = []) -> int:
 ## case's string at A5 - 0xda4 (1.0.3 - 0xd66); A5 - 0x2c8 and - 0xca are where 1.0.3 has them.
 func id05_03ba(code: int, code_text: int, other: int, other_text: int) -> int:
 	var frame: int = machine.free_stack()
+	if frame == machine.STACK_EXHAUSTED:
+		return 0
 	var a6: int = frame - 4
 	for k in 0xfe:
 		memory.write_u8(a6 - 0x10c + k, memory.read_u8(_g(-0x2c8) + k))
@@ -141,7 +146,10 @@ func _trap(word: int, args: Array = []) -> int:
 ## becomes a user item drawn by the procedure at slot $ea (1.0.3 $12a) (GetDItem, SetDItem with its
 ## type and box), and A5 - 0x2322 (1.0.3 - 0x225e) = value.
 func id04_0208(dialog: int, item: int, value: int) -> int:
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	_trap(0xa98d, [f, f + 8, f + 0xc, item, dialog])
 	_trap(0xa98e, [f, _g(0xea), memory.read_u16(f + 0xc), item, dialog])
 	memory.write_u16(_g(-0x2322), value & 0xffff)
@@ -161,7 +169,10 @@ func id04_0208(dialog: int, item: int, value: int) -> int:
 ## bytes: p2c $33a, strncmp $54a, strncpy $552, c2p $342; the roster changed and written when one
 ## differs), makes the selected row's pilot current and returns 1.
 func id04_0694() -> int:
-	var a6: int = machine.free_stack() - 4
+	var a6: int = machine.free_stack()
+	if a6 == machine.STACK_EXHAUSTED:
+		return 0
+	a6 -= 4
 	var dlg: int = _trap(0xa97c, [0xffffffff, 0, 0x82])
 	memory.write_u32(a6 - 0xa, dlg)
 	_jt(0x4aa, [dlg])
@@ -267,7 +278,10 @@ static func _s16(v: int) -> int:
 ## the fuel A5 - 0x1350 = the slider, A5 - 0x134a = the second group's selection - 0xc (a selection -1 leaves each),
 ## A5 - 0x134c = 6 when box 0xb is checked (0xc4) else 0; the dialog disposed.
 func id04_0ffc() -> int:
-	var a6: int = machine.free_stack() - 4
+	var a6: int = machine.free_stack()
+	if a6 == machine.STACK_EXHAUSTED:
+		return 0
+	a6 -= 4
 	memory.write_u16(a6 - 0x16, memory.read_u16(_g(-0x1376)))
 	memory.write_u16(a6 - 0x18, memory.read_u16(_g(-0x134e)))
 	memory.write_u16(a6 - 0x1a, memory.read_u16(_g(-0x134a)))
@@ -314,7 +328,10 @@ func id04_032c(dialog: int, items: int, count: int, selected: int) -> int:
 	count = _s16(count)
 	if selected < memory.read_s16(items) or selected > memory.read_s16(items + 2 * (count - 1)):
 		return 0
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	for k in count:
 		var item: int = memory.read_s16(items + 2 * k)
 		_trap(0xa98d, [f, f + 8, f + 0xc, item, dialog])
@@ -324,14 +341,20 @@ func id04_032c(dialog: int, items: int, count: int, selected: int) -> int:
 ## CODE 4 0x9c (Leyte's own; C: dialog, item, value): the item's control (GetDItem) gets the value
 ## (SetCtlValue).
 func id04_009c(dialog: int, item: int, value: int) -> int:
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	_trap(0xa98d, [f, f + 8, f + 0xc, item & 0xffff, dialog])
 	_trap(0xa963, [value & 0xffff, memory.read_u32(f + 8)])
 	return 0
 
 ## CODE 4 0xc4 (Leyte's own; C: dialog, item): the item's control value (GetDItem, GetCtlValue).
 func id04_00c4(dialog: int, item: int) -> int:
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	_trap(0xa98d, [f, f + 8, f + 0xc, item & 0xffff, dialog])
 	return _trap(0xa960, [memory.read_u32(f + 8)]) & 0xffff
 
@@ -372,7 +395,10 @@ func id04_0566() -> int:
 ## (JT $4fa), A5 - 0x1542 cleared, the game state A5 - 0x1376 = the scenario, the overlay reset (JT
 ## $51a); the scenario is returned.
 func id04_0c52() -> int:
-	var a6: int = machine.free_stack() - 4
+	var a6: int = machine.free_stack()
+	if a6 == machine.STACK_EXHAUSTED:
+		return 0
+	a6 -= 4
 	var settings: int = memory.read_u32(memory.read_u32(_g(-0x142a)))
 	var scenario: int = memory.read_s16(settings + 0x1e)
 	var second: int = memory.read_u16(_g(-0x134a))

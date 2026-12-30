@@ -3,6 +3,7 @@ extends RefCounted
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const NativeState := preload("res://tests/helpers/native_state.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 const SCENERY := "res://original/mac/data/scenery/Pacific Conflict"
 
 ## update_ground_scatter_objects (0x5e28) on the views against the Original port, over the overlay
@@ -197,6 +198,7 @@ func run() -> bool:
 			seen[c[0]] = seen.get(c[0], 0) + 1
 		if NativeState.compare(b, mo, mn) != "" or a.calls != b.calls or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles while this case's objects are still local
 	var ok := Assertions.assert_equal(bad.slice(0, 8), [], "update_ground_scatter_objects: same memory, calls, a7")
 	for kind in ["rng", "surface", "spawn", "fractal", "cleanup", "clear", "chain", "shade"]:
 		ok = Assertions.assert_true(seen.get(kind, 0) > 0, "branch reached: %s (%d)" % [kind, seen.get(kind, 0)]) and ok

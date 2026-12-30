@@ -11,17 +11,26 @@ extends "res://original/mac/toolbox/resource_manager.gd"
 ## resource saved there (saved_root, user://resources) is imported, read only.
 
 const PILOTS := "HEL1:128"
+## The store's schema version: bumped when the key form changes, so _migrate_store rewrites old
+## keys once (TASK-010 / ISSUE-022).
+const SCHEMA := 1
 const PILOT_SIZE := 0x40
 const ROSTER_SIZE := 20 * 0x40
 ## Where the store is (tests put it elsewhere).
 static var store_path: String = "user://native/saves.cfg"
 
 var store := ConfigFile.new()
+var _read_only := false
 
 func _init(owner, memory_manager) -> void:
 	super(owner, memory_manager)
-	if store.load(store_path) != OK:
+	if not FileAccess.file_exists(store_path):
 		import_original()
+	elif store.load(store_path) == OK:
+		_migrate_store()
+	else:
+		_read_only = true
+		push_error("Cannot read Native saves, leaving the store untouched")
 
 ## The Original saves (saved_root) copied into a new store, which is then written; returns how many.
 func import_original() -> int:
@@ -38,16 +47,56 @@ func import_original() -> int:
 					put(key, FileAccess.get_file_as_bytes(saved_root.path_join(folder).path_join(file)))
 					count += 1
 	store.set_value("store", "imported_from", saved_root if count > 0 else "")
+	store.set_value("store", "schema", SCHEMA)
 	_save_store()
 	return count
 
-## Saved type folders are lower case; the game's types are 'HEL1', 'HEL2'.
+## Saved type folders are lower case; the game's 4-letter types are 'HEL1', 'HEL2', 'DATA', 'TEXT'.
+## A 3-letter code space-padded to 4 ('snd ') is lower-case by Mac convention and must match the
+## lower-case fourcc lookup key, so it is left alone (TASK-010 / ISSUE-022).
 static func _upper_type(type_code: String) -> String:
-	return type_code.to_upper() if type_code.to_lower() == type_code and type_code.begins_with("hel") else type_code
+	return type_code.to_upper() if type_code in ["hel1", "hel2", "data", "text"] else type_code
 
-func _save_store() -> void:
-	DirAccess.make_dir_recursive_absolute(store_path.get_base_dir())
-	store.save(store_path)
+func _save_store() -> Error:
+	if _read_only:
+		return ERR_FILE_CANT_WRITE
+	var err := DirAccess.make_dir_recursive_absolute(store_path.get_base_dir())
+	if err == OK:
+		err = store.save(store_path)
+	if err != OK:
+		push_error("Cannot write Native saves: " + error_string(err))
+	return err
+
+## Rewrites the lower-case keys a pre-fix import left for the game's 4-letter types ('data:128',
+## 'text:128') to their fourcc form ('DATA:128', 'TEXT:128'), preserving the bytes. Gated on the
+## schema field so it runs once per store. A corrected key that already exists holds a newer runtime
+## write, so it is left untouched and the dead lower-case key is dropped instead (TASK-010 /
+## ISSUE-022). 'snd ' and the already-upper HEL1/HEL2 keys are never touched.
+func _migrate_store() -> void:
+	if int(store.get_value("store", "schema", 0)) >= SCHEMA:
+		return
+	# Keep the original including both sides of any collision. Never overwrite an earlier backup.
+	var backup := store_path + ".pre-v1"
+	if not FileAccess.file_exists(backup) and DirAccess.copy_absolute(store_path, backup) != OK:
+		_read_only = true
+		push_error("Cannot back up Native saves, leaving the store untouched")
+		return
+	for section in store.get_sections():
+		if "/" in section:
+			continue
+		var parts: PackedStringArray = section.split(":")
+		if parts.size() != 2 or parts[0] not in ["data", "text"] or not parts[1].is_valid_int():
+			continue
+		var corrected: String = _upper_type(parts[0])
+		if store.get_value(section, "format", "") != "bytes" or not store.has_section_key(section, "bytes"):
+			continue
+		var corrected_key: String = "%s:%s" % [corrected, parts[1]]
+		if not store.has_section(corrected_key):
+			for key in store.get_section_keys(section):
+				store.set_value(corrected_key, key, store.get_value(section, key))
+		store.erase_section(section)
+	store.set_value("store", "schema", SCHEMA)
+	_save_store()
 
 ## A resource's bytes into the store: the roster as pilots, anything else as its bytes.
 func put(key: String, bytes: PackedByteArray) -> void:
@@ -153,7 +202,9 @@ func write(h: int) -> int:
 	for key in _handles:
 		if _handles[key] == h:
 			put(key, _bytes_at(memory.read_u32(h), heap.handle_size(h)))
-			_save_store()
+			if _save_store() != OK:
+				res_error = -20 # ioErr
+				return res_error
 			_changed.erase(h)
 			return 0
 	return 0
@@ -164,7 +215,9 @@ func remove(h: int) -> int:
 			continue
 		put(key, PackedByteArray())
 		store.erase_section(key)
-		_save_store()
+		if _save_store() != OK:
+			res_error = -20 # ioErr
+			return res_error
 		_handles.erase(key)
 		_changed.erase(h)
 		res_error = 0

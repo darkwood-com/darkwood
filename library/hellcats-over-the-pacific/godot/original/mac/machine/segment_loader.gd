@@ -73,9 +73,17 @@ func _init(owner) -> void:
 		register_address(machine.CODE2_BASE + 0x4e1a, func(args: Array) -> int:
 			program._driver().sound_double_back_104(args[0], args[1])
 			return 0)
+	# CODE 6's bytes are not in the asset mirror (the importer skips CODE entries) and are not
+	# needed: render_scanline_spans' PC-relative state block (0x39e..0x3e1) is zero-filled in the
+	# original (ID06.decomp.c VERIFIED) and the routine initialises it before reading (see
+	# mac_machine.gd CODE6_BASE). Record the absence rather than copy zero bytes silently, so the
+	# miss is visible; a CODE 6 asset, if one is ever provided, is copied as before.
 	var code6: PackedByteArray = machine.Files.load_bytes("CODE", 6)
-	for k in code6.size():
-		machine.memory.write_u8(machine.CODE6_BASE + k, code6[k])
+	if code6.is_empty():
+		machine.log_line("CODE 6 not in the asset mirror: zero-filled scratch block, not needed (render_scanline_spans initialises it)")
+	else:
+		for k in code6.size():
+			machine.memory.write_u8(machine.CODE6_BASE + k, code6[k])
 	instances[6].code_base = machine.CODE6_BASE
 	# Ported routines a port calls by their offset in its segment (`_local`).
 	var methods: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(profile.get("segment_methods", SEGMENT_METHODS)))
@@ -112,7 +120,10 @@ func _slot(caller, e: Dictionary) -> Callable:
 			var saved: int = callee.a7 if has_stack else 0
 			if has_stack:
 				var above: int = int(caller.a7) if caller_stack else 0
-				callee.a7 = (above if above != 0 else machine.free_stack()) - CALL_FRAME
+				var sp: int = above if above != 0 else machine.free_stack()
+				if sp == machine.STACK_EXHAUSTED:
+					return 0	# free_stack recorded + failed loudly + set closing; never hand the sentinel to a callee
+				callee.a7 = sp - CALL_FRAME
 			var list: Array = args.duplicate()
 			if pascal:
 				list.reverse()
@@ -189,7 +200,10 @@ func call_procedure(address: int, params: Array) -> int:
 					list[k] = 0
 			var saved: int = callee.a7 if has_stack_pointer(callee) else 0
 			if has_stack_pointer(callee):
-				callee.a7 = machine.free_stack()
+				var sp: int = machine.free_stack()
+				if sp == machine.STACK_EXHAUSTED:
+					return 0	# free_stack recorded + failed loudly + set closing; never hand the sentinel to a callee
+				callee.a7 = sp
 			var r = callee.callv(e["method"], list)
 			if has_stack_pointer(callee):
 				callee.a7 = saved

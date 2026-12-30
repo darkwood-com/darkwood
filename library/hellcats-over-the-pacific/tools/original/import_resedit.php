@@ -320,7 +320,7 @@ final class ResEditMirror
                 }
                 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS));
                 foreach ($iterator as $file) {
-                    $path = substr($file->getPathname(), strlen($this->root) + 1);
+                    $path = str_replace('\\', '/', substr($file->getPathname(), strlen($this->root) + 1));
                     if ($file->isFile() && !in_array($file->getExtension(), ['import', 'uid'], true) && !isset($files[$path])) {
                         $extras[] = $path;
                     }

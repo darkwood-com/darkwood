@@ -1,12 +1,13 @@
 # Import status (decompiled C ↔ Godot)
 
 > **Historical.** This page maps symbols to the removed MVP prototype. Every function is now
-> strict-ported (`godot/strict_port/mappings/functions.json`, `tools/progress_stats.py`) and runs
-> as the original game ([GAME_RUNTIME.md](../architecture/GAME_RUNTIME.md)); the analysis notes below remain.
+> ported under Original's rules (`godot/original/mappings/functions.json`,
+> `php tools/progress_stats.php`) and runs as the original game
+> ([GAME_RUNTIME.md](../architecture/GAME_RUNTIME.md)); the analysis notes below remain.
 
 Tags: **[RECONSTRUCTED]** / **[INFERRED]** / **[UNKNOWN]** / **[DEFERRED]**.
 
-**Purpose:** Technical cross-reference showing which **Pacific Conflict.c** (and segment) symbols are reflected in the prototype. Current strict-port status comes only from `godot/strict_port/mappings/functions.json` and `tools/progress_stats.py`.
+**Purpose:** Technical cross-reference showing which **Pacific Conflict.c** (and segment) symbols are reflected in the prototype. Current port status comes only from `godot/original/mappings/functions.json` and `php tools/progress_stats.php`.
 
 **Corpus:** `Hellcats-Over-the-Pacific_Mac_EN/ResEdit/CODE/` — **Pacific Conflict.c** (main game), **ID01.c–ID09.c** (segment/runtime splits). See `docs/architecture/LOADER_CHAIN.md` for how ID segments relate to the overlay.
 

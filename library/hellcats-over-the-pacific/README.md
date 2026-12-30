@@ -4,10 +4,8 @@ This repository ports *Hellcats Over the Pacific* (Graphic Simulations / Parsoft
 1991, Macintosh) to Godot 4.8 from the original program itself. It preserves
 the Macintosh evidence, a readable semantic reconstruction of the decompiled
 code, a faithful GDScript translation of every function, and a runtime that runs
-that translation as the original game from Godot's main scene: the **Original
-edition**. Two more editions are planned: **Native** (the same game rules on
-Godot facilities, without the emulated Macintosh) and **Enhanced** (optional,
-switchable improvements on Native).
+that translation in the **Original edition**. The project starts in **Native**, which uses
+Godot facilities. Run the launcher scene to select Original or the optional **Enhanced** edition.
 [How the port was made](#how-hellcats-was-ported-to-godot) explains the
 pipeline.
 
@@ -61,7 +59,7 @@ sources/resedit-1-0-3/CODE/*.decomp.c     semantic reconstructions
 sources/resedit-1-0-3/<TYPE>/<ID>.*       resource payload, JSON, local identity
 sources/hellcats-1-0-4/                   the 1.0.4 delta (generated from the floppies)
 sources/screenshots/, sources/videos/     reference captures of the original
-godot/launcher/Main.tscn                  the main scene: runs the Original edition
+godot/launcher/Main.tscn                  the edition launcher: runs the Original edition
 godot/original/port/                      faithful C-to-GDScript translations
 godot/original/compat/                    68k arithmetic and memory helpers
 godot/original/mac/machine/, toolbox/     the emulated Macintosh around the port
@@ -91,9 +89,11 @@ describes. The mouse is the joystick; the keys are the original's (V cockpit,
 C chase, T tower, F flaps, G gear, J eject, P pause, `=` / `-` throttle, ⌘Q quit).
 Pilots and settings the game saves go to Godot's `user://resources` (the Native edition keeps its
 own in `user://native/saves.cfg`, imported once from those).
-The edition is chosen on the command line, Original by default:
-`godot --path godot -- --edition=original`. `native` runs its first slices around Original
-([godot/native/README.md](godot/native/README.md)); `enhanced` is not implemented yet and says so. `--version=1.0.4` runs Hellcats 1.0.4, rebuilt from its original
+The launcher selects Original by default on desktop. To choose it explicitly, run
+`godot --path godot res://launcher/Main.tscn -- --edition=original`. `native` runs around Original with Godot facilities
+([godot/native/README.md](godot/native/README.md)); `enhanced` adds optional improvements on Native,
+each behind its own switch — it is the default edition on touch devices
+([godot/enhanced/README.md](godot/enhanced/README.md)). `--version=1.0.4` runs Hellcats 1.0.4, rebuilt from its original
 updater, instead of 1.0.3. `--title=leyte-gulf` runs the Leyte Gulf expansion instead, in the
 Original edition only: `godot --path godot res://launcher/Main.tscn -- --title=leyte-gulf` (the
 project's own main scene is the Native edition, so the launcher scene is named). Its port is in
@@ -206,7 +206,8 @@ switchable improvements on Native). The roadmap, one validated phase at a time
 1. ~~Standardize the edition terminology~~ (done in the documentation).
 2. ~~Move `godot/` to `original/`, `launcher/`, `assets/`~~ (done, paths only).
 3. ~~An edition launcher and the native and enhanced scaffolds~~ (done: `--edition`).
-4. ~~Deterministic stepping and state traces to compare editions~~ (done: GAME_RUNTIME.md).
+4. ~~Deterministic stepping and state traces to compare editions~~ (done:
+   [GAME_RUNTIME.md](docs/architecture/GAME_RUNTIME.md)).
 5. ~~Hellcats 1.0.4: rebuild it from 1.0.3 and the updater, port the changed CODE 2~~ (done:
    runs with `--version=1.0.4`; [RESOURCE_ANALYSIS.md](docs/reference/RESOURCE_ANALYSIS.md#hellcats-104)).
 6. ~~Native adapters around the original port~~ (done, godot/native/README.md): input (InputMap controls), sound (the 1.0.3 driver on
@@ -219,7 +220,7 @@ switchable improvements on Native). The roadmap, one validated phase at a time
 
 ## Validation
 
-From the repository root. QA runs the Python and PHP checks (retrieval, inventory, progress, resource
+From the repository root. QA runs the PHP gate (retrieval, inventory, progress, resource
 metadata, sync, callees, generated cases, documentation links, comment and header rules) in
 `shell.nix` (PHP GD for the resources' pixel comparisons, Capstone for the m68k checks):
 
@@ -229,6 +230,25 @@ nix-shell --extra-experimental-features 'nix-command flakes' --run 'php tools/qa
   --log-file /tmp/hellcats-godot.log --script res://tests/run_all.gd
 git diff --check
 ```
+
+The isolated runner prints its log directory under `user://test-logs/`. Each case gets
+600 seconds by default. Override with a positive `HELLCATS_TEST_TIMEOUT_SECONDS`.
+A timeout (124), a missing completion marker, a script error or a failing child fails the case.
+
+Mission 2 uses host fonts when available. Run this portable simulation and palette check first.
+
+```sh
+godot --headless --path godot --script res://tests/original/mac/smoke_session.gd -- \
+  --mission 2 --seconds 60 --stepped --ignore-screen \
+  --expect res://tests/original/mac/fixtures/stepped_mission2_trace.json
+```
+
+For a separate pixel check, omit `--ignore-screen` and use a reviewed trace from the same
+host and fonts with `--expect`. Capture a candidate with `--trace` and inspect `--shots`
+before adopting it. The default comparison still includes pixels when recorded.
+
+Native saves keep a `.pre-v1` copy before migrating legacy DATA and TEXT keys. If both keys
+exist the canonical one wins. Restore the backup only with the game closed.
 
 The Godot run ends with "ObjectDB instances were leaked" and "resources still in use": each
 Original port segment's `code_table` holds Callables bound to the segment itself, so its instances

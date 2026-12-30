@@ -30,13 +30,21 @@ const A5 := 0x0c0000
 const BELOW_A5 := 0x225e         ## the application globals' size (CODE 0 header)
 const STACK_TOP := 0x0ff000
 const STACK_LIMIT := 0x0e0000
+## free_stack()'s return on true exhaustion: the callers must NOT hand it to a callee (it would
+## overlap live frames); they halt instead (TASK-013 / ISSUE-007).
+const STACK_EXHAUSTED := -1
 const HEAP_START := 0x100000
 const HEAP_END := 0x6f0000
 const SOUND_BASE := 0x6f0000
 const NULL_VBL := 0x6f8000
 const CODE2_BASE := 0x080000
-## Where CODE 6 sits (its original bytes): render_scanline_spans keeps its data and saved registers
-## inside its own code (0x39e / 0x3ae). Clear of CODE 2 (0x80000 + 0x4e1a) and of the A5 world.
+## Where CODE 6 sits: a scratch region, NOT its original bytes. render_scanline_spans (ID06 0x318)
+## keeps its data and saved registers in a PC-relative state block inside its own code (0x39e /
+## 0x3ae); that block is zero-filled in the original (ID06.decomp.c VERIFIED: a BRA.B at 0x39c
+## skips the 0x44-byte zero-filled block 0x39e..0x3e1), and the routine initialises it on its first
+## band call before reading it. The mirror importer skips CODE entries, so CODE 6's bytes are not
+## loaded and not needed -- this region serves as writable scratch. Clear of CODE 2 (0x80000 +
+## 0x4e1a) and of the A5 world.
 const CODE6_BASE := 0x088000
 const SCREEN_BASE := 0x700000
 const SCREEN_WIDTH := 640
@@ -292,6 +300,12 @@ func screen_bytes() -> PackedByteArray:
 	return out
 
 ## The stack pointer a routine called from outside the ports gets: below every port's frame.
+## On true exhaustion (the frames ran below STACK_LIMIT) it returns STACK_EXHAUSTED instead of
+## handing out space active deeper frames may still occupy (TASK-013 / ISSUE-007): the pre-fix
+## fallback reset to STACK_TOP - CALL_FRAME, silent corruption. The emulated 68k has no
+## stack-overflow fault (on a real Mac the stack would corrupt whatever lies below it silently); a
+## hard stop is the conservative, diagnosable choice. Deep-but-legal recursion never reaches this
+## branch (its frames stay above STACK_LIMIT), so only true exhaustion changes behavior.
 func free_stack() -> int:
 	var lowest: int = STACK_TOP
 	for port in segments.all_ports():
@@ -300,6 +314,10 @@ func free_stack() -> int:
 			lowest = a7
 	var free: int = lowest - segments.CALL_FRAME
 	if free < STACK_LIMIT:
+		var first := not missing.has("stack")
 		note_missing("stack", "the ports' frames ran below the stack area")
-		free = STACK_TOP - segments.CALL_FRAME
+		if first:
+			push_error("stack exhaustion: the ports' frames ran below the stack area (lowest 0x%x); halting instead of reusing live frames" % lowest)
+		closing = true
+		return STACK_EXHAUSTED
 	return free

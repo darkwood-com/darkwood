@@ -3,8 +3,17 @@
 *Hellcats: Leyte, version 1.0* is a separate application on `sources/mac-os-9/LeyteGulf.dsk`
 (`Leyte Gulf:Leyte Gulf`, APPL/HEL1), not a scenery file for 1.0.3: it has its own CODE 0..9 and
 its overlay inside its own data fork (same header as *Pacific Conflict*: word 0x0107, code size
-0x1f758 against 0x1a75c). Its media and checksums are in `sources/mac-os-9/README.md`. Nothing of it
-is ported; this page records what is known before any port.
+0x1f758 against 0x1a75c). Its media and checksums are in `sources/mac-os-9/README.md`.
+
+**Status: the port is under way.** This page records the investigation that preceded it — the
+correspondence tables below still hold (regenerate with `tools/mac_resources/leyte_match.php` /
+`leyte_correspondence.php`; per-function results in `sources/leyte-gulf-1-0/correspondence.json`).
+The port itself lives under Original's rules: the Leyte machine and ports in
+`godot/original/leyte/`, the overlay generator in `tools/leyte/gen_overlay_port.php` (hand-written
+routines it superseded are kept in
+[`architecture/leyte_overlay_superseded_overrides.md`](../architecture/leyte_overlay_superseded_overrides.md)),
+and the work log in PROJECT_STATUS's Leyte cycles. The launcher runs it with `--title=leyte-gulf`,
+Original edition only; a routine not yet ported prints a SCRIPT ERROR and returns 0.
 
 ## How much is Hellcats 1.0.3's code
 

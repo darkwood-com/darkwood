@@ -33,7 +33,8 @@ function runCommand(string $root, array $command): array
         throw new RuntimeException('Cannot capture test process errors');
     }
     try {
-        $process = proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => $stderr], $pipes, cwd: $root);
+        $null = DIRECTORY_SEPARATOR === '\\' ? 'NUL' : '/dev/null';
+        $process = proc_open($command, [0 => ['file', $null, 'r'], 1 => ['pipe', 'w'], 2 => $stderr], $pipes, cwd: $root);
         if (!is_resource($process)) {
             throw new RuntimeException('Cannot launch '.implode(' ', $command));
         }

@@ -3,6 +3,7 @@ extends RefCounted
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const NativeState := preload("res://tests/helpers/native_state.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 
 ## Object retirement and release, contact ageing and the player camera on the views against the
 ## Original port, from the same bytes; the heap, template-pose, cleanup and fractal callees are
@@ -135,6 +136,7 @@ func _run(name: String, n: int, prep: Callable, act: Callable) -> bool:
 		calls += a.calls.size()
 		if ra != rb or NativeState.compare(b, mo, mn) != "" or a.calls != b.calls or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles while this case's objects are still local
 	return Assertions.assert_equal(bad.slice(0, 5), [], "%s: same result, memory, calls (%d calls)" % [name, calls])
 
 func run() -> bool:

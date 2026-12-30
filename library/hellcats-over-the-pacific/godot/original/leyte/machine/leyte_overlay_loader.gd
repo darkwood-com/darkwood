@@ -30,7 +30,10 @@ func _attach(entry: int) -> void:
 		var list: Array = args.duplicate()
 		list.resize(3)
 		var saved: int = port.a7
-		port.a7 = machine.free_stack()
+		var sp: int = machine.free_stack()
+		if sp == machine.STACK_EXHAUSTED:
+			return 0
+		port.a7 = sp
 		port.leyte_overlay_main_entry(int(list[0] if list[0] != null else 0), int(list[1] if list[1] != null else 0), int(list[2] if list[2] != null else 0))
 		port.a7 = saved
 		return 0)
@@ -47,7 +50,10 @@ func _leyte_hook(address: int, index: int) -> Callable:
 			return 0
 	return func(args: Array) -> int:
 		var saved: int = port.a7
-		port.a7 = machine.free_stack()
+		var sp: int = machine.free_stack()
+		if sp == machine.STACK_EXHAUSTED:
+			return 0
+		port.a7 = sp
 		port.caller_a5 = machine.A5      # the host calls its hooks with A5 set (CODE 2's globals)
 		var r = port.code_table[address].callv(args)
 		port.a7 = saved

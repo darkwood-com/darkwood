@@ -1,5 +1,11 @@
 # Testing
 
+> **Historical.** This page describes testing for the removed MVP prototype. The current layout is
+> `godot/tests/{original,native,enhanced,leyte,launcher}` run by `godot/tests/run_all.gd`, and the QA
+> checks are PHP under `tools/qa/` (root README's "Validation" section). Everything below — the
+> `godot/hellcats/` tree, `godot/tests/unit|integration`, the Python runner and `tools/qa/test_regression.py`
+> — no longer exists; do not run these commands as written.
+
 This project uses **project-local tests** only:
 - Godot runtime tests in `godot/tests`
 - Python QA checks in `tools/qa`

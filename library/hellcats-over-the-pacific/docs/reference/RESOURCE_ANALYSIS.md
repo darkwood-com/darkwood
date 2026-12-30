@@ -148,7 +148,8 @@ the 1.0.3 fork and the AppleDouble fork. CONFIRMED (bytes):
 
 INFERRED (from the strings and the CODE 8 patch): a cracked 1.0.4 that Henrik Sætra repackaged with
 a high-score web page. The new DATA 128 / TEXT 128 values are not decoded; their readers listed in
-COPY_PROTECTION_FLOW.md are all inside the skipped block. UNKNOWN: who played this copy, and its
+[COPY_PROTECTION_FLOW.md](../topics/COPY_PROTECTION_FLOW.md) are all inside the skipped block.
+UNKNOWN: who played this copy, and its
 history before 1999. The original 1.0.3 and 1.0.4 remain the references; this build is not an
 edition of the project.
 

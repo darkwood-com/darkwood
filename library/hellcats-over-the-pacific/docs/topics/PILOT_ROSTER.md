@@ -1,7 +1,7 @@
 # Pilot roster and scores (`HEL1` 128)
 
-`HEL1` 128 is named "Player and Score Data" in the resource dump
-(`artifacts/reverse-engineering/resources/resource_dasm_Hellcats_app/`). The
+`HEL1` 128 is named "Player and Score Data" in the resource export
+(`sources/resedit-1-0-3/HEL1/128.md`). The
 shipped copy is all zero (empty roster). `initialize_application` (ID02)
 loads it into the handle at `A5-0x13a8`, or creates it with
 `NewHandleClear(0x500)` and adds it to the application's resource file when

@@ -3,6 +3,7 @@ extends RefCounted
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const NativeState := preload("res://tests/helpers/native_state.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 
 ## The per-frame object pass on the typed views against the Original port, from the same bytes:
 ## - collect_near_objects over 60 generated near lists (in / out of range by the 0x19c7f margin,
@@ -100,6 +101,7 @@ func run() -> bool:
 		calls += a.calls.size()
 		if NativeState.compare(b, mo, mn) != "" or a.calls != b.calls or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles while this case's objects are still local
 	ok = Assertions.assert_equal(bad, [], "collect_near_objects: same memory, same calls, same a7") and ok
 	ok = Assertions.assert_true(calls > 20, "the lists exercised retire / deactivate (%d calls)" % calls) and ok
 	return _visible() and _far_pass() and _far_sort() and _bands() and ok
@@ -143,6 +145,7 @@ func _visible() -> bool:
 		b.build_visible_object_list()
 		if NativeState.compare(b, mo, mn) != "" or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)
 	return Assertions.assert_equal(bad, [], "build_visible_object_list: same kept list, flags, counts and points")
 
 func _far_pass() -> bool:
@@ -174,6 +177,7 @@ func _far_pass() -> bool:
 			collisions += 1 if c[0] == "collide" else 0
 		if NativeState.compare(b, ms[0], ms[1]) != "" or a.calls != b.calls or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)
 	var ok := Assertions.assert_equal(bad, [], "collect_far_objects: same memory, same calls in order, same a7")
 	return Assertions.assert_true(collisions > 50, "the pools exercised the broad phase (%d tests)" % collisions) and ok
 
@@ -218,6 +222,7 @@ func _far_sort() -> bool:
 		b._sort_far_objects(0x3e000)
 		if NativeState.compare(b, mo, mn) != "" or a.a7 != b.a7:
 			bad.append(seed)
+		Sever.pair(a, b)
 	return Assertions.assert_equal(bad, [], "_sort_far_objects: same order and memory (%d pools with carried pairs)" % paired)
 
 func _bands() -> bool:
@@ -241,4 +246,5 @@ func _bands() -> bool:
 			NativeState.seed_and_poison(b, mn)
 			if a.update_object_distance_band(OBJECTS, dist) != b.update_object_distance_band(OBJECTS, dist) or NativeState.compare(b, mo, mn) != "":
 				bad.append([band, dist])
+			Sever.pair(a, b)
 	return Assertions.assert_equal(bad, [], "update_object_distance_band: same result and band word")

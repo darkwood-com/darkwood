@@ -2,6 +2,7 @@ extends RefCounted
 
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 const OriginalOverlay := preload("res://original/port/pacific_conflict.gd")
 const NativeOverlay := preload("res://native/state/native_overlay.gd")
 
@@ -56,6 +57,7 @@ func run() -> bool:
 				stalled += 1 if mo.read_u8(OUT) == 0xc else 0
 				if x != y or mo._bytes != mn._bytes:
 					bad.append([records.find(r), aoa, flaps])
+		Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles while this case's objects are still local
 	ok = Assertions.assert_equal(bad.slice(0, 5), [], "compute_template_force_from_626: same lift and stall marker") and ok
 	ok = Assertions.assert_true(stalled > 1000, "past-stall cases ran (%d)" % stalled) and ok
 	bad.clear()
@@ -74,6 +76,7 @@ func run() -> bool:
 			b.scale_template_field_38(density, OUT)
 			if mo.read_u32(OUT) != mn.read_u32(OUT):
 				bad.append([power, density])
+		Sever.pair(a, b)
 	ok = Assertions.assert_equal(bad.slice(0, 5), [], "scale_template_field_38: same power") and ok
 	bad.clear()
 	var a0 = OriginalOverlay.new(Memory68k.new(0x100))
@@ -82,6 +85,7 @@ func run() -> bool:
 		for density in range(-0x8000, 0x8000, 37) + [0x7fff, -0x8000, 0xffff, 0x10000]:
 			if a0.damp_short_if_below_0x200(height, density) != b0.damp_short_if_below_0x200(height, density):
 				bad.append([height, density])
+	Sever.pair(a0, b0)
 	return Assertions.assert_equal(bad.slice(0, 5), [], "damp_short_if_below_0x200: same density") and ok
 
 ## The word divisor the leaf computes (a zero one stops both at the division).

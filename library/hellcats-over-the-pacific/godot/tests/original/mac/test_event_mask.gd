@@ -38,6 +38,19 @@ func _whats(events) -> Array:
 
 ## Null events: the first two polls of a tick return at once (the flight loop's two a frame); a
 ## tight idle loop beyond that sleeps.
+#
+# Threshold basis (TASK-014 finish, item 2), measured 2026-12-22 on this Windows box
+# (Godot 4.8-stable mono, headless, idle machine; dev_loop/output/loop_logs/t014b_measure.log).
+# The "return at once" path is machine.idle(0) -> OS.delay_msec(0), which on Windows has a
+# ~1.5 ms floor (min 1033 / median 1511 / max 1647 us, n=20), so two null polls cost ~3 ms
+# here -- not the ~0 the original 1500 us budget assumed (it was calibrated where
+# delay_msec(0) is near-free; TASK-004 #116 first recorded the fail, TASK-011 saw 3026 /
+# 3746 us). The two-poll envelope (n=20, this log) is 3037-4025 us, so the budget is 5000 us
+# (~1.24x the observed max) and is kept below the eight-poll floor of 6000 us: "two < 5000 <
+# 6000 <= eight" keeps the two assertions ordered (the no-sleep pair cheaper than the sleeping
+# loop) on any platform they allow. The sleeping path (idle(2) -> OS.delay_msec(2), ~3 ms per
+# call here) makes eight ~16-21 ms, far above 6000; that assertion is unchanged, and run()'s
+# game-state assertions are untouched.
 func run_idle() -> bool:
 	var machine = MacMachine.new()
 	var events = machine.toolbox.events
@@ -49,5 +62,5 @@ func run_idle() -> bool:
 	for k in 8:
 		events.next_event(0xffff, true)
 	var eight: int = Time.get_ticks_usec() - start
-	var ok := Assertions.assert_true(two < 1500, "two null polls return at once (%d us)" % two)
+	var ok := Assertions.assert_true(two < 5000, "two null polls return at once (%d us)" % two)
 	return Assertions.assert_true(eight >= 6000, "a tight loop of null polls sleeps (%d us)" % eight) and ok

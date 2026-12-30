@@ -2,6 +2,7 @@ extends RefCounted
 
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 const OriginalOverlay := preload("res://original/port/pacific_conflict.gd")
 const NativeOverlay := preload("res://native/state/native_overlay.gd")
 
@@ -45,6 +46,7 @@ func run() -> bool:
 		steps.append("bias")
 		if mo._bytes != mn._bytes:
 			bad.append([seed, steps])
+			Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles before this case's objects go out of scope
 			continue
 		for k in 12:
 			var args := []
@@ -55,6 +57,7 @@ func run() -> bool:
 			if mo._bytes != mn._bytes:
 				bad.append([seed, "enqueue", k])
 				break
+		Sever.pair(a, b)
 	var ok := Assertions.assert_equal(bad.slice(0, 5), [], "AI control helpers: same memory after every call")
 	ok = Assertions.assert_true(branches["gear down"] > 0 and branches["full throttle"] > 0,
 			"both throttle branches ran (%s)" % str(branches)) and ok
@@ -63,10 +66,13 @@ func run() -> bool:
 		var mn = Memory68k.new(0x40000)
 		mo.write_u8(CTL + 0x67b, v)
 		mn.write_u8(CTL + 0x67b, v)
-		OriginalOverlay.new(mo).invert_ai_bias_67b_if_positive(CTL)
-		NativeOverlay.new(mn).invert_ai_bias_67b_if_positive(CTL)
+		var a = OriginalOverlay.new(mo)
+		var b = NativeOverlay.new(mn)
+		a.invert_ai_bias_67b_if_positive(CTL)
+		b.invert_ai_bias_67b_if_positive(CTL)
 		if mo.read_u8(CTL + 0x67b) != mn.read_u8(CTL + 0x67b):
 			bad.append(["bias", v])
+		Sever.pair(a, b)   # ISSUE-003: the throwaway overlays of this sweep each birth a router graph; sever before they go out of scope
 	return Assertions.assert_equal(bad.slice(0, 5), [], "bias byte: every value") and ok
 
 func _setup(m, seed: int) -> void:

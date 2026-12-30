@@ -10,9 +10,8 @@ label strings are **[PROVEN]**; gauge identities follow from the labels
 Labels come from `STR#` 129, loaded at start-up by ID07
 `load_str129_string_table` into the pointer table `A5-0xf46` (slot *n* at
 `A5-0xf46 + 4*n`). The text is in
-`artifacts/reverse-engineering/resources/resource_dasm_Hellcats_app/`
-(`…STR#_129_English Strings_<n-1>.txt`; files are 0-based, game slots
-1-based). Calibration: slot 93 = "Out of memory.  Sorry", the message used by
+`sources/resedit-1-0-3/STR#/129.md` (a slot table; slots are numbered as the
+game numbers them, 1-based). Calibration: slot 93 = "Out of memory.  Sorry", the message used by
 ID02 `fatal_memory_error_exit`. A `\p` prefix marks strings kept as Pascal
 strings by the loader.
 

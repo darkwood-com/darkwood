@@ -34,6 +34,11 @@ function relative(string $path, string $root): string
 {
     $actual = realpath($path);
     $absolute = $actual === false ? $path : $actual;
+    // Windows: realpath() returns backslashes while $root/$path may mix
+    // separators; normalize before the prefix check so the tool works on
+    // Windows as it does on Linux.
+    $absolute = str_replace('\\', '/', $absolute);
+    $root = str_replace('\\', '/', $root);
     if (!str_starts_with($absolute, $root.'/')) {
         throw new RuntimeException("Path is outside the project: $path");
     }

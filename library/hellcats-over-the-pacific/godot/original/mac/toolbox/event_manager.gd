@@ -16,6 +16,10 @@ const KEY_UP := 4
 const AUTO_KEY := 5
 const UPDATE_EVT := 6
 const ACTIVATE_EVT := 8
+## The Mac virtual key code of Q: the original's quit gesture is a command-key Q (ID02
+## _flight_command_key answers it 5, quit_application), and the runtime presents it to a closing
+## machine (next_event below).
+const Q_KEY_CODE := 0x0c
 ## Modifier bits.
 const ACTIVE_FLAG := 0x1
 const BTN_STATE := 0x80
@@ -52,7 +56,13 @@ func _init(owner) -> void:
 # ---- the main thread's side ---------------------------------------------------------------------------
 
 func post(what: int, message: int, where: Vector2i, mods: int) -> void:
-	if (event_mask >> what) & 1 == 0:
+	# The mask is the worker's to change (SetEventMask, trap 0x1fa) while the main thread posts
+	# (TASK-018): read it under the lock. A separate acquisition from the queue block below --
+	# post() is only ever called after the caller's own lock block has been released.
+	_lock.lock()
+	var mask: int = event_mask
+	_lock.unlock()
+	if (mask >> what) & 1 == 0:
 		return
 	_lock.lock()
 	_queue.append({"what": what, "message": message, "where": where, "modifiers": mods, "when": machine.ticks()})
@@ -97,8 +107,12 @@ func post_key(key_code: int, char_code: int, down: bool, repeat: bool, mods: int
 ## SetEventMask(mask): the system event mask, kept here and in low memory (low_memory() writes it
 ## back when the overlay image has covered it).
 func set_event_mask(mask: int) -> int:
+	# The main thread's post() reads the mask under the lock (TASK-018): write it under the lock
+	# too. The trap dispatch path holds no lock, and memory.write_u16 has no lock of its own.
+	_lock.lock()
 	event_mask = mask & 0xffff
 	memory.write_u16(LM_SYS_EVT_MASK, event_mask)
+	_lock.unlock()
 	return 0
 
 func install(toolbox) -> void:
@@ -146,6 +160,16 @@ func is_button_down() -> bool:
 	_lock.unlock()
 	return b
 
+## The keyboard modifiers as the last key event carried them, under the lock (TASK-018): post_key
+## writes them on the main thread (interactive mode), next_event's null branch reads them on the
+## worker thread. A SEPARATE acquisition -- is_button_down() and mouse_position() in the same
+## expression each take the lock themselves; nesting would deadlock.
+func current_modifiers() -> int:
+	_lock.lock()
+	var m: int = modifiers
+	_lock.unlock()
+	return m
+
 func has_mouse_up() -> bool:
 	_lock.lock()
 	var found := false
@@ -175,6 +199,17 @@ func next_event(mask: int, take: bool) -> Dictionary:
 	_lock.unlock()
 	if found.is_empty() and windows != null:
 		found = windows.pending_event(mask, take)
+	if found.is_empty() and machine.closing and take and (mask >> KEY_UP) & 1 != 0:
+		# The host asked the program to quit (GameThread.stop -> request_exit). The ported loops never
+		# observe that request from inside: run_flight_session (ID02 0x4fc) leaves only on a result,
+		# and its quit result is the original's own gesture -- a command-key Q, which
+		# _flight_command_key answers 5 (quit_application -> ExitToShell). Present it, so the program
+		# leaves its loop the way it would if the user had pressed it, instead of spinning until
+		# GameThread's timeout leaves the worker running through teardown (C-7/E-1). The menu loop
+		# ignores a key-up (its match has no KEY_UP arm) and ends on event_loop_passes; ModalDialog
+		# answers Cancel to closing before it ever sees the gesture.
+		found = {"what": KEY_UP, "message": (Q_KEY_CODE << 8) | 0x71, "where": mouse_position(),
+				"modifiers": CMD_KEY | (0 if is_button_down() else BTN_STATE), "when": machine.ticks()}
 	if found.is_empty():
 		# A null event returns at once, as the Toolbox's; only a tight idle loop (more than two null
 		# polls in one tick: the event loop between flights) sleeps, to spare the host. The flight
@@ -186,7 +221,7 @@ func next_event(mask: int, take: bool) -> Dictionary:
 			_null_tick = tick
 			_null_polls = 1
 		machine.idle(2 if _null_polls > 2 else 0)
-		found = {"what": NULL_EVENT, "message": 0, "where": mouse_position(), "modifiers": modifiers | (0 if is_button_down() else BTN_STATE),
+		found = {"what": NULL_EVENT, "message": 0, "where": mouse_position(), "modifiers": current_modifiers() | (0 if is_button_down() else BTN_STATE),
 				"when": machine.ticks()}
 	return found
 

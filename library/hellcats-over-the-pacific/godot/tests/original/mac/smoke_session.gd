@@ -65,6 +65,7 @@ extends SceneTree
 ## --stepped: on the stepped clock (MacMachine.use_stepped_clock): each step at tick seconds * 60,
 ##   run on the program's thread, the session over at tick END * 60, the host's speed irrelevant.
 ## --trace <file> (with --stepped): the state every 30 ticks (tests/helpers/state_trace.gd) as JSON.
+## --ignore-screen: skip the host-dependent screen hash only. Still check palette and simulation.
 ## --expect <file> (with --stepped): fails, naming the first diverging tick and field, unless the
 ##   trace equals that file's (fixtures/stepped_mission2_trace.json: `--mission 2 --seconds 60`).
 ## --edition native: the Native edition's segments (its sound driver, godot/native/sound/) in place
@@ -91,10 +92,12 @@ extends SceneTree
 ## and the game by its frames: a run shares the machine with no other (two at once each see half
 ## the game).
 
-## The port files in dependency order: a copy's own preloads (ID02 -> ID01, ID03 / ID07 -> ID02)
-## must find the copies already in place.
-const PORT_ORDER := ["ID01", "ID02", "ID03", "ID04", "ID05", "ID06", "ID07", "ID08", "ID09",
-		"pacific_conflict"]
+## The port files in dependency order: a copy's own preloads (ID02 -> ID01, ID03 / ID07 -> ID02,
+## ID02_v1_0_4 -> ID02 + ID02_104) must find the copies already in place. The two 1.0.4 files are
+## taken over in every coverage run but only instantiated when --version 1.0.4 selects the 1.0.4
+## CODE 2 driver (segment_loader.gd:54); in other runs they load and stay unused.
+const PORT_ORDER := ["ID01", "ID02", "ID02_104", "ID02_v1_0_4", "ID03", "ID04", "ID05", "ID06",
+		"ID07", "ID08", "ID09", "pacific_conflict"]
 var MacMachine
 var GameThread
 var ResourceManager
@@ -276,7 +279,7 @@ func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	# Unknown arguments fail: a shell that passes "--stepped --edition native" as one word would
 	# otherwise run the Original edition under a Native label.
-	var flags := ["--24bit", "--approach", "--haze", "--lost-pilot", "--missing-scenery", "--one-line", "--stepped", "--merge", "--views"]
+	var flags := ["--ignore-screen", "--24bit", "--approach", "--haze", "--lost-pilot", "--missing-scenery", "--one-line", "--stepped", "--merge", "--views"]
 	var valued := ["--shots", "--coverage", "--mission", "--seconds", "--depth", "--version", "--edition", "--trace", "--expect"]
 	var k: int = 0
 	while k < args.size():
@@ -298,10 +301,25 @@ func _initialize() -> void:
 		Engine.set_meta("strict_coverage", {})
 		for name in PORT_ORDER:
 			var copy: Script = load("res://.coverage/%s.gd" % name)
+			if copy == null:
+				# E-4: the instrumented copies are absent. Fail loudly with a clear
+				# message instead of aborting mid-init (which left runner null and made
+				# _process call runner.is_running() on null every frame forever).
+				push_error("smoke session: --coverage needs the instrumented copies at res://.coverage/ (missing %s.gd); generate them with tools/original/coverage_copies.php" % name)
+				quit(1)
+				return
 			copy.take_over_path("res://original/port/%s.gd" % name)
 	at = args.find("--mission")
 	if at >= 0 and at + 1 < args.size():
-		steps = mission_steps(int(args[at + 1]))
+		var mission: int = int(args[at + 1])
+		# E-4: an out-of-range --mission used to reach mission_steps() as a raw
+		# MISSION_ITEMS[mission] dictionary error (its keys are 2..9 only). Fail fast with a
+		# clear message instead (the TASK-006 :178 negative-probe artifact).
+		if not MISSION_ITEMS.has(mission):
+			push_error("smoke session: --mission %d is outside the documented 2..9 range" % mission)
+			quit(2)
+			return
+		steps = mission_steps(mission)
 		if args.has("--views"):
 			steps = _with_steps(steps, view_steps())
 		end = MISSION_END
@@ -425,6 +443,14 @@ func _write_saved(id: int, data: PackedByteArray) -> void:
 	f.close()
 
 func _process(delta: float) -> bool:
+	if runner == null:
+		# E-4 safety net: initialization did not complete (e.g. coverage
+		# instrumentation missing), so runner was never created. Exit immediately
+		# with a clear message instead of calling runner.is_running() on null every
+		# frame forever.
+		print("smoke session: initialization did not complete (runner is null); exiting.")
+		quit(1)
+		return true
 	if stepped:
 		if not machine.parked and runner.is_running():
 			return false
@@ -454,27 +480,71 @@ func _process(delta: float) -> bool:
 			f.store_string(JSON.stringify({"every": 30, "trace": trace}, "  ") + "\n")
 			f.close()
 		if expect_path != "":
-			var expected: Array = JSON.parse_string(FileAccess.get_file_as_string(expect_path))["trace"]
-			var traces = load("res://tests/helpers/state_trace.gd")
-			var native: bool = OS.get_cmdline_user_args().has("native")
-			var diverged: Dictionary = traces.first_divergence(expected, trace, traces.NATIVE_FIELDS if native else traces.FIELDS)
-			if not diverged.is_empty():
-				ok = false
-				print("  trace diverges from %s: %s" % [expect_path, diverged])
+			# E-4: validate the fixture before indexing it. A missing file, unparseable
+			# JSON, a missing trace key or a wrong-typed value used to raise a script
+			# error inside _process before quit(), so the SceneTree re-entered the verdict
+			# phase every frame: an infinite per-frame error loop (TASK-009 QA: 1,046,526
+			# log lines / 60 MB, the process never exited). Classify the failure, fail the
+			# session once, and reach quit(1) in this same frame -- mirroring the
+			# runner == null guard above. The happy path below is unchanged.
+			var failure := ""
+			var expected: Array = []
+			if not FileAccess.file_exists(expect_path):
+				failure = "file not found"
 			else:
-				print("  trace matches %s (%d entries)" % [expect_path, trace.size()])
+				var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(expect_path))
+				if parsed == null:
+					failure = "unparseable JSON"
+				elif not (parsed is Dictionary):
+					failure = "not a JSON object"
+				elif not parsed.has("trace"):
+					failure = "missing trace key"
+				elif not (parsed["trace"] is Array):
+					failure = "trace is not an array"
+				else:
+					expected = parsed["trace"]
+			if failure != "":
+				ok = false
+				push_error("smoke session: --expect %s is unusable (%s); the trace cannot be compared" % [expect_path, failure])
+			else:
+				var traces = load("res://tests/helpers/state_trace.gd")
+				var native: bool = OS.get_cmdline_user_args().has("native")
+				var check_screen := not OS.get_cmdline_user_args().has("--ignore-screen")
+				if not check_screen:
+					print("  screen hash excluded by --ignore-screen")
+				var diverged: Dictionary = traces.first_divergence(expected, trace, traces.NATIVE_FIELDS if native else traces.FIELDS, check_screen)
+				if not diverged.is_empty():
+					ok = false
+					print("  trace diverges from %s: %s" % [expect_path, diverged])
+				else:
+					print("  trace matches %s (%d entries)" % [expect_path, trace.size()])
 	if machine.has_meta("native_screen"):
 		# The Native screen lives in Godot: the Mac memory's screen must still hold only the poison.
 		var clean: bool = machine.get_meta("native_screen").poisoned()
 		print("  Native screen: %s" % ("the Mac memory's screen untouched" if clean else "WRITTEN in the Mac memory"))
 		ok = ok and clean
+	# E-4 (same class as the --expect guard above): a corrupt --merge coverage file
+	# parsed to null, and `for k in null` raised a script error inside _process before
+	# quit() -- the verdict phase re-entered every frame, forever. Parse and validate
+	# the file here, before the verdict is printed, so a bad file fails the session
+	# once and exits. (A missing file is not a failure: --merge creates it.)
+	var merge_keys: Array = []
+	if ok and coverage_path != "" and OS.get_cmdline_user_args().has("--merge") and FileAccess.file_exists(coverage_path):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(coverage_path))
+		if parsed == null:
+			ok = false
+			push_error("smoke session: --merge coverage file %s is not valid JSON" % coverage_path)
+		elif not (parsed is Array):
+			ok = false
+			push_error("smoke session: --merge coverage file %s is not a JSON list" % coverage_path)
+		else:
+			merge_keys = parsed
 	print("%s smoke session: %d steps, %d missing, %d script errors" % ["PASS" if ok else "FAIL", step,
 			machine.missing.size(), error_log.errors.size()])
 	if ok and coverage_path != "":
 		var seen: Dictionary = machine.coverage.duplicate()
-		if OS.get_cmdline_user_args().has("--merge") and FileAccess.file_exists(coverage_path):
-			for k in JSON.parse_string(FileAccess.get_file_as_string(coverage_path)):
-				seen[k] = true
+		for k in merge_keys:
+			seen[k] = true
 		var keys: Array = seen.keys()
 		keys.sort()
 		var f := FileAccess.open(coverage_path, FileAccess.WRITE)
@@ -525,6 +595,15 @@ func _shot(path: String) -> void:
 	for y in machine.SCREEN_HEIGHT:
 		for x in machine.SCREEN_WIDTH:
 			image.set_pixel(x, y, table[bytes[y * machine.SCREEN_WIDTH + x]])
+	# E-2: Image.save_png does not create missing parent directories, so a --shots
+	# run into a non-existent dir would error on every shot and false-FAIL the
+	# session. Create the shots directory first.
+	var shots_dir := path.get_base_dir()
+	if shots_dir != "" and not DirAccess.dir_exists_absolute(shots_dir):
+		var dir_err := DirAccess.make_dir_recursive_absolute(shots_dir)
+		if dir_err != OK:
+			push_error("smoke session: cannot create shots directory %s (error %d)" % [shots_dir, dir_err])
+			return
 	image.save_png(path)
 
 func _clear(path: String) -> void:

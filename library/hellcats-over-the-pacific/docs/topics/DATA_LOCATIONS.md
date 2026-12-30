@@ -147,7 +147,8 @@ plausible but not closed; **UNKNOWN** insufficient evidence.
 
 ### Source and loader
 
-See `MISSION_DATA_LOCATIONS.md` for the byte-exact file layout. In brief,
+The byte-exact file layout is in [External file layout](#external-file-layout) above.
+In brief,
 `CODE:8` reads `Pacific Conflict` as a normal Macintosh data fork through the
 File Manager glue in `CODE:9` (`FSOpen` near `ID09:0x02a6`,
 `FSClose:0x02de`, `FSRead/FSWrite:0x02fa/0x02fe`, `GetEOF:0x0368`,
@@ -267,7 +268,7 @@ demonstrated role and prevents UI/resources from being mistaken for scenery.
 | `HEL1` | saved settings and roster | scenery filename/settings only | VERIFIED |
 | `HELL` | Finder/Get Info text | no | VERIFIED |
 | `ICN#`, `ICON`, `icI4`, `icI8`, `ics#`, `ics4`, `ics8` | Finder/app icons | no | PROVEN |
-| `MDPL` | opaque custom resource; no proven loader/consumer | UNKNOWN; not evidence of world data | UNKNOWN |
+| `MDPL` | layout record of PICT 131's first text object, kept by the drawing program ([RESOURCE_ANALYSIS.md](../reference/RESOURCE_ANALYSIS.md)); no game code reads it | not evidence of world data | VERIFIED (resource side) |
 | `MENU` | menus | no | PROVEN |
 | `PICT` | about, refuel, credits, protection pictures | no world/cockpit picture | VERIFIED |
 | `SIZE` | Macintosh memory/launch settings | no | PROVEN |
@@ -279,8 +280,9 @@ demonstrated role and prevents UI/resources from being mistaken for scenery.
 | `snds` | sound resources | no | VERIFIED |
 | `vers` | version metadata | no | PROVEN |
 
-`MDPL` remains deliberately **UNKNOWN**: no current code reference proves a
-role, so its suggestive type name is not promoted to model/world evidence.
+`MDPL`'s format is mostly resolved in [RESOURCE_ANALYSIS.md](../reference/RESOURCE_ANALYSIS.md)
+(the layout record of PICT 131's first text object, kept by the drawing program that signed the
+picture); no game code reads it, so its suggestive type name stays out of model/world evidence.
 
 ### Evidence table
 
@@ -293,7 +295,7 @@ role, so its suggestive type name is not promoted to model/world evidence.
 | Mission map | shared scene graph plus dialog chrome | `DITL:137`, overlay `0x06ec/0x0954`, host `ID04:0x33d6` | PROVEN | none for data sharing |
 | World rasterization | overlay and `CODE:6` | `render_visible_objects:0xac72`; scanline functions | VERIFIED | remaining color-depth routine details |
 | World scale | signed coordinates; angle modulus known | map scale formula, transforms | STRONG INFERENCE | authoritative physical-unit conversion |
-| `MDPL` | main resource fork | no proven consumer | UNKNOWN | format and references |
+| `MDPL` | main resource fork | no consumer; layout record of PICT 131 text ([RESOURCE_ANALYSIS.md](../reference/RESOURCE_ANALYSIS.md)) | VERIFIED (resource side) | header before 0x5c, block at 0x136..0x182 uninterpreted |
 
 ## Cockpit and HUD data locations
 

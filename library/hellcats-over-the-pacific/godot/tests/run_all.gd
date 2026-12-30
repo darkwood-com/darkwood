@@ -1,5 +1,8 @@
 extends SceneTree
-## Project-local headless test runner.
+## Project-local headless test runner — one isolated subprocess per test (TASK-004 / ISSUE-003).
+##
+## Isolate reference cycles in the overlay and Native router. Each child has its own log.
+## Set HELLCATS_TEST_TIMEOUT_SECONDS for slower hosts (default 600 per case).
 ## Usage:
 ##   godot --headless --path . --script res://tests/run_all.gd
 
@@ -27,6 +30,7 @@ const TEST_PATHS := [
 	"res://tests/native/test_native_sound.gd",
 	"res://tests/native/test_native_dialogs.gd",
 	"res://tests/native/test_native_saves.gd",
+	"res://tests/native/test_native_saves_types.gd",
 	"res://tests/native/test_native_menus.gd",
 	"res://tests/native/test_native_rng.gd",
 	"res://tests/native/test_native_trig.gd",
@@ -120,6 +124,8 @@ const TEST_PATHS := [
 	"res://tests/original/mac/test_unexported_routines.gd",
 	"res://tests/original/mac/test_sound_channels.gd",
 	"res://tests/original/mac/test_event_mask.gd",
+	"res://tests/original/mac/test_thread_stop.gd",
+	"res://tests/original/mac/test_stack_exhaustion.gd",
 	"res://tests/original/mac/test_throttle_keys.gd",
 	"res://tests/original/mac/test_menu_bar.gd",
 	"res://tests/original/mac/test_alert.gd",
@@ -127,28 +133,35 @@ const TEST_PATHS := [
 ]
 
 func _init() -> void:
+	var exe := OS.get_executable_path()
+	var proj_dir := ProjectSettings.globalize_path("res://").trim_suffix("/")
+	var runner := ProjectSettings.globalize_path("res://tests/run_one.gd")
+	print("Running %d Godot project-local tests (isolated, one process each)..." % TEST_PATHS.size())
+
+	var timeout := 600
+	if OS.has_environment("HELLCATS_TEST_TIMEOUT_SECONDS"):
+		timeout = OS.get_environment("HELLCATS_TEST_TIMEOUT_SECONDS").to_int()
+		if timeout <= 0:
+			push_error("Expected a positive timeout in seconds")
+			quit(2)
+			return
+	var logs := ProjectSettings.globalize_path("user://test-logs/%d" % OS.get_process_id())
+	if DirAccess.make_dir_recursive_absolute(logs) != OK:
+		push_error("Cannot create " + logs)
+		quit(2)
+		return
+	print("Logs: " + logs)
 	var failed: Array[String] = []
-	print("Running %d Godot project-local tests..." % TEST_PATHS.size())
-
-	for test_path in TEST_PATHS:
-		var script := load(test_path)
-		if script == null:
-			print("FAIL load %s" % test_path)
-			failed.append(test_path)
-			continue
-
-		var test_object = script.new()
-		if not test_object.has_method("run"):
-			print("FAIL run() missing %s" % test_path)
-			failed.append(test_path)
-			continue
-
-		print("-- %s" % test_path)
-		var ok := bool(test_object.run())
-		if ok:
+	var t0 := Time.get_ticks_msec()
+	for i in TEST_PATHS.size():
+		var test_path: String = TEST_PATHS[i]
+		print("-- [%d/%d] t=%ds %s" % [i + 1, TEST_PATHS.size(), (Time.get_ticks_msec() - t0) / 1000, test_path])
+		var log_path := logs.path_join("%03d-%s.log" % [i + 1, test_path.get_file().get_basename()])
+		var code := _run_case(exe, proj_dir, runner, test_path, log_path, timeout)
+		if code == 0:
 			print("OK %s" % test_path)
 		else:
-			print("FAILED %s" % test_path)
+			print("FAILED %s (exit %d)" % [test_path, code])
 			failed.append(test_path)
 
 	var pass_count := TEST_PATHS.size() - failed.size()
@@ -159,3 +172,24 @@ func _init() -> void:
 			print(" - %s" % test_path)
 
 	quit(0 if failed.is_empty() else 1)
+
+
+func _run_case(exe: String, project: String, runner: String, path: String, log_path: String, timeout: int) -> int:
+	var pid := OS.create_process(exe, PackedStringArray([
+		"--headless", "--path", project, "--log-file", log_path, "--script", runner, "--", path]))
+	if pid < 0:
+		return 2
+	var deadline := Time.get_ticks_msec() + timeout * 1000
+	while OS.is_process_running(pid):
+		if Time.get_ticks_msec() >= deadline:
+			if OS.kill(pid) != OK:
+				push_error("Could not stop timed-out test %s (pid %d)" % [path, pid])
+			return 124
+		OS.delay_msec(50)
+	var code := OS.get_process_exit_code(pid)
+	if code != 0:
+		return code
+	var log_text := FileAccess.get_file_as_string(log_path)
+	if "SCRIPT ERROR:" in log_text or not ("TEST COMPLETED " + path) in log_text:
+		return 1
+	return 0

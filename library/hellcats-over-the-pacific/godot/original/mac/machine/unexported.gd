@@ -58,7 +58,10 @@ var id06
 ## Runs a ported routine of a segment port with a stack below the ports' frames.
 func _run(port, method: String, args: Array = []) -> int:
 	var saved: int = port.a7
-	port.a7 = machine.free_stack()
+	var sp: int = machine.free_stack()
+	if sp == machine.STACK_EXHAUSTED:
+		return 0
+	port.a7 = sp
 	var r = port.callv(method, args)
 	port.a7 = saved
 	return 0 if r == null else int(r)
@@ -69,7 +72,10 @@ func _g(offset: int) -> int:
 ## Runs a ported ID02 routine with a stack below the ports' frames.
 func _id02(method: String, args: Array = []) -> int:
 	var saved: int = id02.a7
-	id02.a7 = machine.free_stack()
+	var sp: int = machine.free_stack()
+	if sp == machine.STACK_EXHAUSTED:
+		return 0
+	id02.a7 = sp
 	var r = id02.callv(method, args)
 	id02.a7 = saved
 	return 0 if r == null else int(r)
@@ -204,6 +210,8 @@ func id02_1b42() -> int:
 ## text is encode_long_to_buf40(*code).
 func id05_03ba(code: int, code_text: int, other: int, other_text: int) -> int:
 	var frame: int = machine.free_stack()
+	if frame == machine.STACK_EXHAUSTED:
+		return 0
 	var a6: int = frame - 4
 	for k in 0xfe:                  # MOVEQ #$3e, DBF over MOVE.L (a1)+,(a0)+, then one MOVE.W
 		memory.write_u8(a6 - 0x10c + k, memory.read_u8(_g(-0x2c8) + k))
@@ -287,7 +295,10 @@ func id02_03e8(s: int) -> int:
 ## becomes a user item drawn by the procedure at slot $12a (GetDItem, SetDItem with its type and
 ## box), and A5 - 0x225e = value.
 func id04_01b8(dialog: int, item: int, value: int) -> int:
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	_trap(0xa98d, [f, f + 8, f + 0xc, item, dialog])
 	_trap(0xa98e, [f, _g(0x12a), memory.read_u16(f + 0xc), item, dialog])
 	memory.write_u16(_g(-0x225e), value & 0xffff)
@@ -306,6 +317,8 @@ func id04_01b8(dialog: int, item: int, value: int) -> int:
 ## differs), makes the selected row's pilot current and returns 1.
 func id04_0644() -> int:
 	var frame: int = machine.free_stack()
+	if frame == machine.STACK_EXHAUSTED:
+		return 0
 	var a6: int = frame - 4
 	var dlg: int = _trap(0xa97c, [0xffffffff, 0, 0x82])
 	_jt(0x472, [dlg])
@@ -385,7 +398,10 @@ func id04_02dc(dialog: int, items: int, count: int, selected: int) -> int:
 	count = qd_s16(count)
 	if selected < memory.read_s16(items) or selected > memory.read_s16(items + 2 * (count - 1)):
 		return 0
-	var f: int = machine.free_stack() - 0x10
+	var f: int = machine.free_stack()
+	if f == machine.STACK_EXHAUSTED:
+		return 0
+	f -= 0x10
 	for k in count:
 		var item: int = memory.read_s16(items + 2 * k)
 		_trap(0xa98d, [f, f + 8, f + 0xc, item, dialog])
@@ -409,6 +425,8 @@ static func qd_s16(v: int) -> int:
 ## the overlay reset (JT $4c2); the scenario is returned.
 func id04_0c02() -> int:
 	var frame: int = machine.free_stack()
+	if frame == machine.STACK_EXHAUSTED:
+		return 0
 	var a6: int = frame - 4
 	var settings: int = memory.read_u32(memory.read_u32(_g(-0x13ac)))
 	var scenario: int = memory.read_s16(settings + 0x1e)
@@ -485,7 +503,10 @@ func id03_59f4() -> int:
 ## its `size` bytes of locals so the routines it calls stack below them. [a6, ID04's a7 to restore]
 func _enter(size: int) -> Array:
 	var saved: int = id04.a7
-	var a6: int = machine.free_stack() - 4
+	var a6: int = machine.free_stack()
+	if a6 == machine.STACK_EXHAUSTED:
+		return []
+	a6 -= 4
 	id04.a7 = a6 - size
 	return [a6, saved]
 
@@ -532,6 +553,8 @@ func _roster_changed() -> void:
 ## redrawn). The end is stage 100 and returns 1; a step otherwise returns 0.
 func id04_21d6(dialog: int, item: int, phase: int) -> int:
 	var f: Array = _enter(0x5e)
+	if f.is_empty():
+		return 0
 	var r: int = _id04_21d6(f[0], dialog, item, phase & 0xffff)
 	id04.a7 = f[1]
 	return r
@@ -832,6 +855,8 @@ func id04_2104(dialog: int, event: int, item_hit: int) -> int:
 ## then, 0 for anything else. The port is restored.
 func id04_1752(dialog: int, event: int) -> int:
 	var f: Array = _enter(0x12)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	memory.write_u32(a6 - 0x10, memory.read_u32(event + 0xa))
 	var result: int = 1
@@ -859,6 +884,8 @@ func id04_1752(dialog: int, event: int) -> int:
 ## right, at the icon's own size.
 func id04_1b3e(dialog: int, item: int) -> int:
 	var f: Array = _enter(0x1a)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	_trap(0xa98d, [a6 - 0xe, a6 - 6, a6 - 2, item, dialog])
 	var icon: int = _trap(0xaa1e, [(memory.read_u16(_pilot_record() + 0x22) + 0x100) & 0xffff])
@@ -884,6 +911,8 @@ func _place_icon(icon: int, r: int) -> void:
 ## box's top left + (32, 11), its cicn (512 + k) at the frame's top right.
 func id04_1dde(dialog: int, item: int) -> int:
 	var f: Array = _enter(0x36)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	_run(id04, "frame_dialog_item_box", [dialog, item])
 	_trap(0xa873, [dialog])
@@ -932,6 +961,8 @@ func id04_3976() -> int:
 	if _sw(-0x12f8) == 2:
 		return 0
 	var f: Array = _enter(0x2a)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	memory.write_u16(a6 - 0xc, 1)
 	var dlg: int = _trap(0xa97c, [0xffffffff, 0, 0x89]) & 0xffffffff
@@ -965,6 +996,8 @@ func id04_3976() -> int:
 ## restored). The dialog disposed.
 func id04_137a() -> int:
 	var f: Array = _enter(0x22)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	var dlg: int = _trap(0xa97c, [0xffffffff, 0, 0x86]) & 0xffffffff
 	_jt(0x472, [dlg])
@@ -1009,6 +1042,8 @@ func id04_137a() -> int:
 ## The last line is erased on release; pen size 1 and the port at A5 - 0x160c are restored.
 func id04_3614(dialog: int, event: int) -> int:
 	var f: Array = _enter(0x82)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	memory.write_u16(a6 - 0x12, 0)
 	memory.write_u32(a6 - 0x2c, memory.read_u32(_g(-0x160c)))
@@ -1095,6 +1130,8 @@ func _track_map_point(dialog: int, a6: int, cx: int, cy: int, w: int) -> void:
 ## the fuel (A5 - 0x12d2) = the slider's A5 - 0x225c, and the dialog disposed.
 func id04_0e70() -> int:
 	var f: Array = _enter(0x18)
+	if f.is_empty():
+		return 0
 	var a6: int = f[0]
 	memory.write_u16(a6 - 0x16, _w(-0x12f8))
 	memory.write_u16(a6 - 0x18, _w(-0x12d0))

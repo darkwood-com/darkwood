@@ -6,3 +6,7 @@
 
 # python
 __pycache__/
+
+# Local captures and instrumented copies
+/dev_loop/output/
+/godot/.coverage/

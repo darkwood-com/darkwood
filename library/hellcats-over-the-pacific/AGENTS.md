@@ -10,8 +10,9 @@ The game has three editions. **Original** is the faithful reconstruction and
 the behavioural reference: translations of original functions (the Original
 port) under `godot/original/`, and the emulated Macintosh around them under
 `godot/original/mac/`, which maps around the port and never works around it.
-**Native** (Godot facilities, same rules) and **Enhanced** (optional
-improvements on Native) are planned and never change Original. The README's
+**Native** (Godot facilities, same rules) lives under `godot/native/` and
+**Enhanced** (optional improvements on Native) under `godot/enhanced/`; both have working
+implementations and never change Original. The README's
 roadmap gives the current phase. Keep the chain
 `original .c -> semantic .decomp.c -> faithful .gd` explicit in
 `godot/original/mappings/functions.json`. `docs/history/` (the removed MVP

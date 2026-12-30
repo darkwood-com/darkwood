@@ -92,7 +92,7 @@ static func _without_sound(globals: PackedByteArray, below_a5: int) -> PackedByt
 
 ## The first difference between two traces, in tick order: {tick, field, expected, actual}, or {}
 ## when they agree. A missing entry is reported as field "tick".
-static func first_divergence(expected: Array, actual: Array, fields: Array = FIELDS) -> Dictionary:
+static func first_divergence(expected: Array, actual: Array, fields: Array = FIELDS, compare_screen := true) -> Dictionary:
 	for i in maxi(expected.size(), actual.size()):
 		if i >= expected.size() or i >= actual.size():
 			var have: Dictionary = expected[i] if i < expected.size() else actual[i]
@@ -100,6 +100,8 @@ static func first_divergence(expected: Array, actual: Array, fields: Array = FIE
 				"expected": expected[i]["tick"] if i < expected.size() else null,
 				"actual": actual[i]["tick"] if i < actual.size() else null}
 		var present: Array = RENDER_FIELDS.filter(func(f: String) -> bool: return expected[i].has(f) and actual[i].has(f))
+		if not compare_screen:
+			present.erase("screen")
 		for field in ["tick"] + fields + present:
 			var want = int(expected[i][field]) if field == "tick" else str(expected[i][field])
 			var got = int(actual[i][field]) if field == "tick" else str(actual[i][field])

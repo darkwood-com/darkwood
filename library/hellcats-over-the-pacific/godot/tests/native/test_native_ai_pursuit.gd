@@ -2,6 +2,7 @@ extends RefCounted
 
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 const SCENERY := "res://original/mac/data/scenery/Pacific Conflict"
 
 ## The aircraft AI pursuit helpers on the views against the Original port, over the overlay image
@@ -108,6 +109,7 @@ func run() -> bool:
 		done += ra
 		if ra != rb or p[2]._bytes != p[3]._bytes or p[0].a7 != p[1].a7:
 			bad.append(seed)
+		Sever.pair(p[0], p[1])   # ISSUE-003: break the uncollectable cycles while this case's objects are still local
 	ok = Assertions.assert_equal(bad, [], "ai_bootstrap_climb_phase: same result and memory (%d done)" % done) and ok
 	bad.clear()
 	var spawns := 0
@@ -119,6 +121,7 @@ func run() -> bool:
 			spawns += 1 if c[0] == "spawn" else 0
 		if ra != rb or p[2]._bytes != p[3]._bytes or p[0].calls != p[1].calls or p[0].a7 != p[1].a7:
 			bad.append(seed)
+		Sever.pair(p[0], p[1])
 	ok = Assertions.assert_equal(bad, [], "ai_script_try_fire_burst: same result, memory, calls") and ok
 	ok = Assertions.assert_true(spawns > 5, "bursts fired (%d)" % spawns) and ok
 	bad.clear()
@@ -136,5 +139,6 @@ func run() -> bool:
 		low += ra
 		if ra != rb or p[2]._bytes != p[3]._bytes or p[0].calls != p[1].calls or p[0].a7 != p[1].a7:
 			bad.append(seed)
+		Sever.pair(p[0], p[1])
 	ok = Assertions.assert_equal(bad, [], "build_relative_steer_sample: same result, vector, angles, frame") and ok
 	return Assertions.assert_true(low > 10 and low < 190, "both height branches ran (%d low)" % low) and ok

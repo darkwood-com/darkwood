@@ -3,6 +3,7 @@ extends RefCounted
 const Assertions := preload("res://tests/helpers/assertions.gd")
 const NativeState := preload("res://tests/helpers/native_state.gd")
 const Memory68k := preload("res://original/compat/memory_68k.gd")
+const Sever := preload("res://tests/helpers/sever.gd")
 const SCENERY := "res://original/mac/data/scenery/Pacific Conflict"
 
 ## The camera-angle readers on Native's angle storage against the Original port, over the overlay
@@ -179,15 +180,19 @@ func _case(seed: int, kind: String, godot_backed: bool) -> String:
 		"radar":
 			a.update_radar_scope()
 			b.update_radar_scope()
+	var why := ""
 	if ra != rb:
-		return "results"
-	if a.calls != b.calls:
-		return "calls"
-	if a.a7 != b.a7:
-		return "a7"
-	if not godot_backed:
-		return "" if mo._bytes == mn._bytes else "memory"
-	return NativeState.compare(b, mo, mn)
+		why = "results"
+	elif a.calls != b.calls:
+		why = "calls"
+	elif a.a7 != b.a7:
+		why = "a7"
+	elif not godot_backed:
+		why = "" if mo._bytes == mn._bytes else "memory"
+	else:
+		why = NativeState.compare(b, mo, mn)
+	Sever.pair(a, b)   # ISSUE-003: break the uncollectable cycles before this case's objects go out of scope
+	return why
 
 func run() -> bool:
 	_image = FileAccess.get_file_as_bytes(SCENERY)

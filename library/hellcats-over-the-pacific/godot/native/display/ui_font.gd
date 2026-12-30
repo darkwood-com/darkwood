@@ -6,26 +6,31 @@ extends RefCounted
 ## - glyph positions on whole pixels (no subpixel positioning, which renders stems across two pixels);
 ## - full hinting, so stems and baselines snap to the pixel grid;
 ## - greyscale antialiasing (LCD subpixel antialiasing would colour-fringe on the white menus).
-## A system UI face close to the Mac's (Geneva / Lucida Grande on a Mac, Segoe UI on Windows, Roboto on
-## Android) is used when present; otherwise Godot's own default font, with the same settings.
-## Presentation only: the game's logic never reads it (Original's menus and dialogs are untouched).
+## The bundled Lato face (assets/fonts/Lato-Regular.ttf, SIL OFL 1.1) is the primary UI font, so every
+## host renders the same type regardless of which system faces it happens to have installed. A system
+## UI face close to the Mac's (Geneva / Lucida Grande on a Mac, Segoe UI on Windows, Roboto on Android)
+## is the fallback when the bundled face cannot load; otherwise Godot's own default font, with the same
+## settings. Presentation only: the game's logic never reads it (Original's menus and dialogs are untouched).
 
+const BUNDLED_FACE := "res://assets/fonts/Lato-Regular.ttf"
 const FACES := ["Geneva", "Lucida Grande", "Helvetica Neue", "Segoe UI", "Roboto", "Helvetica", "Arial", "DejaVu Sans"]
 
 static var _font: Font = null
 static var _theme: Theme = null
 
-## The shared font (built once).
+## The shared font (built once): the bundled Lato face when it loads, else the system-face chain.
 static func font() -> Font:
 	if _font == null:
-		var f := SystemFont.new()
-		f.font_names = PackedStringArray(FACES)
+		var f: Font = load(BUNDLED_FACE) as Font
+		if f == null:
+			f = SystemFont.new()
+			f.font_names = PackedStringArray(FACES)
+			f.multichannel_signed_distance_field = false
+			f.generate_mipmaps = false
+			f.allow_system_fallback = true
 		f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 		f.hinting = TextServer.HINTING_NORMAL
 		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		f.multichannel_signed_distance_field = false
-		f.generate_mipmaps = false
-		f.allow_system_fallback = true
 		_font = f
 	return _font
 

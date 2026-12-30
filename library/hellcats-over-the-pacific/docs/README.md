@@ -27,6 +27,7 @@ one home; other places link to it.
 | Rendering | [`topics/OVERLAY_RENDERER.md`](topics/OVERLAY_RENDERER.md), [`topics/RASTERIZER.md`](topics/RASTERIZER.md) |
 | Cockpit, sound, ships, pilots | [`topics/INSTRUMENT_PANEL.md`](topics/INSTRUMENT_PANEL.md), [`topics/SOUND_SYSTEM.md`](topics/SOUND_SYSTEM.md), [`topics/SHIP_CONTROLLERS.md`](topics/SHIP_CONTROLLERS.md), [`topics/PILOT_ROSTER.md`](topics/PILOT_ROSTER.md) |
 | Copy protection, ID09 glue | [`topics/COPY_PROTECTION_FLOW.md`](topics/COPY_PROTECTION_FLOW.md), [`topics/ID09_GLUE.md`](topics/ID09_GLUE.md) |
+| The Leyte Gulf expansion: investigation and port status | [`topics/LEYTE_GULF.md`](topics/LEYTE_GULF.md); generated matching in `sources/leyte-gulf-1-0/correspondence.json` |
 | Where mission, world and cockpit data live | [`topics/DATA_LOCATIONS.md`](topics/DATA_LOCATIONS.md) |
 | What the runtime has run, and why the rest has not | [`generated/RUNTIME_COVERAGE.md`](generated/RUNTIME_COVERAGE.md) |
 
