@@ -48,7 +48,7 @@ final class BonzaiRechargeTest extends TestCase
     {
         $purchase = new ExternalPurchase(PaymentProvider::Bonzai, '37');
         foreach (['payment', 'subscription', null] as $mode) {
-            $purchase->recordVerification(CommercialState::Active, '2168', null, null, ['mode' => $mode]);
+            $purchase->recordVerification(CommercialState::Active, '2168', null, null, ['mode' => $mode, 'price_id' => '11465']);
             self::assertSame('subscription' === $mode, $purchase->isMembershipPurchase());
         }
     }

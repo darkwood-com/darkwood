@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Commerce\ArticleRights;
+use App\Commerce\DarkPlans;
+use App\Commerce\WalletAccess;
 use App\Entity\Article;
 use App\Entity\CommentArticle;
 use App\Entity\User;
@@ -21,6 +24,7 @@ use App\Service\DarkwoodEntitlementService;
 use App\Validator\Constraints\PaginationDTO;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DomainException;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -187,7 +191,7 @@ class BlogController extends AbstractController
     }
 
     #[Route(path: ['fr' => '/fr/article/{slug}', 'en' => '/article/{slug}', 'de' => '/de/article/{slug}'], name: 'blog_article', defaults: ['ref' => 'article', 'slug' => null])]
-    public function article(Request $request, $ref, $slug): Response
+    public function article(Request $request, $ref, $slug, ArticleRights $rights, WalletAccess $wallet): Response
     {
         if ($request->query->get('sort') && $request->query->get('sort') !== 'a.created') {
             throw $this->createNotFoundException('Sort query is not allowed');
@@ -225,6 +229,25 @@ class BlogController extends AbstractController
             return $response;
         }
 
+        $uid = $wallet->eligible() ? $this->portalUser()?->getUuid() : null;
+        $id = (int) $article->getId();
+        $premium = $this->entitlementService->isPremium($this->portalUser());
+        $owned = $uid && $article->isPremium() && $rights->has($uid, $id);
+        $sale = $uid && !$owned && !$premium && !$this->isGranted('ROLE_SUPER_ADMIN') && $rights->available($id);
+        if ($request->isMethod('POST') && $request->request->has('unlock')) {
+            if (!$uid || !$this->isCsrfTokenValid('read.' . $uid . '.' . $id, $request->request->getString('token'))) {
+                throw $this->createAccessDeniedException();
+            }
+            if ($sale) {
+                try {
+                    $rights->buy($uid, $id, $request->request->getInt('unlock'));
+                } catch (DomainException) {
+                    return new Response('Balance or price changed', 409);
+                }
+            }
+
+            return $this->redirectToRoute('blog_article', ['slug' => $slug]);
+        }
         $comment = new CommentArticle();
         $comment->setUser($this->portalUser());
         $comment->setPage($page->getPage());
@@ -244,7 +267,7 @@ class BlogController extends AbstractController
         $query = $this->commentService->findActiveCommentByArticleQuery($article);
         $comments = $this->paginator->paginate($query, PageNumber::fromRequest($request, 10), 10);
 
-        $isPremiumUser = $this->entitlementService->isPremium($this->portalUser());
+        $isPremiumUser = $premium || $owned;
 
         $translation = $article->getOneTranslation($request->getLocale());
         $safeMarkdown = DarkwoodEmbedExtension::usedIn((string) $translation->getContent())
@@ -269,11 +292,15 @@ class BlogController extends AbstractController
             'form' => $form,
             'comments' => $comments,
             'isPremiumUser' => $isPremiumUser,
+            'quote' => $sale ? ['balance' => $rights->summary($uid)['total'], 'price' => DarkPlans::price(), 'key' => 'read.' . $uid . '.' . $id] : null,
             'reactionSummary' => $this->articleReactionService->getSummary($article, $this->portalUser()),
             'reactionEmojis' => $this->articleReactionService->getAvailableEmojis(),
             'relatedArticles' => $this->articleService->findRelatedArticles($article, $request->getLocale(), 4),
         ]);
 
+        if ($article->isPremium()) {
+            $response->headers->set('Cache-Control', 'private, no-store');
+        }
         if ($safeMarkdown || null !== $articleVideo) {
             $response->headers->set('Content-Security-Policy', DarkwoodEmbedExtension::FRAME_POLICY);
         }

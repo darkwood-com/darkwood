@@ -1,6 +1,19 @@
 {% extends 'commerce/shell.html.twig' %}
 {% block economy %}
 {% set n = {fr: 0, en: 1, de: 2}[app.request.locale] %}
+{% set headings = [['Recharger mes Darks', 'Top up Darks', 'Darks aufladen'], ['Abonnements', 'Subscriptions', 'Abos']] %}
+<nav class="d-flex flex-wrap gap-3 mb-3">
+    <a href="#boosters">Boosters</a>
+    <a href="#topups">{{ headings[0][n] }}</a>
+    <a href="#subscriptions">{{ headings[1][n] }}</a>
+</nav>
+<p>{{ ['Les recharges et abonnements ne financent aucun booster.', 'Top-ups and subscriptions cannot fund packs.', 'Aufladungen und Abos gelten nicht für Booster.'][n] }}</p>
+{% if articles %}
+    <details class="panel mb-3" open>
+        <summary>{{ ['Articles Creator · accès permanent', 'Creator articles · permanent access', 'Creator-Artikel · dauerhafter Zugang'][n] }} · {{ articlePrice }} ◈ · FR / EN / DE</summary>
+        <ul>{% for article in articles %}<li><a href="{{ url('blog_article', {slug: article.slug}) }}">{{ article.title }}</a></li>{% endfor %}</ul>
+    </details>
+{% endif %}
 {% if notice %}<p role="status">{{ {refused: ['Action refusée, vérifie le solde et la collection.', 'Action refused, check balance and collection.', 'Aktion abgelehnt, prüfe Guthaben und Sammlung.'], sealed: ['Booster scellé', 'Sealed pack', 'Versiegeltes Pack'], opened: ['Acquisition enregistrée', 'Added', 'Erhalten']}[notice][n] }}</p>{% endif %}
 {% set rarity = [['Commune', 'Peu commune', 'Rare', 'Épique', 'Légendaire', 'Mythique'], ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'], ['Gewöhnlich', 'Ungewöhnlich', 'Selten', 'Episch', 'Legendär', 'Mythisch']][n] %}
 {% if opened %}
@@ -33,7 +46,7 @@
 {% endif %}
 <section id="packs">
 {% if not opened %}<a href="{{ path('portal_darks', {show: ''}) }}">{{ ['Revoir le dernier booster ouvert', 'Review last opened pack', 'Letztes geöffnetes Pack ansehen'][n] }}</a>{% endif %}
-<h2>Boosters · {{ balance }} ◈</h2>
+<h2 id="boosters">Boosters · {{ balance }} ◈</h2>
 {% if commercial %}
 <p>{{ ['Combat en priorité, puis recharges permanentes', 'Battle earnings first, then permanent top-ups', 'Zuerst Kampfgewinne, dann dauerhafte Aufladungen'][n] }} · {{ balance - paid }} ◈ + {{ paid }} ◈</p>
 <p>{{ ['Validation manuelle après paiement. Reviens ici et actualise ton solde. Chaque achat de booster reste à confirmer.', 'Manual review after payment. Return and refresh your balance. Each pack purchase needs confirmation.', 'Manuelle Prüfung nach Zahlung. Kehre zurück und aktualisiere dein Guthaben. Jeder Packkauf erfordert eine Bestätigung.'][n] }}</p>
@@ -85,5 +98,6 @@
 </article>
 {% endfor %}
 </div></section>
+{% include 'commerce/offers.html.twig' %}
 <script src="{{ asset('album/darks.js') }}" defer></script>
 {% endblock %}

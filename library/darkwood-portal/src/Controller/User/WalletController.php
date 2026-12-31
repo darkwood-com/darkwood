@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
+use App\Commerce\ArticleRights;
 use App\Commerce\CreditLedger;
+use App\Commerce\DarkPlans;
 use App\Commerce\WalletAccess;
 use App\Controller\CommonController;
 use App\Controller\PortalUser;
@@ -23,7 +25,7 @@ final class WalletController extends AbstractController
     use PortalUser;
 
     #[Route(path: ['fr' => '/fr/compte/portefeuille', 'de' => '/de/konto/guthaben', 'en' => '/account/credits'], name: 'portal_wallet', methods: ['GET'])]
-    public function wallet(Request $request, WalletAccess $access, CommonController $common, CreditLedger $ledger, Connection $db): Response
+    public function wallet(Request $request, WalletAccess $access, CommonController $common, CreditLedger $ledger, Connection $db, ArticleRights $rights): Response
     {
         if (!$access->eligible()) {
             throw $this->createNotFoundException();
@@ -34,12 +36,15 @@ final class WalletController extends AbstractController
             SELECT uuid, timezone('UTC',clock_timestamp()) FROM darkwood_portal_user
             WHERE uuid=? AND enabled AND (is_verified OR NOT email_verification_required)
             ON CONFLICT (owner) DO NOTHING", [$owner]);
+        $summary = $rights->summary($owner);
         $page = clamp($request->query->getInt('p', 1), 1, 1000000);
         $rows = $db->fetchAllAssociative('SELECT created, operation, units, bucket, actor FROM darkwood_portal_credit_movement WHERE owner=? ORDER BY created DESC,reference LIMIT 21 OFFSET ' . (($page - 1) * 20), [$owner]);
         $response = $this->render('commerce/wallet.html.twig', [
             'page' => $common->getPage($request, 'home'),
             'balance' => $ledger->balance($owner, 'promo'),
             'paid' => $ledger->balance($owner),
+            'summary' => $summary, 'catalog' => DarkPlans::all(), 'identity' => $owner,
+            'pending' => $this->isGranted('ROLE_SUPER_ADMIN') ? $db->fetchOne("SELECT count(*) FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND state IN ('active','pending') AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now()))") : 0,
             'rows' => array_slice($rows, 0, 20),
             'number' => $page,
             'next' => count($rows) > 20,

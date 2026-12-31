@@ -15,7 +15,7 @@ use function is_string;
 
 final readonly class WalletAccess
 {
-    public function __construct(private Security $security, private CreditLedger $ledger) {}
+    public function __construct(private Security $security, private CreditLedger $ledger, private ?Payments $payments = null) {}
 
     public static function enabled(): bool
     {
@@ -63,7 +63,10 @@ final readonly class WalletAccess
         if (!$me instanceof User) {
             return null;
         }
-        $amount = $this->ledger->balance($me->getUuid(), 'promo')['available'];
+        if ($this->payments instanceof Payments && DarkPlans::enabled('MONTHLY')) {
+            $this->payments->expire($me->getUuid());
+        }
+        $amount = $this->ledger->balance($me->getUuid(), 'promo')['available'] + $this->ledger->balance($me->getUuid())['available'];
 
         return ['amount' => $amount, 'label' => $amount === 1 ? (getenv('CREDIT_NAME') ?: 'Dark') : (getenv('CREDIT_PLURAL') ?: 'Darks'), 'symbol' => getenv('CREDIT_SYMBOL') ?: '◈'];
     }

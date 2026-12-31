@@ -1,0 +1,25 @@
+{% for section in [0, 1] %}
+<section class="panel my-4" id="{{ section ? 'subscriptions' : 'topups' }}">
+    <h2>{{ headings[section][n] }}</h2>
+    <p>{{ section ? ['Renouvellement mensuel. Le reliquat expire à la fin de chaque période facturée, même après résiliation.', 'Monthly renewal. Unused Darks expire at the end of each billed period, including after cancellation.', 'Monatliche Verlängerung. Restguthaben verfällt am Ende jedes bezahlten Zeitraums, auch nach Kündigung.'][n] : ['Paiement unique · Darks permanents', 'One payment · permanent Darks', 'Einmalzahlung · dauerhaftes Guthaben'][n] }}</p>
+    {% set active = articles and codes and (section ? monthly : topups) %}
+    {% if active %}
+        <p>{{ ['Articles Creator uniquement. Après paiement, communique en privé ton identifiant Darkwood et ta référence au vendeur via Telegram. Validation sous 48 heures ouvrées après réception du règlement et des informations complètes. Reviens ici pour choisir ton article.', 'Creator articles only. After payment privately send your Darkwood ID and receipt reference to the seller via Telegram. Allow 48 business hours after payment and complete details. Return here to choose your article.', 'Nur Creator-Artikel. Sende nach Zahlung deine Darkwood-ID und den Beleg privat per Telegram an den Verkäufer. Prüfung innerhalb von 48 Arbeitsstunden nach Zahlung und vollständigen Angaben. Kehre zur Artikelauswahl zurück.'][n] }}</p>
+        <a href="{{ path('portal_wallet') }}">Darkwood Identity</a>
+    {% else %}
+        <p>{{ ['Vente fermée', 'Sales closed', 'Verkauf geschlossen'][n] }}</p>
+    {% endif %}
+    <div class="season-offers">
+    {% for units, plan in catalog|filter(plan => plan.monthly == section) %}
+        <article class="panel">
+            <h3>{{ plan.name }}</h3>
+            <strong>{{ units }} ◈ · {{ (plan.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ section ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</strong>
+            <p>{{ (plan.cents / units)|number_format(2, n == 1 ? '.' : ',', '') }} € / 100 ◈</p>
+            {% if active and codes[units] is defined %}
+                <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="{{ codes[units].url }}">Bonzai ↗</a>
+            {% endif %}
+        </article>
+    {% endfor %}
+    </div>
+</section>
+{% endfor %}

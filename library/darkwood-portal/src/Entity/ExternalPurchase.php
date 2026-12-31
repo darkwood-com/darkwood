@@ -11,6 +11,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use LogicException;
 
+use function in_array;
+
 #[ORM\Entity]
 #[ORM\Table(name: 'darkwood_portal_external_purchase')]
 #[ORM\UniqueConstraint(name: 'uniq_external_purchase_provider_id', columns: ['provider', 'provider_purchase_id'])]
@@ -95,7 +97,7 @@ class ExternalPurchase
 
     public function isMembershipPurchase(): bool
     {
-        return PaymentProvider::Bonzai !== $this->provider || '2168' !== $this->providerProductId || 'subscription' === ($this->providerData['mode'] ?? null);
+        return PaymentProvider::Bonzai !== $this->provider || '2168' !== $this->providerProductId || ('subscription' === ($this->providerData['mode'] ?? null) && in_array((string) ($this->providerData['price_id'] ?? ''), ['10070', '11465'], true));
     }
 
     public function isVerified(): bool

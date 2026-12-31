@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Album;
 
 use App\Commerce\CreditLedger;
+use App\Commerce\DarkPlans;
 use Doctrine\DBAL\Connection;
 use DomainException;
 
@@ -34,9 +35,14 @@ final readonly class GameCredits
         return $this->earned($id) + $this->purchased($id);
     }
 
+    public static function paidPacks(): bool
+    {
+        return '1' === ($_ENV['PORTAL_BONZAI_PACKS'] ?? getenv('PORTAL_BONZAI_PACKS')) && !DarkPlans::enabled('MANUAL');
+    }
+
     public function purchased(string $id): int
     {
-        if (($_ENV['PORTAL_BONZAI_PACKS'] ?? getenv('PORTAL_BONZAI_PACKS')) !== '1') {
+        if (!self::paidPacks()) {
             return 0;
         }
         $eligible = (int) $this->db->fetchOne(<<<'SQL'

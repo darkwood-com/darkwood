@@ -32,7 +32,7 @@ final class BonzaiSettleCommand extends Command
         $this->addArgument('order', InputArgument::REQUIRED)
             ->addArgument('uid', InputArgument::REQUIRED)
             ->addArgument('cents', InputArgument::REQUIRED, 'TTC EUR in cents, independently checked in the seller account')
-            ->addOption('confirm-paid', null, InputOption::VALUE_NONE, 'Confirm final settlement, identity and absence of refund or dispute')
+            ->addOption('confirm-paid', null, InputOption::VALUE_NONE, 'Obsolete. Use /admin/darks with a payment reference')
         ;
     }
 
@@ -42,6 +42,11 @@ final class BonzaiSettleCommand extends Command
         $id = (string) $input->getArgument('order');
         $amount = (string) $input->getArgument('cents');
         $apply = (bool) $input->getOption('confirm-paid');
+        if ($apply) {
+            $io->error('Utiliser la validation avec justificatif dans /admin/darks.');
+
+            return Command::FAILURE;
+        }
         if (!preg_match('/^[1-9][0-9]{0,30}$/D', $id) || !preg_match('/^[1-9][0-9]{1,3}$/D', $amount)) {
             return Command::INVALID;
         }
@@ -53,8 +58,8 @@ final class BonzaiSettleCommand extends Command
             }
             $order = $this->verifier->verify($id);
             $units = BonzaiRecharge::units($order, $prices, (int) $amount);
-            $posted = $this->recharge->settle($order, (string) $input->getArgument('uid'), $prices, (int) $amount, $apply);
-            $io->success(sprintf('%d Darks · %s', $units, $posted ? 'crédités' : ($apply ? 'déjà crédités' : 'simulation sans écriture')));
+            $this->recharge->settle($order, (string) $input->getArgument('uid'), $prices, (int) $amount, $apply);
+            $io->success(sprintf('%d Darks · %s', $units, 'simulation sans écriture'));
         } catch (DomainException $error) {
             $io->error($error->getMessage());
 

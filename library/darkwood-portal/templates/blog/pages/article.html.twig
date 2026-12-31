@@ -113,6 +113,22 @@
     {% endif %}
 </div>
 
+        {% if quote|default(null) %}
+            {% set idx = {fr: 0, en: 1, de: 2}[app.request.locale] %}
+            <section class="card p-3 my-4">
+                <h2>{{ ['Accès permanent', 'Permanent access', 'Dauerhafter Zugang'][idx] }} · FR / EN / DE</h2>
+                <p>{{ quote.price }} ◈ · {{ ['Solde utilisable', 'Eligible balance', 'Verfügbar'][idx] }} {{ quote.balance }} ◈</p>
+                {% if quote.balance >= quote.price %}
+                    <form method="post">
+                        <input type="hidden" name="token" value="{{ csrf_token(quote.key) }}">
+                        <button class="btn btn-primary" name="unlock" value="{{ quote.price }}">{{ ['Débloquer cet article', 'Unlock article', 'Artikel freischalten'][idx] }} · {{ quote.price }} ◈</button>
+                        {{ ['Solde après achat', 'Balance after purchase', 'Guthaben danach'][idx] }} · {{ quote.balance - quote.price }} ◈
+                    </form>
+                {% else %}
+                    <a href="{{ url('portal_darks', {article: article.id, _fragment: 'topups'}) }}">{{ ['Voir les options', 'View options', 'Optionen ansehen'][idx] }}</a>
+                {% endif %}
+            </section>
+        {% endif %}
 {% if relatedArticles is defined and relatedArticles|length > 0 %}
 <section class="related-articles mt-4">
     <h2>{{ 'blog.article.related'|default('Related articles')|trans }}</h2>

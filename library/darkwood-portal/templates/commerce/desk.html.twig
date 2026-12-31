@@ -1,0 +1,28 @@
+{% extends 'commerce/shell.html.twig' %}
+{% block economy %}
+<h1>Bonzai · Rapprochement</h1>
+<p role="status">{{ pending|length }} commandes à examiner · <a href="https://www.bonzai.pro/sales" target="_blank" rel="noopener">Ventes et justificatifs ↗</a></p>
+{% for p in pending %}<p>#{{ p.number }} · {{ p.state }} · client {{ p.customer|default('inconnu') }} · {{ p.user_uid|default('non lié') }} · {{ p.verified_at }}</p>{% endfor %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if check %}
+<p>Commande {{ check.id }} · {{ check.state }} · client {{ check.customer }} · Darkwood {{ check.name|default('introuvable') }} · tarif {{ check.audit.price_id }} · {{ check.audit.amount_excl_vat }} {{ check.audit.currency }} HT · {{ check.audit.mode }} · {{ check.audit.subscription_status }}</p>
+{% endif %}
+<form method="post" class="panel">
+<input type="hidden" name="token" value="{{ csrf_token('darks.review') }}">
+{% for field, label in {order: 'Commande numérique', uid: 'UUID Darkwood vérifié', invoice: 'Référence unique du règlement ou de la facture', cents: 'Montant TTC encaissé en centimes EUR', start: 'Début facturé ISO 8601 avec fuseau', end: 'Fin facturée ISO 8601 avec fuseau'} %}
+<label class="d-block">{{ label }} <input class="form-control" name="{{ field }}" value="{{ app.request.request.get(field) }}"></label>
+{% endfor %}
+<select class="form-select" name="units" aria-label="Formule">
+{% for units, plan in catalog %}<option value="{{ units }}" {% if app.request.request.get('units') == units %}selected{% endif %}>{{ plan.name }} · {{ units }} ◈ · {{ plan.cents }} centimes {{ plan.monthly ? '/ mois' : '' }}</option>{% endfor %}
+</select>
+<button name="action" value="check" class="btn btn-secondary">Relire chez Bonzai</button>
+<label class="d-block"><input type="checkbox" name="proof" value="1"> J’ai contrôlé la preuve vendeur, le montant, la période et le titulaire des deux comptes. Pour un remboursement, j’ai vérifié son exécution intégrale chez Bonzai.</label>
+<button name="action" value="paid" class="btn btn-primary">Confirmer le crédit</button>
+<button name="action" value="refused" class="btn btn-secondary">Refuser</button>
+<button name="action" value="refund" class="btn btn-danger">Enregistrer le remboursement de la facture</button>
+</form>
+<h2>Décisions et anomalies</h2>
+{% for row in history %}
+<p class="text-break">{{ row.reviewed }} · {{ row.invoice }} · #{{ row.purchase }} · {{ row.owner }} · {{ row.action }} · {{ row.cents }} centimes · {{ row.remaining }}/{{ row.initial }} ◈ · {{ row.starts }} — {{ row.ends }} · {{ row.reviewer }} {% if row.state == 'dispute' %}⚠ Crédits consommés à examiner{% endif %}</p>
+{% endfor %}
+{% endblock %}
