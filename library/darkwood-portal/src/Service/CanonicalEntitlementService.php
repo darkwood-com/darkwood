@@ -23,7 +23,7 @@ final readonly class CanonicalEntitlementService
 
     public function synchronize(ExternalPurchase $purchase): void
     {
-        if (!$purchase->getUser() instanceof User) {
+        if (!$purchase->isMembershipPurchase() || !$purchase->getUser() instanceof User) {
             return;
         }
 

@@ -93,6 +93,11 @@ class ExternalPurchase
         return $this->validUntil;
     }
 
+    public function isMembershipPurchase(): bool
+    {
+        return PaymentProvider::Bonzai !== $this->provider || '2168' !== $this->providerProductId || 'subscription' === ($this->providerData['mode'] ?? null);
+    }
+
     public function isVerified(): bool
     {
         return $this->verifiedAt instanceof DateTimeImmutable;

@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests;
+
+use App\Commerce\BonzaiRecharge;
+use App\Entity\ExternalPurchase;
+use App\Enum\CommercialState;
+use App\Enum\PaymentProvider;
+use App\Service\Bonzai\VerifiedBonzaiOrder;
+use DomainException;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
+
+#[CoversClass(BonzaiRecharge::class)]
+final class BonzaiRechargeTest extends TestCase
+{
+    public function testApprovedLadder(): void
+    {
+        self::assertSame([30 => 99, 56 => 179, 130 => 399, 230 => 699, 400 => 1199], array_map(static fn (array $offer): int => $offer['cents'], BonzaiRecharge::offers()));
+        foreach (BonzaiRecharge::offers() as $units => $offer) {
+            self::assertSame($units, BonzaiRecharge::units($this->order(), [42 => $units], $offer['cents']));
+        }
+    }
+
+    public function testRejectedEvidence(): void
+    {
+        foreach ([['mode' => 'subscription'], ['subscription_status' => 'active'], ['intent_status' => 'refunded'], ['currency' => 'USD'], ['price_id' => '11465'], ['price_id' => '10070'], ['price_id' => '41'], ['has_access' => false], ['amount_excl_vat' => '0'], ['amount_excl_vat' => '1.00'], ['amount_excl_vat' => null], []] as $change) {
+            try {
+                BonzaiRecharge::units($this->order($change), [42 => 30, 11465 => 30, 10070 => 30], $change !== [] ? 99 : 98);
+                self::fail('Incompatible payment accepted');
+            } catch (DomainException $exception) {
+                self::assertNotEmpty($exception->getMessage());
+            }
+        }
+    }
+
+    public function testRechargeDoesNotUnlockMembership(): void
+    {
+        $purchase = new ExternalPurchase(PaymentProvider::Bonzai, '37');
+        foreach (['payment', 'subscription', null] as $mode) {
+            $purchase->recordVerification(CommercialState::Active, '2168', null, null, ['mode' => $mode]);
+            self::assertSame('subscription' === $mode, $purchase->isMembershipPurchase());
+        }
+    }
+
+    private function order(array $change = []): VerifiedBonzaiOrder
+    {
+        return new VerifiedBonzaiOrder('37', '2168', CommercialState::Active, '5', null, $change + ['mode' => 'payment', 'price_id' => '42', 'amount_excl_vat' => '0.83', 'currency' => 'EUR', 'intent_status' => 'completed', 'has_access' => true]);
+    }
+}
