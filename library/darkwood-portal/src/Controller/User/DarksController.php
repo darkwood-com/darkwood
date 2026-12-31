@@ -69,6 +69,7 @@ final class DarksController extends AbstractController
         $response = $this->render('commerce/darks.html.twig', [
             'page' => $common->getPage($request, 'home'), 'weights' => BoosterCatalog::odds($booster->remaining($uid)), 'offers' => $offers, 'balance' => $balance,
             'catalog' => DarkPlans::all(), 'codes' => $articles !== [] ? DarkPlans::codes() : [], 'articles' => $articles, 'articlePrice' => DarkPlans::price(),
+            'subscriptionActive' => (bool) $db->fetchOne("SELECT 1 FROM darks_receipt WHERE owner=? AND state='paid' AND ends>now() LIMIT 1", [$uid]),
             'topups' => DarkPlans::enabled('TOPUPS'), 'monthly' => DarkPlans::enabled('MONTHLY'),
             'paid' => $paid, 'commercial' => $commercial, 'links' => $links, 'recharges' => BonzaiRecharge::offers(),
             'sealed' => $booster->sealed($uid), 'notice' => $session->remove($key), 'key' => $key,

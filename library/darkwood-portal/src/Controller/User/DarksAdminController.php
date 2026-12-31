@@ -56,7 +56,7 @@ final class DarksAdminController extends AbstractController
                     $uid = trim($f->getString('uid'));
                     $user = $users->findOneByUuid($uid);
                     if ($action === 'check') {
-                        $check = ['id' => $order, 'audit' => $verified->auditData, 'state' => $verified->state->value, 'customer' => $verified->customerId, 'name' => $user?->getUserIdentifier()];
+                        $check = ['id' => $order, 'end' => $verified->validUntil, 'audit' => $verified->auditData, 'state' => $verified->state->value, 'customer' => $verified->customerId, 'name' => $user?->getUserIdentifier()];
                     } else {
                         if (!$user instanceof User || !$user->canAuthenticate()) {
                             throw new DomainException('Compte indisponible');

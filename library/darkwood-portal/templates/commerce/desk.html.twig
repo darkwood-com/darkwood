@@ -5,7 +5,10 @@
 {% for p in pending %}<p>#{{ p.number }} · {{ p.state }} · client {{ p.customer|default('inconnu') }} · {{ p.user_uid|default('non lié') }} · {{ p.verified_at }}</p>{% endfor %}
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 {% if check %}
-<p>Commande {{ check.id }} · {{ check.state }} · client {{ check.customer }} · Darkwood {{ check.name|default('introuvable') }} · tarif {{ check.audit.price_id }} · {{ check.audit.amount_excl_vat }} {{ check.audit.currency }} HT · {{ check.audit.mode }} · {{ check.audit.subscription_status }}</p>
+<p>Commande {{ check.id }} · {{ check.state }} · client {{ check.customer }} · Darkwood {{ check.name|default('introuvable') }} · tarif {{ check.audit.price_id }} · {{ check.audit.amount_excl_vat }} {{ check.audit.currency }} HT · {{ check.audit.mode }} · {{ check.audit.subscription_status }} · {{ check.audit.interval|default('—') }} · {{ check.audit.intent_status }}{% if check.end %} · fin Bonzai {{ check.end|date('c', 'UTC') }}{% endif %}</p>
+{% if check.audit.mode == 'subscription' %}
+<p>Contrôler la ligne de paiement réussie dans les ventes Bonzai à chaque échéance. Utiliser son numéro unique et les dates facturées. Le statut de la commande seule ne prouve aucun renouvellement.</p>
+{% endif %}
 {% endif %}
 <form method="post" class="panel">
 <input type="hidden" name="token" value="{{ csrf_token('darks.review') }}">

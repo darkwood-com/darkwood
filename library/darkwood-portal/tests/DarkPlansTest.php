@@ -33,6 +33,22 @@ final class DarkPlansTest extends TestCase
         }
     }
 
+    public function testMonthlySettlementRequiresPaymentAndRejectsFailedRenewals(): void
+    {
+        $paid = ['subscription_status' => 'active', 'interval' => 'month', 'intent_status' => 'completed', 'has_access' => true];
+        Payments::checkMonthlyEvidence($paid, null);
+        $cancelled = ['subscription_status' => 'subscription_canceled', 'has_access' => false] + $paid;
+        Payments::checkMonthlyEvidence($cancelled, new DateTimeImmutable('2026-07-06T00:00:00Z'));
+        foreach ([$cancelled, ['subscription_status' => null], ['interval' => 'year'], ['intent_status' => null], ['has_access' => false], ['subscription_status' => 'subscription_past_due'], ['subscription_status' => 'subscription_unpaid']] as $invalid) {
+            try {
+                Payments::checkMonthlyEvidence($invalid + $paid, null);
+                self::fail('Unverified renewal accepted');
+            } catch (DomainException $error) {
+                self::assertNotEmpty($error->getMessage());
+            }
+        }
+    }
+
     public function testEndExclusive(): void
     {
         $end = '2028-02-29T11:00:00+01:00';

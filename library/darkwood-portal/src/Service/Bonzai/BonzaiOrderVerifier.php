@@ -64,6 +64,7 @@ final readonly class BonzaiOrderVerifier
 
         $customer = is_array($order['user'] ?? null) ? $order['user'] : [];
         $auditData = [
+            'interval' => is_string($order['interval'] ?? null) ? $order['interval'] : null,
             'mode' => is_string($order['mode'] ?? null) ? $order['mode'] : null,
             'price_id' => is_scalar($order['price_id'] ?? null) ? (string) $order['price_id'] : null,
             'amount_excl_vat' => is_numeric($order['amount_excl_vat'] ?? null) ? (string) $order['amount_excl_vat'] : null,

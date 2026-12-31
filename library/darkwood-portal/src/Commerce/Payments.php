@@ -35,6 +35,17 @@ final readonly class Payments
         return [$a->format('c'), $b->format('c')];
     }
 
+    public static function checkMonthlyEvidence(array $audit, ?DateTimeImmutable $end): void
+    {
+        $status = $audit['subscription_status'] ?? '';
+        $cancelled = in_array($status, ['subscription_canceled', 'subscription_cancelled', 'canceled', 'cancelled'], true);
+        if (($audit['interval'] ?? null) !== 'month' || ($audit['intent_status'] ?? null) !== 'completed'
+            || (!$cancelled && !in_array($status, ['active', 'subscription_active'], true))
+            || (($audit['has_access'] ?? null) !== true && (!$cancelled || !$end instanceof DateTimeImmutable))) {
+            throw new DomainException('Vérifier le prélèvement mensuel, son statut et la fin de période chez Bonzai');
+        }
+    }
+
     public function record(VerifiedBonzaiOrder $order, string $uid, string $invoice, int $units, int $cents, string $start, string $end, string $reviewer, string $action): void
     {
         $p = DarkPlans::all()[$units] ?? throw new DomainException('Offre inconnue');
@@ -46,6 +57,9 @@ final readonly class Payments
          || $cents !== $p['cents'] || ($audit['currency'] ?? null) !== 'EUR' || !preg_match('/^[A-Za-z0-9._-]{1,64}$/D', $invoice)
          || ($monthly ? ($audit['mode'] ?? null) !== 'subscription' : !in_array($audit['mode'] ?? null, ['payment', 'one_off'], true))) {
             throw new DomainException('Vérifier le tarif, la référence et le montant TTC en euros');
+        }
+        if ($monthly && $action === 'paid') {
+            self::checkMonthlyEvidence($audit, $order->validUntil);
         }
         $amount = $audit['amount_excl_vat'] ?? '';
         $net = is_string($amount) && preg_match('/^([0-9]{1,2})(?:[.]([0-9]{1,2}))?$/D', $amount, $parts) ? 100 * (int) $parts[1] + (int) str_pad($parts[2] ?? '', 2, '0') : 0;

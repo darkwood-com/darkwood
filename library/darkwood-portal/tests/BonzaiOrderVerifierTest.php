@@ -22,6 +22,7 @@ final class BonzaiOrderVerifierTest extends TestCase
             'id' => 12345,
             'intent_status' => 'completed',
             'subscription_status' => 'active',
+            'interval' => 'month',
             'price_id' => 42,
             'amount_excl_vat' => '12.30',
             'currency' => 'EUR',
@@ -37,6 +38,7 @@ final class BonzaiOrderVerifierTest extends TestCase
         self::assertSame(CommercialState::Active, $order->state);
         self::assertSame('199', $order->productId);
         self::assertTrue($order->auditData['has_access']);
+        self::assertSame('month', $order->auditData['interval']);
         self::assertSame('42', $order->auditData['price_id']);
         self::assertSame('12.30', $order->auditData['amount_excl_vat']);
         self::assertSame('EUR', $order->auditData['currency']);

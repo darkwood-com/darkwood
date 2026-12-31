@@ -41,7 +41,7 @@
         <p>{{ ['Recharges', 'Top-ups', 'Aufladungen'][n] }} · {{ summary.permanent }} ◈ · {{ ['Abonnement', 'Subscription', 'Abo'][n] }} · {{ summary.monthly }} ◈ · {{ catalog[summary.plan].name|default(['Aucun', 'None', 'Keins'][n]) }}</p>
         {% if summary.deadline %}
             <p>{{ ['Fin de période et expiration', 'Period end and expiry', 'Periodenende und Ablauf'][n] }} · {{ summary.deadline|date('Y-m-d H:i T', 'UTC') }}</p>
-            <a href="https://www.bonzai.pro/" rel="noopener">{{ ['Gérer dans mon compte Bonzai', 'Manage in Bonzai', 'In Bonzai verwalten'][n] }}</a>
+            <a href="https://www.bonzai.pro/my-products?t=orders" rel="noopener">{{ ['Gérer dans mon compte Bonzai', 'Manage in Bonzai', 'In Bonzai verwalten'][n] }}</a>
         {% endif %}
         <p>{{ ['Réservés', 'Reserved', 'Reserviert'][n] }} · {{ balance.reserved + paid.reserved }} ◈</p>
         {% if is_granted('ROLE_SUPER_ADMIN') %}<a href="{{ path('darks_admin') }}">Bonzai · Administration ({{ pending }})</a>{% endif %}
