@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\User;
 
+use App\Commerce\BonzaiSettlement;
 use App\Commerce\DarkPlans;
 use App\Commerce\Payments;
 use App\Controller\CommonController;
@@ -28,7 +29,7 @@ final class DarksAdminController extends AbstractController
     use PortalUser;
 
     #[Route('/admin/darks', name: 'darks_admin', host: '%darkwood_host%', methods: ['GET', 'POST'])]
-    public function desk(Request $request, CommonController $common, Connection $db, Payments $payments, BonzaiOrderVerifier $verifier, BonzaiNotificationHandler $handler, UserRepository $users): Response
+    public function desk(Request $request, CommonController $common, Connection $db, Payments $payments, BonzaiSettlement $legacy, BonzaiOrderVerifier $verifier, BonzaiNotificationHandler $handler, UserRepository $users): Response
     {
         $admin = $this->portalUser() ?? throw $this->createAccessDeniedException();
         $f = $request->request;
@@ -46,6 +47,9 @@ final class DarksAdminController extends AbstractController
                     throw new DomainException('Justificatif vendeur requis');
                 }
                 if ($action === 'refund') {
+                    if (!$db->fetchOne("SELECT 1 FROM darks_receipt WHERE invoice=? AND provider='bonzai'", [$invoice])) {
+                        throw new DomainException('Référence Bonzai requise');
+                    }
                     $payments->refund($invoice, $admin->getUuid());
                 } else {
                     $order = trim($f->getString('order'));
@@ -61,9 +65,9 @@ final class DarksAdminController extends AbstractController
                         if (!$user instanceof User || !$user->canAuthenticate()) {
                             throw new DomainException('Compte indisponible');
                         }
-                        $db->transactional(static function () use ($handler, $payments, $verified, $admin, $f, $order, $user, $uid, $invoice, $action): void {
+                        $db->transactional(static function () use ($handler, $legacy, $verified, $admin, $f, $order, $user, $uid, $invoice, $action): void {
                             $handler->associateVerifiedOrder($order, $user);
-                            $payments->record($verified, $uid, $invoice, $f->getInt('units'), $f->getInt('cents'), $f->getString('start'), $f->getString('end'), $admin->getUuid(), $action);
+                            $legacy->record($verified, $uid, $invoice, $f->getInt('units'), $f->getInt('cents'), $f->getString('start'), $f->getString('end'), $admin->getUuid(), $action);
                         });
                     }
                 }
@@ -78,6 +82,7 @@ final class DarksAdminController extends AbstractController
         }
         $response = $this->render('commerce/desk.html.twig', [
             'page' => $common->getPage($request, 'home'), 'check' => $check, 'error' => $error, 'catalog' => DarkPlans::all(),
+            'checkouts' => $db->fetchAllAssociative('SELECT ref,provider,environment,owner,plan,cents,state,payment,subscription,deadline FROM darks_checkout ORDER BY created DESC LIMIT 50'),
             'pending' => $db->fetchAllAssociative("SELECT provider_purchase_id AS number,provider_customer_id AS customer,user_uid,state,verified_at FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND (provider_product_id='9424' OR (provider_product_id='2168' AND provider_data->>'price_id' IN ('13973','13974','13975','13976','13977','13978','13979','13980')) OR provider_product_id IS NULL) AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now())) ORDER BY id DESC LIMIT 100"),
             'history' => $db->fetchAllAssociative('SELECT darks_receipt.*, darks_decision.reviewer,darks_decision.action,darks_decision.created AS reviewed FROM darks_decision JOIN darks_receipt USING(invoice) ORDER BY darks_decision.created DESC LIMIT 100'),
         ]);

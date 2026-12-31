@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Album;
 
 use App\Commerce\CreditLedger;
-use App\Commerce\DarkPlans;
 use Doctrine\DBAL\Connection;
 use DomainException;
 
@@ -32,32 +31,12 @@ final readonly class GameCredits
 
     public function total(string $id): int
     {
-        return $this->earned($id) + $this->purchased($id);
+        return $this->earned($id);
     }
 
     public static function paidPacks(): bool
     {
-        return '1' === ($_ENV['PORTAL_BONZAI_PACKS'] ?? getenv('PORTAL_BONZAI_PACKS')) && !DarkPlans::enabled('MANUAL');
-    }
-
-    public function purchased(string $id): int
-    {
-        if (!self::paidPacks()) {
-            return 0;
-        }
-        $eligible = (int) $this->db->fetchOne(<<<'SQL'
-SELECT coalesce(sum(CASE WHEN m.source='available' THEN -m.units
- WHEN m.operation='grant' AND m.actor='bonzai.manual' AND m.reference='bonzai:2168:'||p.provider_purchase_id
- AND p.provider_product_id='2168' AND p.state='active' AND p.verified_at IS NOT NULL THEN m.units
- WHEN m.operation='restore' AND m.actor='s0.return' AND d.operation='consume' AND d.actor='s0.pack' AND d.bucket='paid' THEN m.units
- ELSE 0 END),0)
-FROM darkwood_portal_credit_movement m
-LEFT JOIN darkwood_portal_external_purchase p ON p.provider='bonzai' AND p.user_uid=m.owner AND m.reference='bonzai:2168:'||p.provider_purchase_id
-LEFT JOIN darkwood_portal_credit_movement d ON d.reference=m.parent AND d.owner=m.owner
-WHERE m.owner=? AND m.bucket='paid'
-SQL, [$id]);
-
-        return max(0, min($eligible, $this->ledger->balance($id, 'paid')['available']));
+        return false;
     }
 
     public function earned(string $id): int
@@ -82,21 +61,8 @@ SQL, [$id]);
 
     public function spend(string $id, string $ref, int $units, string $reason): bool
     {
-        return $this->locked($id, function () use ($id, $ref, $units, $reason): bool {
-            $free = min($units, $this->earned($id));
-            $paid = $units - $free;
-            if ($paid > $this->purchased($id)) {
-                return false;
-            }
-            if ($free && !$this->ledger->post($id, $ref, 'consume', $free, actor: 's0.pack', reason: $reason, bucket: 'promo')) {
-                return false;
-            }
-            if ($paid && !$this->ledger->post($id, $free ? $ref . ':paid' : $ref, 'consume', $paid, actor: 's0.pack', reason: $reason, bucket: 'paid')) {
-                throw new DomainException('Duplicate paid movement');
-            }
-
-            return true;
-        });
+        return $this->locked($id, fn (): bool => $units > 0 && $units <= $this->earned($id)
+            && $this->ledger->post($id, $ref, 'consume', $units, actor: 's0.pack', reason: $reason, bucket: 'promo'));
     }
 
     public function issue(string $id, string $ref, int $gain, string $reason): bool

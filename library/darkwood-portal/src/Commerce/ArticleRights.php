@@ -17,7 +17,7 @@ final readonly class ArticleRights
     public function summary(string $uid): array
     {
         $this->payments->expire($uid);
-        $row = $this->db->fetchAssociative("SELECT coalesce(sum(remaining) FILTER(WHERE ends IS NOT NULL),0) AS monthly,coalesce(sum(remaining) FILTER(WHERE ends IS NULL),0) AS permanent,min(ends) AS deadline,max(plan) FILTER(WHERE ends IS NOT NULL) AS plan FROM darks_receipt WHERE owner=? AND state='paid' AND (ends IS NULL OR ends>clock_timestamp())", [$uid]);
+        $row = $this->db->fetchAssociative("SELECT coalesce(sum(remaining) FILTER(WHERE ends IS NOT NULL),0) AS monthly,coalesce(sum(remaining) FILTER(WHERE ends IS NULL),0) AS permanent,min(ends) AS deadline,max(plan) FILTER(WHERE ends IS NOT NULL) AS plan FROM darks_receipt WHERE purpose='creator' AND owner=? AND state='paid' AND (ends IS NULL OR ends>clock_timestamp())", [$uid]);
         $row['earned'] = $this->game->earned($uid);
         $row['total'] = $row['monthly'] + $row['earned'] + $row['permanent'];
 
@@ -44,7 +44,7 @@ final readonly class ArticleRights
                 throw new DomainException('Unavailable');
             }
             $this->db->insert('darks_read', ['owner' => $uid, 'article' => $article, 'units' => $units]);
-            $lots = $this->db->fetchAllAssociative("SELECT invoice,remaining,ends FROM darks_receipt WHERE owner=? AND remaining>0 AND state='paid' AND (ends IS NULL OR ends>clock_timestamp()) ORDER BY ends NULLS LAST,created,invoice FOR UPDATE", [$uid]);
+            $lots = $this->db->fetchAllAssociative("SELECT invoice,remaining,ends FROM darks_receipt WHERE purpose='creator' AND owner=? AND remaining>0 AND state='paid' AND (ends IS NULL OR ends>clock_timestamp()) ORDER BY ends NULLS LAST,created,invoice FOR UPDATE", [$uid]);
             $index = count(array_filter($lots, static fn (array $r): bool => null !== $r['ends']));
             array_splice($lots, $index, 0, [['invoice' => null, 'remaining' => $this->game->earned($uid)]]);
             foreach ($lots as $i => $lot) {

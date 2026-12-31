@@ -49,7 +49,7 @@ SQL, [$uid, $ref, $uid]);
         $free = $missing - $state['reserved'];
         $eligible = $pack !== 'Mission' || (!$state['missions'] && $this->db->fetchOne('SELECT 1 FROM album_battle WHERE owner=? AND won', [$uid]));
         $capacity = $free >= $product['cards'];
-        $ref = 'pack:' . hash('sha256', BoosterCatalog::VERSION . ':' . $product['price'] . ':' . $this->ledger->earned($uid) . ':' . $this->ledger->purchased($uid) . ':' . $uid . ':' . $pack . ':' . $state['issued']);
+        $ref = 'pack:' . hash('sha256', BoosterCatalog::VERSION . ':' . $product['price'] . ':' . $this->ledger->earned($uid) . ':0:' . $uid . ':' . $pack . ':' . $state['issued']);
 
         return ['ref' => $ref, 'available' => $capacity && $eligible, 'slots' => clamp($free, 0, BoosterCatalog::SIZE), 'capacity' => $capacity];
     }

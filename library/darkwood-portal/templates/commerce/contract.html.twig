@@ -1,0 +1,8 @@
+<p>Mollie · {{ catalog[contract.plan].name|default(contract.plan) }} · {{ contract.state }}
+{% if contract.deadline %} · {{ ['Prochaine échéance', 'Next billing date', 'Nächste Abrechnung'][n] }} {{ contract.deadline|date('Y-m-d', 'UTC') }} UTC{% endif %}</p>
+{% if contract.subscription and contract.state in ['active','review'] %}
+<form method="post" action="{{ path('darks_cancel',{ref:contract.ref}) }}">
+    <input type="hidden" name="token" value="{{ csrf_token('cancel.' ~ contract.ref) }}">
+    <button class="btn btn-secondary" type="submit">{{ ['Arrêter le renouvellement', 'Stop renewal', 'Verlängerung beenden'][n] }}</button>
+</form>
+{% endif %}

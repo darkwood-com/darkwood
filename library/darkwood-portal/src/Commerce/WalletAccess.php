@@ -63,7 +63,7 @@ final readonly class WalletAccess
         if (!$me instanceof User) {
             return null;
         }
-        if ($this->payments instanceof Payments && DarkPlans::enabled('MONTHLY')) {
+        if ($this->payments instanceof Payments) {
             $this->payments->expire($me->getUuid());
         }
         $amount = $this->ledger->balance($me->getUuid(), 'promo')['available'] + $this->ledger->balance($me->getUuid())['available'];

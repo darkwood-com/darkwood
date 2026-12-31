@@ -4,7 +4,7 @@ darkwood:
 doctrine:
     dbal:
         # S0 tables belong to DBAL migrations. ORM diffs must preserve player entitlements.
-        schema_filter: '~^(?!(?:album_(?:edition|battle|variant|acquisition|card|item)|darks_(?:receipt|decision|read|allocation)|darks_pack(?:_serial_no_seq)?)$)~'
+        schema_filter: '~^(?!(?:album_(?:edition|battle|variant|acquisition|card|item)|darks_(?:checkout|receipt|decision|read|allocation)|darks_pack(?:_serial_no_seq)?)$)~'
         url: '%env(resolve:DATABASE_URL)%'
 
         # Set server version to avoid DBAL 5 deprecation (MySQL < 8). Use 8 for MySQL 8+, 16 for PostgreSQL.

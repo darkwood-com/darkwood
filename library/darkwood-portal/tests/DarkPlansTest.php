@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use App\Commerce\BonzaiPlans;
+use App\Commerce\BonzaiSettlement;
 use App\Commerce\DarkPlans;
 use App\Commerce\Payments;
 use DateTimeImmutable;
@@ -36,12 +38,12 @@ final class DarkPlansTest extends TestCase
     public function testMonthlySettlementRequiresPaymentAndRejectsFailedRenewals(): void
     {
         $paid = ['subscription_status' => 'active', 'interval' => 'month', 'intent_status' => 'completed', 'has_access' => true];
-        Payments::checkMonthlyEvidence($paid, null);
+        BonzaiSettlement::checkMonthlyEvidence($paid, null);
         $cancelled = ['subscription_status' => 'subscription_canceled', 'has_access' => false] + $paid;
-        Payments::checkMonthlyEvidence($cancelled, new DateTimeImmutable('2026-07-06T00:00:00Z'));
+        BonzaiSettlement::checkMonthlyEvidence($cancelled, new DateTimeImmutable('2026-07-06T00:00:00Z'));
         foreach ([$cancelled, ['subscription_status' => null], ['interval' => 'year'], ['intent_status' => null], ['has_access' => false], ['subscription_status' => 'subscription_past_due'], ['subscription_status' => 'subscription_unpaid']] as $invalid) {
             try {
-                Payments::checkMonthlyEvidence($invalid + $paid, null);
+                BonzaiSettlement::checkMonthlyEvidence($invalid + $paid, null);
                 self::fail('Unverified renewal accepted');
             } catch (DomainException $error) {
                 self::assertNotEmpty($error->getMessage());
@@ -51,11 +53,11 @@ final class DarkPlansTest extends TestCase
 
     public function testHistoricDarksAreBoundToProductAndPrice(): void
     {
-        self::assertTrue(DarkPlans::accepts('2168', '13978', 150));
-        self::assertFalse(DarkPlans::accepts('2168', '13978', 300));
-        self::assertFalse(DarkPlans::accepts('9424', '13978', 150));
-        self::assertFalse(DarkPlans::accepts('2168', '11465', 150));
-        self::assertFalse(DarkPlans::accepts('999', '13978', 150));
+        self::assertTrue(BonzaiPlans::accepts('2168', '13978', 150));
+        self::assertFalse(BonzaiPlans::accepts('2168', '13978', 300));
+        self::assertFalse(BonzaiPlans::accepts('9424', '13978', 150));
+        self::assertFalse(BonzaiPlans::accepts('2168', '11465', 150));
+        self::assertFalse(BonzaiPlans::accepts('999', '13978', 150));
     }
 
     public function testEndExclusive(): void

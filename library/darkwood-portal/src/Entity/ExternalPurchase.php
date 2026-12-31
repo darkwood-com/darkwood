@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Commerce\DarkPlans;
+use App\Commerce\BonzaiPlans;
 use App\Enum\CommercialState;
 use App\Enum\PaymentProvider;
 use DateTimeImmutable;
@@ -101,10 +101,10 @@ class ExternalPurchase
         if (PaymentProvider::Bonzai !== $this->provider) {
             return true;
         }
-        if (DarkPlans::DARKS_PRODUCT === $this->providerProductId) {
+        if (BonzaiPlans::DARKS_PRODUCT === $this->providerProductId) {
             return false;
         }
-        if (DarkPlans::FLOW_PRODUCT !== $this->providerProductId) {
+        if (BonzaiPlans::FLOW_PRODUCT !== $this->providerProductId) {
             return true;
         }
         $price = (string) ($this->providerData['price_id'] ?? '');

@@ -1,17 +1,22 @@
+{% if checkoutState or app.flashes('commerce_error') %}
+<p role="status" class="alert alert-info">{{ (checkoutState in ['paid','active'] ? ['Paiement confirmé. Consulte ton portefeuille.', 'Payment confirmed. View your wallet.', 'Zahlung bestätigt. Zum Guthaben.'] : (checkoutState in ['open','new'] ? ['Vérification en cours. Actualise cette page avant toute nouvelle tentative.', 'Checking payment. Refresh before trying again.', 'Zahlung wird geprüft. Vor erneutem Versuch aktualisieren.'] : ['Opération non confirmée. Vérifie ton portefeuille.', 'Action not confirmed. Check your wallet.', 'Vorgang nicht bestätigt. Bitte Guthaben prüfen.']))[n] }}</p>
+{% endif %}
 {% for section in [0, 1] %}
 <section class="panel my-4" id="{{ section ? 'subscriptions' : 'topups' }}">
     <h2>{{ headings[section][n] }}</h2>
     <p>{{ section ? ['Renouvellement mensuel. Le reliquat expire à la fin de chaque période facturée, même après résiliation.', 'Monthly renewal. Unused Darks expire at the end of each billed period, including after cancellation.', 'Monatliche Verlängerung. Restguthaben verfällt am Ende jedes bezahlten Zeitraums, auch nach Kündigung.'][n] : ['Paiement unique · Darks permanents', 'One payment · permanent Darks', 'Einmalzahlung · dauerhaftes Guthaben'][n] }}</p>
-    {% set active = articles and codes and (section ? monthly : topups) %}
-    {% if section and active %}
-        <p>{{ ['Une seule formule à la fois. Pour changer, résilie dans Mes produits → Commandes et attends la fin de la période payée. Chaque renouvellement est validé manuellement.', 'One plan at a time. To switch, cancel under My products → Orders and wait for the paid period to end. Each renewal is manually verified.', 'Nur ein Abo gleichzeitig. Zum Wechsel unter Meine Produkte → Bestellungen kündigen und das Ende des bezahlten Zeitraums abwarten. Jede Verlängerung wird manuell geprüft.'][n] }}</p>
-        <a href="https://www.bonzai.pro/my-products?t=orders" rel="noopener">{{ ['Gérer mes commandes Bonzai', 'Manage my Bonzai orders', 'Bonzai-Bestellungen verwalten'][n] }}</a>
+    {% set active = articles and accepting and (section ? monthly : topups) %}
+    {% if section and contract %}
+        {% include 'commerce/contract.html.twig' %}
+    {% elseif section and subscriptionActive %}
+        <a href="https://www.bonzai.pro/my-products?t=orders" rel="noopener">{{ ['Gérer mon ancien abonnement', 'Manage my previous plan', 'Bisheriges Abo verwalten'][n] }}</a>
     {% endif %}
     {% if active %}
-        <p>{{ ['Articles Creator uniquement. Après paiement, communique en privé ton identifiant Darkwood et ta référence au vendeur via Telegram. Validation sous 48 heures ouvrées après réception du règlement et des informations complètes. Reviens ici pour choisir ton article.', 'Creator articles only. After payment privately send your Darkwood ID and receipt reference to the seller via Telegram. Allow 48 business hours after payment and complete details. Return here to choose your article.', 'Nur Creator-Artikel. Sende nach Zahlung deine Darkwood-ID und den Beleg privat per Telegram an den Verkäufer. Prüfung innerhalb von 48 Arbeitsstunden nach Zahlung und vollständigen Angaben. Kehre zur Artikelauswahl zurück.'][n] }}</p>
-        <a href="{{ path('portal_wallet') }}">Darkwood Identity</a>
+        <p>{{ ['Articles Creator uniquement. Paiement sécurisé par Mollie. Crédit sur ce compte après confirmation du règlement.', 'Creator articles only. Pay via Mollie. This account is credited after payment confirmation.', 'Nur Creator-Artikel. Zahlung über Mollie. Gutschrift auf diesem Konto nach Zahlungsbestätigung.'][n] }}</p>
+        {% if section %}<p>{{ ['Un seul abonnement. Résiliation possible depuis le portefeuille avant le renouvellement.', 'One subscription at a time. Cancel in your wallet before renewal.', 'Nur ein Abo. Vor der Verlängerung im Wallet kündbar.'][n] }}</p>{% endif %}
+        {% if app.environment != 'prod' %}<strong>Test Mollie</strong>{% endif %}
     {% else %}
-        <p>{{ ['Vente fermée', 'Sales closed', 'Verkauf geschlossen'][n] }}</p>
+        <p>{{ ['Paiements indisponibles', 'Payments unavailable', 'Zahlungen nicht verfügbar'][n] }}</p>
     {% endif %}
     <div class="season-offers">
     {% for units, plan in catalog|filter(plan => plan.monthly == section) %}
@@ -19,8 +24,13 @@
             <h3>{{ plan.name }}</h3>
             <strong>{{ units }} ◈ · {{ (plan.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ section ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</strong>
             <p>{{ (plan.cents / units)|number_format(2, n == 1 ? '.' : ',', '') }} € / 100 ◈</p>
-            {% if active and codes[units] is defined and not (section and subscriptionActive) %}
-                <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="{{ codes[units].url }}">Bonzai ↗</a>
+            {% set resume = section and contract and contract.state in ['new','open'] and contract.plan == units %}
+            {% set ref = resume ? contract.ref : nonce %}
+            {% if active and (resume or not (section and (subscriptionActive or contract))) %}
+                <form method="post" action="{{ path('darks_checkout',{units:units,ref:ref}) }}">
+                    <input type="hidden" name="token" value="{{ csrf_token('checkout.' ~ version ~ '.' ~ units ~ '.' ~ ref) }}">
+                    <button class="btn btn-primary" type="submit">{{ resume ? ['Reprendre le paiement', 'Resume checkout', 'Zahlung fortsetzen'][n] : (section ? ['S’abonner avec Mollie','Subscribe with Mollie','Mit Mollie abonnieren'] : ['Payer avec Mollie','Pay with Mollie','Mit Mollie bezahlen'])[n] }}</button>
+                </form>
             {% endif %}
         </article>
     {% endfor %}

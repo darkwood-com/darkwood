@@ -1,6 +1,11 @@
 {% extends 'commerce/shell.html.twig' %}
 {% block economy %}
-<h1>Bonzai · Rapprochement</h1>
+<h1>Darkwood Commerce · Rapprochement</h1>
+<h2>Commandes Darkwood</h2>
+{% for item in checkouts %}
+<p class="text-break">{{ item.provider }} · {{ item.environment }} · {{ item.ref }} · {{ item.owner }} · {{ item.plan }} ◈ · {{ (item.cents/100)|number_format(2, ',', '') }} € · {{ item.state }} · {{ item.payment }} · {{ item.subscription }} · {{ item.deadline }}</p>
+{% else %}<p>Aucune commande directe.</p>{% endfor %}
+<h2>Historique Bonzai</h2>
 <p role="status">{{ pending|length }} commandes à examiner · <a href="https://www.bonzai.pro/sales" target="_blank" rel="noopener">Ventes et justificatifs ↗</a></p>
 {% for p in pending %}<p>#{{ p.number }} · {{ p.state }} · client {{ p.customer|default('inconnu') }} · {{ p.user_uid|default('non lié') }} · {{ p.verified_at }}</p>{% endfor %}
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}

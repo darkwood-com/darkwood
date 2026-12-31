@@ -17,19 +17,11 @@ use function is_string;
 
 final readonly class BonzaiRecharge
 {
-    private const array CENTS = [30 => 100, 56 => 179, 130 => 399, 230 => 699, 400 => 1199];
-
     public function __construct(private Connection $db, private GameCredits $credits, private CreditLedger $ledger) {}
 
     public static function offers(): array
     {
-        $offers = [];
-        foreach (BoosterCatalog::offers() as $name => $pack) {
-            $units = $pack['price'];
-            $offers[$units] = ['name' => $name, 'cents' => self::CENTS[$units]];
-        }
-
-        return $offers;
+        return DarkPlans::recharges();
     }
 
     public static function links(array $prices, array $codes): array
@@ -58,9 +50,9 @@ final readonly class BonzaiRecharge
             throw new DomainException('Montant HT absent ou invalide.');
         }
         $net = 100 * (int) $parts[1] + (int) str_pad($parts[2] ?? '', 2, '0');
-        if (DarkPlans::DARKS_PRODUCT !== $order->productId || !preg_match('/^[1-9][0-9]{0,30}$/D', $order->orderId)
+        if (BonzaiPlans::DARKS_PRODUCT !== $order->productId || !preg_match('/^[1-9][0-9]{0,30}$/D', $order->orderId)
             || !is_string($price) || !preg_match('/^[1-9][0-9]*$/D', $price) || in_array($price, ['10070', '11465'], true)
-            || !is_int($units) || (self::CENTS[$units] ?? null) !== $cents
+            || !is_int($units) || (self::offers()[$units]['cents'] ?? null) !== $cents
             || 'EUR' !== ($data['currency'] ?? null) || 'payment' !== ($data['mode'] ?? null)
             || $order->validUntil instanceof DateTimeImmutable || !empty($data['subscription_status'])
             || CommercialState::Active !== $order->state || true !== ($data['has_access'] ?? null)

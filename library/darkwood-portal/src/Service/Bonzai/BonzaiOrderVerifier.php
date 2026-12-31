@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service\Bonzai;
 
-use App\Commerce\DarkPlans;
+use App\Commerce\BonzaiPlans;
 use App\Enum\CommercialState;
 use DateTimeImmutable;
 use RuntimeException;
@@ -37,7 +37,7 @@ final readonly class BonzaiOrderVerifier
 
         $product = is_array($order['product'] ?? null) ? $order['product'] : [];
         $productId = (string) ($product['uuid'] ?? $product['id'] ?? '');
-        $allowed = DarkPlans::FLOW_PRODUCT === $this->expectedProductId ? [DarkPlans::FLOW_PRODUCT, DarkPlans::DARKS_PRODUCT] : [$this->expectedProductId];
+        $allowed = BonzaiPlans::FLOW_PRODUCT === $this->expectedProductId ? [BonzaiPlans::FLOW_PRODUCT, BonzaiPlans::DARKS_PRODUCT] : [$this->expectedProductId];
         if ('' === $productId || !in_array($productId, $allowed, true)) {
             throw new RuntimeException('Bonzai order belongs to an unexpected product.');
         }

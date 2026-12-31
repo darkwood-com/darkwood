@@ -120,6 +120,7 @@ security:
         # /login because the login controller already sees the remembered user.
         - { path: ^/authorize, roles: IS_AUTHENTICATED_REMEMBERED }
         - { path: ^/webhooks/bonzai/, roles: PUBLIC_ACCESS }
+        - { path: ^/webhooks/mollie/, roles: PUBLIC_ACCESS }
         - { path: ^/$, host: '%admin_host%', roles: PUBLIC_ACCESS }
         - { path: ^/login$, role: PUBLIC_ACCESS }
         - { path: ^/fr/login$, role: PUBLIC_ACCESS }
