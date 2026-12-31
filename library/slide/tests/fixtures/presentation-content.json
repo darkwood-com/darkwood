@@ -21118,6 +21118,74 @@
                     }
                 }
             ]
+        },
+        "closing-signal": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "closing-signal-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Closing Signal"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2026-12-31"
+                        ]
+                    }
+                },
+                {
+                    "id": "closing-signal-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Packets 1, 2 and 3 arrive. Silence follows. Keep the receiver open.",
+                            "Three arrivals"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "closing-signal-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A gap",
+                            "Packets 1 and 3 arrive before END. Packet 2 is missing. Reject the sequence."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "closing-signal-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A clean close",
+                            "Only publish after a contiguous sequence followed by an explicit END. A timeout is a separate outcome."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }

@@ -483,5 +483,10 @@
         "id": "01a34910-3000-7111-b501-127abca30005",
         "source_slug": "split-ballot",
         "title": "Split Ballot"
+    },
+    {
+        "id": "01a35910-3100-7111-b501-127abca31005",
+        "source_slug": "closing-signal",
+        "title": "Closing Signal"
     }
 ]
