@@ -1,5 +1,5 @@
 {% if checkoutState or app.flashes('commerce_error') %}
-<p role="status" class="alert alert-info">{{ (checkoutState in ['paid','active'] ? ['Paiement confirmé. Consulte ton portefeuille.', 'Payment confirmed. View your wallet.', 'Zahlung bestätigt. Zum Guthaben.'] : (checkoutState in ['open','new'] ? ['Vérification en cours. Actualise cette page avant toute nouvelle tentative.', 'Checking payment. Refresh before trying again.', 'Zahlung wird geprüft. Vor erneutem Versuch aktualisieren.'] : ['Opération non confirmée. Vérifie ton portefeuille.', 'Action not confirmed. Check your wallet.', 'Vorgang nicht bestätigt. Bitte Guthaben prüfen.']))[n] }}</p>
+<p role="status" class="alert alert-info">{{ (checkoutState in ['paid', 'active'] ? ['Paiement confirmé. Consulte ton portefeuille.', 'Payment confirmed. View your wallet.', 'Zahlung bestätigt. Zum Guthaben.'] : (checkoutState in ['open', 'new'] ? ['Vérification en cours. Actualise cette page avant toute nouvelle tentative.', 'Checking payment. Refresh before trying again.', 'Zahlung wird geprüft. Vor erneutem Versuch aktualisieren.'] : ['Opération non confirmée. Vérifie ton portefeuille.', 'Action not confirmed. Check your wallet.', 'Vorgang nicht bestätigt. Bitte Guthaben prüfen.']))[n] }}</p>
 {% endif %}
 {% for section in [0, 1] %}
 <section class="panel my-4" id="{{ section ? 'subscriptions' : 'topups' }}">
@@ -24,12 +24,12 @@
             <h3>{{ plan.name }}</h3>
             <strong>{{ units }} ◈ · {{ (plan.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ section ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</strong>
             <p>{{ (plan.cents / units)|number_format(2, n == 1 ? '.' : ',', '') }} € / 100 ◈</p>
-            {% set resume = section and contract and contract.state in ['new','open'] and contract.plan == units %}
+            {% set resume = section and contract and contract.state in ['new', 'open'] and contract.plan == units %}
             {% set ref = resume ? contract.ref : nonce %}
             {% if active and (resume or not (section and (subscriptionActive or contract))) %}
-                <form method="post" action="{{ path('darks_checkout',{units:units,ref:ref}) }}">
+                <form method="post" action="{{ path('darks_checkout', {units: units, ref: ref}) }}">
                     <input type="hidden" name="token" value="{{ csrf_token('checkout.' ~ version ~ '.' ~ units ~ '.' ~ ref) }}">
-                    <button class="btn btn-primary" type="submit">{{ resume ? ['Reprendre le paiement', 'Resume checkout', 'Zahlung fortsetzen'][n] : (section ? ['S’abonner avec Mollie','Subscribe with Mollie','Mit Mollie abonnieren'] : ['Payer avec Mollie','Pay with Mollie','Mit Mollie bezahlen'])[n] }}</button>
+                    <button class="btn btn-primary" type="submit">{{ resume ? ['Reprendre le paiement', 'Resume checkout', 'Zahlung fortsetzen'][n] : (section ? ['S’abonner avec Mollie', 'Subscribe with Mollie', 'Mit Mollie abonnieren'] : ['Payer avec Mollie', 'Pay with Mollie', 'Mit Mollie bezahlen'])[n] }}</button>
                 </form>
             {% endif %}
         </article>
