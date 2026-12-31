@@ -50,10 +50,10 @@ final readonly class Payments
     {
         $p = DarkPlans::all()[$units] ?? throw new DomainException('Offre inconnue');
         $audit = $order->auditData;
-        $price = DarkPlans::codes()[$units]['price'] ?? null;
+        $price = $audit['price_id'] ?? null;
         $monthly = $p['monthly'];
         if (!DarkPlans::enabled('MANUAL') || !in_array($action, ['paid', 'refused'], true)
-         || !$price || $price !== ($audit['price_id'] ?? null) || $order->productId !== '2168' || !ctype_digit($order->orderId)
+         || !is_string($price) || !DarkPlans::accepts($order->productId, $price, $units) || !ctype_digit($order->orderId)
          || $cents !== $p['cents'] || ($audit['currency'] ?? null) !== 'EUR' || !preg_match('/^[A-Za-z0-9._-]{1,64}$/D', $invoice)
          || ($monthly ? ($audit['mode'] ?? null) !== 'subscription' : !in_array($audit['mode'] ?? null, ['payment', 'one_off'], true))) {
             throw new DomainException('Vérifier le tarif, la référence et le montant TTC en euros');
@@ -74,7 +74,7 @@ final readonly class Payments
             throw new DomainException('Échéance différente de Bonzai');
         }
         $this->game->locked($uid, function () use ($uid, $order, $invoice, $price, $units, $cents, $from, $until, $reviewer, $action, $monthly): void {
-            $linked = $this->db->fetchOne("SELECT user_uid FROM darkwood_portal_external_purchase WHERE provider='bonzai' AND provider_purchase_id=? AND provider_product_id='2168' AND verified_at IS NOT NULL FOR UPDATE", [$order->orderId]);
+            $linked = $this->db->fetchOne("SELECT user_uid FROM darkwood_portal_external_purchase WHERE provider='bonzai' AND provider_purchase_id=? AND provider_product_id=? AND verified_at IS NOT NULL FOR UPDATE", [$order->orderId, $order->productId]);
             if ($linked !== $uid || $reviewer === $uid) {
                 throw new DomainException('Identité non rapprochée ou auto-validation');
             }
@@ -82,7 +82,7 @@ final readonly class Payments
             if ($monthly && $this->db->fetchOne("SELECT 1 FROM darks_receipt WHERE (purchase=? OR owner=?) AND ends IS NOT NULL AND starts<? AND ends>? AND state<>'refused'", [$order->orderId, $uid, $until, $from])) {
                 throw new DomainException('Période déjà traitée ou chevauchante');
             }
-            $ref = $monthly ? 'cycle:' . $invoice : 'bonzai:2168:' . $order->orderId;
+            $ref = $monthly ? 'cycle:' . $invoice : 'bonzai:' . $order->productId . ':' . $order->orderId;
             $this->db->insert('darks_receipt', ['invoice' => $invoice, 'purchase' => $order->orderId, 'owner' => $uid, 'plan' => $units, 'cents' => $cents, 'price_id' => $price, 'initial' => $units, 'remaining' => $action === 'paid' ? $units : 0, 'starts' => $from, 'ends' => $until, 'state' => $action]);
             if ($action === 'paid' && !$this->ledger->post($uid, $ref, 'grant', $units, actor: $monthly ? 'bonzai.month' : 'bonzai.manual', reason: 'v2:EUR:' . $cents . ':' . $price)) {
                 throw new DomainException('Doublon');
@@ -118,7 +118,7 @@ final readonly class Payments
             if (!$row) {
                 throw new DomainException('Déjà traité');
             }
-            $parent = $row['ends'] ? 'cycle:' . $invoice : 'bonzai:2168:' . $row['purchase'];
+            $parent = $row['ends'] ? 'cycle:' . $invoice : 'bonzai:' . $this->db->fetchOne("SELECT provider_product_id FROM darkwood_portal_external_purchase WHERE provider='bonzai' AND provider_purchase_id=?", [$row['purchase']]) . ':' . $row['purchase'];
             if ($row['remaining'] && !$this->ledger->post($uid, 'refund:' . $invoice, 'refund', (int) $row['remaining'], $parent, actor: 'bonzai.refund', reason: 'seller refund')) {
                 throw new DomainException('Doublon');
             }

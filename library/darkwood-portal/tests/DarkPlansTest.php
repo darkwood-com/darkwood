@@ -49,6 +49,15 @@ final class DarkPlansTest extends TestCase
         }
     }
 
+    public function testHistoricDarksAreBoundToProductAndPrice(): void
+    {
+        self::assertTrue(DarkPlans::accepts('2168', '13978', 150));
+        self::assertFalse(DarkPlans::accepts('2168', '13978', 300));
+        self::assertFalse(DarkPlans::accepts('9424', '13978', 150));
+        self::assertFalse(DarkPlans::accepts('2168', '11465', 150));
+        self::assertFalse(DarkPlans::accepts('999', '13978', 150));
+    }
+
     public function testEndExclusive(): void
     {
         $end = '2028-02-29T11:00:00+01:00';

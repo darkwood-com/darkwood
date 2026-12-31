@@ -58,7 +58,7 @@ final readonly class BonzaiRecharge
             throw new DomainException('Montant HT absent ou invalide.');
         }
         $net = 100 * (int) $parts[1] + (int) str_pad($parts[2] ?? '', 2, '0');
-        if ('2168' !== $order->productId || !preg_match('/^[1-9][0-9]{0,30}$/D', $order->orderId)
+        if (DarkPlans::DARKS_PRODUCT !== $order->productId || !preg_match('/^[1-9][0-9]{0,30}$/D', $order->orderId)
             || !is_string($price) || !preg_match('/^[1-9][0-9]*$/D', $price) || in_array($price, ['10070', '11465'], true)
             || !is_int($units) || (self::CENTS[$units] ?? null) !== $cents
             || 'EUR' !== ($data['currency'] ?? null) || 'payment' !== ($data['mode'] ?? null)
@@ -76,12 +76,12 @@ final readonly class BonzaiRecharge
         $units = self::units($order, $prices, $cents);
 
         return $this->credits->locked($owner, function () use ($order, $owner, $units, $cents, $apply): bool {
-            $linked = $this->db->fetchOne("SELECT user_uid FROM darkwood_portal_external_purchase WHERE provider='bonzai' AND provider_purchase_id=? AND provider_product_id='2168' AND verified_at IS NOT NULL AND state='active' FOR UPDATE", [$order->orderId]);
+            $linked = $this->db->fetchOne("SELECT user_uid FROM darkwood_portal_external_purchase WHERE provider='bonzai' AND provider_purchase_id=? AND provider_product_id=? AND verified_at IS NOT NULL AND state='active' FOR UPDATE", [$order->orderId, $order->productId]);
             if ($linked !== $owner) {
                 throw new DomainException('Compte lié absent ou différent, ou accès révoqué.');
             }
 
-            return $apply && $this->ledger->post($owner, 'bonzai:2168:' . $order->orderId, 'grant', $units, actor: 'bonzai.manual', reason: 'v1:EUR:' . $cents . ':' . $order->auditData['price_id'], bucket: 'paid');
+            return $apply && $this->ledger->post($owner, 'bonzai:' . $order->productId . ':' . $order->orderId, 'grant', $units, actor: 'bonzai.manual', reason: 'v1:EUR:' . $cents . ':' . $order->auditData['price_id'], bucket: 'paid');
         });
     }
 }

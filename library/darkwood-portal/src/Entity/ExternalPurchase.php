@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Commerce\DarkPlans;
 use App\Enum\CommercialState;
 use App\Enum\PaymentProvider;
 use DateTimeImmutable;
@@ -97,7 +98,20 @@ class ExternalPurchase
 
     public function isMembershipPurchase(): bool
     {
-        return PaymentProvider::Bonzai !== $this->provider || '2168' !== $this->providerProductId || ('subscription' === ($this->providerData['mode'] ?? null) && in_array((string) ($this->providerData['price_id'] ?? ''), ['10070', '11465'], true));
+        if (PaymentProvider::Bonzai !== $this->provider) {
+            return true;
+        }
+        if (DarkPlans::DARKS_PRODUCT === $this->providerProductId) {
+            return false;
+        }
+        if (DarkPlans::FLOW_PRODUCT !== $this->providerProductId) {
+            return true;
+        }
+        $price = (string) ($this->providerData['price_id'] ?? '');
+        $current = $_ENV['BONZAI_FLOW_PRICE_ID'] ?? getenv('BONZAI_FLOW_PRICE_ID');
+
+        return 'subscription' === ($this->providerData['mode'] ?? null) && '' !== $price
+            && (in_array($price, ['10070', '11465'], true) || $price === $current);
     }
 
     public function isVerified(): bool

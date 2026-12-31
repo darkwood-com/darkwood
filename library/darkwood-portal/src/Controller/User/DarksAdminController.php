@@ -78,7 +78,7 @@ final class DarksAdminController extends AbstractController
         }
         $response = $this->render('commerce/desk.html.twig', [
             'page' => $common->getPage($request, 'home'), 'check' => $check, 'error' => $error, 'catalog' => DarkPlans::all(),
-            'pending' => $db->fetchAllAssociative("SELECT provider_purchase_id AS number,provider_customer_id AS customer,user_uid,state,verified_at FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND (provider_product_id='2168' OR provider_product_id IS NULL) AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now())) ORDER BY id DESC LIMIT 100"),
+            'pending' => $db->fetchAllAssociative("SELECT provider_purchase_id AS number,provider_customer_id AS customer,user_uid,state,verified_at FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND (provider_product_id='9424' OR (provider_product_id='2168' AND provider_data->>'price_id' IN ('13973','13974','13975','13976','13977','13978','13979','13980')) OR provider_product_id IS NULL) AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now())) ORDER BY id DESC LIMIT 100"),
             'history' => $db->fetchAllAssociative('SELECT darks_receipt.*, darks_decision.reviewer,darks_decision.action,darks_decision.created AS reviewed FROM darks_decision JOIN darks_receipt USING(invoice) ORDER BY darks_decision.created DESC LIMIT 100'),
         ]);
         $response->headers->set('Cache-Control', 'no-store, private');

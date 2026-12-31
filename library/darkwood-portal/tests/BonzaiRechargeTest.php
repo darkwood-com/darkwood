@@ -53,8 +53,17 @@ final class BonzaiRechargeTest extends TestCase
         }
     }
 
+    public function testSeparateProductNeverUnlocksFlow(): void
+    {
+        $purchase = new ExternalPurchase(PaymentProvider::Bonzai, '238');
+        $purchase->recordVerification(CommercialState::Active, '9424', null, null, ['mode' => 'subscription', 'price_id' => '11465']);
+        self::assertFalse($purchase->isMembershipPurchase());
+        $purchase->recordVerification(CommercialState::Active, '2168', null, null, ['mode' => 'subscription', 'price_id' => '13978']);
+        self::assertFalse($purchase->isMembershipPurchase());
+    }
+
     private function order(array $change = []): VerifiedBonzaiOrder
     {
-        return new VerifiedBonzaiOrder('37', '2168', CommercialState::Active, '5', null, $change + ['mode' => 'payment', 'price_id' => '42', 'amount_excl_vat' => '0.83', 'currency' => 'EUR', 'intent_status' => 'completed', 'has_access' => true]);
+        return new VerifiedBonzaiOrder('37', '9424', CommercialState::Active, '5', null, $change + ['mode' => 'payment', 'price_id' => '42', 'amount_excl_vat' => '0.83', 'currency' => 'EUR', 'intent_status' => 'completed', 'has_access' => true]);
     }
 }

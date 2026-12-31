@@ -44,7 +44,7 @@ final class WalletController extends AbstractController
             'balance' => $ledger->balance($owner, 'promo'),
             'paid' => $ledger->balance($owner),
             'summary' => $summary, 'catalog' => DarkPlans::all(), 'identity' => $owner,
-            'pending' => $this->isGranted('ROLE_SUPER_ADMIN') ? $db->fetchOne("SELECT count(*) FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND state IN ('active','pending') AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now()))") : 0,
+            'pending' => $this->isGranted('ROLE_SUPER_ADMIN') ? $db->fetchOne("SELECT count(*) FROM darkwood_portal_external_purchase p WHERE provider='bonzai' AND provider_product_id='9424' AND state IN ('active','pending') AND NOT EXISTS(SELECT 1 FROM darks_receipt r WHERE r.purchase=p.provider_purchase_id AND (r.ends IS NULL OR r.ends>now()))") : 0,
             'rows' => array_slice($rows, 0, 20),
             'number' => $page,
             'next' => count($rows) > 20,

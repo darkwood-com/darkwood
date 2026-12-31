@@ -9,6 +9,22 @@ use function is_string;
 
 final class DarkPlans
 {
+    public const string FLOW_PRODUCT = '2168';
+    public const string DARKS_PRODUCT = '9424';
+
+    // Orders placed before the two products were separated remain redeemable.
+    private const array ORIGINAL_PRICES = [30 => '13977', 56 => '13973', 130 => '13974', 230 => '13975', 400 => '13976', 150 => '13978', 300 => '13979', 500 => '13980'];
+
+    public static function accepts(string $product, string $price, int $units): bool
+    {
+        if (self::FLOW_PRODUCT === $product) {
+            return (self::ORIGINAL_PRICES[$units] ?? null) === $price;
+        }
+
+        return self::DARKS_PRODUCT === $product && !in_array($price, self::ORIGINAL_PRICES, true)
+            && (self::codes()[$units]['price'] ?? null) === $price;
+    }
+
     public static function enabled(string $key): bool
     {
         $name = 'PORTAL_DARKS_' . $key;
