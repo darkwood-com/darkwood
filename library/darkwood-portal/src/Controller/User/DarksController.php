@@ -6,6 +6,7 @@ namespace App\Controller\User;
 
 use App\Album\GameCredits;
 use App\Album\Season;
+use App\Commerce\BonzaiRecharge;
 use App\Commerce\Booster;
 use App\Commerce\BoosterCatalog;
 use App\Controller\CommonController;
@@ -51,7 +52,10 @@ final class DarksController extends AbstractController
 
             return $this->redirectToRoute('portal_darks', ['_locale' => $request->getLocale(), 'show' => $notice === 'opened' ? $ref : null], 303);
         }
-        $balance = $credits->total($uid);
+        $paid = $credits->purchased($uid);
+        $balance = $credits->earned($uid) + $paid;
+        $commercial = ($_ENV['PORTAL_BONZAI_PACKS'] ?? getenv('PORTAL_BONZAI_PACKS')) === '1';
+        $links = $commercial ? BonzaiRecharge::links((array) json_decode($_ENV['BONZAI_RECHARGE_PRICES'] ?? (getenv('BONZAI_RECHARGE_PRICES') ?: '{}'), true), (array) json_decode($_ENV['BONZAI_RECHARGE_LINKS'] ?? (getenv('BONZAI_RECHARGE_LINKS') ?: '{}'), true)) : [];
         $offers = [];
         foreach (BoosterCatalog::packs() as $name => $offer) {
             if ($season->enabled($name === 'Mission' ? 'FREE' : 'PACKS')) {
@@ -60,6 +64,7 @@ final class DarksController extends AbstractController
         }
         $response = $this->render('commerce/darks.html.twig', [
             'page' => $common->getPage($request, 'home'), 'weights' => BoosterCatalog::odds($booster->remaining($uid)), 'offers' => $offers, 'balance' => $balance,
+            'paid' => $paid, 'commercial' => $commercial, 'links' => $links, 'recharges' => BonzaiRecharge::offers(),
             'sealed' => $booster->sealed($uid), 'notice' => $session->remove($key), 'key' => $key,
             'opened' => $request->query->has('show') ? $booster->receipt($uid, $request->query->getString('show')) : [],
         ]);

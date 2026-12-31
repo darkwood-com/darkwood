@@ -24,6 +24,14 @@ final class BonzaiRechargeTest extends TestCase
         }
     }
 
+    public function testOnlyConfiguredOfferLinksAreAccepted(): void
+    {
+        $prices = [42 => 30, 11465 => 56];
+        $links = BonzaiRecharge::links($prices, [30 => 'pri_demo_42', 56 => 'pri_EMze_11465', 130 => 'pri_demo_42', 230 => 'https://example.org']);
+        self::assertSame([30], array_keys($links));
+        self::assertSame('https://www.bonzai.pro/auth?action=buyPrice%2Cpri_demo_42', $links[30]['url']);
+    }
+
     public function testRejectedEvidence(): void
     {
         foreach ([['mode' => 'subscription'], ['subscription_status' => 'active'], ['intent_status' => 'refunded'], ['currency' => 'USD'], ['price_id' => '11465'], ['price_id' => '10070'], ['price_id' => '41'], ['has_access' => false], ['amount_excl_vat' => '0'], ['amount_excl_vat' => '1.00'], ['amount_excl_vat' => null], []] as $change) {

@@ -34,7 +34,12 @@
 <section id="packs">
 {% if not opened %}<a href="{{ path('portal_darks', {show: ''}) }}">{{ ['Revoir le dernier booster ouvert', 'Review last opened pack', 'Letztes geöffnetes Pack ansehen'][n] }}</a>{% endif %}
 <h2>Boosters · {{ balance }} ◈</h2>
+{% if commercial %}
+<p>{{ ['Combat en priorité, puis recharges permanentes', 'Battle earnings first, then permanent top-ups', 'Zuerst Kampfgewinne, dann dauerhafte Aufladungen'][n] }} · {{ balance - paid }} ◈ + {{ paid }} ◈</p>
+<p>{{ ['Validation manuelle après paiement. Reviens ici et actualise ton solde. Chaque achat de booster reste à confirmer.', 'Manual review after payment. Return and refresh your balance. Each pack purchase needs confirmation.', 'Manuelle Prüfung nach Zahlung. Kehre zurück und aktualisiere dein Guthaben. Jeder Packkauf erfordert eine Bestätigung.'][n] }}</p>
+{% else %}
 <p>{{ ['Seuls les Darks gagnés en combat sont utilisables.', 'Only Darks earned in battle qualify.', 'Nur im Kampf verdiente Darks zählen.'][n] }}</p>
+{% endif %}
 {% set names = {'Mission': ['Mission', 'Mission', 'Mission'], 'Découverte': ['Découverte', 'Discovery', 'Entdeckung'], 'Aventure': ['Aventure', 'Adventure', 'Abenteuer'], 'Bestiaire': ['Bestiaire', 'Bestiary', 'Bestiarium'], 'Épique': ['Épique', 'Epic', 'Episch'], 'Prestige': ['Prestige', 'Prestige', 'Prestige']} %}
 <p>{{ ['Une rare ou mieux si disponible. Si une victoire livre une carte réservée, sa part du prix est restituée.', 'One rare or better if available. A reserved card delivered by battle refunds its share of the price.', 'Eine seltene Karte oder besser, sofern verfügbar. Für vorab im Kampf erhaltene Karten wird der Preisanteil erstattet.'][n] }}</p>
 <p>{{ ['Tirage ordinaire / première carte garantie', 'Standard draw / first guaranteed card', 'Normaler Zug / erste garantierte Karte'][n] }}</p>
@@ -46,7 +51,7 @@
 <p>{{ ['Les raretés épuisées sont retirées et les poids restants recalculés à chaque tirage. Sans rare ou mieux, les cinq tirages sont ordinaires. Chaque ennemi manquant dans la rareté tirée a la même chance. Aucun doublon exact.', 'Exhausted tiers are excluded and remaining weights rescaled each draw. With no rare or better left, all five draws are standard. Each missing enemy in that tier is equally likely. No exact duplicates.', 'Leere Stufen entfallen. Gewichte werden pro Zug neu berechnet. Ohne seltene oder bessere Karten sind alle fünf Züge normal. Jeder fehlende Gegner der Stufe ist gleich wahrscheinlich. Keine exakten Duplikate.'][n] }}</p>
 <div class="season-offers">
 {% for name, o in offers %}
-<article class="panel">
+<article class="panel" id="pack-{{ o.price }}">
 <div class="wrapper-art" aria-hidden="true">✦<strong>DW</strong>✦</div>
 <h3>{{ names[name][n] }}</h3>
 {% if o.best|default(false) %}<strong>{{ ['Meilleur prix unitaire', 'Best unit price', 'Bester Stückpreis'][n] }}</strong>{% endif %}
@@ -56,6 +61,18 @@
 <p>{{ ['Économie', 'Savings', 'Ersparnis'][n] }} {{ o.saving }} ◈ · {{ o.saving ? "−" : "" }}{{ o.discount|number_format(2, n == 1 ? '.' : ',', '') }} %</p>
 {% else %}<p>{{ ['Gratuit · Première victoire', 'Free · First win', 'Kostenlos · Erster Sieg'][n] }}</p>{% endif %}
 {% if balance < o.price %}<p>{{ ['Darks manquants', 'Darks needed', 'Fehlende Darks'][n] }} · {{ o.price - balance }} ◈ · <a href="{{ path('darkwood_play') }}">{{ ['Jouer', 'Play', 'Spielen'][n] }}</a></p>{% endif %}
+{% if commercial and o.price and o.available %}
+<p>{{ ['Recharge équivalente', 'Equivalent top-up', 'Entsprechende Aufladung'][n] }} · {{ (recharges[o.price].cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} €</p>
+{% if balance < o.price %}
+{% for units, link in links|filter((link, units) => units >= o.price - balance) %}
+<p><a target="_blank" rel="noopener noreferrer" href="{{ link.url }}">Bonzai · +{{ units }} ◈ · {{ (link.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} €</a><br>
+{{ ['Après recharge', 'After top-up', 'Nach Aufladung'][n] }} · {{ balance + units }} ◈ · {{ ['Après achat', 'After purchase', 'Nach Kauf'][n] }} · {{ balance + units - o.price }} ◈</p>
+{% endfor %}
+<a href="{{ path('portal_darks', {shop: 1, _fragment: 'pack-' ~ o.price}) }}">{{ ['Actualiser', 'Refresh', 'Aktualisieren'][n] }}</a>
+{% elseif o.price > balance - paid %}
+<p>{{ ['Dont Darks achetés', 'Including purchased Darks', 'Davon gekaufte Darks'][n] }} · {{ o.price - balance + paid }} ◈</p>
+{% endif %}
+{% endif %}
 {% if o.available and balance >= o.price %}
 <form method="post">
 <input type="hidden" name="token" value="{{ csrf_token(key) }}">

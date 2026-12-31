@@ -40,7 +40,7 @@ SELECT
  (SELECT coalesce(sum(gain),0) FROM album_battle) distributed,
  (SELECT coalesce(sum(units),0) FROM darkwood_portal_credit_movement WHERE actor IN ('s0.pack','s0.finish')) consumed,
  (SELECT coalesce(sum(units),0) FROM darkwood_portal_credit_movement WHERE actor='s0.return') returned,
- (SELECT count(*) FROM darks_pack p LEFT JOIN darkwood_portal_credit_movement m ON m.reference=p.debit AND m.owner=p.owner AND m.actor='s0.pack' AND m.bucket='promo' AND m.operation='consume' AND m.units=p.price WHERE (p.price>0 AND m.reference IS NULL) OR (NOT sealed AND jsonb_array_length(variant_items)<>slots)) pack_errors
+ (SELECT count(*) FROM darks_pack p WHERE (p.price>0 AND p.price<>(SELECT coalesce(sum(m.units),0) FROM darkwood_portal_credit_movement m WHERE m.reference IN (p.debit,p.debit||':paid') AND m.owner=p.owner AND m.actor='s0.pack' AND m.operation='consume' AND m.bucket IN ('promo','paid'))) OR (NOT sealed AND jsonb_array_length(variant_items)<>slots)) pack_errors
 SQL);
         $issues = $this->audit->inspect();
         $output->writeln(json_encode(['season' => $report, 'ledger' => $issues], JSON_THROW_ON_ERROR));

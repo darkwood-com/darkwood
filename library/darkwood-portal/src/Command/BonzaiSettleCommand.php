@@ -47,7 +47,7 @@ final class BonzaiSettleCommand extends Command
         }
 
         try {
-            $prices = json_decode($_ENV['BONZAI_RECHARGE_PRICES'] ?? '{}', true, 8, JSON_THROW_ON_ERROR);
+            $prices = json_decode($_ENV['BONZAI_RECHARGE_PRICES'] ?? (getenv('BONZAI_RECHARGE_PRICES') ?: '{}'), true, 8, JSON_THROW_ON_ERROR);
             if (!is_array($prices) || !$prices) {
                 throw new DomainException('Aucun tarif Bonzai configuré.');
             }

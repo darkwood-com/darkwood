@@ -32,6 +32,21 @@ final readonly class BonzaiRecharge
         return $offers;
     }
 
+    public static function links(array $prices, array $codes): array
+    {
+        $links = [];
+        foreach (self::offers() as $units => $offer) {
+            $code = $codes[$units] ?? '';
+            if (!is_string($code) || !preg_match('/^pri_[a-zA-Z0-9]+_([1-9][0-9]*)$/D', $code, $parts)
+                || in_array($parts[1], ['10070', '11465'], true) || ($prices[$parts[1]] ?? null) !== $units) {
+                continue;
+            }
+            $links[$units] = $offer + ['url' => 'https://www.bonzai.pro/auth?action=buyPrice%2C' . $code];
+        }
+
+        return $links;
+    }
+
     /** @param array<int, int> $prices Bonzai numeric price id to Darks */
     public static function units(VerifiedBonzaiOrder $order, array $prices, int $cents): int
     {
