@@ -17,7 +17,7 @@ use function is_string;
 
 final readonly class BonzaiRecharge
 {
-    private const array CENTS = [30 => 99, 56 => 179, 130 => 399, 230 => 699, 400 => 1199];
+    private const array CENTS = [30 => 100, 56 => 179, 130 => 399, 230 => 699, 400 => 1199];
 
     public function __construct(private Connection $db, private GameCredits $credits, private CreditLedger $ledger) {}
 

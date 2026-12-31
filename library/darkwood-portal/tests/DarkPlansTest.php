@@ -18,7 +18,7 @@ final class DarkPlansTest extends TestCase
 {
     public function testPeriods(): void
     {
-        self::assertSame([30 => 99, 56 => 179, 130 => 399, 230 => 699, 400 => 1199, 150 => 399, 300 => 749, 500 => 1199], array_map(static fn (array $p): int => $p['cents'], DarkPlans::all()));
+        self::assertSame([30 => 100, 56 => 179, 130 => 399, 230 => 699, 400 => 1199, 150 => 399, 300 => 749, 500 => 1199], array_map(static fn (array $p): int => $p['cents'], DarkPlans::all()));
         foreach ([29, 30, 31] as $day) {
             $first = new DateTimeImmutable('2028-01-01 15:10:00', new DateTimeZone('Europe/Paris'));
             for ($i = 0; $i < 12; $i++) {

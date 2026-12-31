@@ -18,7 +18,7 @@ final class BonzaiRechargeTest extends TestCase
 {
     public function testApprovedLadder(): void
     {
-        self::assertSame([30 => 99, 56 => 179, 130 => 399, 230 => 699, 400 => 1199], array_map(static fn (array $offer): int => $offer['cents'], BonzaiRecharge::offers()));
+        self::assertSame([30 => 100, 56 => 179, 130 => 399, 230 => 699, 400 => 1199], array_map(static fn (array $offer): int => $offer['cents'], BonzaiRecharge::offers()));
         foreach (BonzaiRecharge::offers() as $units => $offer) {
             self::assertSame($units, BonzaiRecharge::units($this->order(), [42 => $units], $offer['cents']));
         }
@@ -34,9 +34,9 @@ final class BonzaiRechargeTest extends TestCase
 
     public function testRejectedEvidence(): void
     {
-        foreach ([['mode' => 'subscription'], ['subscription_status' => 'active'], ['intent_status' => 'refunded'], ['currency' => 'USD'], ['price_id' => '11465'], ['price_id' => '10070'], ['price_id' => '41'], ['has_access' => false], ['amount_excl_vat' => '0'], ['amount_excl_vat' => '1.00'], ['amount_excl_vat' => null], []] as $change) {
+        foreach ([['mode' => 'subscription'], ['subscription_status' => 'active'], ['intent_status' => 'refunded'], ['currency' => 'USD'], ['price_id' => '11465'], ['price_id' => '10070'], ['price_id' => '41'], ['has_access' => false], ['amount_excl_vat' => '0'], ['amount_excl_vat' => '1.01'], ['amount_excl_vat' => null], []] as $change) {
             try {
-                BonzaiRecharge::units($this->order($change), [42 => 30, 11465 => 30, 10070 => 30], $change !== [] ? 99 : 98);
+                BonzaiRecharge::units($this->order($change), [42 => 30, 11465 => 30, 10070 => 30], $change !== [] ? 100 : 99);
                 self::fail('Incompatible payment accepted');
             } catch (DomainException $exception) {
                 self::assertNotEmpty($exception->getMessage());
