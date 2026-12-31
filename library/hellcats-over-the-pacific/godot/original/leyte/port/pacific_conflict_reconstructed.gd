@@ -135,6 +135,11 @@ func _init(param_memory = null) -> void:
 	code_table[0x1bf64] = Callable(self, "tick_aircraft_spawner")
 	code_table[0x1cb66] = Callable(self, "shadow_pre_render")
 	code_table[0x1cdce] = Callable(self, "tick_flak_gun")
+	code_table[0x12dda] = Callable(self, "tick_texas_tea_bomber")
+	code_table[0x19096] = Callable(self, "leyte_sub_collision")
+	code_table[0x19196] = Callable(self, "leyte_steer_sub")
+	code_table[0x19396] = Callable(self, "leyte_sub_mover")
+	code_table[0x194aa] = Callable(self, "leyte_sub_tick")
 	code_table[0x18f94] = Callable(self, "leyte_ship_tick")
 	code_table[0x18e20] = Callable(self, "leyte_ship_mover")
 	code_table[0x18376] = Callable(self, "leyte_landing_ship_mover")
@@ -9907,7 +9912,13 @@ func leyte_update_ship_wake(ctl: int, heading: int) -> void:
 ## reshapes the ship (0x18784, 0x20 below) and clears that drift; word +0x692 = the record's +0x12, the wake follows
 ## heading (+0x22 - +0x654 + the record's) & 0x3fff (0x20 below), word +0x694 = that +0x692 too.
 func leyte_ship_tick(ctl: int) -> void:
-	assert(memory != null, "leyte_ship_tick requires original global memory")
+	_ship_tick(ctl, false)
+
+## 0x194aa: Deep Trouble also replays depth and reshapes submerged hulls via 0x177d0.
+func leyte_sub_tick(ctl: int) -> void:
+	_ship_tick(ctl, true)
+
+func _ship_tick(ctl: int, submarine: bool) -> void:
 	var entry_a7: int = a7
 	var obj: int = memory.read_u32(ctl)
 	var idx: int = memory.read_u8(ctl + 0x618)
@@ -9919,14 +9930,21 @@ func leyte_ship_tick(ctl: int) -> void:
 		if memory.read_u16(ctl + 0x670) != 0:
 			return
 		memory.write_u32(ctl + 0x624, C68kScript.u32(memory.read_u32(ctl + 0x624) + memory.read_u32(rec) - memory.read_u32(obj + 4)))
+		if submarine:
+			memory.write_u32(ctl + 0x628, C68kScript.u32(memory.read_u32(ctl + 0x628) + memory.read_u32(rec + 4) - memory.read_u32(obj + 8)))
+			memory.write_u32(obj + 8, memory.read_u32(rec + 4))
 		memory.write_u32(ctl + 0x62c, C68kScript.u32(memory.read_u32(ctl + 0x62c) + memory.read_u32(rec + 8) - memory.read_u32(obj + 0xc)))
 		memory.write_u8(ctl + 0x619, 1)
 		memory.write_u32(obj + 4, memory.read_u32(rec))
 		memory.write_u32(obj + 0xc, memory.read_u32(rec + 8))
 		var prev: int = ctl + 0x604 if rec == ctl + 0x3c else rec - 0x14
 		if memory.read_u16(prev + 0xe) != memory.read_u16(rec + 0xe):
-			a7 = entry_a7 - 0x20
-			leyte_reshape_ship(ctl, C68kScript.u32(memory.read_s16(rec + 0xe)))
+			if submarine and memory.read_u32(obj + 8) != 0:
+				a7 = entry_a7 - 0x28
+				leyte_sink_with_cached_chain(obj, 0, 0, 0)
+			else:
+				a7 = entry_a7 - 0x20
+				leyte_reshape_ship(ctl, C68kScript.u32(memory.read_s16(rec + 0xe)))
 			a7 = entry_a7
 			memory.write_u32(ctl + 0x624, 0)
 			memory.write_u32(ctl + 0x628, 0)
@@ -9940,7 +9958,10 @@ func leyte_ship_tick(ctl: int) -> void:
 		memory.write_u16(ctl + 0x694, tag)
 		return
 	a7 = entry_a7 - 0x1c
-	_jsr(memory.read_u32(ctl + 0x38), [ctl])
+	if submarine:
+		leyte_sub_mover(ctl)
+	else:
+		_jsr(memory.read_u32(ctl + 0x38), [ctl])
 	a7 = entry_a7 - 0x24
 	leyte_update_ship_wake(ctl, C68kScript.u32(memory.read_s16(ctl + 0x22)))
 	a7 = entry_a7
@@ -10539,6 +10560,121 @@ func _ship_velocity(ctl: int) -> void:
 	memory.write_u32(ctl + 8, C68kScript.u32(C68kScript.asr32(C68kScript.s32(-speed * C68kScript.s16(sin_fixed14(h))), 18)))
 	memory.write_u32(ctl + 0x10, C68kScript.u32(C68kScript.asr32(C68kScript.s32(C68kScript.s16(cos_fixed14(h)) * speed), 18)))
 
+func _accumulate_ship_velocity(ctl: int) -> void:
+	memory.write_u16(ctl + 0x64e, memory.read_u16(ctl + 0xa))
+	memory.write_u16(ctl + 0x650, memory.read_u16(ctl + 0xe))
+	memory.write_u16(ctl + 0x652, memory.read_u16(ctl + 0x12))
+	for k in range(3):
+		memory.write_u32(ctl + 0x624 + 4 * k, C68kScript.u32(memory.read_s16(ctl + 0x64e + 2 * k) + memory.read_u32(ctl + 0x624 + 4 * k)))
+	memory.write_u8(ctl + 0x619, 1)
+
+## 0x19096: overlap notification. Aircraft trigger a dive, surface targets
+## compete for one reference. Consume the RNG only after the eligibility gates.
+func leyte_sub_collision(obj: int, other: int) -> void:
+	var entry: int = a7
+	var ctl: int = memory.read_u32(obj)
+	var kind: int = memory.read_s16(memory.read_u32(memory.read_u32(other) + 4))
+	if kind > 4:
+		if kind < 0x1b or kind > 0x22:
+			return
+		a7 = entry - 0x24
+		var facility: int = probe_nearest_facility_kind(other)
+		a7 = entry
+		if facility != 0x200 or kind == 0x20:
+			return
+	if (overlay_rng_next() & 3) != 0:
+		return
+	var distance := _sub_distance(obj, other)
+	if distance > 0x33900:
+		return
+	var target: int = memory.read_u32(ctl + 0x698)
+	@warning_ignore("integer_division")
+	var chance: int = (0x339000 if kind <= 4 else 0x672000) / distance if distance != 0 else 0x7fffffff
+	if target != 0:
+		chance >>= 1
+	if chance <= (overlay_rng_next() & 0x7f):
+		return
+	if kind <= 4:
+		memory.write_u16(ctl + 0x6a0, memory.read_u16(ctl + 0x6a0) | 2)
+		memory.write_u32(ctl + 0x6a4, memory.read_u32(0x21020))
+		return
+	if target != 0:
+		if distance * 2 >= memory.read_s32(ctl + 0x69c):
+			return
+		memory.write_u8(target + 0x29, (memory.read_u8(target + 0x29) - 1) & 0xff)
+	memory.write_u32(ctl + 0x698, other)
+	memory.write_u32(ctl + 0x69c, distance)
+	memory.write_u8(other + 0x29, (memory.read_u8(other + 0x29) + 1) & 0xff)
+
+func _sub_distance(obj: int, other: int) -> int:
+	return C68kScript.s32(approx_dist3_xyz(memory.read_u32(obj + 4), memory.read_u32(obj + 8), memory.read_u32(obj + 12),
+			memory.read_u32(other + 4), memory.read_u32(other + 8), memory.read_u32(other + 12)))
+
+## 0x19196: adjust depth every sixth frame. Follow the ship route while
+## searching, then turn toward the selected vessel in steps of at most 0x40.
+func leyte_steer_sub(ctl: int) -> void:
+	var entry: int = a7
+	var obj: int = memory.read_u32(ctl)
+	var flags: int = memory.read_u16(ctl + 0x6a0)
+	var delay: int = memory.read_u16(ctl + 0x66a)
+	var vy := 0
+	if delay == 0:
+		var y: int = memory.read_s32(obj + 8)
+		if flags & 2:
+			vy = -5 if y > -400 else 0
+			if C68kScript.s32(memory.read_u32(0x21020) - memory.read_u32(ctl + 0x6a4)) > 450:
+				flags &= 0xfffd
+				memory.write_u16(ctl + 0x6a0, flags)
+		elif y < 0:
+			vy = 5
+		delay = 6
+	memory.write_u16(ctl + 0x66a, delay - 1)
+	memory.write_u32(ctl + 0xc, C68kScript.u32(vy))
+	var target: int = memory.read_u32(ctl + 0x698)
+	if target != 0:
+		var lost: bool = (memory.read_u8(target + 0x17) & 2) != 0 or memory.read_u32(target + 0x46) == 0
+		if not lost and (flags & 1) != 0 and memory.read_u16(ctl + 0x6a2) == 0:
+			var distance := _sub_distance(obj, target)
+			memory.write_u32(ctl + 0x69c, C68kScript.u32(distance))
+			lost = distance > 0x33900
+			if not lost:
+				_sub_attack(ctl, obj, target)
+				return
+		if lost:
+			memory.write_u8(target + 0x29, (memory.read_u8(target + 0x29) - 1) & 0xff)
+			memory.write_u32(ctl + 0x698, 0)
+			memory.write_u16(ctl + 0x6a0, 0)
+			return
+		if flags & 1:
+			memory.write_u16(ctl + 0x6a2, memory.read_u16(ctl + 0x6a2) - 1)
+			memory.write_u16(memory.read_u32(ctl + 0x34), 2)
+	a7 = entry - 0x18
+	leyte_steer_ship(ctl)
+	a7 = entry
+	if target != 0 and (flags & 1) == 0 and memory.read_u16(ctl + 0x696) != 0 and (overlay_rng_next() & 0x7ff) == 0:
+		memory.write_u16(ctl + 0x6a0, memory.read_u16(ctl + 0x6a0) | 1)
+
+## 0x1926a through 0x19356: fire only inside the strict alignment window.
+func _sub_attack(ctl: int, obj: int, target: int) -> void:
+	var entry: int = a7
+	a7 = entry - 0x24
+	var heading: int = leyte_heading_to_point(obj, memory.read_u32(target + 4), 0, memory.read_u32(target + 12))
+	a7 = entry - 0x28
+	var turn: int = clampi(C68kScript.s16(fold_angle_pm_0x2000(heading - memory.read_s16(ctl + 0x22))), -64, 64)
+	if absi(turn) < 64:
+		a7 = entry - 0x34
+		var x := C68kScript.u32(memory.read_u32(obj + 4) + 105 * memory.read_s32(ctl + 8))
+		var z := C68kScript.u32(memory.read_u32(obj + 12) + 105 * memory.read_s32(ctl + 16))
+		leyte_spawn_template_2c82c_object(obj, 0x438, x, memory.read_u32(obj + 8), z, 0, C68kScript.u32(memory.read_s16(ctl + 0x22)), 0)
+		memory.write_u16(ctl + 0x6a0, memory.read_u16(ctl + 0x6a0) & 0xfffe)
+		memory.write_u16(memory.read_u32(ctl + 0x34), 3)
+		memory.write_u16(ctl + 0x696, (memory.read_u16(ctl + 0x696) - 1) & 0xffff)
+	_accumulate_ship_velocity(ctl)
+	a7 = entry - 0x1c
+	leyte_turn_ship(ctl, C68kScript.u32(turn))
+	a7 = entry
+	memory.write_u16(ctl + 0x6a2, 5)
+
 ## 0x18b34 (Leyte only; link a6 -4, five saved registers): steer a ship along its route (+0x34; its state word first).
 ## The speed words +0x64e / +0x650 / +0x652 take the velocity's low words and add to +0x624 / +0x628 / +0x62c (byte
 ## +0x619 = 1). State 0: speed +0x674 = 0x708 for type 0x21, else 0x980; the velocity from the heading; the next point
@@ -10552,12 +10688,7 @@ func leyte_steer_ship(ctl: int) -> void:
 	var entry_a7: int = a7
 	var a6: int = entry_a7 - 4
 	var ship: int = memory.read_u32(ctl)
-	memory.write_u16(ctl + 0x64e, memory.read_u16(ctl + 0xa))
-	memory.write_u16(ctl + 0x650, memory.read_u16(ctl + 0xe))
-	memory.write_u16(ctl + 0x652, memory.read_u16(ctl + 0x12))
-	for k in range(3):
-		memory.write_u32(ctl + 0x624 + 4 * k, C68kScript.u32(memory.read_s16(ctl + 0x64e + 2 * k) + memory.read_u32(ctl + 0x624 + 4 * k)))
-	memory.write_u8(ctl + 0x619, 1)
+	_accumulate_ship_velocity(ctl)
 	var route: int = memory.read_u32(ctl + 0x34)
 	var st: int = memory.read_s16(route)
 	if st == 0:
@@ -10627,13 +10758,21 @@ func leyte_ship_kind1(ctl: int) -> void:
 ## index into the block's +4 and the pose ring filled from the ship (fill_pose_history_angles / fill_pose_history, 0x28 /
 ## 0x38 below)) by leyte_steer_ship (0x1c below); other kinds run the handler 0x206ac[kind] when set (0x1c below).
 func leyte_ship_mover(ctl: int) -> void:
-	assert(memory != null, "leyte_ship_mover requires original global memory")
+	_ship_mover(ctl, false)
+
+## 0x19396: only route 99 moves, with initial state 2 and speed 0x5a0.
+func leyte_sub_mover(ctl: int) -> void:
+	_ship_mover(ctl, true)
+
+func _ship_mover(ctl: int, submarine: bool) -> void:
 	assert(a7 != 0, "leyte_ship_mover needs a7 (its frame holds the nearest index)")
 	var entry_a7: int = a7
 	var a6: int = entry_a7 - 4
+	# 0x19396 saves d2-d3/a2-a3, one more register than 0x18e20.
+	var base: int = entry_a7 - (4 if submarine else 0)
 	var ship: int = memory.read_u32(ctl)
 	if memory.read_u16(ctl + 0x670) != 0:
-		a7 = entry_a7 - 0x1c
+		a7 = base - 0x1c
 		step_sinking_object(ctl)
 		a7 = entry_a7
 		memory.write_u32(ctl + 8, 0)
@@ -10642,20 +10781,20 @@ func leyte_ship_mover(ctl: int) -> void:
 		memory.write_u16(ctl + 0x652, 0)
 		memory.write_u32(ctl + 0x674, 0)
 		if memory.read_u32(ctl + 0x68e) != 0:
-			a7 = entry_a7 - 0x1c
+			a7 = base - 0x1c
 			dispatch_entity_cleanup(memory.read_u32(ctl + 0x68e))
 			a7 = entry_a7
 		return
 	if memory.read_u8(ctl + 0x61b) == 0:
-		a7 = entry_a7 - 0x1c
+		a7 = base - 0x1c
 		leyte_ship_first_move(ctl)
 		a7 = entry_a7
 	var kind: int = memory.read_s16(ctl + 0x32)
-	if kind == 0:
+	if kind == 0 or (submarine and kind != 0x63):
 		return
 	if kind == 0x63:
 		if memory.read_u32(ctl + 0x34) == 0:
-			a7 = entry_a7 - 0x24
+			a7 = base - 0x24
 			var block: int = C68kScript.u32(leyte_route_from_scene(ship, 8, a6 - 2))
 			a7 = entry_a7
 			memory.write_u32(ctl + 0x34, block)
@@ -10663,13 +10802,20 @@ func leyte_ship_mover(ctl: int) -> void:
 				memory.write_u16(ctl + 0x32, 0)
 				return
 			memory.write_u16(block + 4, memory.read_u16(a6 - 2))
-			a7 = entry_a7 - 0x28
+			if submarine:
+				memory.write_u16(block, 2)
+				memory.write_u32(ctl + 0x674, 0x5a0)
+				_ship_velocity(ctl)
+			a7 = base - 0x28
 			fill_pose_history_angles(ctl + 0x3c, 0, 0, 0)
-			a7 = entry_a7 - 0x38
+			a7 = base - 0x38
 			fill_pose_history(ctl + 0x3c, memory.read_u32(ship + 4), memory.read_u32(ship + 8), memory.read_u32(ship + 0xc))
 			a7 = entry_a7
-		a7 = entry_a7 - 0x1c
-		leyte_steer_ship(ctl)
+		a7 = base - 0x1c
+		if submarine:
+			leyte_steer_sub(ctl)
+		else:
+			leyte_steer_ship(ctl)
 		a7 = entry_a7
 		return
 	var handler: int = memory.read_u32(C68kScript.u32(0x206ac + kind * 4))
@@ -13146,25 +13292,35 @@ func ai_script_try_fire_burst(ctl: int) -> int:
 ## hit (byte +0x698 bit 0): +0x6c4 = frame + 0x4b and the mission failed (host +0xd2 = -1) if undecided; 2 -> 3 when
 ## ai_script_try_fire_burst returns non-zero.
 func tick_ai_1b310_approach_fire(ctl: int) -> void:
-	assert(memory != null, "tick_ai_1b310_approach_fire requires original global memory")
+	_bomber_approach(ctl, false)
+
+## 0x12dda: Texas Tea has the same approach gates as 0x12d3e. Its patrol uses
+## table 0x20508 and reaching its target succeeds instead of failing the mission.
+func tick_texas_tea_bomber(ctl: int) -> void:
+	_bomber_approach(ctl, true)
+
+func _bomber_approach(ctl: int, friendly: bool) -> void:
 	var entry_a7: int = a7
 	var body: int = entry_a7 - 0xc
 	var obj: int = memory.read_u32(ctl)
 	a7 = body - 8
-	ensure_ai_script_1b310_tick(ctl)
+	if friendly:
+		ensure_ai_script_1b2e0_tick(ctl)
+	else:
+		ensure_ai_script_1b310_tick(ctl)
 	a7 = entry_a7
 	var route: int = memory.read_u32(ctl + 0x616)
 	var phase: int = memory.read_s16(route)
 	if phase == 1:
 		a7 = body - 0x18 - 4
-		var dist: int = C68kScript.s32(approx_dist3_xyz(memory.read_u32(obj + 4), 0, memory.read_u32(obj + 0xc), 0x5bc72d, 0, 0xffd634ea))
+		var dist: int = C68kScript.s32(approx_dist3_xyz(memory.read_u32(obj + 4), 0, memory.read_u32(obj + 0xc), 0x768c3d if friendly else 0x5bc72d, 0, 0xfff5a942 if friendly else 0xffd634ea))
 		a7 = entry_a7
 		if dist <= 0xc34f and memory.read_s32(obj + 8) > 0x4e20 and (memory.read_u8(ctl + 0x698) & 1) == 0:
 			memory.write_u16(route, 2)
 			memory.write_u32(ctl + 0x6c4, C68kScript.u32(memory.read_u32(0x21020) + 0x4b))
 			var host: int = memory.read_u32(0x207fc)
 			if memory.read_u16(host + 0xd2) == 0:
-				memory.write_u16(host + 0xd2, 0xffff)
+				memory.write_u16(host + 0xd2, 1 if friendly else 0xffff)
 	elif phase == 2:
 		a7 = body - 8
 		var done: int = ai_script_try_fire_burst(ctl)

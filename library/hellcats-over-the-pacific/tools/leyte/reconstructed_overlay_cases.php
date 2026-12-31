@@ -6140,6 +6140,15 @@ function shipTickCases(): array
             'stack_guard' => [0x3E000, 0x3F040],
         ];
     }
+    foreach ([
+        'live, stationary' => [[$S + 0x61B, 1, 1], [$S + 0x32, 2, 0]],
+        'replay depth' => [[0x21058, 2, 2]],
+        'replay wrap' => [[0x21058, 2, 2], [$S + 0x618, 1, 74]],
+        'replay sinking' => [[0x21058, 2, 2], [$S + 0x670, 2, 1]],
+    ] as $name => $extra) {
+        $out[] = ['name' => "Deep Trouble: $name", 'method' => 'leyte_sub_tick', 'args' => [$S],
+            'writes' => [...$w, ...$extra], 'stack_guard' => [0x3E000, 0x3F040]];
+    }
     return $out;
 }
 
@@ -6418,6 +6427,32 @@ function shipMoveCases(): array
             'name' => ('ship mover: ' . $name), 'method' => 'leyte_ship_mover', 'args' => [$S], 'writes' => [...$w, ...$extra],
             'stack_guard' => [0x3E000, 0x3F040],
         ];
+        if (str_starts_with($name, 'kind 0x63') || in_array($name, ['kind 0', 'sinking, not due'], true)) {
+            $out[] = ['name' => "Deep Trouble mover: $name", 'method' => 'leyte_sub_mover', 'args' => [$S],
+                'writes' => [...$w, ...$extra], 'stack_guard' => [0x3E000, 0x3F040]];
+        }
+    }
+    $target = 0x41C00;
+    foreach ([
+        'dive' => [[$S + 0x6A0, 2, 2], [$S + 0x6A4, 4, 10], [0x21020, 4, 460]],
+        'dive expires' => [[$S + 0x6A0, 2, 2], [0x21020, 4, 451], [$O + 8, 4, -400]],
+        'resurface' => [[$O + 8, 4, -100]],
+        'release target' => [[$S + 0x698, 4, $target], [$target + 0x17, 1, 2], [$target + 0x29, 1, 1]],
+        'aligned, launch' => [[$S + 0x698, 4, $target], [$target + 0x46, 4, 1], [$S + 0x6A0, 2, 1],
+            [$target + 4, 4, 0x10000], [$target + 12, 4, 0x24000], [$S + 0x22, 2, 0],
+            [$S + 0x696, 2, 3], [0x2C82C, 4, 0x30600]],
+        'turn toward vessel' => [[$S + 0x698, 4, $target], [$target + 0x46, 4, 1], [$S + 0x6A0, 2, 1],
+            [$target + 4, 4, 0x10000], [$target + 12, 4, 0x24000], [$S + 0x22, 2, 0x1000]],
+        'hold course' => [[$S + 0x698, 4, $target], [$target + 0x46, 4, 1], [$S + 0x6A0, 2, 1], [$S + 0x6A2, 2, 3]],
+    ] as $name => $extra) {
+        $out[] = ['name' => "Deep Trouble helm: $name", 'method' => 'leyte_steer_sub', 'args' => [$S],
+            'writes' => [...$w, ...$extra], 'stack_guard' => [0x3E000, 0x3F040]];
+    }
+    foreach (['aircraft' => [1, 0], 'random gate' => [4, 0x10000], 'ignored' => [10, 0], 'carrier' => [0x1B, 0]] as $name => [$kind, $draw]) {
+        $out[] = ['name' => "Deep Trouble collision: $name", 'method' => 'leyte_sub_collision', 'args' => [$O, $target],
+            'writes' => [[$O, 4, $S], [$target, 4, 0x41B80], [0x41B84, 4, 0x41BC0], [0x41BC0, 2, $kind],
+                [0x21020, 4, 99], [0x2C5B4, 4, 0x2C5B8], [0x2C618, 4, $draw], [0x2C5B8, 4, 0],
+                [0x20B26, 2, 1], [0x20804, 4, $target]]];
     }
     foreach ([
         ['state 0', [[$R, 2, 0]]], ['state 0, type 0x21', [[$R, 2, 0], [$D, 2, 0x21]]],
@@ -7094,21 +7129,24 @@ function flightModelCasesLeyte(): array
     }
     // Scramble Two's bomber (0x12d3e) and its bomb release (0x12c96): the route block allocated and routing
     $route = [[($S + 0x616), 4, 0x3D800], [0x3D802, 2, 0x9D8], [0x21020, 4, 0x100], [($S + 0x68D), 1, 3], [($S + 0x684), 1, 0]];
-    $at_target = [[($O + 4), 4, (0x5BC72D + 0x100)], [($O + 0xC), 4, (0xFFD634EA + 0x200)], [($O + 8), 4, 0x6000]];
-    foreach ([
-        ['routing, far', [[0x3D800, 2, 1]]], ['routing, at the target', [[0x3D800, 2, 1], ...$at_target]],
-        ['routing, at the target, already failed', [[0x3D800, 2, 1], [(OVERLAY_HOST + 0xD2), 2, 1], ...$at_target]],
-        ['routing, at the target, low', [[0x3D800, 2, 1], ...$at_target, [($O + 8), 4, 0x4000]]],
-        ['routing, at the target, hit', [[0x3D800, 2, 1], [($S + 0x698), 2, 0x100], ...$at_target]],
-        ['attacking, too early', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x200]]],
-        ['attacking, no bombs', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x80], [($S + 0x68D), 1, 0]]],
-        ['attacking, a store busy', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x80], [($S + 0x684), 1, 2]]],
-        ['done', [[0x3D800, 2, 3]]],
-    ] as [$name, $extra]) {
-        $out[] = [
-            'name' => ('scramble bomber: ' . $name), 'method' => 'tick_ai_1b310_approach_fire', 'args' => [$S],
-            'writes' => [...$w, ...$tgt, ...$route, ...$extra], 'stack_guard' => [0x3E000, 0x3F040],
-        ];
+    foreach (['scramble' => [0x5BC72D, 0xFFD634EA, 'tick_ai_1b310_approach_fire'],
+              'Texas Tea' => [0x768C3D, 0xFFF5A942, 'tick_texas_tea_bomber']] as $mission => [$x, $z, $handler]) {
+        $at_target = [[$O + 4, 4, $x + 0x100], [$O + 0xC, 4, $z + 0x200], [$O + 8, 4, 0x6000]];
+        foreach ([
+            ['routing, far', [[0x3D800, 2, 1]]], ['routing, at the target', [[0x3D800, 2, 1], ...$at_target]],
+            ['routing, at the target, already failed', [[0x3D800, 2, 1], [(OVERLAY_HOST + 0xD2), 2, 1], ...$at_target]],
+            ['routing, at the target, low', [[0x3D800, 2, 1], ...$at_target, [($O + 8), 4, 0x4000]]],
+            ['routing, at the target, hit', [[0x3D800, 2, 1], [($S + 0x698), 2, 0x100], ...$at_target]],
+            ['attacking, too early', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x200]]],
+            ['attacking, no bombs', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x80], [($S + 0x68D), 1, 0]]],
+            ['attacking, a store busy', [[0x3D800, 2, 2], [($S + 0x6C4), 4, 0x80], [($S + 0x684), 1, 2]]],
+            ['done', [[0x3D800, 2, 3]]],
+        ] as [$name, $extra]) {
+            $out[] = [
+                'name' => ($mission . ' bomber: ' . $name), 'method' => $handler, 'args' => [$S],
+                'writes' => [...$w, ...$tgt, ...$route, ...$extra], 'stack_guard' => [0x3E000, 0x3F040],
+            ];
+        }
     }
     foreach (indices(8) as $k) {
         $out[] = [

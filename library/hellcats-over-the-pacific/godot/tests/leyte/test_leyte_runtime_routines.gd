@@ -36,7 +36,19 @@ func run() -> bool:
 	var runtime = machine.get_meta("leyte_runtime")
 	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LEYTE_FIXTURE))
 	var mismatches: int = 0
-	for c in fixture["cases"]:
+	var cases: Array = fixture["cases"].duplicate()
+	# Shutdown returns the host's generic Cancel (2). The roster must leave on that
+	# first poll. A second, real Cancel bounds the test even if the regression returns.
+	for original in fixture["cases"]:
+		if original["name"] == "run_duty_roster_dialog cancel":
+			var closing: Dictionary = original.duplicate(true)
+			closing["name"] = "run_duty_roster_dialog host shutdown"
+			closing["closing"] = true
+			closing["trap_specs"]["0xa991"]["outs"]["0"][1] = [2, 3]
+			cases.append(closing)
+	ok = Assertions.assert_equal(cases.size(), fixture["cases"].size() + 1, "shutdown case installed") and ok
+	for c in cases:
+		machine.closing = c.get("closing", false)
 		if c.get("zero_stack", false):
 			var top: int = machine.free_stack()
 			for at in range(top - 0x1000, top, 4):

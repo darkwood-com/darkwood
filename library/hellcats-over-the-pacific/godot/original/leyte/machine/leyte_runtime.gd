@@ -217,7 +217,8 @@ func id04_0694() -> int:
 	while true:
 		_trap(0xa991, [a6 - 0xc, _g(0xe2)])
 		var hit: int = memory.read_u16(a6 - 0xc)
-		if hit == 3:
+		# ModalDialog returns item 2 on shutdown, but Leyte uses 3 for Cancel.
+		if machine.closing or hit == 3:
 			_trap(0xa983, [dlg])
 			return 0
 		if hit == 4:
@@ -299,6 +300,9 @@ func id04_0ffc() -> int:
 	while true:
 		_trap(0xa991, [a6 - 6, _g(0x13a)])
 		var item: int = memory.read_u16(a6 - 6)
+		if machine.closing:
+			_trap(0xa983, [dlg])
+			return 0
 		if item == 1:
 			break
 		id04_032c(dlg, _g(-0x22f0), 3, item)
@@ -425,7 +429,7 @@ func id04_0c52() -> int:
 	while true:
 		_trap(0xa991, [a6 - 6, _g(0x162)])
 		var hit: int = memory.read_u16(a6 - 6)
-		if hit == 3:
+		if machine.closing or hit == 3:
 			_trap(0xa983, [dlg])
 			return 0
 		if hit == 1:
