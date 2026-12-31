@@ -4,7 +4,7 @@
         <a title="{{ {'fr': 'Mon portefeuille', 'en': 'My wallet', 'de': 'Meine Geldbörse'}[app.request.locale]|default('My wallet') }}" class="btn btn-sm text-nowrap dw-balance" href="{{ url('portal_wallet', {_locale: app.request.locale}) }}">{{ credits.symbol }} <span data-wallet-amount>{{ credits.amount }}</span> {{ credits.label }}</a>
     {% endif %}
     {% set profileActive = currentRoute == 'common_profile' and app.request.attributes.get('username') is null %}
-    {{ include('@Darkwood/components/account-menu.html.twig', {
+    {{ include('common/partials/player-menu.html.twig', {
         display_name: app.user.username,
         avatar_url: asset(vich_uploader_asset(app.user, 'image')|default('/common/images/profile/default.jpg'))|imagine_filter('user'),
         account_url: path('common_profile'),

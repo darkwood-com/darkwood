@@ -1,5 +1,20 @@
-<nav class="dw-commerce-nav" aria-label="{{ label }}">
-    {% for item in items %}
-        <a href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+{% set book = season_enabled('BOOK') %}
+{% set shop = book or season_enabled('FREE') or season_enabled('PACKS') %}
+{% if shop %}
+    {% set labels = {fr: ['Grimoire', 'Portefeuille', 'Boutique'], en: ['Grimoire', 'Wallet', 'Shop'], de: ['Grimoire', 'Guthaben', 'Shop']}[app.request.locale]|default(['Grimoire', 'Wallet', 'Shop']) %}
+    {% set items = [
+        {label: labels[0], route: 'portal_album', visible: book},
+        {label: labels[1], route: 'portal_wallet', visible: true},
+        {label: labels[2], route: 'portal_darks', visible: shop}
+    ] %}
+    {% if not dropdown %}
+        <div class="economy-bar"><nav class="dw-commerce-nav" aria-label="Darkwood">
+    {% endif %}
+    {% for item in items|filter(item => item.visible) %}
+        {% set active = app.current_route == item.route %}
+        <a href="{{ path(item.route, item.route == 'portal_darks' ? {shop: 1} : {}) }}"{% if dropdown %} class="dw-account-menu__action{% if active %} active{% endif %}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
     {% endfor %}
-</nav>
+    {% if not dropdown %}
+        </nav></div>
+    {% endif %}
+{% endif %}

@@ -11,6 +11,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 use function in_array;
 use function is_array;
+use function is_scalar;
 use function is_string;
 
 final readonly class BonzaiOrderVerifier
@@ -63,7 +64,10 @@ final readonly class BonzaiOrderVerifier
 
         $customer = is_array($order['user'] ?? null) ? $order['user'] : [];
         $auditData = [
-            'mode' => $order['mode'] ?? null,
+            'mode' => is_string($order['mode'] ?? null) ? $order['mode'] : null,
+            'price_id' => is_scalar($order['price_id'] ?? null) ? (string) $order['price_id'] : null,
+            'amount_excl_vat' => is_numeric($order['amount_excl_vat'] ?? null) ? (string) $order['amount_excl_vat'] : null,
+            'currency' => is_string($order['currency'] ?? null) ? $order['currency'] : null,
             'intent_status' => $order['intent_status'] ?? null,
             'subscription_status' => $order['subscription_status'] ?? null,
             'has_access' => $hasAccess,

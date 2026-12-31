@@ -1,5 +1,5 @@
-{% extends 'darkwood/base.html.twig' %}
-{% block content %}
+{% extends 'commerce/shell.html.twig' %}
+{% block economy %}
     {% set labels = {
         fr: ['Mon portefeuille', 'Disponibles', 'Réservés', 'Historique', 'Aucun mouvement sur cette page.', 'Les Darks sont des crédits internes à Darkwood. Pour le moment, vous pouvez consulter votre solde. Aucune mission, dépense ou vente de Darks n’est ouverte.', 'Précédent', 'Suivant', 'Promotion', 'Achat', 'Votre premier mouvement apparaîtra ici.'],
         en: ['My wallet', 'Available', 'Reserved', 'History', 'No transactions on this page.', 'Darks are internal Darkwood credits. You can check your balance here. Missions, spending and purchases are currently unavailable.', 'Previous', 'Next', 'Promotion', 'Purchase', 'Your first transaction will appear here.'],
@@ -20,7 +20,6 @@
         's0.return': ['Restitution du booster', 'Pack refund', 'Pack-Erstattung']
     } %}
     <section class="container py-4" aria-labelledby="wallet-title">
-        {% if season %}<a href="{{ path("portal_album") }}">Grimoire →</a>{% endif %}
         <h1 id="wallet-title">{{ labels[0] }}</h1>
         {% for bucket, totals in {promo: balance, paid: paid} %}
             {% if bucket == 'promo' or totals.available or totals.reserved %}

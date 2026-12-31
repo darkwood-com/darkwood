@@ -6,7 +6,7 @@ const s=JSON.parse(app.dataset.state);
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const groups=Object.groupBy(s.cards,c=>c.id);
 const variants=c=>groups[c.id],owned=c=>variants(c).filter(v=>v.acquired);
-const cards=s.cards.filter(c=>c.tier===0).map(c=>owned(c).at(-1)||c);
+const cards=s.cards.filter(c=>c.tier===0).map(c=>owned(c).reduce((best,v)=>!best||v.tier>best.tier?v:best,null)||c);
 const st=s.stats,got=s.cards.filter(c=>c.acquired),fav=got.find(c=>c.favorite),level=s.levels.filter(x=>x<=st.xp).length;
 const rarity=t(['Commune','Peu commune','Rare','Épique','Légendaire','Mythique'],['Common','Uncommon','Rare','Epic','Legendary','Mythic'],['Gewöhnlich','Ungewöhnlich','Selten','Episch','Legendär','Mythisch']);
 const tabs=t(['Profil',null,'Collection','Missions','Boutique'],['Profile',null,'Collection','Missions','Shop'],['Profil',null,'Sammlung','Missionen','Shop']);
@@ -21,7 +21,9 @@ const meter=(v,m)=>'<div class="meter" role="progressbar" aria-label="'+t('Progr
 const info=(a,b)=>'<div class="stat"><small>'+a+'</small><b>'+b+'</b></div>';
 function card(c,open=!!c.acquired,button=true){
  const tag=button?'button':'div',uri='/media/enemies/'+encodeURIComponent(c.image_name);
- return '<'+tag+' data-tier="'+c.tier+'" class="book-card '+(open?'':' lock')+'" style="--tier:'+colors[c.tier]+'" '+(button?'data-act="card" data-id="'+c.card_id+'"':'')+'><span class="flex space"><span class="rar">'+marks[c.tier]+' '+rarity[c.tier]+'</span><span class="meta">'+(c.favorite?'★ ':'')+'№ '+num(c.position)+'</span></span><span class="art">'+(s.art?'<img loading="lazy" decoding="async" alt="" src="'+uri+'">':'✦')+'</span><span class="name">'+esc(c.title)+'</span><span class="numbers"><span>♥ '+c.life+'</span><span>⚔ '+c.damagemin+'–'+c.damagemax+'</span><span>⛨ '+c.armor+'</span></span><span class="end">'+(button?owned(c).length+' / 6 · '+(open?own:locked):(open?c.xp+' XP':locked))+'</span></'+tag+'>';
+ const tier=open?' data-tier="'+c.tier+'" style="--tier:'+colors[c.tier]+'"':'';
+ const label=open?'<span class="rar">'+marks[c.tier]+' '+rarity[c.tier]+'</span>':'';
+ return '<'+tag+tier+' class="book-card'+(open?'':' lock')+'" '+(button?'data-act="card" data-id="'+c.card_id+'"':'')+'><span class="flex space">'+label+'<span class="meta">'+(c.favorite?'★ ':'')+'№ '+num(c.position)+'</span></span><span class="art">'+(s.art?'<img loading="lazy" decoding="async" alt="" src="'+uri+'">':'✦')+'</span><span class="name">'+esc(c.title)+'</span><span class="numbers"><span>♥ '+c.life+'</span><span>⚔ '+c.damagemin+'–'+c.damagemax+'</span><span>⛨ '+c.armor+'</span></span><span class="end">'+(button?owned(c).length+' / 6 · '+(open?own:locked):(open?c.xp+' XP':locked))+'</span></'+tag+'>';
 }
 function post(action,enemy,tier){
  const form=document.querySelector('#command');for(const [name,value] of Object.entries({action,enemy,tier,tab})){const el=document.createElement('input');el.name=name;el.value=value;form.append(el)}form.submit();

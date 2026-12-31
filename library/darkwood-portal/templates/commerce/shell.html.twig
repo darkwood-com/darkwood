@@ -1,6 +1,6 @@
 {% extends 'darkwood/base.html.twig' %}
 {% set isBook = app.current_route == 'portal_album' %}
-{% set isShop = not isBook %}
+{% set isShop = app.current_route == 'portal_darks' %}
 {% set commerceQuery = isBook ? {tab: app.request.query.getInt('tab')} : (isShop ? {shop: 1} : {}) %}
 {% set labels = {fr: ['Grimoire', 'Portefeuille', 'Boutique'], en: ['Grimoire', 'Wallet', 'Shop'], de: ['Grimoire', 'Guthaben', 'Shop']}[app.request.locale] %}
 {% block seo %}
@@ -9,20 +9,14 @@
 {% endblock %}
 {% block head_extra %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('album/album.css') }}?v=variants2">
+    <link rel="stylesheet" href="{{ asset('album/album.css') }}?v=collection3">
     <link rel="stylesheet" href="{{ asset('album/darks.css') }}">
 {% endblock %}
 {% block javascript %}{{ encore_entry_script_tags('app') }}{% endblock %}
 {% block content %}
 <section class="dw-economy">
 {% if app.user %}
-    <div class="economy-bar">
-    {{ include('commerce/nav.html.twig', {label: 'Darkwood', items: [
-        {label: labels[0], href: path('portal_album'), active: isBook},
-        {label: labels[1], href: path('portal_wallet'), active: false},
-        {label: labels[2], href: path('portal_darks', {shop: 1}), active: isShop}
-    ]}, with_context: false) }}
-    </div>
+    {{ include('commerce/nav.html.twig', {dropdown: false}, with_context: false) }}
     {% if isShop %}
         <h1>{{ labels[2] }}</h1>
     {% endif %}
