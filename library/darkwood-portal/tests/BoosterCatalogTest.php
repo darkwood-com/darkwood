@@ -9,6 +9,17 @@ use PHPUnit\Framework\TestCase;
 
 final class BoosterCatalogTest extends TestCase
 {
+    public function testProtectedDrawsAndPublishedOdds(): void
+    {
+        self::assertSame([2 => 140, 3 => 40, 4 => 15, 5 => 5], BoosterCatalog::weights(BoosterCatalog::WEIGHTS, true));
+        self::assertSame([5 => 5], BoosterCatalog::weights([0 => [1], 5 => [2]], true));
+        self::assertSame([1 => 250], BoosterCatalog::weights([1 => [3]], true));
+        self::assertSame([100, 100], BoosterCatalog::odds([1 => 3])[1]);
+        self::assertSame([0, 0], BoosterCatalog::odds([])[5]);
+        self::assertSame([], BoosterCatalog::weights([], false));
+        self::assertSame([[55, 0], [25, 0], [14, 70], [4, 20], [1.5, 7.5], [0.5, 2.5]], BoosterCatalog::odds());
+    }
+
     public function testQuantityDiscountsBeatAllSmallerCombinations(): void
     {
         $prices = [];

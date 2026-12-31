@@ -25,12 +25,12 @@ final class SeasonReportCommand extends Command
 WITH days AS (SELECT DISTINCT owner,played FROM album_battle),
 starts AS (SELECT owner,min(played) AS first FROM days GROUP BY owner),
 wallet AS (SELECT owner,sum(CASE WHEN destination='available' THEN units WHEN source='available' THEN -units ELSE 0 END) balance FROM darkwood_portal_credit_movement WHERE bucket='promo' GROUP BY owner),
-progress AS (SELECT owner,count(*) cards FROM album_card GROUP BY owner)
+progress AS (SELECT owner,count(*) cards FROM album_acquisition GROUP BY owner)
 SELECT
  (SELECT count(DISTINCT owner) FROM days WHERE played>=current_date-6) active_battle_7d,
  (SELECT count(DISTINCT(owner,enemy)) FROM album_battle WHERE won) first_wins,
- (SELECT count(*) FROM album_card WHERE origin='victory') combat_cards,
- (SELECT count(*) FROM album_card WHERE origin IN ('special','booster')) booster_cards,
+ (SELECT count(*) FROM album_acquisition WHERE origin='victory') combat_cards,
+ (SELECT count(*) FROM album_acquisition WHERE origin IN ('special','booster')) booster_cards,
  (SELECT count(*) FROM darks_pack WHERE price>0) bought,
  (SELECT count(*) FROM darks_pack WHERE sealed) sealed,
  (SELECT count(*) FROM darks_pack WHERE NOT sealed) opened,
@@ -40,7 +40,7 @@ SELECT
  (SELECT coalesce(sum(gain),0) FROM album_battle) distributed,
  (SELECT coalesce(sum(units),0) FROM darkwood_portal_credit_movement WHERE actor IN ('s0.pack','s0.finish')) consumed,
  (SELECT coalesce(sum(units),0) FROM darkwood_portal_credit_movement WHERE actor='s0.return') returned,
- (SELECT count(*) FROM darks_pack p LEFT JOIN darkwood_portal_credit_movement m ON m.reference=p.debit AND m.owner=p.owner AND m.actor='s0.pack' AND m.bucket='promo' AND m.operation='consume' AND m.units=p.price WHERE (p.price>0 AND m.reference IS NULL) OR (NOT sealed AND jsonb_array_length(items)<>slots)) pack_errors
+ (SELECT count(*) FROM darks_pack p LEFT JOIN darkwood_portal_credit_movement m ON m.reference=p.debit AND m.owner=p.owner AND m.actor='s0.pack' AND m.bucket='promo' AND m.operation='consume' AND m.units=p.price WHERE (p.price>0 AND m.reference IS NULL) OR (NOT sealed AND jsonb_array_length(variant_items)<>slots)) pack_errors
 SQL);
         $issues = $this->audit->inspect();
         $output->writeln(json_encode(['season' => $report, 'ledger' => $issues], JSON_THROW_ON_ERROR));

@@ -141,3 +141,21 @@ html[data-portal-palette]:not([data-portal-palette="original"]) .dw-economy a:is
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.dw-economy .variants {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+  gap:.65rem;
+  margin:1rem 0;
+}
+.dw-economy .variants [aria-pressed=true] {outline:2px solid currentColor}
+.dw-economy .book-card[data-tier] {border:2px solid color-mix(in srgb,var(--tier) 68%,var(--ink))}
+.dw-economy .book-card[data-tier="1"] {border-radius:24px 6px}
+.dw-economy .book-card[data-tier="2"] {border:4px double var(--tier)}
+.dw-economy .book-card[data-tier="3"] {box-shadow:inset 0 0 18px #a676eb66}
+.dw-economy .book-card[data-tier="4"] {border:5px ridge #dfae60}
+.dw-economy .book-card[data-tier="5"] {border:5px double #ea7376;box-shadow:inset 0 0 28px #ff654944,0 0 9px #ed9b6466}
+@media (prefers-reduced-motion:no-preference) {
+  .dw-economy dialog :is([data-tier="4"],[data-tier="5"]) .art {animation:dw-glow 3s ease-in-out alternate infinite}
+  @keyframes dw-glow {to {filter:brightness(1.13) drop-shadow(0 0 5px var(--tier))}}
+}

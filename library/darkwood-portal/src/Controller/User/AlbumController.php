@@ -36,7 +36,7 @@ final class AlbumController extends AbstractController
             $form = $request->request;
 
             try {
-                $notice = $expedition->act($user, $form->getString('action'), $form->getInt('enemy'));
+                $notice = $expedition->act($user, $form->getString('action'), $form->getInt('enemy'), $form->getInt('tier', -1));
             } catch (DomainException) {
                 $notice = ['action' => 'refused'];
             }

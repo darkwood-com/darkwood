@@ -9,7 +9,7 @@
 {% endblock %}
 {% block head_extra %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('album/album.css') }}">
+    <link rel="stylesheet" href="{{ asset('album/album.css') }}?v=variants2">
     <link rel="stylesheet" href="{{ asset('album/darks.css') }}">
 {% endblock %}
 {% block javascript %}{{ encore_entry_script_tags('app') }}{% endblock %}

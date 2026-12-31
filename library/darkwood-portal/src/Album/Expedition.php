@@ -32,11 +32,11 @@ final readonly class Expedition
     public function state(User $user): array
     {
         $id = $user->getUuid();
-        $cards = $this->db->fetchAllAssociative('SELECT e.id,e.title,e.image_name,e.life,e.armor,e.damagemin,e.damagemax,e.xp,e.gold,e.hitluck,d.position,d.tier,c.acquired,c.origin,c.favorite,
+        $cards = $this->db->fetchAllAssociative('SELECT e.id,e.title,e.image_name,e.life,e.armor,e.damagemin,e.damagemax,e.xp,e.gold,e.hitluck,d.position,r.tier,r.card_id,c.acquired,c.origin,c.favorite,
             coalesce(v.wins,0) wins FROM album_edition d JOIN darkwood_portal_game_enemy e ON e.id=d.enemy
-            LEFT JOIN album_card c ON c.owner=? AND c.edition=d.edition AND c.enemy=d.enemy
+            JOIN album_variant r USING(edition,enemy) LEFT JOIN album_acquisition c ON c.owner=? AND c.edition=d.edition AND c.enemy=d.enemy AND c.tier=r.tier
             LEFT JOIN (SELECT enemy,count(*) wins FROM album_battle WHERE owner=? AND won AND edition=1 GROUP BY enemy) v ON v.enemy=e.id
-            WHERE d.edition=1 ORDER BY d.position', [$id, $id]);
+            WHERE d.edition=1 ORDER BY d.position,r.tier', [$id, $id]);
         $date = $this->clock->now()->setTimezone(new DateTimeZone('UTC'));
         $stats = $this->db->fetchAssociative('SELECT count(*) seq, coalesce(sum(xp),0) xp, count(*) filter(where won) wins,
           count(distinct played) filter(where won AND played >= ?::date) week,
@@ -50,7 +50,7 @@ final readonly class Expedition
             'balance' => $this->ledger->total($id)];
     }
 
-    public function act(User $user, string $action, int $enemy): array
+    public function act(User $user, string $action, int $enemy, int $tier): array
     {
         $this->guard();
         if ($action !== 'favorite') {
@@ -58,18 +58,18 @@ final readonly class Expedition
         }
         $id = $user->getUuid();
 
-        return $this->db->transactional(static function (Connection $db) use ($id, $action, $enemy): array {
+        return $this->db->transactional(static function (Connection $db) use ($id, $action, $enemy, $tier): array {
             $db->executeStatement('SELECT pg_advisory_xact_lock(hashtextextended(?,0))', ['credit:' . $id]);
             if (!$db->fetchOne('SELECT 1 FROM darkwood_portal_user WHERE uuid=? AND enabled AND (is_verified OR NOT email_verification_required) FOR UPDATE', [$id])) {
                 throw new DomainException();
             }
-            $params = [$id, $enemy];
-            $row = $db->fetchAssociative('SELECT * FROM album_card WHERE owner=? AND enemy=? AND edition=1', $params);
+            $params = [$id, $enemy, $tier];
+            $row = $db->fetchAssociative('SELECT * FROM album_acquisition WHERE owner=? AND enemy=? AND edition=1 AND tier=?', $params);
             if (!$row) {
                 throw new DomainException();
             }
-            $db->executeStatement('UPDATE album_card SET favorite=false WHERE owner=? AND favorite', [$id]);
-            $db->executeStatement('UPDATE album_card SET favorite=true WHERE owner=? AND enemy=? AND edition=1', $params);
+            $db->executeStatement('UPDATE album_acquisition SET favorite=false WHERE owner=? AND favorite', [$id]);
+            $db->executeStatement('UPDATE album_acquisition SET favorite=true WHERE owner=? AND enemy=? AND edition=1 AND tier=?', $params);
 
             return ['action' => $action, 'enemy' => $enemy];
         });
@@ -109,7 +109,7 @@ final readonly class Expedition
         $id = $user->getUuid();
         $state = $this->state($user);
         $seq = $state['stats']['seq'] + 1;
-        $card = array_column($state['cards'], null, 'id')[$enemy] ?? throw new DomainException('Enemy outside edition');
+        $card = array_column($state['cards'], null, 'card_id')[$enemy * 6] ?? throw new DomainException('Enemy outside edition');
         $added = false;
         $date = $this->clock->now()->setTimezone(new DateTimeZone('UTC'));
         $day = $date->format('Y-m-d');
@@ -120,15 +120,15 @@ final readonly class Expedition
         if ($won) {
             if (!$card['wins']) {
                 if (!$card['acquired']) {
-                    $this->db->insert('album_card', ['owner' => $id, 'enemy' => $enemy, 'origin' => 'victory', 'acquired' => $day]);
+                    $this->db->insert('album_acquisition', ['owner' => $id, 'enemy' => $enemy, 'tier' => 0, 'origin' => 'victory', 'acquired' => $day]);
                     $added = true;
                     // If the whole edition was reserved, mark one slot as already delivered.
                     $missing = count(array_filter($state['cards'], static fn (array $c): bool => !$c['acquired']));
-                    $refund = $this->ledger->deliverEarly($id, $enemy, $missing);
+                    $refund = $this->ledger->deliverEarly($id, $card['card_id'], $missing);
                 }
                 $xp += 10;
                 $reasons[] = 'first_win';
-                if (count(array_filter($state['cards'], static fn (array $c): bool => !$c['wins'])) === 1) {
+                if (count(array_filter($state['cards'], static fn (array $c): bool => !$c['tier'] && !$c['wins'])) === 1) {
                     $xp += 100;
                     $reasons[] = 'complete';
                 }

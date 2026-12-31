@@ -13,7 +13,7 @@
     {% for card in opened %}
         <div class="tile" data-tier="{{ card.tier }}" style="--i:{{ loop.index }}">
             {% if season_enabled('ART') %}<img src="/media/enemies/{{ card.image_name }}" alt="">{% else %}✦ {% endif %}<b>{{ card.title }}</b>
-            <small>{{ rarity[card.tier] }} · № {{ card.position }}</small>
+            <small>{{ rarity[card.tier] }}{% if card.acquired %} · {{ ['Déjà livrée en combat', 'Already delivered in battle', 'Bereits im Kampf erhalten'][n] }}{% endif %} · № {{ card.position }}</small>
             <button type="button" class="back" hidden aria-label="{{ ['Révéler la carte', 'Reveal card', 'Karte aufdecken'][n] }} {{ loop.index }}">✦<strong>DW</strong>✦</button>
         </div>
     {% endfor %}
@@ -36,7 +36,14 @@
 <h2>Boosters · {{ balance }} ◈</h2>
 <p>{{ ['Seuls les Darks gagnés en combat sont utilisables.', 'Only Darks earned in battle qualify.', 'Nur im Kampf verdiente Darks zählen.'][n] }}</p>
 {% set names = {'Mission': ['Mission', 'Mission', 'Mission'], 'Découverte': ['Découverte', 'Discovery', 'Entdeckung'], 'Aventure': ['Aventure', 'Adventure', 'Abenteuer'], 'Bestiaire': ['Bestiaire', 'Bestiary', 'Bestiarium'], 'Épique': ['Épique', 'Epic', 'Episch'], 'Prestige': ['Prestige', 'Prestige', 'Prestige']} %}
-<p>{{ ['Une rare ou mieux par booster. Si une victoire livre une carte réservée, sa part du prix est restituée.', 'One rare or better per pack. A reserved card delivered by battle refunds its share of the price.', 'Eine seltene Karte oder besser pro Pack. Für vorab im Kampf erhaltene Karten wird der Preisanteil erstattet.'][n] }}</p>
+<p>{{ ['Une rare ou mieux si disponible. Si une victoire livre une carte réservée, sa part du prix est restituée.', 'One rare or better if available. A reserved card delivered by battle refunds its share of the price.', 'Eine seltene Karte oder besser, sofern verfügbar. Für vorab im Kampf erhaltene Karten wird der Preisanteil erstattet.'][n] }}</p>
+<p>{{ ['Tirage ordinaire / première carte garantie', 'Standard draw / first guaranteed card', 'Normaler Zug / erste garantierte Karte'][n] }}</p>
+<ul>
+{% for tier, weight in weights %}
+<li>{{ rarity[tier] }} · {{ weight[0]|number_format(2, n == 1 ? '.' : ',', '') }} % / {{ weight[1]|number_format(2, n == 1 ? '.' : ',', '') }} %</li>
+{% endfor %}
+</ul>
+<p>{{ ['Les raretés épuisées sont retirées et les poids restants recalculés à chaque tirage. Sans rare ou mieux, les cinq tirages sont ordinaires. Chaque ennemi manquant dans la rareté tirée a la même chance. Aucun doublon exact.', 'Exhausted tiers are excluded and remaining weights rescaled each draw. With no rare or better left, all five draws are standard. Each missing enemy in that tier is equally likely. No exact duplicates.', 'Leere Stufen entfallen. Gewichte werden pro Zug neu berechnet. Ohne seltene oder bessere Karten sind alle fünf Züge normal. Jeder fehlende Gegner der Stufe ist gleich wahrscheinlich. Keine exakten Duplikate.'][n] }}</p>
 <div class="season-offers">
 {% for name, o in offers %}
 <article class="panel">
@@ -48,6 +55,7 @@
 <b>{{ o.price }} ◈</b> · {{ o.unit }} ◈ / Booster
 <p>{{ ['Économie', 'Savings', 'Ersparnis'][n] }} {{ o.saving }} ◈ · {{ o.saving ? "−" : "" }}{{ o.discount|number_format(2, n == 1 ? '.' : ',', '') }} %</p>
 {% else %}<p>{{ ['Gratuit · Première victoire', 'Free · First win', 'Kostenlos · Erster Sieg'][n] }}</p>{% endif %}
+{% if balance < o.price %}<p>{{ ['Darks manquants', 'Darks needed', 'Fehlende Darks'][n] }} · {{ o.price - balance }} ◈ · <a href="{{ path('darkwood_play') }}">{{ ['Jouer', 'Play', 'Spielen'][n] }}</a></p>{% endif %}
 {% if o.available and balance >= o.price %}
 <form method="post">
 <input type="hidden" name="token" value="{{ csrf_token(key) }}">
@@ -56,7 +64,7 @@
 <p>{{ ['Solde après achat', 'Balance after purchase', 'Guthaben danach'][n] }} · {{ balance - o.price }} ◈</p>
 <button class="btn btn-primary">{{ ['Confirmer', 'Confirm', 'Bestätigen'][n] }} · {{ o.price }} ◈</button>
 </form>
-{% else %}<p>{{ (not o.capacity ? ['Pas assez de cartes ou de rares disponibles', 'Not enough cards or rares available', 'Nicht genug Karten oder seltene Karten'] : (o.price ? ['Solde insuffisant', 'Insufficient balance', 'Zu wenig Guthaben'] : ['Indisponible', 'Unavailable', 'Nicht verfügbar']))[n] }}</p>{% endif %}
+{% else %}<p>{{ (not o.capacity ? ['Pas assez de variantes disponibles', 'Not enough variants available', 'Nicht genug Varianten'] : (o.price ? ['Solde insuffisant', 'Insufficient balance', 'Zu wenig Guthaben'] : ['Indisponible', 'Unavailable', 'Nicht verfügbar']))[n] }}</p>{% endif %}
 </article>
 {% endfor %}
 </div></section>

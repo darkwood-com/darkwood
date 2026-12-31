@@ -59,7 +59,7 @@ final class DarksController extends AbstractController
             }
         }
         $response = $this->render('commerce/darks.html.twig', [
-            'page' => $common->getPage($request, 'home'), 'offers' => $offers, 'balance' => $balance,
+            'page' => $common->getPage($request, 'home'), 'weights' => BoosterCatalog::odds($booster->remaining($uid)), 'offers' => $offers, 'balance' => $balance,
             'sealed' => $booster->sealed($uid), 'notice' => $session->remove($key), 'key' => $key,
             'opened' => $request->query->has('show') ? $booster->receipt($uid, $request->query->getString('show')) : [],
         ]);

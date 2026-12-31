@@ -59,31 +59,20 @@ SQL, [$id]);
         return $this->ledger->post($id, $ref, 'grant', $gain, actor: 's0.game', reason: $reason, bucket: 'promo');
     }
 
-    public function rareReservations(string $id): int
+    public function deliverEarly(string $id, int $variant, int $missing): int
     {
-        return (int) $this->db->fetchOne('SELECT count(*) FROM darks_pack p WHERE owner=? AND sealed AND NOT EXISTS (SELECT FROM album_edition d WHERE edition=1 AND tier>=2 AND p.items @> jsonb_build_array(d.enemy))', [$id]);
-    }
-
-    public function deliverEarly(string $id, int $enemy, int $missing): int
-    {
-        $rare = (bool) $this->db->fetchOne('SELECT tier>=2 FROM album_edition WHERE edition=1 AND enemy=?', [$enemy]);
-        $short = $rare && $this->rareReservations($id) > $this->db->fetchOne('SELECT count(*) FROM album_edition d WHERE d.edition=1 AND tier>=2 AND NOT EXISTS (SELECT FROM album_card c WHERE c.owner=? AND c.edition=1 AND c.enemy=d.enemy)', [$id]);
-        if (!$short && $missing > $this->db->fetchOne('SELECT coalesce(sum(slots-jsonb_array_length(items)),0) FROM darks_pack WHERE owner=? AND sealed', [$id])) {
+        if ($missing > $this->db->fetchOne('SELECT coalesce(sum(slots-jsonb_array_length(variant_items)),0) FROM darks_pack WHERE owner=? AND sealed', [$id])) {
             return 0;
         }
         $pack = $this->db->fetchAssociative(<<<'SQL'
-WITH pending AS (
- SELECT ref,price,serial_no,jsonb_array_length(items) AS delivered,
- NOT EXISTS (SELECT FROM album_edition d WHERE edition=1 AND tier>=2 AND p.items @> jsonb_build_array(d.enemy)) AS needs_rare
- FROM darks_pack p WHERE owner=? AND sealed AND slots>jsonb_array_length(items)
-)
-SELECT * FROM pending WHERE (?=1 OR NOT needs_rare OR delivered<4)
-ORDER BY (needs_rare AND ?=1) DESC,(price=0) DESC,serial_no DESC LIMIT 1
-SQL, [$id, (int) $rare, (int) $rare]);
+SELECT ref,price,jsonb_array_length(variant_items) AS delivered
+FROM darks_pack WHERE owner=? AND sealed AND slots>jsonb_array_length(variant_items)
+ORDER BY (price=0) DESC,serial_no DESC LIMIT 1
+SQL, [$id]);
         if (!$pack) {
             throw new DomainException('Reservation mismatch');
         }
-        $this->db->executeStatement('UPDATE darks_pack SET items=items || jsonb_build_array(?::int) WHERE ref=?', [$enemy, $pack['ref']]);
+        $this->db->executeStatement('UPDATE darks_pack SET variant_items=variant_items || jsonb_build_array(?::int) WHERE ref=?', [$variant, $pack['ref']]);
         $n = (int) $pack['delivered'];
         $price = (int) $pack['price'];
         // Cumulative ceiling gives the player the fractional Dark first. Five returns exactly cancel one debit.
