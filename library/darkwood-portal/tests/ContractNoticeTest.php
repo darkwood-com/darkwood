@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use App\Entity\Article;
+use App\Entity\ArticleTranslation;
 use App\Entity\Page;
 use App\Entity\PageTranslation;
 use App\Entity\Site;
 use App\Entity\User;
+use App\Enum\ArticleType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -70,6 +73,82 @@ final class ContractNoticeTest extends WebTestCase
         $client->loginUser($users[1]);
         $client->request('GET', $url . '?download=1');
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testShopReturnUsesOwnersReceiptAndKeepsReadingContext(): void
+    {
+        if (!getenv('DARKS_HTTP_SHOP')) {
+            self::markTestSkipped('Requires isolated Portal and album fixtures, sales disabled for submission.');
+        }
+        $client = self::createClient([], ['HTTPS' => 'on', 'HTTP_HOST' => 'darkwood.localhost']);
+        $client->catchExceptions(false);
+        $em = $client->getContainer()->get(EntityManagerInterface::class);
+        $db = $em->getConnection();
+        self::assertSame('portal_notice_test', $db->fetchOne('SELECT current_database()'));
+        $this->seedPages($em);
+        $buyer = new User();
+        $buyer->setUsername('shopbuyer');
+        $buyer->setEmail('shopbuyer@example.com');
+        $buyer->setIsVerified(true);
+        $em->getRepository(User::class)->save($buyer);
+        $article = new Article();
+        $article->setType(ArticleType::Creator);
+        $article->setIsPremium(true);
+        foreach (['fr', 'en', 'de'] as $locale) {
+            $translation = new ArticleTranslation();
+            $translation->setTitle('Creator ' . $locale);
+            $translation->setSlug('creator-' . $locale);
+            $translation->setLocale($locale);
+            $translation->setPremiumContent('Test');
+            $translation->setActive(true);
+            $article->addTranslation($translation);
+            $em->persist($translation);
+        }
+        $em->persist($article);
+        $em->flush();
+        $client->loginUser($buyer);
+        $page = $client->request('GET', '/fr/darks?article=' . $article->getId());
+        self::assertResponseIsSuccessful();
+        self::assertCount(8, $page->filter('form input[name="article"]'));
+        $form = $page->filter('#topups form')->first()->form();
+        $ref = basename($form->getUri());
+        $original = $_ENV;
+
+        try {
+            $_ENV['PORTAL_DARKS_TOPUPS'] = '0';
+            $client->submit($form);
+            self::assertResponseRedirects(null, 303);
+            self::assertStringEndsWith('#topups', (string) $client->getResponse()->headers->get('Location'));
+            $client->followRedirect();
+            self::assertSelectorTextContains('#topups [role="status"]', 'Paiement indisponible');
+        } finally {
+            $_ENV = $original;
+        }
+        $uid = $buyer->getUuid();
+        $db->insert('darks_checkout', ['ref' => $ref, 'owner' => $uid, 'provider' => 'mollie', 'environment' => 'test', 'locale' => 'fr', 'version' => 'test', 'plan' => 30, 'cents' => 100, 'monthly' => 0, 'purpose' => 'creator', 'state' => 'open', 'payment' => 'tr_return']);
+        $url = '/fr/darks?shop=1&order=' . $ref;
+        $pending = $client->request('GET', $url . '&status=paid');
+        self::assertSelectorTextContains('#topups [role="status"]', 'Vérification en cours');
+        self::assertSelectorNotExists('#subscriptions [role="status"]');
+        self::assertStringEndsWith($ref, $pending->filter('#topups form')->first()->form()->getUri());
+        $db->update('darks_checkout', ['state' => 'paid'], ['ref' => $ref]);
+        $client->request('GET', $url);
+        self::assertSelectorTextContains('#topups [role="status"]', 'Vérification en cours');
+        $db->insert('darks_receipt', ['invoice' => 'mollie_tr_return', 'purchase' => $ref, 'owner' => $uid, 'provider' => 'mollie', 'plan' => 30, 'cents' => 100, 'price_id' => 'fixture', 'initial' => 30, 'remaining' => 30, 'state' => 'paid']);
+        $client->request('GET', $url);
+        self::assertSelectorTextContains('#topups [role="status"]', 'Paiement confirmé');
+        self::assertSelectorTextContains('#topups a[href*="creator-fr"]', 'Creator fr');
+        $db->insert('darks_reversal', ['invoice' => 'mollie_tr_return', 'ref' => $ref, 'refunded' => 25, 'charged_back' => 0]);
+        $client->request('GET', $url);
+        self::assertSelectorTextContains('#topups [role="status"]', 'Montant remboursé · 0,25 €');
+        self::assertSelectorTextContains('#topups [role="status"]', 'examen');
+        $db->update('darks_receipt', ['state' => 'dispute'], ['purchase' => $ref]);
+        $client->request('GET', $url);
+        self::assertSelectorTextContains('#topups [role="status"]', 'examen');
+        $db->update('darks_checkout', ['owner' => 'different'], ['ref' => $ref]);
+        $client->request('GET', $url);
+        self::assertSelectorNotExists('#topups [role="status"]');
+        self::assertSame(0, $db->fetchOne('SELECT count(*) FROM darks_read'));
     }
 
     private function seedPages(EntityManagerInterface $entityManager): void

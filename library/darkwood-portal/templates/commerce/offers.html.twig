@@ -1,9 +1,40 @@
-{% if checkoutState or app.flashes('commerce_error') %}
-<p role="status" class="alert alert-info">{{ (checkoutState in ['paid', 'active'] ? ['Paiement confirmé. Consulte ton portefeuille.', 'Payment confirmed. View your wallet.', 'Zahlung bestätigt. Zum Guthaben.'] : (checkoutState in ['open', 'new'] ? ['Vérification en cours. Actualise cette page avant toute nouvelle tentative.', 'Checking payment. Refresh before trying again.', 'Zahlung wird geprüft. Vor erneutem Versuch aktualisieren.'] : ['Opération non confirmée. Vérifie ton portefeuille.', 'Action not confirmed. Check your wallet.', 'Vorgang nicht bestätigt. Bitte Guthaben prüfen.']))[n] }}</p>
-{% endif %}
+{% set errors = app.flashes('commerce_error') %}
+{% set order = checkoutOrder|default(false) %}
 {% for section in [0, 1] %}
 <section class="panel my-4" id="{{ section ? 'subscriptions' : 'topups' }}">
     <h2>{{ headings[section][n] }}</h2>
+    {% set anchor = section ? 'subscriptions' : 'topups' %}
+    {% set returning = order and order.monthly == section %}
+    {% if returning or anchor in errors %}
+        <div class="alert alert-info text-break" role="status">
+            {% if returning %}
+                <strong>{{ order.plan }} ◈ · {{ (order.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} €</strong>
+                {% if order.refunded|default(0) %}
+                    <p>{{ ['Montant remboursé', 'Amount refunded', 'Erstatteter Betrag'][n] }} · {{ (order.refunded / 100)|number_format(2, n == 1 ? '.' : ',', '') }} €</p>
+                {% endif %}
+                {% if order.state == 'review' or order.receipt == 'dispute' or order.charged_back|default(0) or (order.refunded|default(0) and order.refunded != order.cents) %}
+                    <p>{{ ['Paiement en cours d’examen. Ne repasse pas commande.', 'Payment under review. Do not order again.', 'Zahlung wird geprüft. Bitte nicht erneut bestellen.'][n] }}</p>
+                {% elseif order.state == 'refunded' or order.receipt == 'refunded' %}
+                    <p>{{ ['Remboursement enregistré.', 'Refund recorded.', 'Erstattung erfasst.'][n] }}</p>
+                {% elseif order.receipt == 'paid' %}
+                    <p>{{ ['Paiement confirmé. Les Darks ont été crédités.', 'Payment confirmed. Darks have been credited.', 'Zahlung bestätigt. Darks wurden gutgeschrieben.'][n] }}</p>
+                {% elseif order.receipt == 'expired' %}
+                    <p>{{ ['La première période est terminée. Consulte ton portefeuille pour la suite de l’abonnement.', 'The first period has ended. Check your wallet for the current subscription status.', 'Der erste Abrechnungszeitraum ist beendet. Prüfe den aktuellen Abostatus im Wallet.'][n] }}</p>
+                {% elseif order.state in ['new', 'open', 'paid', 'active'] %}
+                    <p>{{ ['Vérification en cours. Actualise avant toute nouvelle tentative.', 'Checking payment. Refresh before trying again.', 'Zahlung wird geprüft. Vor erneutem Versuch aktualisieren.'][n] }}</p>
+                    <a href="{{ path('portal_darks', {shop: 1, order: order.ref, _fragment: anchor}) }}">{{ ['Actualiser', 'Refresh', 'Aktualisieren'][n] }}</a> ·
+                {% else %}
+                    <p>{{ ['Paiement non confirmé.', 'Payment not confirmed.', 'Zahlung nicht bestätigt.'][n] }}</p>
+                {% endif %}
+            {% else %}
+                <p>{{ ['Paiement indisponible. Vérifie ton portefeuille.', 'Payment unavailable. Check your wallet.', 'Zahlung nicht verfügbar. Bitte Guthaben prüfen.'][n] }}</p>
+            {% endif %}
+            <a href="{{ path('portal_wallet') }}">{{ ['Mon portefeuille', 'My wallet', 'Mein Wallet'][n] }}</a>
+        </div>
+    {% endif %}
+    {% if returnArticle|default(null) %}
+        <p><a class="text-break" href="{{ path('blog_article', {slug: returnArticle.slug}) }}">{{ ['Retour à l’article', 'Back to article', 'Zurück zum Artikel'][n] }} · {{ returnArticle.title }}</a></p>
+    {% endif %}
     <p>{{ section ? ['Renouvellement mensuel. Le reliquat expire à la fin de chaque période facturée, même après résiliation.', 'Monthly renewal. Unused Darks expire at the end of each billed period, including after cancellation.', 'Monatliche Verlängerung. Restguthaben verfällt am Ende jedes bezahlten Zeitraums, auch nach Kündigung.'][n] : ['Paiement unique · Darks permanents', 'One payment · permanent Darks', 'Einmalzahlung · dauerhaftes Guthaben'][n] }}</p>
     {% set active = articles and accepting and (section ? monthly : topups) %}
     {% if section and contract %}
@@ -12,7 +43,7 @@
         <a href="https://www.bonzai.pro/my-products?t=orders" rel="noopener">{{ ['Gérer mon ancien abonnement', 'Manage my previous plan', 'Bisheriges Abo verwalten'][n] }}</a>
     {% endif %}
     {% if active %}
-        <p>{{ ['Articles Creator uniquement. Paiement sécurisé par Mollie. Crédit sur ce compte après confirmation du règlement.', 'Creator articles only. Pay via Mollie. This account is credited after payment confirmation.', 'Nur Creator-Artikel. Zahlung über Mollie. Gutschrift auf diesem Konto nach Zahlungsbestätigung.'][n] }}</p>
+        <p>{{ ['Articles Creator uniquement, hors Watch et boosters. Paiement sécurisé par Mollie. Crédit sur ce compte après confirmation du règlement.', 'Creator articles only, excluding Watch and boosters. Pay via Mollie. This account is credited after payment confirmation.', 'Nur Creator-Artikel, keine Watch-Inhalte oder Booster. Zahlung über Mollie. Gutschrift auf diesem Konto nach Zahlungsbestätigung.'][n] }}</p>
         {% if section %}<p>{{ ['Un seul abonnement. Résiliation possible depuis le portefeuille avant le renouvellement.', 'One subscription at a time. Cancel in your wallet before renewal.', 'Nur ein Abo. Vor der Verlängerung im Wallet kündbar.'][n] }}</p>{% endif %}
         {% if app.environment != 'prod' %}<strong>Test Mollie</strong>{% endif %}
     {% else %}
@@ -22,12 +53,16 @@
     {% for units, plan in catalog|filter(plan => plan.monthly == section) %}
         <article class="panel">
             <h3>{{ plan.name }}</h3>
-            <strong>{{ units }} ◈ · {{ (plan.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ section ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</strong>
+            <strong>{{ units }} ◈ · {{ (plan.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ ['TTC', 'incl. tax', 'inkl. Steuern'][n] }} {{ section ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</strong>
             <p>{{ (plan.cents / units)|number_format(2, n == 1 ? '.' : ',', '') }} € / 100 ◈</p>
-            {% set resume = section and contract and contract.state in ['new', 'open'] and contract.plan == units %}
-            {% set ref = resume ? contract.ref : nonce %}
+            {% if articles and articlePrice|default(0) > 0 %}
+                <p>{{ ['Équivalent en articles Creator', 'Equivalent in Creator articles', 'Gegenwert in Creator-Artikeln'][n] }} · {{ units // articlePrice }} × {{ articlePrice }} ◈{% if units % articlePrice %} · {{ ['Reste', 'Left over', 'Rest'][n] }} {{ units % articlePrice }} ◈{% endif %}</p>
+            {% endif %}
+            {% set resume = section ? (contract and contract.state in ['new', 'open'] and contract.plan == units) : (returning and order.state in ['new', 'open'] and order.plan == units) %}
+            {% set ref = resume ? (section ? contract.ref : order.ref) : nonce %}
             {% if active and (resume or not (section and (subscriptionProvider or contract))) %}
                 <form method="post" action="{{ path('darks_checkout', {units: units, ref: ref}) }}">
+                    {% if returnArticle|default(null) %}<input type="hidden" name="article" value="{{ returnArticle.id }}">{% endif %}
                     <input type="hidden" name="token" value="{{ csrf_token('checkout.' ~ version ~ '.' ~ units ~ '.' ~ ref) }}">
                     <button class="btn btn-primary" type="submit">{{ resume ? ['Reprendre le paiement', 'Resume checkout', 'Zahlung fortsetzen'][n] : (section ? ['S’abonner avec Mollie', 'Subscribe with Mollie', 'Mit Mollie abonnieren'] : ['Payer avec Mollie', 'Pay with Mollie', 'Mit Mollie bezahlen'])[n] }}</button>
                 </form>

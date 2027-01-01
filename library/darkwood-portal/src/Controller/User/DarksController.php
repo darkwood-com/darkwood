@@ -62,14 +62,27 @@ final class DarksController extends AbstractController
                 $offers[$name] = $offer + $booster->offer($uid, $name);
             }
         }
+        $order = $db->fetchAssociative(<<<'SQL'
+SELECT c.ref,c.state,c.plan,c.cents,c.monthly,r.state AS receipt,v.refunded,v.charged_back
+FROM darks_checkout c
+LEFT JOIN darks_receipt r ON r.purchase=c.ref AND r.owner=c.owner AND r.provider=c.provider AND r.invoice=concat('mollie_',c.payment)
+LEFT JOIN LATERAL (
+    SELECT refunded,charged_back FROM darks_reversal
+    WHERE ref=c.ref AND invoice=concat('mollie_',c.payment) ORDER BY observed DESC LIMIT 1
+) v ON true
+WHERE c.ref=? AND c.owner=? AND c.provider='mollie' AND c.purpose='creator'
+SQL, [$request->query->getString('order'), $uid]);
+        $returns = $session->get('creator.returns.' . $uid, []);
+        $articleId = $returns[$request->query->getString('order')] ?? $request->query->getInt('article');
         $enabled = DarkPlans::price() > 0;
-        $articles = $enabled ? $db->fetchAllAssociative("SELECT t.title,t.slug FROM darkwood_portal_article_translation t JOIN darkwood_portal_article a ON t.article_id=a.id WHERE a.is_premium AND a.type='creator' AND t.active AND t.locale=? AND a.created<=now() AND 3=(SELECT count(distinct locale) FROM darkwood_portal_article_translation WHERE article_id=a.id AND active AND locale IN ('fr','de','en') AND length(trim(premium_content))>0) ORDER BY (a.id=?) DESC,a.created DESC LIMIT 4", [$request->getLocale(), $request->query->getInt('article')]) : [];
+        $articles = $enabled ? $db->fetchAllAssociative("SELECT a.id,t.title,t.slug FROM darkwood_portal_article_translation t JOIN darkwood_portal_article a ON t.article_id=a.id WHERE a.is_premium AND a.type='creator' AND t.active AND t.locale=? AND a.created<=now() AND 3=(SELECT count(distinct locale) FROM darkwood_portal_article_translation WHERE article_id=a.id AND active AND locale IN ('fr','de','en') AND length(trim(premium_content))>0) ORDER BY (a.id=?) DESC,a.created DESC LIMIT 4", [$request->getLocale(), $articleId]) : [];
+        $article = ($articles[0]['id'] ?? null) === $articleId ? $articles[0] : null;
         $response = $this->render('commerce/darks.html.twig', [
             'page' => $common->getPage($request, 'home'), 'weights' => BoosterCatalog::odds($booster->remaining($uid)), 'offers' => $offers, 'balance' => $balance,
             'catalog' => DarkPlans::all(), 'accepting' => $wallet->eligible() && $checkout->available(), 'contract' => $checkout->current($uid), 'nonce' => bin2hex(random_bytes(16)), 'version' => DarkPlans::VERSION, 'articles' => $articles, 'articlePrice' => DarkPlans::price(),
             'subscriptionProvider' => $db->fetchOne("SELECT provider FROM darks_receipt WHERE owner=? AND state='paid' AND ends>now() LIMIT 1", [$uid]),
             'topups' => DarkPlans::enabled('TOPUPS'), 'monthly' => DarkPlans::enabled('MONTHLY'),
-            'checkoutState' => $db->fetchOne('SELECT state FROM darks_checkout WHERE ref=? AND owner=?', [$request->query->getString('order'), $uid]),
+            'checkoutOrder' => $order, 'returnArticle' => $article,
             'sealed' => $booster->sealed($uid), 'notice' => $session->remove($key), 'key' => $key,
             'opened' => $request->query->has('show') ? $booster->receipt($uid, $request->query->getString('show')) : [],
         ]);

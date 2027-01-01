@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 
+use function array_slice;
+
 #[Route(requirements: ['ref' => '[a-f0-9]{32}', '_locale' => 'fr|de|en'], host: '%darkwood_host%', methods: ['POST'])]
 final class CheckoutController extends AbstractController
 {
@@ -28,13 +30,24 @@ final class CheckoutController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
+        $article = $request->request->getInt('article');
+        if ($article > 0) {
+            // Keep the reading context in this session. Never send it to the payment provider.
+            $session = $request->getSession();
+            $key = 'creator.returns.' . $user->getUuid();
+            $returns = $session->get($key, []);
+            $returns[$ref] ??= $article;
+            $session->set($key, array_slice($returns, -12, null, true));
+        }
+
         try {
             return $this->redirect($checkout->start($user->getUuid(), $ref, $units, $request->getLocale()), 303);
         } catch (DomainException|ExceptionInterface) {
-            $this->addFlash('commerce_error', 'unavailable');
+            $section = (DarkPlans::all()[$units]['monthly'] ?? false) ? 'subscriptions' : 'topups';
+            $this->addFlash('commerce_error', $section);
         }
 
-        return $this->redirectToRoute('portal_darks', ['shop' => 1, '_fragment' => 'subscriptions'], 303);
+        return $this->redirectToRoute('portal_darks', ['shop' => 1, 'order' => $ref, '_fragment' => $section], 303);
     }
 
     #[Route('/webhooks/mollie/{ref}', name: 'mollie_webhook')]

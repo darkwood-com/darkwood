@@ -108,9 +108,16 @@ final class MollieCheckoutTest extends TestCase
         $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
         $twig->addFunction(new TwigFunction('csrf_token', static fn (): string => 'token'));
         $context = [
-            'app' => ['environment' => 'prod'], 'checkoutState' => 'canceled',
+            'app' => new class {
+                public string $environment = 'prod';
+
+                public function flashes(string $key): array
+                {
+                    return [];
+                }
+            },
             'headings' => [['FR', 'EN', 'DE'], ['FR', 'EN', 'DE']],
-            'articles' => true, 'accepting' => true, 'monthly' => true, 'topups' => true,
+            'articles' => true, 'articlePrice' => 30, 'accepting' => true, 'monthly' => true, 'topups' => true,
             'catalog' => DarkPlans::all(), 'version' => DarkPlans::VERSION, 'nonce' => 'example',
         ];
         foreach (['Renouvellement arrêté', 'Renewal stopped', 'Verlängerung beendet'] as $n => $label) {
@@ -125,6 +132,20 @@ final class MollieCheckoutTest extends TestCase
             self::assertStringContainsString('bonzai.pro', $legacy);
             $expired = $twig->render('commerce/offers.html.twig', ['n' => $n, 'contract' => [], 'subscriptionProvider' => false] + $context);
             self::assertSame(8, substr_count($expired, '/darks_checkout'));
+            self::assertStringContainsString('26 ◈', $expired);
+            foreach (DarkPlans::all() as $units => $plan) {
+                $order = ['plan' => $units, 'monthly' => (int) $plan['monthly'], 'cents' => $plan['cents'], 'state' => 'paid', 'receipt' => null, 'ref' => 'pending'];
+                $args = ['n' => $n, 'contract' => [], 'subscriptionProvider' => false] + $context;
+                $pending = $twig->render('commerce/offers.html.twig', ['checkoutOrder' => $order] + $args);
+                $confirmed = ['Paiement confirmé.', 'Payment confirmed.', 'Zahlung bestätigt.'][$n];
+                self::assertStringNotContainsString($confirmed, $pending);
+                $order['receipt'] = 'paid';
+                $success = $twig->render('commerce/offers.html.twig', ['checkoutOrder' => $order] + $args);
+                self::assertSame(1, substr_count($success, $confirmed));
+                self::assertStringContainsString($confirmed, explode('</section>', $success)[(int) $plan['monthly']]);
+                $order['receipt'] = 'refunded';
+                self::assertStringNotContainsString($confirmed, $twig->render('commerce/offers.html.twig', ['checkoutOrder' => $order] + $args));
+            }
         }
     }
 
