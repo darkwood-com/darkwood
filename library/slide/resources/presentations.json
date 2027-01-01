@@ -488,5 +488,10 @@
         "id": "01a35910-3100-7111-b501-127abca31005",
         "source_slug": "closing-signal",
         "title": "Closing Signal"
+    },
+    {
+        "id": "01a36910-0100-7111-b501-127abca01005",
+        "source_slug": "inside-the-ring",
+        "title": "Inside the Ring"
     }
 ]

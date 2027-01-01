@@ -21186,6 +21186,74 @@
                     }
                 }
             ]
+        },
+        "inside-the-ring": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "inside-the-ring-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Inside the Ring"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2027-01-01"
+                        ]
+                    }
+                },
+                {
+                    "id": "inside-the-ring-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "A point two units from the center of a circle with radius five has a signed distance of minus three.",
+                            "Start inside"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "inside-the-ring-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "At (3, 4) the distance to the center is five. The offset is zero.",
+                            "Reach the rim"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "inside-the-ring-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Accept magnitudes up to a quarter unit. A point at 5.25 passes but 5.30 misses.",
+                            "Choose a tolerance"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
