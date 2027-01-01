@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\EventSubscriber\EmailLoginProofListener;
+use App\Security\CheckoutReturn;
 use App\Security\OidcLoginThemeResolver;
 use App\Security\WebAuthenticationHostResolver;
 use App\Service\PortalLocale;
@@ -51,10 +52,12 @@ class SecurityController extends AbstractController
             }
         }
 
+        $checkoutLogin = $request->getHost() === $this->parameterBag->get('darkwood_host')
+            && $request->hasPreviousSession() && CheckoutReturn::prepareLogin($request);
         if (($user = $this->getUser()) instanceof UserInterface) {
             $session = $request->getSession();
             $targetPath = $session->get('_security.main.target_path');
-            if (is_string($targetPath) && '' !== $targetPath) {
+            if (is_string($targetPath) && '' !== $targetPath && (!$checkoutLogin || $this->isGranted('IS_AUTHENTICATED_FULLY'))) {
                 $session->remove('_security.main.target_path');
 
                 return new RedirectResponse($this->authenticationHostResolver->mirrorAuthenticationUri($targetPath));

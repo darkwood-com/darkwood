@@ -13,19 +13,48 @@ use App\Commerce\MollieCheckout;
 use App\Commerce\WalletAccess;
 use App\Controller\CommonController;
 use App\Entity\User;
+use App\Security\CheckoutReturn;
 use Doctrine\DBAL\Connection;
 use DomainException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class DarksController extends AbstractController
 {
+    #[Route('/{_locale}/darks/return', name: 'darks_return', requirements: ['_locale' => 'fr|de|en'], host: '%darkwood_host%', methods: ['GET'])]
+    public function resume(Request $request, WalletAccess $wallet, Connection $db): RedirectResponse
+    {
+        $user = $this->getUser();
+        if (!$user instanceof User || !$wallet->eligible()) {
+            throw $this->createNotFoundException();
+        }
+        $ref = CheckoutReturn::consume($request);
+        $monthly = $ref ? $db->fetchOne("SELECT monthly FROM darks_checkout WHERE ref=? AND owner=? AND provider='mollie' AND purpose='creator'", [$ref, $user->getUuid()]) : false;
+        $params = ['shop' => 1];
+        if (false !== $monthly) {
+            $params['order'] = $ref;
+            $params['_fragment'] = $monthly ? 'subscriptions' : 'topups';
+        }
+        $response = $this->redirectToRoute('portal_darks', $params, 303);
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
+    }
+
     #[Route('/{_locale}/darks', name: 'portal_darks', requirements: ['_locale' => 'fr|de|en'], host: '%darkwood_host%', methods: ['GET', 'POST'])]
     public function shop(Request $request, CommonController $common, Season $season, GameCredits $credits, Booster $booster, Connection $db, MollieCheckout $checkout, WalletAccess $wallet): Response
     {
         $user = $this->getUser();
+        if (!$this->isGranted('IS_AUTHENTICATED_FULLY') && CheckoutReturn::remember($request)) {
+            $response = $this->redirectToRoute('security_login', ['_locale' => $request->getLocale()]);
+            $response->headers->set('Cache-Control', 'private, no-store');
+            $response->headers->set('Referrer-Policy', 'no-referrer');
+
+            return $response;
+        }
         if (!$user instanceof User || (!$season->enabled('BOOK') && !$season->enabled('FREE') && !$season->enabled('PACKS'))) {
             throw $this->createNotFoundException();
         }

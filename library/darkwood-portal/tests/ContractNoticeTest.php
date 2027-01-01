@@ -13,6 +13,8 @@ use App\Entity\User;
 use App\Enum\ArticleType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Mime\Email;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class ContractNoticeTest extends WebTestCase
 {
@@ -151,6 +153,68 @@ final class ContractNoticeTest extends WebTestCase
         self::assertSame(0, $db->fetchOne('SELECT count(*) FROM darks_read'));
     }
 
+    public function testCheckoutReturnAfterLogin(): void
+    {
+        if (!getenv('DARKS_HTTP_SHOP')) {
+            self::markTestSkipped('Requires isolated Portal and album fixtures.');
+        }
+        $client = self::createClient([], ['HTTPS' => 'on', 'HTTP_HOST' => 'darkwood.localhost', 'REMOTE_ADDR' => '2001:db8::' . bin2hex(random_bytes(2))]);
+        $em = $client->getContainer()->get(EntityManagerInterface::class);
+        $db = $em->getConnection();
+        self::assertSame('portal_notice_test', $db->fetchOne('SELECT current_database()'));
+        $this->seedPages($em);
+        $password = bin2hex(random_bytes(16));
+        $user = new User();
+        $user->setUsername('resumebuyer');
+        $user->setEmail('resumebuyer@example.com');
+        $user->setIsVerified(true);
+        $user->setPassword($client->getContainer()->get(UserPasswordHasherInterface::class)->hashPassword($user, $password));
+        $em->getRepository(User::class)->save($user);
+        $ref = bin2hex(random_bytes(16));
+        $db->insert('darks_checkout', ['ref' => $ref, 'owner' => $user->getUuid(), 'provider' => 'mollie', 'environment' => 'test', 'locale' => 'fr', 'version' => 'test', 'plan' => 150, 'cents' => 399, 'monthly' => 1, 'purpose' => 'creator', 'state' => 'active', 'payment' => 'tr_login']);
+        $db->insert('darks_receipt', ['invoice' => 'mollie_tr_login', 'purchase' => $ref, 'owner' => $user->getUuid(), 'provider' => 'mollie', 'plan' => 150, 'cents' => 399, 'price_id' => 'fixture', 'initial' => 150, 'remaining' => 150, 'state' => 'paid']);
+        $client->request('GET', '/fr/darks?order=bad&shop=1');
+        self::assertResponseStatusCodeSame(404);
+        $client->request('GET', '/fr/darks?shop=1&order=' . $ref . '&return_to=https://example.com');
+        self::assertResponseRedirects('/fr/login');
+        self::assertResponseHeaderSame('Referrer-Policy', 'no-referrer');
+        $page = $client->followRedirect();
+        $client->submit($page->filter('#login_form')->form(['username' => $user->getEmail(), 'password' => $password]));
+        self::assertResponseRedirects('/fr/darks/return');
+        $client->followRedirect();
+        self::assertResponseRedirects('/fr/darks?shop=1&order=' . $ref . '#subscriptions', 303);
+        $client->followRedirect();
+        self::assertSelectorTextContains('#subscriptions .alert', 'Paiement confirmé');
+        $client->request('GET', '/fr/darks/return');
+        self::assertResponseRedirects('/fr/darks?shop=1', 303);
+        $client->restart();
+        $db->update('darks_checkout', ['owner' => 'different'], ['ref' => $ref]);
+        $client->request('GET', '/fr/darks?shop=1&order=' . $ref);
+        $page = $client->followRedirect();
+        $client->submit($page->filter('#login_form')->form(['username' => $user->getEmail(), 'password' => $password]));
+        $client->followRedirect();
+        self::assertResponseRedirects('/fr/darks?shop=1', 303);
+        $client->restart();
+        $db->update('darks_checkout', ['owner' => $user->getUuid(), 'monthly' => 0, 'state' => 'paid'], ['ref' => $ref]);
+        $client->request('GET', '/fr/darks?shop=1&order=' . $ref);
+        $page = $client->followRedirect();
+        $client->submit($page->filter('#email_login_request')->form(['email' => $user->getEmail()]));
+        self::assertEmailCount(1);
+        $message = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $message);
+        self::assertSame(1, preg_match('~https://darkwood.localhost/fr/login/email/confirm#([^\s]+)~', $message->getTextBody() ?? '', $match));
+        parse_str($match[1], $fields);
+        $page = $client->request('GET', '/fr/login/email/confirm');
+        $client->submit($page->filter('#email-login-confirm')->form(), $fields);
+        self::assertResponseRedirects();
+        $client->followRedirect();
+        self::assertResponseRedirects('/fr/darks/return');
+        $client->followRedirect();
+        self::assertResponseRedirects('/fr/darks?shop=1&order=' . $ref . '#topups', 303);
+        $client->followRedirect();
+        self::assertSelectorTextContains('#topups .alert', 'Paiement confirmé');
+    }
+
     private function seedPages(EntityManagerInterface $entityManager): void
     {
         $sites = $entityManager->getRepository(Site::class);
@@ -165,7 +229,7 @@ final class ContractNoticeTest extends WebTestCase
             $entityManager->persist($site);
         }
 
-        foreach (['home'] as $reference) {
+        foreach (['home', 'login'] as $reference) {
             if (null !== $entityManager->getRepository(Page::class)->findOneBy(['ref' => $reference, 'site' => $site])) {
                 continue;
             }
