@@ -36,7 +36,21 @@ final readonly class MollieCheckout
 
     public function current(string $uid): array
     {
-        return $this->db->fetchAssociative("SELECT ref,state,plan,deadline,subscription FROM darks_checkout WHERE owner=? AND provider='mollie' AND monthly=1 AND (state<>'new' OR created>=now()-interval '45 minutes') AND state IN ('new','open','active','review')", [$uid]) ?: [];
+        return $this->db->fetchAssociative(<<<'SQL'
+SELECT c.ref,c.state,c.plan,c.deadline,c.subscription
+FROM darks_checkout c
+WHERE c.owner=? AND c.provider='mollie' AND c.monthly=1
+AND (
+    c.state IN ('open','active','review')
+    OR (c.state='new' AND c.created>=now()-interval '45 minutes')
+    OR (c.state='canceled' AND EXISTS (
+        SELECT 1 FROM darks_receipt r WHERE r.purchase=c.ref AND r.owner=c.owner
+        AND r.provider=c.provider AND r.state='paid' AND r.ends>now()
+    ))
+)
+ORDER BY (c.state='canceled'), c.created DESC
+LIMIT 1
+SQL, [$uid]) ?: [];
     }
 
     public function start(string $uid, string $ref, int $units, string $locale): string

@@ -21,6 +21,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 use function strlen;
 
@@ -70,6 +73,32 @@ final class MollieCheckoutTest extends TestCase
             }
         } finally {
             $_ENV = $env;
+        }
+    }
+
+    public function testPaidPeriodAfterCancellationInShop(): void
+    {
+        $twig = new Environment(new FilesystemLoader(__DIR__ . '/../templates'), ['strict_variables' => true]);
+        $twig->addFunction(new TwigFunction('path', static fn (string $route): string => '/' . $route));
+        $twig->addFunction(new TwigFunction('csrf_token', static fn (): string => 'token'));
+        $context = [
+            'app' => ['environment' => 'prod'], 'checkoutState' => 'canceled',
+            'headings' => [['FR', 'EN', 'DE'], ['FR', 'EN', 'DE']],
+            'articles' => true, 'accepting' => true, 'monthly' => true, 'topups' => true,
+            'catalog' => DarkPlans::all(), 'version' => DarkPlans::VERSION, 'nonce' => 'example',
+        ];
+        foreach (['Renouvellement arrêté', 'Renewal stopped', 'Verlängerung beendet'] as $n => $label) {
+            $contract = ['state' => 'canceled', 'subscription' => 'sub_demo', 'plan' => 150, 'deadline' => '2027-01-31T00:00:00Z'];
+            $html = $twig->render('commerce/offers.html.twig', ['n' => $n, 'contract' => $contract, 'subscriptionProvider' => 'mollie'] + $context);
+            self::assertStringContainsString($label, $html);
+            self::assertStringContainsString('2027-01-31 00:00 UTC', $html);
+            self::assertStringNotContainsString('bonzai.pro', $html);
+            self::assertStringNotContainsString('darks_cancel', $html);
+            self::assertSame(5, substr_count($html, '/darks_checkout'));
+            $legacy = $twig->render('commerce/offers.html.twig', ['n' => $n, 'contract' => [], 'subscriptionProvider' => 'bonzai'] + $context);
+            self::assertStringContainsString('bonzai.pro', $legacy);
+            $expired = $twig->render('commerce/offers.html.twig', ['n' => $n, 'contract' => [], 'subscriptionProvider' => false] + $context);
+            self::assertSame(8, substr_count($expired, '/darks_checkout'));
         }
     }
 
@@ -195,7 +224,30 @@ final class MollieCheckoutTest extends TestCase
                         $payment['status'] = 'paid';
                         $checkout->sync($ref, 'tr_next');
                         $checkout->sync($ref, 'tr_next');
+                        $active = $checkout->current($uid);
+                        self::assertSame('active', $active['state']);
                         $checkout->cancel($uid, $ref);
+                        $canceled = $checkout->current($uid);
+                        self::assertSame('canceled', $canceled['state']);
+                        self::assertSame($active['deadline'], $canceled['deadline']);
+                        self::assertSame($units, $canceled['plan']);
+
+                        try {
+                            $checkout->start($uid, bin2hex(random_bytes(16)), $units, 'fr');
+                            self::fail('Overlapping subscription accepted');
+                        } catch (DomainException $e) {
+                            self::assertSame('Already subscribed', $e->getMessage());
+                        }
+                        $db->beginTransaction();
+
+                        try {
+                            $db->executeStatement("UPDATE darks_receipt SET ends=now()-interval '1 second' WHERE owner=? AND state='paid'", [$uid]);
+                            self::assertSame([], $checkout->current($uid));
+                            $payments->expire($uid);
+                            self::assertSame(0, $ledger->balance($uid)['available']);
+                        } finally {
+                            $db->rollBack();
+                        }
                         self::assertSame('canceled', $contract['status']);
                         self::assertSame($units, $ledger->balance($uid)['available']);
                     }
@@ -203,6 +255,7 @@ final class MollieCheckoutTest extends TestCase
                     $checkout->sync($ref, $payment['id']);
                     $checkout->sync($ref, $payment['id']);
                     self::assertSame(0, $ledger->balance($uid)['available']);
+                    self::assertSame([], $checkout->current($uid));
                 } finally {
                     $db->rollBack();
                 }

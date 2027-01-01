@@ -1,5 +1,19 @@
-<p>Mollie · {{ catalog[contract.plan].name|default(contract.plan) }} · {{ contract.state }}
-{% if contract.deadline %} · {{ ['Prochaine échéance', 'Next billing date', 'Nächste Abrechnung'][n] }} {{ contract.deadline|date('Y-m-d', 'UTC') }} UTC{% endif %}</p>
+{% set states = {
+    new: ['En préparation', 'Preparing checkout', 'Wird vorbereitet'],
+    open: ['Paiement en attente', 'Awaiting payment', 'Zahlung ausstehend'],
+    active: ['Abonnement actif', 'Active subscription', 'Aktives Abo'],
+    review: ['En cours de vérification', 'Under review', 'Wird geprüft'],
+    canceled: ['Renouvellement arrêté', 'Renewal stopped', 'Verlängerung beendet'],
+} %}
+<p role="status">Mollie · {{ catalog[contract.plan].name|default(contract.plan) }} · {{ states[contract.state][n]|default(contract.state) }}
+{% if contract.deadline %}
+    {% if contract.state == 'canceled' %}
+        · {{ ['Darks mensuels restants utilisables jusqu’au', 'Access to unused monthly credits ends on', 'Ungenutztes Monatsguthaben verfällt am'][n] }}
+    {% else %}
+        · {{ ['Prochaine échéance', 'Next billing date', 'Nächste Abrechnung'][n] }}
+    {% endif %}
+    {{ contract.deadline|date('Y-m-d H:i T', 'UTC') }}
+{% endif %}</p>
 {% if contract.subscription and contract.state in ['active', 'review'] %}
 <form method="post" action="{{ path('darks_cancel', {ref: contract.ref}) }}">
     <input type="hidden" name="token" value="{{ csrf_token('cancel.' ~ contract.ref) }}">
