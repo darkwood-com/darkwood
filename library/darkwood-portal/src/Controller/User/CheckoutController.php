@@ -49,6 +49,11 @@ final class CheckoutController extends AbstractController
             return new Response('', 400);
         }
 
+        // Pause delivery independently of new sales. Keep pending webhooks retryable.
+        if (!DarkPlans::enabled('AUTOMATIC')) {
+            return new Response('', 503);
+        }
+
         try {
             $checkout->sync($ref, $id);
         } catch (DomainException|ExceptionInterface) {

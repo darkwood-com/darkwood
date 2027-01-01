@@ -11,6 +11,7 @@ use App\Commerce\DarkPlans;
 use App\Commerce\MollieApi;
 use App\Commerce\MollieCheckout;
 use App\Commerce\Payments;
+use App\Controller\User\CheckoutController;
 use DateTimeImmutable;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Tools\DsnParser;
@@ -19,6 +20,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
+use Symfony\Component\HttpFoundation\Request;
 
 use function strlen;
 
@@ -43,6 +45,32 @@ final class MollieCheckoutTest extends TestCase
         }
         $this->expectException(DomainException::class);
         MollieApi::checkout(['_links' => ['checkout' => ['href' => 'https://www.mollie.com.example.org/']]]);
+    }
+
+    public function testLiveSalesRequireApprovalAndDelivery(): void
+    {
+        $env = $_ENV;
+        $db = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $ledger = new CreditLedger($db);
+        $game = new GameCredits($db, $ledger);
+        $api = new MollieApi(new MockHttpClient(), 'prod', 'live_' . str_repeat('x', 30));
+        $checkout = new MollieCheckout($db, $game, new Payments($db, $game, $ledger), $api, 'https://darkwood.test');
+
+        try {
+            $_ENV['PORTAL_DARKS_ARTICLE_PRICE'] = '30';
+            $flags = ['ARTICLES', 'MOLLIE', 'MOLLIE_APPROVED', 'AUTOMATIC'];
+            foreach ($flags as $flag) {
+                $_ENV['PORTAL_DARKS_' . $flag] = '1';
+            }
+            self::assertTrue($checkout->available());
+            foreach ($flags as $flag) {
+                $_ENV['PORTAL_DARKS_' . $flag] = '0';
+                self::assertFalse($checkout->available(), $flag);
+                $_ENV['PORTAL_DARKS_' . $flag] = '1';
+            }
+        } finally {
+            $_ENV = $env;
+        }
     }
 
     public function testPostgresCheckout(): void
@@ -112,6 +140,13 @@ final class MollieCheckoutTest extends TestCase
                         return new JsonMockResponse($contract);
                     });
                     $checkout = new MollieCheckout($db, $game, $payments, new MollieApi($client, 'test', 'test_' . str_repeat('x', 30)), 'https://darkwood.test');
+                    $controller = new CheckoutController();
+                    $notification = Request::create('/webhooks/mollie/' . $ref, 'POST', ['id' => 'tr_demo']);
+                    $_ENV['PORTAL_DARKS_AUTOMATIC'] = '0';
+                    self::assertFalse($checkout->available());
+                    self::assertSame(503, $controller->notify($notification, $checkout, $ref)->getStatusCode());
+                    self::assertSame(400, $controller->notify(new Request(), $checkout, $ref)->getStatusCode());
+                    $_ENV['PORTAL_DARKS_AUTOMATIC'] = '1';
                     $url1 = $checkout->start($uid, $ref, $units, 'fr');
                     self::assertSame($url1, $checkout->start($uid, $ref, $units, 'fr'));
                     self::assertSame(1, $created);
@@ -130,8 +165,20 @@ final class MollieCheckoutTest extends TestCase
                         self::assertSame(0, $ledger->balance($uid)['available']);
                         $db->executeStatement("UPDATE darks_checkout SET attempted=now()-interval '2 hours' WHERE ref=?", [$ref]);
                     }
-                    $checkout->sync($ref, 'tr_demo');
-                    $checkout->sync($ref, 'tr_demo');
+                    $_ENV['PORTAL_DARKS_AUTOMATIC'] = '0';
+                    self::assertSame(503, $controller->notify($notification, $checkout, $ref)->getStatusCode());
+                    self::assertSame(0, $ledger->balance($uid)['available']);
+                    // A manual reconciliation remains possible during a webhook outage.
+                    if ($units === 30) {
+                        $checkout->sync($ref, 'tr_demo');
+                        self::assertSame($units, $ledger->balance($uid)['available']);
+                    }
+                    $_ENV['PORTAL_DARKS_AUTOMATIC'] = '1';
+                    $_ENV['PORTAL_DARKS_MOLLIE'] = '0';
+                    self::assertFalse($checkout->available());
+                    self::assertSame(200, $controller->notify($notification, $checkout, $ref)->getStatusCode());
+                    self::assertSame(200, $controller->notify(clone $notification, $checkout, $ref)->getStatusCode());
+                    $_ENV['PORTAL_DARKS_MOLLIE'] = '1';
                     self::assertSame($units, $ledger->balance($uid)['available']);
                     self::assertSame($units, $rights->summary($uid)['total']);
                     self::assertSame(0, $game->total($uid));

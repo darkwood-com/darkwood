@@ -28,7 +28,7 @@ final readonly class MollieCheckout
 
     public function available(): bool
     {
-        return $this->api->mode() !== null && DarkPlans::enabled('MOLLIE')
+        return $this->api->mode() !== null && DarkPlans::enabled('MOLLIE') && DarkPlans::enabled('AUTOMATIC')
             && ($this->api->mode() === 'test' || DarkPlans::enabled('MOLLIE_APPROVED'))
             && 1 === preg_match('~^https://[a-z0-9.-]+$~D', (string) $this->origin)
             && DarkPlans::price() > 0;
