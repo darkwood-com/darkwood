@@ -24,9 +24,12 @@ final class ContractNoticeTest extends WebTestCase
         self::assertSame('portal_notice_test', $db->fetchOne('SELECT current_database()'));
         $this->seedPages($em);
         $users = [];
-        foreach (['buyer', 'other'] as $label) {
+        foreach (['buyer', 'other', 'admin'] as $label) {
             $user = new User();
             $user->setUsername($label);
+            if ($label === 'admin') {
+                $user->setRoles(['ROLE_SUPER_ADMIN']);
+            }
             $user->setEmail($label . '@example.com');
             $user->setIsVerified(true);
             $em->getRepository(User::class)->save($user);
@@ -36,6 +39,17 @@ final class ContractNoticeTest extends WebTestCase
         $owner = $users[0]->getUuid();
         $db->insert('darks_checkout', ['ref' => $ref, 'owner' => $owner, 'provider' => 'mollie', 'environment' => 'test', 'locale' => 'fr', 'version' => 'test', 'plan' => 30, 'cents' => 100, 'monthly' => 0, 'purpose' => 'creator']);
         $db->insert('darks_receipt', ['invoice' => 'fixture', 'purchase' => $ref, 'owner' => $owner, 'provider' => 'mollie', 'plan' => 30, 'cents' => 100, 'price_id' => 'fixture', 'initial' => 30, 'remaining' => 30, 'state' => 'paid']);
+        $db->insert('darks_reversal', ['invoice' => 'fixture', 'ref' => $ref, 'refunded' => 25, 'charged_back' => 0]);
+        $client->loginUser($users[0]);
+        $client->request('GET', '/admin/darks');
+        self::assertResponseStatusCodeSame(403);
+        $client->loginUser($users[2]);
+        $desk = $client->request('GET', '/admin/darks');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('À examiner', $desk->text());
+        self::assertStringContainsString('Remboursé 25', $desk->text());
+        self::assertStringContainsString('Restants 30', $desk->text());
+
         $url = '/fr/darks/notice/withdraw/' . $ref;
         $client->loginUser($users[0]);
         $page = $client->request('GET', $url);

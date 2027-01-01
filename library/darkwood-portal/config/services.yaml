@@ -7,6 +7,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
+    # Legacy order verification rejects empty credentials. Other providers can run independently.
+    env(BONZAI_PRODUCT_ID): ''
+    env(BONZAI_API_TOKEN): ''
     env(DARKWOOD_MCP_ENABLED): '1'
     heroclip_oauth_resource_default: 'https://heroclip.darkwood.com'
     heroclip_oauth_client_default: 'heroclip-chatgpt'
