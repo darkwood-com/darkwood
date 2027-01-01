@@ -50,6 +50,20 @@
         {% if contract %}{% include 'commerce/contract.html.twig' %}{% endif %}
         <p>{{ ['Réservés', 'Reserved', 'Reserviert'][n] }} · {{ balance.reserved + paid.reserved }} ◈</p>
         {% if is_granted('ROLE_SUPER_ADMIN') %}<a href="{{ path('darks_admin') }}">Commerce · Administration ({{ pending }})</a>{% endif %}
+        {% if purchases %}
+            <h2>{{ ['Mes contrats et rétractations', 'My orders and withdrawals', 'Meine Verträge und Widerrufe'][n] }}</h2>
+            {% for purchase in purchases %}
+                <article class="panel text-break">
+                    <p>{{ purchase.created|date('Y-m-d H:i T', 'UTC') }} · {{ purchase.plan }} Darks · {{ (purchase.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € · {{ purchase.ref }}</p>
+                    {% if purchase.stopped %}
+                        <p><a href="{{ path('darks_notice', {kind: 'cancel', ref: purchase.ref}) }}">{{ ['Accusé de résiliation', 'Cancellation receipt', 'Kündigungsbeleg'][n] }}</a></p>
+                    {% endif %}
+                    {% if purchase.purchased or purchase.withdrawn %}
+                        <a href="{{ path('darks_notice', {kind: 'withdraw', ref: purchase.ref}) }}">{{ (purchase.withdrawn ? ['Accusé de rétractation', 'Withdrawal receipt', 'Widerrufsbeleg'] : ['Se rétracter du contrat', 'Withdraw from contract', 'Vertrag widerrufen'])[n] }}</a>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        {% endif %}
         <h2 class="mt-4">{{ labels[3] }}</h2>
         {% for row in rows %}
             <div class="d-flex flex-wrap justify-content-between gap-2 border-bottom py-2">

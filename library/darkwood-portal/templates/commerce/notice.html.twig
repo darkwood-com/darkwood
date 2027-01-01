@@ -1,0 +1,39 @@
+{% extends 'commerce/shell.html.twig' %}
+{% block economy %}
+    {% set cancel = kind == 'cancel' %}
+    <section class="panel text-break">
+        <h1>{{ (cancel ? ['Résilier mon abonnement', 'Cancel my subscription', 'Abo kündigen'] : ['Se rétracter du contrat', 'Withdraw from contract', 'Vertrag widerrufen'])[n] }}</h1>
+        <p>Mollie · {{ order.ref }} · {{ order.created|date('Y-m-d H:i T', 'UTC') }}</p>
+        <p>{{ order.plan }} Darks · {{ (order.cents / 100)|number_format(2, n == 1 ? '.' : ',', '') }} € {{ order.monthly ? ['/ mois', '/ month', '/ Monat'][n] : '' }}</p>
+        {% if order.received %}
+            <p role="status">{{ ['Déclaration enregistrée', 'Declaration recorded', 'Erklärung erfasst'][n] }}</p>
+            <p>{{ order.body|nl2br }}</p>
+            {% if cancel and not order.confirmed %}
+                <p role="alert">{{ ['Confirmation de Mollie en attente. La résiliation reste à vérifier.', 'Waiting for Mollie to confirm cancellation.', 'Kündigungsbestätigung von Mollie steht noch aus.'][n] }}</p>
+            {% endif %}
+            <p><a download href="{{ path('darks_notice', {ref: order.ref, kind: kind, download: 1}) }}">{{ ['Télécharger mon accusé de réception', 'Download acknowledgement', 'Empfangsbestätigung herunterladen'][n] }}</a></p>
+        {% else %}
+            {% if cancel %}
+                <p>{{ ['Le renouvellement sera arrêté. Vos Darks mensuels restent utilisables jusqu’à la fin de la période payée.', 'Renewal will stop. Monthly Darks remain available until the end of the paid period.', 'Die Verlängerung endet. Monatliche Darks bleiben bis zum Ende des bezahlten Zeitraums verfügbar.'][n] }}
+                    {% if order.deadline %} · {{ order.deadline|date('Y-m-d H:i T', 'UTC') }}{% endif %}
+                </p>
+            {% else %}
+                <p>{{ ['Je me rétracte du contrat indiqué ci-dessus. Ma demande de remboursement sera examinée séparément.', 'I withdraw from the contract above. My refund request will be reviewed separately.', 'Ich widerrufe den oben genannten Vertrag. Die Erstattung wird gesondert geprüft.'][n] }}</p>
+            {% endif %}
+            <p>{{ ['Accusé de réception téléchargeable dans le portefeuille', 'Downloadable acknowledgement in the wallet', 'Empfangsbestätigung als Download im Wallet'][n] }}{% if email %} · {{ email }}{% endif %}</p>
+            <form method="post">
+                <input type="hidden" name="token" value="{{ csrf_token(key) }}">
+                {% if invalid %}<p role="alert">{{ ['Indiquez votre nom et prénom.', 'Enter your full name.', 'Vor- und Nachnamen eingeben.'][n] }}</p>{% endif %}
+                <label for="contract-name">{{ ['Nom et prénom', 'Full name', 'Vor- und Nachname'][n] }}</label>
+                <input class="form-control mb-3" id="contract-name" name="name" value="{{ name }}" autocomplete="name" required maxlength="150"{% if review %} readonly{% endif %}>
+                {% if review %}
+                    <button class="btn btn-primary" type="submit" name="step" value="confirm">{{ (cancel ? ['Notifier la résiliation', 'Confirm cancellation', 'Kündigung bestätigen'] : ['Confirmer la rétractation', 'Confirm withdrawal', 'Widerruf bestätigen'])[n] }}</button>
+                    <a href="{{ path('darks_notice', {ref: order.ref, kind: kind}) }}">{{ ['Modifier', 'Edit', 'Bearbeiten'][n] }}</a>
+                {% else %}
+                    <button class="btn btn-secondary" type="submit" name="step" value="review">{{ ['Vérifier ma déclaration', 'Review declaration', 'Erklärung prüfen'][n] }}</button>
+                {% endif %}
+            </form>
+        {% endif %}
+        <p class="mt-3"><a href="{{ path('portal_wallet') }}">{{ ['Mon portefeuille', 'My wallet', 'Mein Wallet'][n] }}</a></p>
+    </section>
+{% endblock %}

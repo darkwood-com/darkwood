@@ -1,0 +1,13 @@
+{% autoescape false %}
+Darkwood · {{ ['Accusé de réception', 'Acknowledgement', 'Empfangsbestätigung'][n] }}
+{{ received|date('Y-m-d H:i:s T', 'UTC') }}
+{{ name }}
+{{ order.ref }} · {{ order.plan }} Darks · {{ (order.cents / 100)|number_format(2, '.', '') }} EUR
+{% if kind == 'withdraw' %}
+{{ ['Je me rétracte du contrat indiqué ci-dessus.', 'I withdraw from the contract identified above.', 'Ich widerrufe den oben genannten Vertrag.'][n] }}
+
+{{ ['Votre déclaration a été enregistrée. Le remboursement sera examiné séparément.', 'Your declaration has been recorded. The refund will be reviewed separately.', 'Ihr Widerruf wurde erfasst. Die Rückerstattung wird separat geprüft.'][n] }}
+{% else %}
+{{ ['Je demande la résiliation de mon abonnement à la fin de la période payée.', 'I request cancellation at the end of the paid period.', 'Ich kündige mein Abonnement zum Ende des bezahlten Zeitraums.'][n] }}
+{% endif %}
+{% endautoescape %}

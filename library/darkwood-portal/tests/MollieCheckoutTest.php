@@ -6,6 +6,7 @@ namespace App\Tests;
 
 use App\Album\GameCredits;
 use App\Commerce\ArticleRights;
+use App\Commerce\ContractNotices;
 use App\Commerce\CreditLedger;
 use App\Commerce\DarkPlans;
 use App\Commerce\MollieApi;
@@ -21,6 +22,8 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
@@ -48,6 +51,14 @@ final class MollieCheckoutTest extends TestCase
         }
         $this->expectException(DomainException::class);
         MollieApi::checkout(['_links' => ['checkout' => ['href' => 'https://www.mollie.com.example.org/']]]);
+    }
+
+    public function testDeclarationNames(): void
+    {
+        self::assertTrue(ContractNotices::validName('Zoé Le Gall'));
+        self::assertFalse(ContractNotices::validName(' '));
+        self::assertFalse(ContractNotices::validName("Nom\nAutre déclaration"));
+        self::assertFalse(ContractNotices::validName(str_repeat('x', 151)));
     }
 
     public function testLiveSalesRequireApprovalAndDelivery(): void
@@ -93,7 +104,7 @@ final class MollieCheckoutTest extends TestCase
             self::assertStringContainsString($label, $html);
             self::assertStringContainsString('2027-01-31 00:00 UTC', $html);
             self::assertStringNotContainsString('bonzai.pro', $html);
-            self::assertStringNotContainsString('darks_cancel', $html);
+            self::assertStringNotContainsString('darks_notice', $html);
             self::assertSame(5, substr_count($html, '/darks_checkout'));
             $legacy = $twig->render('commerce/offers.html.twig', ['n' => $n, 'contract' => [], 'subscriptionProvider' => 'bonzai'] + $context);
             self::assertStringContainsString('bonzai.pro', $legacy);
@@ -131,7 +142,8 @@ final class MollieCheckoutTest extends TestCase
                     $payment = [];
                     $contract = [];
                     $created = 0;
-                    $client = new MockHttpClient(static function (string $method, string $url, array $options) use (&$payment, &$contract, &$created, $ref): JsonMockResponse {
+                    $failCancel = true;
+                    $client = new MockHttpClient(static function (string $method, string $url, array $options) use (&$payment, &$contract, &$created, &$failCancel, $ref): JsonMockResponse {
                         $path = substr($url, strlen('https://api.mollie.com/v2/'));
                         if ($method === 'POST') {
                             self::assertArrayHasKey('idempotency-key', $options['normalized_headers']);
@@ -164,11 +176,28 @@ final class MollieCheckoutTest extends TestCase
                         self::assertSame('customers/cst_demo/subscriptions/sub_demo', $path);
                         if ($method === 'DELETE') {
                             $contract['status'] = 'canceled';
+                            if ($failCancel) {
+                                $failCancel = false;
+
+                                throw new DomainException('Cancellation response lost');
+                            }
                         }
 
                         return new JsonMockResponse($contract);
                     });
                     $checkout = new MollieCheckout($db, $game, $payments, new MollieApi($client, 'test', 'test_' . str_repeat('x', 30)), 'https://darkwood.test');
+                    $outbox = [];
+                    $mailer = $this->createMock(MailerInterface::class);
+                    $mailer->expects(self::atLeastOnce())->method('send')->willReturnCallback(static function (Email $mail) use (&$outbox): void {
+                        if ($outbox === []) {
+                            $outbox[] = 'failed';
+
+                            throw new DomainException('Transport failure');
+                        }
+                        $outbox[] = $mail->getTextBody();
+                    });
+                    $notices = new ContractNotices($db, $checkout, new Environment(new FilesystemLoader(__DIR__ . '/../templates'), ['strict_variables' => true]), $mailer);
+                    self::assertSame([], $notices->details($uid, $ref, 'withdraw'));
                     $controller = new CheckoutController();
                     $notification = Request::create('/webhooks/mollie/' . $ref, 'POST', ['id' => 'tr_demo']);
                     $_ENV['PORTAL_DARKS_AUTOMATIC'] = '0';
@@ -211,6 +240,22 @@ final class MollieCheckoutTest extends TestCase
                     self::assertSame($units, $ledger->balance($uid)['available']);
                     self::assertSame($units, $rights->summary($uid)['total']);
                     self::assertSame(0, $game->total($uid));
+                    self::assertSame([], $notices->details('foreign', $ref, 'withdraw'));
+                    self::assertSame([], $notices->details($uid, $ref, 'unknown'));
+                    self::assertSame($ref, $notices->purchases($uid)[0]['ref']);
+                    $notices->record($uid, $ref, 'withdraw', 'Client Test', 'client@example.org', 'fr');
+                    $notices->record($uid, $ref, 'withdraw', 'Other Name', null, 'en');
+                    self::assertSame([1, 0], [$notices->deliver(), $notices->deliver()]);
+                    $db->executeStatement('UPDATE darks_notice SET retry_at=now() WHERE ref=?', [$ref]);
+                    self::assertSame([0, 0], [$notices->deliver(), $notices->deliver()]);
+                    self::assertCount(2, $outbox);
+                    self::assertStringContainsString('Client Test', $outbox[1]);
+                    self::assertStringContainsString('Je me rétracte', $outbox[1]);
+                    self::assertStringContainsString($ref, $outbox[1]);
+                    self::assertSame($units, $ledger->balance($uid)['available']);
+                    if (!$plan['monthly']) {
+                        self::assertSame([], $notices->details($uid, $ref, 'cancel'));
+                    }
                     if ($plan['monthly']) {
                         $payment['id'] = 'tr_next';
                         $payment['subscriptionId'] = 'sub_demo';
@@ -226,7 +271,20 @@ final class MollieCheckoutTest extends TestCase
                         $checkout->sync($ref, 'tr_next');
                         $active = $checkout->current($uid);
                         self::assertSame('active', $active['state']);
-                        $checkout->cancel($uid, $ref);
+                        $notices->record($uid, $ref, 'cancel', 'Client Test', 'client@example.org', 'fr');
+
+                        try {
+                            $notices->process($ref, 'cancel');
+                            self::fail('Expected provider outage');
+                        } catch (DomainException $e) {
+                            self::assertSame('Cancellation response lost', $e->getMessage());
+                        }
+                        self::assertNull($notices->details($uid, $ref, 'cancel')['confirmed']);
+                        $notices->record($uid, $ref, 'cancel', 'Client Test', 'client@example.org', 'fr');
+                        self::assertSame([0, 0], [$notices->deliver(), $notices->deliver()]);
+                        self::assertCount(3, $outbox);
+                        self::assertStringContainsString('Renouvellement arrêté', $outbox[2]);
+                        self::assertNotEmpty($notices->details($uid, $ref, 'cancel')['confirmed']);
                         $canceled = $checkout->current($uid);
                         self::assertSame('canceled', $canceled['state']);
                         self::assertSame($active['deadline'], $canceled['deadline']);

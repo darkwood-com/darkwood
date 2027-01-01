@@ -1,6 +1,14 @@
 {% extends 'commerce/shell.html.twig' %}
 {% block economy %}
 <h1>Darkwood Commerce · Rapprochement</h1>
+<h2>Résiliations et rétractations Mollie</h2>
+{% for notice in notices %}
+    <details class="text-break">
+        <summary>{{ notice.kind == 'withdraw' ? 'Rétractation à rapprocher' : (notice.confirmed ? 'Résiliation confirmée' : 'Résiliation en attente') }} · {{ notice.ref }} · {{ notice.received }}</summary>
+        <p>{{ notice.body|nl2br }}</p>
+        <p>{{ notice.by_email ? (notice.sent ?: 'En attente de transmission') : 'Téléchargement uniquement' }} · {{ notice.attempts }} erreur(s)</p>
+    </details>
+{% else %}<p>Aucune déclaration.</p>{% endfor %}
 <h2>Commandes Darkwood</h2>
 {% for item in checkouts %}
 <p class="text-break">{{ item.provider }} · {{ item.environment }} · {{ item.ref }} · {{ item.owner }} · {{ item.plan }} ◈ · {{ (item.cents / 100)|number_format(2, ',', '') }} € · {{ item.state }} · {{ item.payment }} · {{ item.subscription }} · {{ item.deadline }}</p>

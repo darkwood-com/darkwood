@@ -20,20 +20,16 @@ use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
 final class CheckoutController extends AbstractController
 {
     #[Route('/{_locale}/darks/checkout/{units<\d{1,4}>}/{ref}', name: 'darks_checkout')]
-    #[Route('/{_locale}/darks/cancel/{ref}', name: 'darks_cancel')]
-    public function checkout(Request $request, WalletAccess $access, MollieCheckout $checkout, string $ref, ?int $units = null): RedirectResponse
+    public function checkout(Request $request, WalletAccess $access, MollieCheckout $checkout, string $ref, int $units): RedirectResponse
     {
         $user = $this->getUser();
-        $token = $units === null ? 'cancel.' . $ref : 'checkout.' . DarkPlans::VERSION . '.' . $units . '.' . $ref;
+        $token = 'checkout.' . DarkPlans::VERSION . '.' . $units . '.' . $ref;
         if (!$user instanceof User || !$access->eligible() || !$this->isCsrfTokenValid($token, $request->request->getString('token'))) {
             throw $this->createAccessDeniedException();
         }
 
         try {
-            if ($units !== null) {
-                return $this->redirect($checkout->start($user->getUuid(), $ref, $units, $request->getLocale()), 303);
-            }
-            $checkout->cancel($user->getUuid(), $ref);
+            return $this->redirect($checkout->start($user->getUuid(), $ref, $units, $request->getLocale()), 303);
         } catch (DomainException|ExceptionInterface) {
             $this->addFlash('commerce_error', 'unavailable');
         }
