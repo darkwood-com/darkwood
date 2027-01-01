@@ -53,6 +53,21 @@ final class MollieCheckoutTest extends TestCase
         MollieApi::checkout(['_links' => ['checkout' => ['href' => 'https://www.mollie.com.example.org/']]]);
     }
 
+    public function testReversalAmounts(): void
+    {
+        self::assertSame(0, MollieApi::reversalCents(null));
+        self::assertSame(0, MollieApi::reversalCents(MollieApi::amount(0)));
+        self::assertSame(1199, MollieApi::reversalCents(MollieApi::amount(1199)));
+        foreach ([false, [], ['currency' => 'USD', 'value' => '0.00'], ['currency' => 'EUR', 'value' => '-1.00'], ['currency' => 'EUR', 'value' => '1.001'], ['currency' => 'EUR', 'value' => 1.00]] as $invalid) {
+            try {
+                MollieApi::reversalCents($invalid);
+                self::fail('Invalid reversal accepted');
+            } catch (DomainException $e) {
+                self::assertSame('Invalid reversal amount', $e->getMessage());
+            }
+        }
+    }
+
     public function testDeclarationNames(): void
     {
         self::assertTrue(ContractNotices::validName('Zoé Le Gall'));
@@ -213,6 +228,18 @@ final class MollieCheckoutTest extends TestCase
                     $payment['status'] = 'paid';
                     $payment['paidAt'] = new DateTimeImmutable('-1 minute')->format('c');
                     $payment['mandateId'] = 'mdt_demo';
+                    $db->beginTransaction();
+
+                    try {
+                        $payment['amountChargedBack'] = $payment['amount'];
+                        $checkout->sync($ref, 'tr_demo');
+                        unset($payment['amountChargedBack']);
+                        $checkout->sync($ref, 'tr_demo');
+                        self::assertSame(0, $ledger->balance($uid)['available']);
+                        self::assertSame(0, $db->fetchOne('SELECT count(*) FROM darks_receipt WHERE purchase=?', [$ref]));
+                    } finally {
+                        $db->rollBack();
+                    }
                     if ($units === 150) {
                         try {
                             $checkout->sync($ref, 'tr_demo');
@@ -253,6 +280,12 @@ final class MollieCheckoutTest extends TestCase
                     self::assertStringContainsString('Je me rétracte', $outbox[1]);
                     self::assertStringContainsString($ref, $outbox[1]);
                     self::assertSame($units, $ledger->balance($uid)['available']);
+                    $payment['amountRefunded'] = MollieApi::amount(1);
+                    $checkout->sync($ref, 'tr_demo');
+                    $checkout->sync($ref, 'tr_demo');
+                    self::assertSame(1, $db->fetchOne('SELECT count(*) FROM darks_reversal WHERE ref=?', [$ref]));
+                    self::assertSame($units, $ledger->balance($uid)['available']);
+                    unset($payment['amountRefunded']);
                     if (!$plan['monthly']) {
                         self::assertSame([], $notices->details($uid, $ref, 'cancel'));
                     }
@@ -309,6 +342,32 @@ final class MollieCheckoutTest extends TestCase
                         self::assertSame('canceled', $contract['status']);
                         self::assertSame($units, $ledger->balance($uid)['available']);
                     }
+                    $db->beginTransaction();
+
+                    try {
+                        $rights->buy($uid, 1, 30);
+                        self::assertSame($units - 30, $ledger->balance($uid)['available']);
+                        $payments->settle('mollie', $uid, 'other_invoice', 'other_purchase', 'test.30', 30, 100, null, null, 'grant:other_invoice', 'mollie', 'paid');
+                        $payment['amountChargedBack'] = $payment['amount'];
+                        $checkout->sync($ref, $payment['id']);
+                        $checkout->sync($ref, $payment['id']);
+                        self::assertSame(30, $ledger->balance($uid)['available']);
+                        self::assertSame(30, $rights->summary($uid)['permanent']);
+                        self::assertTrue($rights->has($uid, 1));
+                        self::assertSame('dispute', $db->fetchOne('SELECT state FROM darks_receipt WHERE invoice=?', ['mollie_' . $payment['id']]));
+                        self::assertSame(2, $db->fetchOne('SELECT count(*) FROM darks_reversal WHERE ref=?', [$ref]));
+                    } finally {
+                        unset($payment['amountChargedBack']);
+                        $db->rollBack();
+                    }
+                    $payment['amountRefunded'] = MollieApi::amount(1);
+                    $payment['amountChargedBack'] = MollieApi::amount($plan['cents'] - 1);
+                    $checkout->sync($ref, $payment['id']);
+                    self::assertSame($units, $ledger->balance($uid)['available']);
+                    if ($plan['monthly']) {
+                        self::assertSame('canceled', $checkout->current($uid)['state']);
+                    }
+                    unset($payment['amountChargedBack']);
                     $payment['amountRefunded'] = $payment['amount'];
                     $checkout->sync($ref, $payment['id']);
                     $checkout->sync($ref, $payment['id']);

@@ -9,6 +9,15 @@
         <p>{{ notice.by_email ? (notice.sent ?: 'En attente de transmission') : 'Téléchargement uniquement' }} · {{ notice.attempts }} erreur(s)</p>
     </details>
 {% else %}<p>Aucune déclaration.</p>{% endfor %}
+<h2>Remboursements et contestations Mollie</h2>
+<p>Les montants sont des cumuls par paiement, en centimes EUR. Ne pas additionner les relevés. Vérifier les corrections partielles ou mixtes chez Mollie avant toute régularisation.</p>
+{% for row in reversals %}
+    <details class="text-break">
+        <summary>{{ row.observed }} · {{ row.environment }} · {{ row.invoice }} · {{ row.state|default('Sans crédit') }}{% if row.state != 'refunded' or row.refunded and row.charged_back or row.refunded + row.charged_back != row.cents %} · À examiner{% endif %}</summary>
+        <p>{{ row.ref }} · {{ row.owner }} · Paiement {{ row.cents }} · Remboursé {{ row.refunded }} · Contesté {{ row.charged_back }}</p>
+        <p>Darks consommés sur ce paiement {{ row.spent }} · Restants {{ row.remaining|default(0) }}</p>
+    </details>
+{% else %}<p>Aucun remboursement ni contestation.</p>{% endfor %}
 <h2>Commandes Darkwood</h2>
 {% for item in checkouts %}
 <p class="text-break">{{ item.provider }} · {{ item.environment }} · {{ item.ref }} · {{ item.owner }} · {{ item.plan }} ◈ · {{ (item.cents / 100)|number_format(2, ',', '') }} € · {{ item.state }} · {{ item.payment }} · {{ item.subscription }} · {{ item.deadline }}</p>

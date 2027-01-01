@@ -9,6 +9,7 @@ use SensitiveParameter;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
+use function is_array;
 use function is_string;
 use function sprintf;
 
@@ -51,6 +52,19 @@ final readonly class MollieApi
     public static function amount(int $cents): array
     {
         return ['currency' => 'EUR', 'value' => sprintf('%d.%02d', intdiv($cents, 100), $cents % 100)];
+    }
+
+    public static function reversalCents(mixed $amount): int
+    {
+        if ($amount === null) {
+            return 0;
+        }
+        if (!is_array($amount) || ($amount['currency'] ?? null) !== 'EUR' || !is_string($amount['value'] ?? null)
+            || !preg_match('/^(0|[1-9][0-9]{0,6})[.]([0-9]{2})$/D', $amount['value'], $parts)) {
+            throw new DomainException('Invalid reversal amount');
+        }
+
+        return 100 * (int) $parts[1] + (int) $parts[2];
     }
 
     public static function id(mixed $value, string $type): string

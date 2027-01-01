@@ -138,26 +138,24 @@ SQL, [$uid]) ?: [];
             if ($receipt && ($receipt['owner'] !== $uid || $receipt['purchase'] !== $ref)) {
                 throw new DomainException('Conflicting receipt');
             }
-            $amount = MollieApi::amount((int) $o['cents']);
-            foreach (['amountRefunded', 'amountChargedBack'] as $field) {
-                $reversal = $payment[$field] ?? null;
-                if (!$reversal || ($reversal['value'] ?? null) === '0.00') {
-                    continue;
+            $refund = MollieApi::reversalCents($payment['amountRefunded'] ?? null);
+            $chargeback = MollieApi::reversalCents($payment['amountChargedBack'] ?? null);
+            if ($refund || $chargeback) {
+                // Both values are cumulative observations, never incremental debits.
+                $this->db->executeStatement('INSERT INTO darks_reversal(ref,invoice,refunded,charged_back) VALUES(?,?,?,?) ON CONFLICT DO NOTHING', [$ref, $invoice, $refund, $chargeback]);
+                $full = ($refund === 0 || $chargeback === 0) && $refund + $chargeback === (int) $o['cents'];
+                if ($full && $receipt && in_array($receipt['state'], ['paid', 'expired'], true)) {
+                    $this->payments->refund($invoice, 'mollie');
                 }
-                if (($reversal['currency'] ?? null) === 'EUR' && ($reversal['value'] ?? null) === $amount['value']) {
-                    if ($receipt && in_array($receipt['state'], ['paid', 'expired'], true)) {
-                        $this->payments->refund($invoice, 'mollie');
-                    }
-                    if (!$o['monthly'] || ($first && !$o['subscription'])) {
-                        $this->save($ref, ['state' => 'refunded']);
-                    }
-                } else {
-                    $this->save($ref, ['state' => 'review']);
+                // A correction to one invoice must not pause renewals or reopen a canceled contract.
+                if (!$o['subscription'] && $o['state'] !== 'refunded') {
+                    $this->save($ref, ['state' => $full ? 'refunded' : 'review']);
                 }
 
                 return;
             }
-            if ($receipt || in_array($o['state'], ['review', 'refunded'], true)) {
+            if ($receipt || $this->db->fetchOne('SELECT 1 FROM darks_reversal WHERE invoice=?', [$invoice])) {
+                // Never grant on a stale paid snapshot after a reversal arrived first.
                 return;
             }
             $status = $payment['status'] ?? '';
