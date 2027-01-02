@@ -21254,6 +21254,74 @@
                     }
                 }
             ]
+        },
+        "shared-seconds": {
+            "count": 4,
+            "slides": [
+                {
+                    "id": "shared-seconds-0",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Shared Seconds"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "2027-01-02"
+                        ]
+                    }
+                },
+                {
+                    "id": "shared-seconds-1",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "The first caption lasts from 0 to 2000 ms. The next starts at 1750 ms.",
+                            "Two voices"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "01 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "shared-seconds-2",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Both lines appear for 250 ms. Only 1750 ms belong to the first line alone.",
+                            "Count the intersection"
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "02 | Darkwood Daily"
+                        ]
+                    }
+                },
+                {
+                    "id": "shared-seconds-3",
+                    "fragments": 0,
+                    "payload": {
+                        "text": [
+                            "Meet without overlap",
+                            "Move the second start to 2000 ms. A shared endpoint takes no time."
+                        ],
+                        "code": [],
+                        "links": [],
+                        "hooks": [],
+                        "footer": [
+                            "03 | Darkwood Daily"
+                        ]
+                    }
+                }
+            ]
         }
     }
 }
